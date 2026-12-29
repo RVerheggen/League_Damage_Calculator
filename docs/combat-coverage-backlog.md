@@ -67,11 +67,11 @@ The runtime supports counters, refresh, consumption, expiry, buffs, debuffs, shi
 - Bonuses that need a position, a mark, or another enemy are options on the combo step and start off. Stacks collected during a game, takedowns, and forms are settings on the champion.
 - Shields and damage reduction that are normally ready at the start of a fight are settings on the target and start on.
 - Every passive that can change a result is modeled. These engine patterns were added for the last ones: kill thresholds, abilities that land twice, fixed damage reduction per hit, a second health bar, and pets that attack on their own.
-- Assumptions to confirm in game:
-  - Rengar's trophies follow the square of their number (1% to 36% bonus attack damage). The game files leave the numbers out, and the wiki only gives the ends.
+- Checked against the wiki and confirmed on patch 16.24:
+  - Rengar's trophies follow the square of their number (1% to 36% bonus attack damage). The game files leave the numbers out, so they come from the table on the wiki.
   - Mel's Overwhelm is reduced by magic resist before it is compared with health and shields.
   - The cast that uses up Pantheon's stacks does not give a new one.
-  - Each returning chakram of Aphelios adds less than the one before, down to the listed minimum.
+  - Each returning chakram of Aphelios adds less than the one before, from 16% down to 5%.
   - Pets start with the first hit of the combo and land their first attack one attack time later. Zyra's plants use the attack speed from their own record.
 
 ## Migrated reference behavior

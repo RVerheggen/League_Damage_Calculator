@@ -154,8 +154,7 @@ test("Fizz takes a fixed amount off every separate hit", () => {
 
 test("Rengar's trophies raise attack damage by their square", () => {
   const damage = (trophies: number) => run(107, [["AA"]], { own: true, items: [1038], inputs: { "champion:107:P:collected": trophies } }).openingStats.attacker.attackDamage;
-  closeTo(damage(6) - damage(0), 40 * 0.36);
-  closeTo(damage(1) - damage(0), 40 * 0.01);
+  [0.01, 0.04, 0.09, 0.16, 0.25, 0.36].forEach((share, index) => closeTo(damage(index + 1) - damage(0), 40 * share));
 });
 
 test("kill thresholds finish a target that is low enough", () => {
@@ -201,6 +200,15 @@ test("Kled falls back to his own health once Skaarl is gone", () => {
 test("Aphelios's weapons change his attacks", () => {
   // Three returning chakrams add 15%, 13.5% and 12%.
   sameAs(totals(run(523, [option({ passiveInfernum: true }), option({ passiveChakrams: 3 }), option({})])), [110, 140.5, 100]);
+});
+
+test("Crescendum adds the damage the wiki lists for every number of chakrams", () => {
+  const aphelios = read<ChampionDefinition>("../public/data/16.24/champions/523.json");
+  const damage = aphelios.effectPrograms!.flatMap((program) => program.triggers).flatMap((trigger) => trigger.operations)
+    .find((operation) => operation.type === "damage" && JSON.stringify(operation.formula).includes("passiveChakrams"));
+  assert.ok(damage?.type === "damage");
+  const listed = [0, 16, 30.5, 43.5, 55, 65, 73.5, 80.5, 86, 91, 96, 101, 106, 111, 116, 121, 126, 131, 136, 141, 146];
+  listed.forEach((share, passiveChakrams) => closeTo(evaluateFormula(damage.formula, { championLevel: 1, spellRank: 1, effects: {}, named: {}, stats: { totalAttackDamage: 100 }, targetStats: {}, inputs: { passiveChakrams }, conditions: {} }), share));
 });
 
 test("Rell keeps the resistances she steals", () => {

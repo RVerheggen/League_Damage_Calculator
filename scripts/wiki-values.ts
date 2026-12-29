@@ -16,8 +16,8 @@ export const wikiDurations = {
 } as const;
 
 /**
- * Rengar's Bonetooth Necklace. The game text leaves these numbers out. The page gives 1% to 36% bonus
- * attack damage for one to six trophies, and each step is the square of the trophy count.
+ * Rengar's Bonetooth Necklace. The game text leaves these numbers out. The table on the page gives
+ * 1, 4, 9, 16, 25 and 36% bonus attack damage: the square of the trophy count.
  */
 export const trophies = { page: "Rengar", maximum: 6, shareForOne: 0.01 } as const;
 

@@ -10,10 +10,11 @@ export type ResistanceModifiers = {
 export function effectiveResistance(resistance: number, modifiers: ResistanceModifiers) {
   let value = resistance;
   value -= modifiers.flatReduction ?? 0;
+  // Only flat reduction can push a resistance below zero. Penetration ignores what is there, and no more.
+  if (value <= 0) return value;
   value *= 1 - (modifiers.percentReduction ?? 0) / 100;
   value *= 1 - (modifiers.percentPenetration ?? 0) / 100;
-  value -= modifiers.flatPenetration ?? 0;
-  return value;
+  return Math.max(0, value - (modifiers.flatPenetration ?? 0));
 }
 
 export function resistanceMultiplier(resistance: number) {

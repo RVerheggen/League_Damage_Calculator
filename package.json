@@ -1,5 +1,5 @@
 {
-  "name": "damage-lab",
+  "name": "all-in",
   "version": "0.1.0",
   "private": true,
   "engines": {
@@ -10,8 +10,9 @@
     "build": "vite build",
     "preview": "vite preview",
     "data:sync": "node --experimental-strip-types scripts/sync-game-data.ts",
-    "test": "node --import tsx --test tests/domain.test.ts && vite build && node --test tests/rendered-html.test.mjs",
-    "test:domain": "node --import tsx --test tests/domain.test.ts",
+    "data:review": "node --experimental-strip-types scripts/review-source.ts",
+    "test": "node --import tsx --test tests/domain.test.ts tests/patch-update.test.ts tests/procs.test.ts && vite build && node --test tests/rendered-html.test.mjs",
+    "test:domain": "node --import tsx --test tests/domain.test.ts tests/patch-update.test.ts tests/procs.test.ts",
     "lint": "eslint . --ignore-pattern dist --ignore-pattern .next --ignore-pattern public/data"
   },
   "dependencies": {

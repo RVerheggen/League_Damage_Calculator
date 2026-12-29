@@ -1,6 +1,6 @@
 # Hwei combat review
 
-Patch: 16.16
+Patch: 16.24
 
 ## P - Signature of the Visionary
 
@@ -8,10 +8,10 @@ Coverage: unsupported
 
 Description signature: d9b16d68207feaf640a0fb39f9ee2b0d5af8b52515080444fb2cca3bed01dc2f
 
-- championDetail: 31ae421ce881e2508b393ec5f60c169bbd79e15efe96fe4c00d7d4a8f30a724e
-- championBin: 62a27f7a16e496d8efad25d51d059050909cc2122cbd69889dcc40656df1ea7e
+- championDetail: 2c30cd12447f68b07d7e99f08a8f22b90592bfb6b40c34b8d133fa6dabbb309b
+- championBin: 1ecfa12d16d5a525822ac49d2a06155d0b5c9d7bba8ab01f73e77e2522d170f9
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The full patch description is retained and assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
 
@@ -31,10 +31,10 @@ Coverage: partial
 
 Description signature: dd1ceceab6258b1638f666bdf2ec54eb2ad4eabaf734e48c69e3a7f73e15b52c
 
-- championDetail: 31ae421ce881e2508b393ec5f60c169bbd79e15efe96fe4c00d7d4a8f30a724e
-- championBin: 62a27f7a16e496d8efad25d51d059050909cc2122cbd69889dcc40656df1ea7e
+- championDetail: 2c30cd12447f68b07d7e99f08a8f22b90592bfb6b40c34b8d133fa6dabbb309b
+- championBin: 1ecfa12d16d5a525822ac49d2a06155d0b5c9d7bba8ab01f73e77e2522d170f9
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the scheduled-damage family, but a complete reviewed binding has not been compiled yet.
 
@@ -64,10 +64,10 @@ Coverage: unsupported
 
 Description signature: ddf7014936d885fd8be518075f0e6b642ddf29aab2286ac805a6ac78227a6212
 
-- championDetail: 31ae421ce881e2508b393ec5f60c169bbd79e15efe96fe4c00d7d4a8f30a724e
-- championBin: 62a27f7a16e496d8efad25d51d059050909cc2122cbd69889dcc40656df1ea7e
+- championDetail: 2c30cd12447f68b07d7e99f08a8f22b90592bfb6b40c34b8d133fa6dabbb309b
+- championBin: 1ecfa12d16d5a525822ac49d2a06155d0b5c9d7bba8ab01f73e77e2522d170f9
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 Stirring Lights grants three charges consumed by later attacks or abilities. The source is assigned to the limited-attack-state family, but a complete reviewed binding has not been compiled yet.
 
@@ -87,10 +87,10 @@ Coverage: partial
 
 Description signature: c017b365d5536c9707dbae89797f3120f7de8150b4e7bcb19f0b9ef0694a12bf
 
-- championDetail: 31ae421ce881e2508b393ec5f60c169bbd79e15efe96fe4c00d7d4a8f30a724e
-- championBin: 62a27f7a16e496d8efad25d51d059050909cc2122cbd69889dcc40656df1ea7e
+- championDetail: 2c30cd12447f68b07d7e99f08a8f22b90592bfb6b40c34b8d133fa6dabbb309b
+- championBin: 1ecfa12d16d5a525822ac49d2a06155d0b5c9d7bba8ab01f73e77e2522d170f9
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
 
@@ -120,10 +120,10 @@ Coverage: partial
 
 Description signature: 31fc36c2834e22a1018eefe3574d9b176b245147b0d93ee11144099671d30245
 
-- championDetail: 31ae421ce881e2508b393ec5f60c169bbd79e15efe96fe4c00d7d4a8f30a724e
-- championBin: 62a27f7a16e496d8efad25d51d059050909cc2122cbd69889dcc40656df1ea7e
+- championDetail: 2c30cd12447f68b07d7e99f08a8f22b90592bfb6b40c34b8d133fa6dabbb309b
+- championBin: 1ecfa12d16d5a525822ac49d2a06155d0b5c9d7bba8ab01f73e77e2522d170f9
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the scheduled-damage family, but a complete reviewed binding has not been compiled yet.
 

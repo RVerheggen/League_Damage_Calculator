@@ -1,6 +1,6 @@
 # Dr. Mundo combat review
 
-Patch: 16.16
+Patch: 16.24
 
 ## P - Goes Where He Pleases
 
@@ -8,10 +8,10 @@ Coverage: unsupported
 
 Description signature: 3a4954c088cc15b0e2c96c10314d0e4be53212f2ff6c60a9afb02dec129da938
 
-- championDetail: df47d1f0259752fc5ff1f621edba28a4559404f68b84e315e5a442b55f85e678
-- championBin: df9fcf4f0128d5858381f91a15aa2eca6c9b15184ebbfe6a1082bf56c68cc572
+- championDetail: f51df0dcd849de40a5b0cfdea26cee5dde2cf9c99b612a3d4a122551800e23a5
+- championBin: 257a8f0362f0be38547c3d15d964caae1d3a2f40264140749f49c53e22d5b677
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The full patch description is retained and assigned to the cooldown-modifier family, but a complete reviewed binding has not been compiled yet.
 
@@ -31,22 +31,22 @@ Coverage: modeled
 
 Description signature: 3d2e00638ed991d3dae8a0f747ddf56dec6e8614b0ab3a10a27c63be1727ba9d
 
-- championDetail: df47d1f0259752fc5ff1f621edba28a4559404f68b84e315e5a442b55f85e678
-- championBin: df9fcf4f0128d5858381f91a15aa2eca6c9b15184ebbfe6a1082bf56c68cc572
+- championDetail: f51df0dcd849de40a5b0cfdea26cee5dde2cf9c99b612a3d4a122551800e23a5
+- championBin: 257a8f0362f0be38547c3d15d964caae1d3a2f40264140749f49c53e22d5b677
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Dr. Mundo Infected Bonesaw is executed by a reviewed custom handler that returns generic damage operations.
+Infected Bonesaw is a direct damage formula built from the patch data. Damage uses the target's current health with a rank-based minimum.
 
-### Dr. Mundo Infected Bonesaw
+### Infected Bonesaw
 
 - Relevance: attacker
-- Disposition: custom
+- Disposition: template
 - Coverage: modeled
-- Template or handler: champion:36:Q
-- Reason: A dedicated reviewed handler is retained because the current template vocabulary cannot express the action semantics without distortion.
+- Template or handler: direct-damage
+- Reason: Compiled as one structured formula for the generic direct-damage evaluator.
 
-Champion damage uses current health with a rank-based minimum.
+Damage uses the target's current health with a rank-based minimum.
 
 ## W - Heart Zapper
 
@@ -54,10 +54,10 @@ Coverage: partial
 
 Description signature: 57e6ea30d469413f59ce7cb5aa105b3bc3cc0e56ceae396bed6f1c6dbb964dbc
 
-- championDetail: df47d1f0259752fc5ff1f621edba28a4559404f68b84e315e5a442b55f85e678
-- championBin: df9fcf4f0128d5858381f91a15aa2eca6c9b15184ebbfe6a1082bf56c68cc572
+- championDetail: f51df0dcd849de40a5b0cfdea26cee5dde2cf9c99b612a3d4a122551800e23a5
+- championBin: 257a8f0362f0be38547c3d15d964caae1d3a2f40264140749f49c53e22d5b677
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
 
@@ -87,10 +87,10 @@ Coverage: partial
 
 Description signature: 139bca3e5a8a00a282909d610388378446bd62bf8689848fec7225f7ddae69a0
 
-- championDetail: df47d1f0259752fc5ff1f621edba28a4559404f68b84e315e5a442b55f85e678
-- championBin: df9fcf4f0128d5858381f91a15aa2eca6c9b15184ebbfe6a1082bf56c68cc572
+- championDetail: f51df0dcd849de40a5b0cfdea26cee5dde2cf9c99b612a3d4a122551800e23a5
+- championBin: 257a8f0362f0be38547c3d15d964caae1d3a2f40264140749f49c53e22d5b677
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet.
 
@@ -120,10 +120,10 @@ Coverage: out-of-scope
 
 Description signature: 0ec84dc933a4594be193d14f255e4dd15ab8beea3b9735345ec679d2784cfc11
 
-- championDetail: df47d1f0259752fc5ff1f621edba28a4559404f68b84e315e5a442b55f85e678
-- championBin: df9fcf4f0128d5858381f91a15aa2eca6c9b15184ebbfe6a1082bf56c68cc572
+- championDetail: f51df0dcd849de40a5b0cfdea26cee5dde2cf9c99b612a3d4a122551800e23a5
+- championBin: 257a8f0362f0be38547c3d15d964caae1d3a2f40264140749f49c53e22d5b677
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
 

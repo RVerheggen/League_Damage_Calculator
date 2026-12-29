@@ -1,6 +1,6 @@
 # Bard combat review
 
-Patch: 16.16
+Patch: 16.24
 
 ## P - Traveler's Call
 
@@ -8,10 +8,10 @@ Coverage: unsupported
 
 Description signature: 0ff5d3638450e74e27e5925588bbbf6c72378e641ecda0b755e81bbe0f7f11eb
 
-- championDetail: 79d944fd7a1f62c923d0ae65ff56530ee51ad1788bdef1bd6e2040187224ea69
-- championBin: 06f668729b3d39bd2a2939b10fc1db55a87e384dfa7abb04e87c3bdacd1b6493
+- championDetail: 068fa27650f41a53a80f6457e2190a9986fcd23369af674b455af9bc4d3d0d9f
+- championBin: f09b3bec8b5650d00acf3e4497854060ce49e0de4ddb5a16e2dc5c4900f361e8
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
 
@@ -31,10 +31,10 @@ Coverage: partial
 
 Description signature: 650e69ed3d568790c2ba365ade44d7a3cf6441d6baaee0c1b0f9e467f201240e
 
-- championDetail: 79d944fd7a1f62c923d0ae65ff56530ee51ad1788bdef1bd6e2040187224ea69
-- championBin: 06f668729b3d39bd2a2939b10fc1db55a87e384dfa7abb04e87c3bdacd1b6493
+- championDetail: 068fa27650f41a53a80f6457e2190a9986fcd23369af674b455af9bc4d3d0d9f
+- championBin: f09b3bec8b5650d00acf3e4497854060ce49e0de4ddb5a16e2dc5c4900f361e8
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
 
@@ -64,10 +64,10 @@ Coverage: out-of-scope
 
 Description signature: 1467b0b31ed3cf7508bba92b66a1487a696f7a515038f51f21bd511c1da5e5fa
 
-- championDetail: 79d944fd7a1f62c923d0ae65ff56530ee51ad1788bdef1bd6e2040187224ea69
-- championBin: 06f668729b3d39bd2a2939b10fc1db55a87e384dfa7abb04e87c3bdacd1b6493
+- championDetail: 068fa27650f41a53a80f6457e2190a9986fcd23369af674b455af9bc4d3d0d9f
+- championBin: f09b3bec8b5650d00acf3e4497854060ce49e0de4ddb5a16e2dc5c4900f361e8
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
 
@@ -87,10 +87,10 @@ Coverage: out-of-scope
 
 Description signature: 26931b5c9ef3842ea00c675d6903d692d664349b2a0af025b548f19d0beba69c
 
-- championDetail: 79d944fd7a1f62c923d0ae65ff56530ee51ad1788bdef1bd6e2040187224ea69
-- championBin: 06f668729b3d39bd2a2939b10fc1db55a87e384dfa7abb04e87c3bdacd1b6493
+- championDetail: 068fa27650f41a53a80f6457e2190a9986fcd23369af674b455af9bc4d3d0d9f
+- championBin: f09b3bec8b5650d00acf3e4497854060ce49e0de4ddb5a16e2dc5c4900f361e8
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
 
@@ -110,10 +110,10 @@ Coverage: out-of-scope
 
 Description signature: c67f56ad6b655a6ac142904cbdac6600b6d95b97c36eddc4954a8c573e83e430
 
-- championDetail: 79d944fd7a1f62c923d0ae65ff56530ee51ad1788bdef1bd6e2040187224ea69
-- championBin: 06f668729b3d39bd2a2939b10fc1db55a87e384dfa7abb04e87c3bdacd1b6493
+- championDetail: 068fa27650f41a53a80f6457e2190a9986fcd23369af674b455af9bc4d3d0d9f
+- championBin: f09b3bec8b5650d00acf3e4497854060ce49e0de4ddb5a16e2dc5c4900f361e8
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
 

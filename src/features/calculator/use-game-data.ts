@@ -22,15 +22,17 @@ export type SnapshotManifest = {
   reviewDisposition: Record<string, number>;
   effectFamilies: Record<string, number>;
   unknownCalculationParts: Record<string, number>;
-  unknownPrimaryCalculationParts: Record<string, number>;
+  needsReview?: Array<{ id: string; name: string; reviewedPatch: string | null; changes: string[] }>;
+  autoUpdated?: Array<{ id: string; name: string }>;
   binInspection: { itemEntryCount: number; perkEntryCount: number; localizedStringCount: number };
-  validation: { finiteNumbers: boolean; rankArraysPreserved: boolean; legacyEstimatedStates: number; reviewedCoverageReasons: boolean; reviewedChampionSources: number; unreviewedChampionSources: number; unknownRequiredCalculationParts: number };
+  validation: { finiteNumbers: boolean; rankArraysPreserved: boolean; legacyEstimatedStates: number; reviewedCoverageReasons: boolean; reviewedChampionSources: number; unreviewedChampionSources: number };
 };
 
 const assetUrl = (path: string) => `${import.meta.env.BASE_URL}${path.replace(/^\//, "")}`;
 
 export function useGameData(initialPatch?: string) {
   const [patch, setPatch] = useState("");
+  const [unavailablePatch, setUnavailablePatch] = useState<string | null>(null);
   const [manifest, setManifest] = useState<SnapshotManifest | null>(null);
   const [champions, setChampions] = useState<ChampionSummary[]>([]);
   const [items, setItems] = useState<ItemDefinition[]>([]);
@@ -46,7 +48,15 @@ export function useGameData(initialPatch?: string) {
       setLoading(true);
       try {
         const current = await fetch(assetUrl("data/current.json")).then((response) => response.json()) as { patch: string };
-        const requestedPatch = initialPatch || current.patch;
+        let requestedPatch = current.patch;
+        let missingPatch: string | null = null;
+        if (initialPatch && initialPatch !== current.patch) {
+          // Static hosts may answer a missing file with an HTML page, so the content type is checked too.
+          const bundled = /^\d+\.\d+$/.test(initialPatch) && await fetch(assetUrl(`data/${initialPatch}/manifest.json`))
+            .then((response) => response.ok && Boolean(response.headers.get("content-type")?.includes("json")));
+          if (bundled) requestedPatch = initialPatch;
+          else missingPatch = initialPatch;
+        }
         const base = assetUrl(`data/${requestedPatch}`);
         const [manifestData, championData, itemData, runeData, runeStyleData] = await Promise.all([
           fetch(`${base}/manifest.json`).then((response) => {
@@ -60,6 +70,8 @@ export function useGameData(initialPatch?: string) {
         ]);
         if (manifestData.schemaVersion !== 3) throw new Error(`Patch ${requestedPatch} uses unsupported snapshot schema ${manifestData.schemaVersion}.`);
         if (cancelled) return;
+        cache.current.clear();
+        setUnavailablePatch(missingPatch);
         setPatch(requestedPatch);
         setManifest(manifestData);
         setChampions(championData);
@@ -88,5 +100,5 @@ export function useGameData(initialPatch?: string) {
     return champion;
   }, [patch]);
 
-  return { patch, manifest, champions, items, runes, runeStyles, loading, error, loadChampion };
+  return { patch, unavailablePatch, manifest, champions, items, runes, runeStyles, loading, error, loadChampion };
 }

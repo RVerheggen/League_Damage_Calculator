@@ -1,6 +1,6 @@
 # Xayah combat review
 
-Patch: 16.16
+Patch: 16.24
 
 ## P - Clean Cuts
 
@@ -8,10 +8,10 @@ Coverage: unsupported
 
 Description signature: 0655bd53018639f07046d2eff04585b563affd47ac4385fe1a9c3302d2cc7313
 
-- championDetail: 23654ed88e3560d3f9329d8d4ed490b901e90349ee5b25ae2e96a47737fa307b
-- championBin: 4f8eba0390b30749baaedd93c58cdca1d6cd65747d56e8f3970b388c546a5a0b
+- championDetail: c5779ec972b584bd6ba42c4a0e242e4a6419bb0c7afe51fc5945448e4341fcf6
+- championBin: 537de161fa7627bd0ebeac5c6fff6c8ff157d123c4ea375c571ca9c111f418c1
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 Ability casts grant a bounded set of piercing attacks that leave feathers. The source is assigned to the limited-attack-state family, but a complete reviewed binding has not been compiled yet.
 
@@ -31,10 +31,10 @@ Coverage: partial
 
 Description signature: ac5033f934e1a9d9a30d7e34f48757c482142866f8281615808fc45c72bca27b
 
-- championDetail: 23654ed88e3560d3f9329d8d4ed490b901e90349ee5b25ae2e96a47737fa307b
-- championBin: 4f8eba0390b30749baaedd93c58cdca1d6cd65747d56e8f3970b388c546a5a0b
+- championDetail: c5779ec972b584bd6ba42c4a0e242e4a6419bb0c7afe51fc5945448e4341fcf6
+- championBin: 537de161fa7627bd0ebeac5c6fff6c8ff157d123c4ea375c571ca9c111f418c1
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
 
@@ -64,10 +64,10 @@ Coverage: unsupported
 
 Description signature: 42d6480a4fdef54cbf44e3d72576a1b4161e942f69a1410c1e9802630c0deac3
 
-- championDetail: 23654ed88e3560d3f9329d8d4ed490b901e90349ee5b25ae2e96a47737fa307b
-- championBin: 4f8eba0390b30749baaedd93c58cdca1d6cd65747d56e8f3970b388c546a5a0b
+- championDetail: c5779ec972b584bd6ba42c4a0e242e4a6419bb0c7afe51fc5945448e4341fcf6
+- championBin: 537de161fa7627bd0ebeac5c6fff6c8ff157d123c4ea375c571ca9c111f418c1
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 Deadly Plumage is damage-relevant and mapped to timed-on-hit plus multi-hit-action behavior. Each attack during the buff fires a secondary blade and gains attack speed.
 
@@ -107,10 +107,10 @@ Coverage: partial
 
 Description signature: 200f5e89c2d8ca4c6f547993a8e41daab81dac423cd4f97d1c9eb75f53581bc7
 
-- championDetail: 23654ed88e3560d3f9329d8d4ed490b901e90349ee5b25ae2e96a47737fa307b
-- championBin: 4f8eba0390b30749baaedd93c58cdca1d6cd65747d56e8f3970b388c546a5a0b
+- championDetail: c5779ec972b584bd6ba42c4a0e242e4a6419bb0c7afe51fc5945448e4341fcf6
+- championBin: 537de161fa7627bd0ebeac5c6fff6c8ff157d123c4ea375c571ca9c111f418c1
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
 
@@ -140,10 +140,10 @@ Coverage: partial
 
 Description signature: 4e987edb3db46f84efee0b672b96595e19df9c03197e7a8d58bfdf08aaea7061
 
-- championDetail: 23654ed88e3560d3f9329d8d4ed490b901e90349ee5b25ae2e96a47737fa307b
-- championBin: 4f8eba0390b30749baaedd93c58cdca1d6cd65747d56e8f3970b388c546a5a0b
+- championDetail: c5779ec972b584bd6ba42c4a0e242e4a6419bb0c7afe51fc5945448e4341fcf6
+- championBin: 537de161fa7627bd0ebeac5c6fff6c8ff157d123c4ea375c571ca9c111f418c1
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
 

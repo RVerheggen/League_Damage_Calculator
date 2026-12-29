@@ -1,6 +1,6 @@
 # Nunu & Willump combat review
 
-Patch: 16.16
+Patch: 16.24
 
 ## P - Call of the Freljord
 
@@ -8,10 +8,10 @@ Coverage: unsupported
 
 Description signature: 875d498245367c032f4e915d460de7d84d527d0cec40cb2100c9179f8b7c4e7c
 
-- championDetail: 5fe0e4712dda0c0f76c942702ab9a6d003fb8e76185ee77c44056d25ebad692f
-- championBin: 514e9607d83401efc071a959ce8e9cde91692f4abf2724e22fa8839da17638a2
+- championDetail: 3309d76ef8f98d8499b677a5f619a6e165bcf1025307f33ee1e485b74b8dade6
+- championBin: 2198bc579c124d423bd7cb78804625308947816fcaba946f96d03d1368505684
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The temporary Call buff changes attack speed and repeated basic-attack damage. The source is assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet.
 
@@ -31,10 +31,10 @@ Coverage: partial
 
 Description signature: 122afbd17a64e02e5ea2207f90b167a169d5ed5fce91f44bcbe73dd6994720ae
 
-- championDetail: 5fe0e4712dda0c0f76c942702ab9a6d003fb8e76185ee77c44056d25ebad692f
-- championBin: 514e9607d83401efc071a959ce8e9cde91692f4abf2724e22fa8839da17638a2
+- championDetail: 3309d76ef8f98d8499b677a5f619a6e165bcf1025307f33ee1e485b74b8dade6
+- championBin: 2198bc579c124d423bd7cb78804625308947816fcaba946f96d03d1368505684
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
 
@@ -64,10 +64,10 @@ Coverage: partial
 
 Description signature: ed17c7a07dec025d346a753c2f075716cc6bd4d443dfa4b2cef13b2e49753d05
 
-- championDetail: 5fe0e4712dda0c0f76c942702ab9a6d003fb8e76185ee77c44056d25ebad692f
-- championBin: 514e9607d83401efc071a959ce8e9cde91692f4abf2724e22fa8839da17638a2
+- championDetail: 3309d76ef8f98d8499b677a5f619a6e165bcf1025307f33ee1e485b74b8dade6
+- championBin: 2198bc579c124d423bd7cb78804625308947816fcaba946f96d03d1368505684
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
 
@@ -97,10 +97,10 @@ Coverage: partial
 
 Description signature: 09a2c20e2382d3373a9855f13eea98bb02841fc654fb4d1a861d16199b039acf
 
-- championDetail: 5fe0e4712dda0c0f76c942702ab9a6d003fb8e76185ee77c44056d25ebad692f
-- championBin: 514e9607d83401efc071a959ce8e9cde91692f4abf2724e22fa8839da17638a2
+- championDetail: 3309d76ef8f98d8499b677a5f619a6e165bcf1025307f33ee1e485b74b8dade6
+- championBin: 2198bc579c124d423bd7cb78804625308947816fcaba946f96d03d1368505684
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the scheduled-damage family, but a complete reviewed binding has not been compiled yet.
 
@@ -130,10 +130,10 @@ Coverage: partial
 
 Description signature: 51d8e27c114a71dada5a10f92ea37ae6bfd5e83da1bcf75bd2debddc57ca44af
 
-- championDetail: 5fe0e4712dda0c0f76c942702ab9a6d003fb8e76185ee77c44056d25ebad692f
-- championBin: 514e9607d83401efc071a959ce8e9cde91692f4abf2724e22fa8839da17638a2
+- championDetail: 3309d76ef8f98d8499b677a5f619a6e165bcf1025307f33ee1e485b74b8dade6
+- championBin: 2198bc579c124d423bd7cb78804625308947816fcaba946f96d03d1368505684
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
 

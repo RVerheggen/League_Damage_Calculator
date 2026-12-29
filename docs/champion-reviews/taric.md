@@ -1,6 +1,6 @@
 # Taric combat review
 
-Patch: 16.16
+Patch: 16.24
 
 ## P - Bravado
 
@@ -8,10 +8,10 @@ Coverage: unsupported
 
 Description signature: 94abffc61256af5d03e62ec20ea5ddd3b3b1da9f5d9b7296d4cb1c5a77df121a
 
-- championDetail: adedaee3fc192e91110153e1c4bc55787e2fd527731742e27642d5b45ea1b4db
-- championBin: 028686b08deb485fb2bd93f372b586cbbfe38df5d12d766df573ffc521ffb8cd
+- championDetail: 2558334ba936a44e9869769c80a3321bf0fc3005f82406335e17080b958adfc8
+- championBin: 8e74437cd6ba9795280f17f2fccf2ae2d5be94afdf3fd89aa0cb932fd8ff8474
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 A spellcast empowers two attacks with damage, attack speed, and cooldown changes. The source is assigned to the limited-attack-state family, but a complete reviewed binding has not been compiled yet.
 
@@ -31,10 +31,10 @@ Coverage: out-of-scope
 
 Description signature: 267b1bc7b730be0c94f802b101399a924e303174d87cb314323615ec00904243
 
-- championDetail: adedaee3fc192e91110153e1c4bc55787e2fd527731742e27642d5b45ea1b4db
-- championBin: 028686b08deb485fb2bd93f372b586cbbfe38df5d12d766df573ffc521ffb8cd
+- championDetail: 2558334ba936a44e9869769c80a3321bf0fc3005f82406335e17080b958adfc8
+- championBin: 8e74437cd6ba9795280f17f2fccf2ae2d5be94afdf3fd89aa0cb932fd8ff8474
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
 
@@ -54,10 +54,10 @@ Coverage: unsupported
 
 Description signature: 86946ff7323fe94277531e3ffc9630bf08fe4ac371018e081f4c667ab3926e49
 
-- championDetail: adedaee3fc192e91110153e1c4bc55787e2fd527731742e27642d5b45ea1b4db
-- championBin: 028686b08deb485fb2bd93f372b586cbbfe38df5d12d766df573ffc521ffb8cd
+- championDetail: 2558334ba936a44e9869769c80a3321bf0fc3005f82406335e17080b958adfc8
+- championBin: 8e74437cd6ba9795280f17f2fccf2ae2d5be94afdf3fd89aa0cb932fd8ff8474
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet.
 
@@ -77,22 +77,22 @@ Coverage: modeled
 
 Description signature: 61246229c26e303f16d4daceae6b53645a7032f61093bf5c9399ea8fa053b991
 
-- championDetail: adedaee3fc192e91110153e1c4bc55787e2fd527731742e27642d5b45ea1b4db
-- championBin: 028686b08deb485fb2bd93f372b586cbbfe38df5d12d766df573ffc521ffb8cd
+- championDetail: 2558334ba936a44e9869769c80a3321bf0fc3005f82406335e17080b958adfc8
+- championBin: 8e74437cd6ba9795280f17f2fccf2ae2d5be94afdf3fd89aa0cb932fd8ff8474
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Taric Dazzle is executed by a reviewed custom handler that returns generic damage operations.
+Dazzle is a direct damage formula built from the patch data. The structured formula combines AP and bonus armor.
 
-### Taric Dazzle
+### Dazzle
 
 - Relevance: attacker
-- Disposition: custom
+- Disposition: template
 - Coverage: modeled
-- Template or handler: champion:44:E
-- Reason: A dedicated reviewed handler is retained because the current template vocabulary cannot express the action semantics without distortion.
+- Template or handler: direct-damage
+- Reason: Compiled as one structured formula for the generic direct-damage evaluator.
 
-The reviewed formula combines AP and armor in a handler-backed direct packet.
+The structured formula combines AP and bonus armor.
 
 ## R - Cosmic Radiance
 
@@ -100,10 +100,10 @@ Coverage: out-of-scope
 
 Description signature: a6502437784c9d654c49c7d8dc5778778948bea4e54587ec36796847dc102b46
 
-- championDetail: adedaee3fc192e91110153e1c4bc55787e2fd527731742e27642d5b45ea1b4db
-- championBin: 028686b08deb485fb2bd93f372b586cbbfe38df5d12d766df573ffc521ffb8cd
+- championDetail: 2558334ba936a44e9869769c80a3321bf0fc3005f82406335e17080b958adfc8
+- championBin: 8e74437cd6ba9795280f17f2fccf2ae2d5be94afdf3fd89aa0cb932fd8ff8474
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
 

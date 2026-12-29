@@ -1,6 +1,6 @@
 # Master Yi combat review
 
-Patch: 16.16
+Patch: 16.24
 
 ## P - Double Strike
 
@@ -8,10 +8,10 @@ Coverage: unsupported
 
 Description signature: 033514ae286fee809d410bad94b23f7d2ad1a2cc94e45d67b47dd28f53dbda0a
 
-- championDetail: aab8297ccce88c84fbfb59bf97125fd2f674296f2abc154357eaa7ab6b364d54
-- championBin: 0767ca63fc9776451e8e81025fc0dc0e4cae35f6d58353ffa1747077c2def67f
+- championDetail: cb6ca9af9c50fd199515cbec4b7ee03f54480d82b9c6244c072e6f6450b6c6e2
+- championBin: 94b85e6f22c658f912d63561074da34af46d322b25831d938c344d306dedafe6
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 Double Strike is damage-relevant and mapped to the attack-cycle family. It must count qualifying attacks and emit a second attack packet at its threshold.
 
@@ -31,10 +31,10 @@ Coverage: partial
 
 Description signature: 62abacde4c15a9f819f1db2d0de1bbc69885ed0596b69b3ff4bbc6bcdb747e74
 
-- championDetail: aab8297ccce88c84fbfb59bf97125fd2f674296f2abc154357eaa7ab6b364d54
-- championBin: 0767ca63fc9776451e8e81025fc0dc0e4cae35f6d58353ffa1747077c2def67f
+- championDetail: cb6ca9af9c50fd199515cbec4b7ee03f54480d82b9c6244c072e6f6450b6c6e2
+- championBin: 94b85e6f22c658f912d63561074da34af46d322b25831d938c344d306dedafe6
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
 
@@ -64,10 +64,10 @@ Coverage: unsupported
 
 Description signature: 743f466be8b3c0d4d198201e25d80d9f0d949090ec4be94e186944fddff3a053
 
-- championDetail: aab8297ccce88c84fbfb59bf97125fd2f674296f2abc154357eaa7ab6b364d54
-- championBin: 0767ca63fc9776451e8e81025fc0dc0e4cae35f6d58353ffa1747077c2def67f
+- championDetail: cb6ca9af9c50fd199515cbec4b7ee03f54480d82b9c6244c072e6f6450b6c6e2
+- championBin: 94b85e6f22c658f912d63561074da34af46d322b25831d938c344d306dedafe6
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
 
@@ -87,10 +87,10 @@ Coverage: modeled
 
 Description signature: 52587089498ab7a2b006c18c688f1006c42d86967ef05545c5337c1611752828
 
-- championDetail: aab8297ccce88c84fbfb59bf97125fd2f674296f2abc154357eaa7ab6b364d54
-- championBin: 0767ca63fc9776451e8e81025fc0dc0e4cae35f6d58353ffa1747077c2def67f
+- championDetail: cb6ca9af9c50fd199515cbec4b7ee03f54480d82b9c6244c072e6f6450b6c6e2
+- championBin: 94b85e6f22c658f912d63561074da34af46d322b25831d938c344d306dedafe6
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 Wuju Style applies its patch-ranked true damage to every successful basic attack for five seconds. Missed attacks do not create a packet, and the timed state expires explicitly.
 
@@ -114,10 +114,10 @@ Coverage: unsupported
 
 Description signature: 1e60d40b3eaf5659f36f8d2bb4cb6263fa73975578346e36e60b4bb35a3440f1
 
-- championDetail: aab8297ccce88c84fbfb59bf97125fd2f674296f2abc154357eaa7ab6b364d54
-- championBin: 0767ca63fc9776451e8e81025fc0dc0e4cae35f6d58353ffa1747077c2def67f
+- championDetail: cb6ca9af9c50fd199515cbec4b7ee03f54480d82b9c6244c072e6f6450b6c6e2
+- championBin: 94b85e6f22c658f912d63561074da34af46d322b25831d938c344d306dedafe6
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The full patch description is retained and assigned to the timed-stat-modifier family, but a complete reviewed binding has not been compiled yet.
 

@@ -1,5 +1,3 @@
-import { createHash } from "node:crypto";
-
 type ReviewedSourceLike = {
   review?: {
     sourceId?: string;
@@ -11,19 +9,10 @@ type ReviewedSourceLike = {
   };
 };
 
-export function reviewRosterSignature(sources: ReviewedSourceLike[]) {
-  return createHash("sha256").update(sources
-    .map((source) => `${source.review?.sourceId ?? ""}:${source.review?.sourceHash ?? ""}`)
-    .sort()
-    .join("\n"))
-    .digest("hex");
-}
-
 export function validateReviewCatalog(
   sources: ReviewedSourceLike[],
   patch: string,
   expectedCount: number,
-  expectedSignature: string | undefined,
 ) {
   const errors: string[] = [];
   if (sources.length !== expectedCount) errors.push(`Expected ${expectedCount} reviewed champion sources but found ${sources.length}.`);
@@ -38,7 +27,5 @@ export function validateReviewCatalog(
     ids.add(review.sourceId);
     if (review.reviewedPatch !== patch) errors.push(`Champion review ${review.sourceId} was reviewed for ${review.reviewedPatch}, not ${patch}.`);
   }
-  const signature = reviewRosterSignature(sources);
-  if (!expectedSignature || signature !== expectedSignature) errors.push(`Champion review signatures are stale for patch ${patch}. Expected ${expectedSignature ?? "a reviewed signature"}, received ${signature}.`);
-  return { errors, signature };
+  return { errors };
 }

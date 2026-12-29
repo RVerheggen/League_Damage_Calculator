@@ -1,6 +1,6 @@
 # Samira combat review
 
-Patch: 16.16
+Patch: 16.24
 
 ## P - Daredevil Impulse
 
@@ -8,10 +8,10 @@ Coverage: unsupported
 
 Description signature: 17346fe04a56312eb128299bcd61681001cc4223628ec87d02ea51a25fd0745d
 
-- championDetail: 69c4bb71a88da34575c58986b5a88f0e294b8a8af83a2dd66a6e25e26b22ad36
-- championBin: b5417dd41951b2f269cba9e90c2b89c54c831fa84bfcf7ea2aab161af3c97d6d
+- championDetail: ab96d2ee20bcd37e5b79ba56ca928e474826daf8ee06fb7daa131c959d38c97c
+- championBin: a0ad64865bd95a4820d90df2d81f597b2ac7e70211efca2f55a2f58ca88a73d0
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
 
@@ -31,10 +31,10 @@ Coverage: partial
 
 Description signature: 8c1d39dc9e39adbd2063ee58094c8bef0655e3a6d841995702167f894c7f711c
 
-- championDetail: 69c4bb71a88da34575c58986b5a88f0e294b8a8af83a2dd66a6e25e26b22ad36
-- championBin: b5417dd41951b2f269cba9e90c2b89c54c831fa84bfcf7ea2aab161af3c97d6d
+- championDetail: ab96d2ee20bcd37e5b79ba56ca928e474826daf8ee06fb7daa131c959d38c97c
+- championBin: a0ad64865bd95a4820d90df2d81f597b2ac7e70211efca2f55a2f58ca88a73d0
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
 
@@ -64,10 +64,10 @@ Coverage: partial
 
 Description signature: fe227109d6bd5b36774ad19c49fb31923afaacf1fd60f7439b209b2174efe79d
 
-- championDetail: 69c4bb71a88da34575c58986b5a88f0e294b8a8af83a2dd66a6e25e26b22ad36
-- championBin: b5417dd41951b2f269cba9e90c2b89c54c831fa84bfcf7ea2aab161af3c97d6d
+- championDetail: ab96d2ee20bcd37e5b79ba56ca928e474826daf8ee06fb7daa131c959d38c97c
+- championBin: a0ad64865bd95a4820d90df2d81f597b2ac7e70211efca2f55a2f58ca88a73d0
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
 
@@ -97,10 +97,10 @@ Coverage: partial
 
 Description signature: 3f1fcbba7e7171a9a0fbb6fce0ac59e2941bc3865f89f2879b0a48685c66e78a
 
-- championDetail: 69c4bb71a88da34575c58986b5a88f0e294b8a8af83a2dd66a6e25e26b22ad36
-- championBin: b5417dd41951b2f269cba9e90c2b89c54c831fa84bfcf7ea2aab161af3c97d6d
+- championDetail: ab96d2ee20bcd37e5b79ba56ca928e474826daf8ee06fb7daa131c959d38c97c
+- championBin: a0ad64865bd95a4820d90df2d81f597b2ac7e70211efca2f55a2f58ca88a73d0
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the timed-stat-modifier family, but a complete reviewed binding has not been compiled yet.
 
@@ -130,10 +130,10 @@ Coverage: partial
 
 Description signature: f5a63a78efd1400c147e7e1aba0b1b844904b48a4716ff60a36ceef1cc52402f
 
-- championDetail: 69c4bb71a88da34575c58986b5a88f0e294b8a8af83a2dd66a6e25e26b22ad36
-- championBin: b5417dd41951b2f269cba9e90c2b89c54c831fa84bfcf7ea2aab161af3c97d6d
+- championDetail: ab96d2ee20bcd37e5b79ba56ca928e474826daf8ee06fb7daa131c959d38c97c
+- championBin: a0ad64865bd95a4820d90df2d81f597b2ac7e70211efca2f55a2f58ca88a73d0
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the scheduled-damage family, but a complete reviewed binding has not been compiled yet.
 

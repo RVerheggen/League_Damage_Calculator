@@ -1,6 +1,6 @@
 # Kindred combat review
 
-Patch: 16.16
+Patch: 16.24
 
 ## P - Mark of the Kindred
 
@@ -8,10 +8,10 @@ Coverage: unsupported
 
 Description signature: 5e16c8c9579ec6c7a8b0e3248f159e5435200a1f2b82355eb3f46585dfc3ba49
 
-- championDetail: 48e2716aad75a60fdfda85bc74fb3a814d19946dfc37cdf83d03160f1df241d4
-- championBin: 0a5c34b6bd10611d7b3e425a5aa5e03bc2904321dfa0095beb4c4357d3527986
+- championDetail: b67865c49a6324b3b4b2213f656928278fc47240d7b0fa21240a4f1f548fe67f
+- championBin: 410d05933e9a9493b4948e3e8fa5ed5199fbcad87782cd6162bfbddc8d5c9cdd
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The full patch description is retained and assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
 
@@ -31,10 +31,10 @@ Coverage: partial
 
 Description signature: 20b06f4e1a35bf7bdab66cac9d29e1b5a111d7a9e6ef30328fd5b19a4d0815c4
 
-- championDetail: 48e2716aad75a60fdfda85bc74fb3a814d19946dfc37cdf83d03160f1df241d4
-- championBin: 0a5c34b6bd10611d7b3e425a5aa5e03bc2904321dfa0095beb4c4357d3527986
+- championDetail: b67865c49a6324b3b4b2213f656928278fc47240d7b0fa21240a4f1f548fe67f
+- championBin: 410d05933e9a9493b4948e3e8fa5ed5199fbcad87782cd6162bfbddc8d5c9cdd
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the timed-stat-modifier family, but a complete reviewed binding has not been compiled yet.
 
@@ -64,10 +64,10 @@ Coverage: partial
 
 Description signature: 7ce8996fa48cfcd76ccafa168b899f33ccbdc4a13812f1765523939c66d95da6
 
-- championDetail: 48e2716aad75a60fdfda85bc74fb3a814d19946dfc37cdf83d03160f1df241d4
-- championBin: 0a5c34b6bd10611d7b3e425a5aa5e03bc2904321dfa0095beb4c4357d3527986
+- championDetail: b67865c49a6324b3b4b2213f656928278fc47240d7b0fa21240a4f1f548fe67f
+- championBin: 410d05933e9a9493b4948e3e8fa5ed5199fbcad87782cd6162bfbddc8d5c9cdd
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet.
 
@@ -97,10 +97,10 @@ Coverage: unsupported
 
 Description signature: 1160d2153d5afcdc8fa36d3c36e6ef2e8130f180d1917b1a35a11686f59f3d25
 
-- championDetail: 48e2716aad75a60fdfda85bc74fb3a814d19946dfc37cdf83d03160f1df241d4
-- championBin: 0a5c34b6bd10611d7b3e425a5aa5e03bc2904321dfa0095beb4c4357d3527986
+- championDetail: b67865c49a6324b3b4b2213f656928278fc47240d7b0fa21240a4f1f548fe67f
+- championBin: 410d05933e9a9493b4948e3e8fa5ed5199fbcad87782cd6162bfbddc8d5c9cdd
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The target mark counts attacks and procs on the third attack within its duration. The source is assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
 
@@ -120,10 +120,10 @@ Coverage: out-of-scope
 
 Description signature: 01330435a0059b7e973daf651ed74602dec6f8b4af15d14ca43e01678ee88f72
 
-- championDetail: 48e2716aad75a60fdfda85bc74fb3a814d19946dfc37cdf83d03160f1df241d4
-- championBin: 0a5c34b6bd10611d7b3e425a5aa5e03bc2904321dfa0095beb4c4357d3527986
+- championDetail: b67865c49a6324b3b4b2213f656928278fc47240d7b0fa21240a4f1f548fe67f
+- championBin: 410d05933e9a9493b4948e3e8fa5ed5199fbcad87782cd6162bfbddc8d5c9cdd
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
 

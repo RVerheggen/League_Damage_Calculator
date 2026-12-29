@@ -1,6 +1,6 @@
 # Sylas combat review
 
-Patch: 16.16
+Patch: 16.24
 
 ## P - Petricite Burst
 
@@ -8,10 +8,10 @@ Coverage: unsupported
 
 Description signature: ac9d8059d54e2e267dd03ebd0d16a01f28bdcfecac5d5577d3dfd6804fb08b7b
 
-- championDetail: 6906ee5a7543997764239e2860726aef1d10932310f3f25f29cd40e38e047169
-- championBin: 14cfbe038bb836ce377d7d35cde378019674ddeb400b9f9993023056846fdf10
+- championDetail: 18873655ff7c4228beaa27832e865e922fc8ca87a6a1a2789d686a209017e6d9
+- championBin: 49998d09ecc1ffe63b7741225456156722fd1ae05db4e631162b014f94d8beb5
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 Spellcasts store Petricite Burst charges that later attacks consume. The source is assigned to the limited-attack-state family, but a complete reviewed binding has not been compiled yet.
 
@@ -31,10 +31,10 @@ Coverage: partial
 
 Description signature: 95f18fd9fea6a0a473ea5a1551036ca0312d919d6d1f02095c9d297c60fe4e5f
 
-- championDetail: 6906ee5a7543997764239e2860726aef1d10932310f3f25f29cd40e38e047169
-- championBin: 14cfbe038bb836ce377d7d35cde378019674ddeb400b9f9993023056846fdf10
+- championDetail: 18873655ff7c4228beaa27832e865e922fc8ca87a6a1a2789d686a209017e6d9
+- championBin: 49998d09ecc1ffe63b7741225456156722fd1ae05db4e631162b014f94d8beb5
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
 
@@ -64,10 +64,10 @@ Coverage: partial
 
 Description signature: 174949c9b0ab4bf21da000566b44b0a295a4366b5eea7a54cfaa8aa78215574e
 
-- championDetail: 6906ee5a7543997764239e2860726aef1d10932310f3f25f29cd40e38e047169
-- championBin: 14cfbe038bb836ce377d7d35cde378019674ddeb400b9f9993023056846fdf10
+- championDetail: 18873655ff7c4228beaa27832e865e922fc8ca87a6a1a2789d686a209017e6d9
+- championBin: 49998d09ecc1ffe63b7741225456156722fd1ae05db4e631162b014f94d8beb5
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
 
@@ -97,10 +97,10 @@ Coverage: partial
 
 Description signature: f63e237465ac8c9d4a8bc01caa2903f432c3079d03fafe69bb56b0aba7fc1c2d
 
-- championDetail: 6906ee5a7543997764239e2860726aef1d10932310f3f25f29cd40e38e047169
-- championBin: 14cfbe038bb836ce377d7d35cde378019674ddeb400b9f9993023056846fdf10
+- championDetail: 18873655ff7c4228beaa27832e865e922fc8ca87a6a1a2789d686a209017e6d9
+- championBin: 49998d09ecc1ffe63b7741225456156722fd1ae05db4e631162b014f94d8beb5
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
 
@@ -130,10 +130,10 @@ Coverage: unsupported
 
 Description signature: 89917842ea4514ff5a7cdbdb7c95f8dc8910763749e0723a9fa85c461f9f5d2a
 
-- championDetail: 6906ee5a7543997764239e2860726aef1d10932310f3f25f29cd40e38e047169
-- championBin: 14cfbe038bb836ce377d7d35cde378019674ddeb400b9f9993023056846fdf10
+- championDetail: 18873655ff7c4228beaa27832e865e922fc8ca87a6a1a2789d686a209017e6d9
+- championBin: 49998d09ecc1ffe63b7741225456156722fd1ae05db4e631162b014f94d8beb5
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The full patch description is retained and assigned to the cooldown-modifier family, but a complete reviewed binding has not been compiled yet.
 

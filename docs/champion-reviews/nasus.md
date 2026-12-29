@@ -1,6 +1,6 @@
 # Nasus combat review
 
-Patch: 16.16
+Patch: 16.24
 
 ## P - Soul Eater
 
@@ -8,10 +8,10 @@ Coverage: out-of-scope
 
 Description signature: 99c5d24b4add3aa80b86b61a70d4a71d9450dd034957594dffeaf1f7c636ffb8
 
-- championDetail: b49d6d9120f6b8f762b1acfcf131a99cab8528b2c561b21ba17685561b1668d5
-- championBin: 0c7cf98aedf702943fea1ce64ce576ceaa224ac90d20dd1cd42de0d400598b2b
+- championDetail: f1014d26980cef1cef89170171e573290be782d7197ab6801bbf02b56fd9bcb4
+- championBin: 568189bbffbead59336a90cc7be61cfdb59205ceafdca4dc0c2476b4b5a70663
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
 
@@ -31,10 +31,10 @@ Coverage: partial
 
 Description signature: 6478f9fa80a16a16e28e7146faf520c25606a9086702852d5b57b32ef68802bc
 
-- championDetail: b49d6d9120f6b8f762b1acfcf131a99cab8528b2c561b21ba17685561b1668d5
-- championBin: 0c7cf98aedf702943fea1ce64ce576ceaa224ac90d20dd1cd42de0d400598b2b
+- championDetail: f1014d26980cef1cef89170171e573290be782d7197ab6801bbf02b56fd9bcb4
+- championBin: 568189bbffbead59336a90cc7be61cfdb59205ceafdca4dc0c2476b4b5a70663
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet.
 
@@ -64,10 +64,10 @@ Coverage: out-of-scope
 
 Description signature: e01b0fc2614f2ca51811089d57ce0b8bc821a60b130ace29bd4321c148bb3799
 
-- championDetail: b49d6d9120f6b8f762b1acfcf131a99cab8528b2c561b21ba17685561b1668d5
-- championBin: 0c7cf98aedf702943fea1ce64ce576ceaa224ac90d20dd1cd42de0d400598b2b
+- championDetail: f1014d26980cef1cef89170171e573290be782d7197ab6801bbf02b56fd9bcb4
+- championBin: 568189bbffbead59336a90cc7be61cfdb59205ceafdca4dc0c2476b4b5a70663
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
 
@@ -87,10 +87,10 @@ Coverage: partial
 
 Description signature: 2faf081b8647e76a17745a78e1bbc3826f83d824cf24f8b12ad8a66e5514cf42
 
-- championDetail: b49d6d9120f6b8f762b1acfcf131a99cab8528b2c561b21ba17685561b1668d5
-- championBin: 0c7cf98aedf702943fea1ce64ce576ceaa224ac90d20dd1cd42de0d400598b2b
+- championDetail: f1014d26980cef1cef89170171e573290be782d7197ab6801bbf02b56fd9bcb4
+- championBin: 568189bbffbead59336a90cc7be61cfdb59205ceafdca4dc0c2476b4b5a70663
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the resistance-modifier family, but a complete reviewed binding has not been compiled yet.
 
@@ -120,10 +120,10 @@ Coverage: partial
 
 Description signature: fa38a2a78a0f01e997185c3c32d2e1c019590c37e47c886eeebd5cdf24ff766e
 
-- championDetail: b49d6d9120f6b8f762b1acfcf131a99cab8528b2c561b21ba17685561b1668d5
-- championBin: 0c7cf98aedf702943fea1ce64ce576ceaa224ac90d20dd1cd42de0d400598b2b
+- championDetail: f1014d26980cef1cef89170171e573290be782d7197ab6801bbf02b56fd9bcb4
+- championBin: 568189bbffbead59336a90cc7be61cfdb59205ceafdca4dc0c2476b4b5a70663
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the resistance-modifier family, but a complete reviewed binding has not been compiled yet.
 

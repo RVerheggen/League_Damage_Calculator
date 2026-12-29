@@ -1,6 +1,6 @@
 # Evelynn combat review
 
-Patch: 16.16
+Patch: 16.24
 
 ## P - Demon Shade
 
@@ -8,10 +8,10 @@ Coverage: out-of-scope
 
 Description signature: 0ce4b0d9d5d34f4f85ebe3da2d54323fa2f1533cd0e1a8931cac2826a8eec020
 
-- championDetail: 1612f5962fc0e44d3a6e0ecef80fabc31f7d24fc517c67734a8ed4e1ffcaac82
-- championBin: 68ddb3e2b19dc02420628050f759c96907bca8f0040c90a17125aba551f49f1f
+- championDetail: 4cf3b517a627d3b9ef8ce4206c568870e32b3693212f8a4d696d137f3e4ad71e
+- championBin: 49b262f3dae145bbd00ce785e1e8cdafeb3fa3cee8f655750ae1dc2cff2aefb3
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
 
@@ -31,10 +31,10 @@ Coverage: partial
 
 Description signature: bc45b98eefda4fc69b38b846b8e151f0fbc0eca6dd399431b3b60d51f16e446c
 
-- championDetail: 1612f5962fc0e44d3a6e0ecef80fabc31f7d24fc517c67734a8ed4e1ffcaac82
-- championBin: 68ddb3e2b19dc02420628050f759c96907bca8f0040c90a17125aba551f49f1f
+- championDetail: 4cf3b517a627d3b9ef8ce4206c568870e32b3693212f8a4d696d137f3e4ad71e
+- championBin: 49b262f3dae145bbd00ce785e1e8cdafeb3fa3cee8f655750ae1dc2cff2aefb3
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The next three attacks or abilities consume a per-target Hate Spike mark. The source is assigned to the mark-and-consume family, but a complete reviewed binding has not been compiled yet.
 
@@ -64,10 +64,10 @@ Coverage: partial
 
 Description signature: 6369434463aa3fbb39670d6c134f01586b8cfa3f9eba4097da14d207c752794e
 
-- championDetail: 1612f5962fc0e44d3a6e0ecef80fabc31f7d24fc517c67734a8ed4e1ffcaac82
-- championBin: 68ddb3e2b19dc02420628050f759c96907bca8f0040c90a17125aba551f49f1f
+- championDetail: 4cf3b517a627d3b9ef8ce4206c568870e32b3693212f8a4d696d137f3e4ad71e
+- championBin: 49b262f3dae145bbd00ce785e1e8cdafeb3fa3cee8f655750ae1dc2cff2aefb3
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
 
@@ -97,10 +97,10 @@ Coverage: partial
 
 Description signature: 17130299e05067bf0b29ea19605c3eb3a65345e87421d4c6006fece6d64c759b
 
-- championDetail: 1612f5962fc0e44d3a6e0ecef80fabc31f7d24fc517c67734a8ed4e1ffcaac82
-- championBin: 68ddb3e2b19dc02420628050f759c96907bca8f0040c90a17125aba551f49f1f
+- championDetail: 4cf3b517a627d3b9ef8ce4206c568870e32b3693212f8a4d696d137f3e4ad71e
+- championBin: 49b262f3dae145bbd00ce785e1e8cdafeb3fa3cee8f655750ae1dc2cff2aefb3
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the cooldown-modifier family, but a complete reviewed binding has not been compiled yet.
 
@@ -130,10 +130,10 @@ Coverage: partial
 
 Description signature: 7536d4c66a2d907f11330060c3f8b73f2c2dfce5b5d5a8d9b9a734c2b7fb3cc0
 
-- championDetail: 1612f5962fc0e44d3a6e0ecef80fabc31f7d24fc517c67734a8ed4e1ffcaac82
-- championBin: 68ddb3e2b19dc02420628050f759c96907bca8f0040c90a17125aba551f49f1f
+- championDetail: 4cf3b517a627d3b9ef8ce4206c568870e32b3693212f8a4d696d137f3e4ad71e
+- championBin: 49b262f3dae145bbd00ce785e1e8cdafeb3fa3cee8f655750ae1dc2cff2aefb3
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the cooldown-modifier family, but a complete reviewed binding has not been compiled yet.
 

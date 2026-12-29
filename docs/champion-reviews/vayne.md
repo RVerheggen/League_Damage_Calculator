@@ -1,6 +1,6 @@
 # Vayne combat review
 
-Patch: 16.16
+Patch: 16.24
 
 ## P - Night Hunter
 
@@ -8,10 +8,10 @@ Coverage: out-of-scope
 
 Description signature: aec91321f64ca736df2f50e971c8e2028f2c976917bd6e34dfa603e132584cce
 
-- championDetail: c58bcb142d45bd835d4010b67798a0ac5fbfa9fb91eb0a44452e517e8a328a8a
-- championBin: 8edced0f1e70f79e23d4f43bff1f29bc84b09374ad57f54be7d512591ebbd2c7
+- championDetail: 0a207eea1e132745c276cfe517e442e6c0390634414c705bfe31b4e92407bb33
+- championBin: 61de21db34e7ec0a696e7be061de3d45adf8880c3cfee87b323845234c1c5331
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 Movement is outside the supported damage result.
 
@@ -31,10 +31,10 @@ Coverage: modeled
 
 Description signature: 86951d26661bd77d1a6946a415d1f0e2f56bbce0d7be778611ba956b29ef0e98
 
-- championDetail: c58bcb142d45bd835d4010b67798a0ac5fbfa9fb91eb0a44452e517e8a328a8a
-- championBin: 8edced0f1e70f79e23d4f43bff1f29bc84b09374ad57f54be7d512591ebbd2c7
+- championDetail: 0a207eea1e132745c276cfe517e442e6c0390634414c705bfe31b4e92407bb33
+- championBin: 61de21db34e7ec0a696e7be061de3d45adf8880c3cfee87b323845234c1c5331
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 Tumble arms a timed next-attack program using patch-ranked total AD and AP formulas.
 
@@ -58,10 +58,10 @@ Coverage: modeled
 
 Description signature: 9b34954220a5922299025a882c8a16c4196eb54b860af14ecab2322325bd396d
 
-- championDetail: c58bcb142d45bd835d4010b67798a0ac5fbfa9fb91eb0a44452e517e8a328a8a
-- championBin: 8edced0f1e70f79e23d4f43bff1f29bc84b09374ad57f54be7d512591ebbd2c7
+- championDetail: 0a207eea1e132745c276cfe517e442e6c0390634414c705bfe31b4e92407bb33
+- championBin: 61de21db34e7ec0a696e7be061de3d45adf8880c3cfee87b323845234c1c5331
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 Silver Bolts uses a per-target expiring counter and threshold damage program.
 
@@ -73,7 +73,7 @@ Silver Bolts uses a per-target expiring counter and threshold damage program.
 - Template or handler: stacking-proc
 - Reason: Compiled by the generic stacking-proc template.
 
-Basic attacks and Condemn add a per-target stack for 3.5 seconds. At three stacks, all stacks are consumed for true damage.
+Basic attacks and Condemn add an expiring per-target stack. At three stacks, all stacks are consumed for true damage.
 
 Formula bindings: VayneW.SilverBoltsDamage
 
@@ -85,10 +85,10 @@ Coverage: modeled
 
 Description signature: b94e11992b7c3116a4a84d85321ab5a0e9d5fdcd742c6aacd2de5bfc7e80911c
 
-- championDetail: c58bcb142d45bd835d4010b67798a0ac5fbfa9fb91eb0a44452e517e8a328a8a
-- championBin: 8edced0f1e70f79e23d4f43bff1f29bc84b09374ad57f54be7d512591ebbd2c7
+- championDetail: 0a207eea1e132745c276cfe517e442e6c0390634414c705bfe31b4e92407bb33
+- championBin: 61de21db34e7ec0a696e7be061de3d45adf8880c3cfee87b323845234c1c5331
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 Condemn direct damage, terrain collision, and Silver Bolts application are modeled.
 
@@ -100,7 +100,7 @@ Condemn direct damage, terrain collision, and Silver Bolts application are model
 - Template or handler: direct-damage
 - Reason: The primary packet is generic and the terrain child packet is declarative.
 
-Physical damage applies one Silver Bolts stack. Terrain collision adds a separate 150% bonus packet.
+Physical damage applies one Silver Bolts stack. Terrain collision adds a separate bonus packet.
 
 Formula bindings: VayneE.TotalDamage
 
@@ -110,10 +110,10 @@ Coverage: modeled
 
 Description signature: 1952b9c2455039d8461300a77109f51d1c23326962dd64faa0bf557bc24c61a4
 
-- championDetail: c58bcb142d45bd835d4010b67798a0ac5fbfa9fb91eb0a44452e517e8a328a8a
-- championBin: 8edced0f1e70f79e23d4f43bff1f29bc84b09374ad57f54be7d512591ebbd2c7
+- championDetail: 0a207eea1e132745c276cfe517e442e6c0390634414c705bfe31b4e92407bb33
+- championBin: 61de21db34e7ec0a696e7be061de3d45adf8880c3cfee87b323845234c1c5331
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 Final Hour uses timed stat state and a declarative Tumble cooldown modifier.
 

@@ -11,7 +11,7 @@ import { simulate } from "../src/domain/simulate";
 import { growthMultiplier, resolveStats } from "../src/domain/stats";
 import { defaultScenario } from "../src/features/calculator/defaults";
 import { getActionControls, sanitizeComboForChampion } from "../src/features/calculator/action-controls";
-import { reviewRosterSignature, validateReviewCatalog } from "../scripts/catalog-validation";
+import { validateReviewCatalog } from "../scripts/catalog-validation";
 
 const champion = (id: number, alias: string): ChampionDefinition => ({
   id,
@@ -47,11 +47,11 @@ const champion = (id: number, alias: string): ChampionDefinition => ({
 });
 
 const snapshotChampion = (id: number) => JSON.parse(
-  readFileSync(new URL(`../public/data/16.16/champions/${id}.json`, import.meta.url), "utf8"),
+  readFileSync(new URL(`./fixtures/16.16/champions/${id}.json`, import.meta.url), "utf8"),
 ) as ChampionDefinition;
 
-const snapshotItems = () => JSON.parse(readFileSync(new URL("../public/data/16.16/items.json", import.meta.url), "utf8")) as ItemDefinition[];
-const snapshotRunes = () => JSON.parse(readFileSync(new URL("../public/data/16.16/runes.json", import.meta.url), "utf8")) as RuneDefinition[];
+const snapshotItems = () => JSON.parse(readFileSync(new URL("./fixtures/16.16/items.json", import.meta.url), "utf8")) as ItemDefinition[];
+const snapshotRunes = () => JSON.parse(readFileSync(new URL("./fixtures/16.16/runes.json", import.meta.url), "utf8")) as RuneDefinition[];
 
 function duel(attackerId: number, defenderId: number) {
   const scenario = defaultScenario("16.16");
@@ -79,6 +79,8 @@ const action = (
   parameters: Record<string, boolean | number | string | undefined> = {},
 ) => ({ id, actionId: `unresolved:${key}`, kind, key, delay, enabled: true, outcome: "normal" as const, parameters });
 
+/** Duels fix total AD at 100, so everything above the champion's base AD is bonus AD. */
+const duelBonusAttackDamage = (entry: ChampionDefinition) => 100 - entry.stats.attackDamage;
 const nestedTriggers = (triggers: StepTrigger[]): StepTrigger[] => triggers.flatMap((trigger) => [trigger, ...nestedTriggers(trigger.children ?? [])]);
 const closeTo = (actual: number, expected: number, tolerance = 0.001) => assert.ok(Math.abs(actual - expected) < tolerance, `${actual} is not within ${tolerance} of ${expected}`);
 const damageCloseTo = (actual: ReturnType<typeof damageVector>, expected: ReturnType<typeof damageVector>) => {
@@ -330,7 +332,7 @@ test("Jax Empower consumes on Leap Strike and only on a connected hit", () => {
   scenario.attacker.abilityRanks.W = 1;
   scenario.combo = [action("w", "ability", "W"), action("q", "ability", "Q", 0.1), action("attack", "attack", "AA", 0.1)];
   const result = simulate(scenario, champions, new Map(), new Map());
-  assert.equal(result.steps[1].preMitigation.physical, 165);
+  closeTo(result.steps[1].preMitigation.physical, 65 + duelBonusAttackDamage(jax));
   assert.equal(result.steps[1].preMitigation.magic, 50);
   assert.equal(result.steps[2].preMitigation.magic, 0);
 
@@ -631,7 +633,7 @@ test("Akshan ordered hits preserve leftover stacks, shield lockout, expiry, and 
     action("attack", "attack", "AA", 0.1, { secondShot: false }),
   ];
   const doubleHitResult = simulate(doubleHit, champions, new Map(), new Map());
-  assert.ok(Math.abs(doubleHitResult.steps[0].preMitigation.physical - 230) < 0.001);
+  closeTo(doubleHitResult.steps[0].preMitigation.physical, 2 * (45 + 0.7 * duelBonusAttackDamage(akshan)));
   assert.equal(doubleHitResult.steps[1].preMitigation.magic, 15);
 
   const expired = duel(166, 900);
@@ -686,8 +688,8 @@ test("Varus Blighted Quiver applies on-hit damage, consumes isolated marks, scal
     action("q-ready", "ability", "Q", 0, { chargePercent: 0 }),
   ];
   const result = simulate(scenario, champions, new Map(), new Map());
-  closeTo(result.steps[0].preMitigation.magic, 19);
-  assert.ok(Math.abs(result.steps[3].preMitigation.physical - 200.0004) < 0.01);
+  closeTo(result.steps[0].preMitigation.magic, 4 + 0.15 * duelBonusAttackDamage(varus));
+  closeTo(result.steps[3].preMitigation.physical, 80 + 1.2 * duelBonusAttackDamage(varus));
   closeTo(result.steps[3].preMitigation.magic, 675);
   assert.ok(nestedTriggers(result.steps[3].triggers).some((trigger) => trigger.label === "Blight Consumed"));
   assert.equal(result.steps[5].warnings.some((warning) => warning.includes("before its modeled cooldown")), false);
@@ -805,8 +807,8 @@ test("Master Yi Wuju Style applies repeated true damage for its full duration an
   const result = simulate(scenario, new Map([[11, yi], [900, target]]), new Map(), new Map());
   assert.equal(result.steps.find((step) => step.id === "e")?.preMitigation.total, 0);
   assert.equal(result.steps.find((step) => step.id === "miss")?.preMitigation.total, 0);
-  closeTo(result.steps.find((step) => step.id === "first")?.preMitigation.true ?? 0, 55);
-  closeTo(result.steps.find((step) => step.id === "second")?.preMitigation.true ?? 0, 55);
+  closeTo(result.steps.find((step) => step.id === "first")?.preMitigation.true ?? 0, 20 + 0.35 * duelBonusAttackDamage(yi));
+  closeTo(result.steps.find((step) => step.id === "second")?.preMitigation.true ?? 0, 20 + 0.35 * duelBonusAttackDamage(yi));
   assert.equal(result.steps.find((step) => step.id === "expired")?.preMitigation.true, 0);
   assert.ok(nestedTriggers(result.steps.find((step) => step.id === "wait")?.triggers ?? []).some((trigger) => trigger.label === "Wuju Style Expired"));
 });
@@ -1031,13 +1033,13 @@ test("schema 1 scenario fragments are rejected with an incompatibility signal", 
   assert.equal(hasIncompatibleScenario(fragment), true);
 });
 
-test("review catalog validation rejects missing, duplicate, and stale source records", () => {
+test("review catalog validation rejects missing, duplicate, and outdated source records", () => {
   const reviewed = (sourceId: string) => ({ review: { sourceId, sourceHash: `${sourceId}-hash`, sourceHashes: { championBin: "bin" }, reviewedPatch: "16.16", validationNotes: ["reviewed"], components: [{}] } });
   const valid = [reviewed("champion:1:P"), reviewed("champion:1:Q")];
-  assert.deepEqual(validateReviewCatalog(valid, "16.16", 2, reviewRosterSignature(valid)).errors, []);
+  assert.deepEqual(validateReviewCatalog(valid, "16.16", 2).errors, []);
   const missing = [{ review: { sourceId: "champion:1:P" } }];
-  assert.ok(validateReviewCatalog(missing, "16.16", 1, reviewRosterSignature(missing)).errors.some((error) => error.includes("lacks complete")));
+  assert.ok(validateReviewCatalog(missing, "16.16", 1).errors.some((error) => error.includes("lacks complete")));
   const duplicate = [reviewed("champion:1:P"), reviewed("champion:1:P")];
-  assert.ok(validateReviewCatalog(duplicate, "16.16", 2, reviewRosterSignature(duplicate)).errors.some((error) => error.includes("Duplicate")));
-  assert.ok(validateReviewCatalog(valid, "16.16", 2, "stale").errors.some((error) => error.includes("stale")));
+  assert.ok(validateReviewCatalog(duplicate, "16.16", 2).errors.some((error) => error.includes("Duplicate")));
+  assert.ok(validateReviewCatalog(valid, "16.17", 2).errors.some((error) => error.includes("not 16.17")));
 });

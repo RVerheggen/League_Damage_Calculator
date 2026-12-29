@@ -1,6 +1,6 @@
 # Zyra combat review
 
-Patch: 16.16
+Patch: 16.24
 
 ## P - Garden of Thorns
 
@@ -8,10 +8,10 @@ Coverage: out-of-scope
 
 Description signature: 2ef79942ad9300e157f9eb69b0deed9e50a3461c818a523a82d038c1367cd746
 
-- championDetail: c122117307356c30c87b0545295941fdebcff17b25da7717d26f37654d670142
-- championBin: 65712399ec3c8e58da13a3910bccee61faea128c433e1b64a03bf0cffb3808ee
+- championDetail: fffa452ccf76bf07ea5b9eab6c8071e955927f592cdb37ad7266add8cef13bd0
+- championBin: 44de75055c571d64f7209f6cb08ef6320ba5b354ca30910616f8fcd89d6aacd2
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
 
@@ -31,10 +31,10 @@ Coverage: partial
 
 Description signature: fc21366b2e951d7055088b24456d41c8cc4dc8ee245c69df75ef63c673e1e1f9
 
-- championDetail: c122117307356c30c87b0545295941fdebcff17b25da7717d26f37654d670142
-- championBin: 65712399ec3c8e58da13a3910bccee61faea128c433e1b64a03bf0cffb3808ee
+- championDetail: fffa452ccf76bf07ea5b9eab6c8071e955927f592cdb37ad7266add8cef13bd0
+- championBin: 44de75055c571d64f7209f6cb08ef6320ba5b354ca30910616f8fcd89d6aacd2
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
 
@@ -64,10 +64,10 @@ Coverage: out-of-scope
 
 Description signature: 4eb60991d86ea4af1622fd27d6c17dfdca4eddb04f1489faa09e4eff25d1c9ac
 
-- championDetail: c122117307356c30c87b0545295941fdebcff17b25da7717d26f37654d670142
-- championBin: 65712399ec3c8e58da13a3910bccee61faea128c433e1b64a03bf0cffb3808ee
+- championDetail: fffa452ccf76bf07ea5b9eab6c8071e955927f592cdb37ad7266add8cef13bd0
+- championBin: 44de75055c571d64f7209f6cb08ef6320ba5b354ca30910616f8fcd89d6aacd2
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
 
@@ -87,10 +87,10 @@ Coverage: partial
 
 Description signature: bb1cd008caea61d3e64ca3b5efa488b96ac6d48adf290002c148c23fd455ae99
 
-- championDetail: c122117307356c30c87b0545295941fdebcff17b25da7717d26f37654d670142
-- championBin: 65712399ec3c8e58da13a3910bccee61faea128c433e1b64a03bf0cffb3808ee
+- championDetail: fffa452ccf76bf07ea5b9eab6c8071e955927f592cdb37ad7266add8cef13bd0
+- championBin: 44de75055c571d64f7209f6cb08ef6320ba5b354ca30910616f8fcd89d6aacd2
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
 
@@ -120,10 +120,10 @@ Coverage: partial
 
 Description signature: 70a52b05883ad43e034a9d0436de64f2acc21994c7ad5bc7893aaae4066fc303
 
-- championDetail: c122117307356c30c87b0545295941fdebcff17b25da7717d26f37654d670142
-- championBin: 65712399ec3c8e58da13a3910bccee61faea128c433e1b64a03bf0cffb3808ee
+- championDetail: fffa452ccf76bf07ea5b9eab6c8071e955927f592cdb37ad7266add8cef13bd0
+- championBin: 44de75055c571d64f7209f6cb08ef6320ba5b354ca30910616f8fcd89d6aacd2
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the scheduled-damage family, but a complete reviewed binding has not been compiled yet.
 

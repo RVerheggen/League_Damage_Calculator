@@ -1,0 +1,125 @@
+import { evaluateFormula, type FormulaNode } from "./formula.ts";
+
+const UNDESCRIBED = "Structured patch formula";
+
+const statLabels: Record<string, string> = {
+  AttackDamage: "AD",
+  AbilityPower: "AP",
+  Armor: "armor",
+  MagicResist: "magic resist",
+};
+
+const targetLabels: Record<string, string> = {
+  maxHealth: "target max health",
+  currentHealth: "target current health",
+  missingHealth: "target missing health",
+};
+
+const round = (value: number) => String(Number(value.toFixed(3)));
+
+function numbers(values: number[], scale: number, percent: boolean) {
+  const scaled = values.map((value) => round(value * scale * (percent ? 100 : 1)));
+  const shown = scaled.every((value) => value === scaled[0]) ? scaled.slice(0, 1) : scaled;
+  return `${shown.join(" / ")}${percent ? "%" : ""}`;
+}
+
+function statLabel(key: string) {
+  const match = key.match(/^(base|bonus|total)(.+)$/);
+  if (!match) return key;
+  const label = statLabels[match[2]] ?? match[2];
+  return match[2] === "AbilityPower" ? label : `${match[1]} ${label}`;
+}
+
+function constantValues(node: FormulaNode): number[] | null {
+  if (node.type === "literal") return [node.value];
+  if (node.type === "ranked") return node.values;
+  return null;
+}
+
+const flattenSum = (nodes: FormulaNode[]): FormulaNode[] => nodes.flatMap((node) => (node.type === "sum" ? flattenSum(node.nodes) : [node]));
+
+/** Nested products and single-term sums carry no meaning of their own, so they read as one product. */
+const flattenProduct = (nodes: FormulaNode[]): FormulaNode[] => nodes.flatMap((node) => {
+  if (node.type === "product") return flattenProduct(node.nodes);
+  return node.type === "sum" && node.nodes.length === 1 ? flattenProduct(node.nodes) : [node];
+});
+
+/** Reads a stat term as one coefficient per rank, or null when the node is anything else. */
+function statTerm(node: FormulaNode): { key: string; coefficients: number[] } | null {
+  if (node.type === "stat") return { key: node.key, coefficients: [node.coefficient ?? 1] };
+  if (node.type !== "product" || node.nodes.length !== 2) return null;
+  const stat = node.nodes.find((entry) => entry.type === "stat");
+  const constant = node.nodes.map(constantValues).find((entry) => entry !== null);
+  return stat?.type === "stat" && constant ? { key: stat.key, coefficients: constant.map((value) => value * (stat.coefficient ?? 1)) } : null;
+}
+
+/** Combines repeated stat terms, so an empowered attack minus its base attack reads as the bonus alone. */
+function mergeStatTerms(nodes: FormulaNode[]): FormulaNode[] {
+  const merged: FormulaNode[] = [];
+  const positions = new Map<string, number>();
+  for (const node of flattenSum(nodes)) {
+    const term = statTerm(node);
+    const position = term ? positions.get(term.key) : undefined;
+    const existing = position === undefined ? null : statTerm(merged[position]);
+    if (!term) merged.push(node);
+    else if (position === undefined || !existing) {
+      positions.set(term.key, merged.length);
+      merged.push(node);
+    } else {
+      const length = Math.max(term.coefficients.length, existing.coefficients.length);
+      const values = Array.from({ length }, (_, index) => (term.coefficients[index] ?? term.coefficients.at(-1) ?? 0) + (existing.coefficients[index] ?? existing.coefficients.at(-1) ?? 0));
+      merged[position] = { type: "product", nodes: [{ type: "ranked", values }, { type: "stat", key: term.key }] };
+    }
+  }
+  return merged.filter((node) => statTerm(node)?.coefficients.some((value) => Math.abs(value) > 1e-6) ?? true);
+}
+
+/** Renders a compiled formula as the short text shown beside a damage packet. */
+export function describeFormula(node: FormulaNode, percent = false, scale = 1): string {
+  switch (node.type) {
+    case "literal": return numbers([node.value], scale, percent);
+    case "ranked": return numbers(node.values, scale, percent);
+    case "stat": {
+      const coefficient = (node.coefficient ?? 1) * scale;
+      return percent
+        ? `${round(coefficient * 10000)}% per 100 ${statLabel(node.key)}`
+        : `${round(coefficient * 100)}% ${statLabel(node.key)}`;
+    }
+    case "target-stat": return `${round((node.coefficient ?? 1) * scale * 100)}% ${targetLabels[node.key] ?? node.key}`;
+    case "input": return `${round((node.coefficient ?? 1) * scale * (percent ? 100 : 1))}${percent ? "%" : ""} per ${node.key}`;
+    case "state": return `${node.key} stacks`;
+    case "level-interpolation": return `${numbers([node.start], scale, percent)} to ${numbers([node.end], scale, percent)} by level`;
+    case "breakpoints": return `${numbers(node.values.map((entry) => entry.value), scale, percent)} by level`;
+    case "level-breakpoints": {
+      const atLevel = (championLevel: number) => numbers([evaluateFormula(node, { spellRank: 1, championLevel, effects: {}, named: {}, stats: {}, conditions: {} })], scale, percent);
+      return `${atLevel(1)} to ${atLevel(18)} by level`;
+    }
+    case "sum": return mergeStatTerms(node.nodes).map((entry) => describeFormula(entry, percent, scale)).join(" + ");
+    case "max": return `max(${node.nodes.map((entry) => describeFormula(entry, percent, scale)).join(", ")})`;
+    case "min": return `min(${node.nodes.map((entry) => describeFormula(entry, percent, scale)).join(", ")})`;
+    case "product": {
+      const nodes = flattenProduct(node.nodes);
+      const target = nodes.find((entry) => entry.type === "target-stat");
+      const stat = nodes.find((entry) => entry.type === "stat");
+      const constants = nodes.map(constantValues).filter((entry): entry is number[] => entry !== null);
+      const others = nodes.filter((entry) => entry !== target && entry !== stat && constantValues(entry) === null);
+      const length = Math.max(1, ...constants.map((entry) => entry.length));
+      const factors = Array.from({ length }, (_, index) => constants.reduce((total, entry) => total * (entry[index] ?? entry.at(-1) ?? 1), scale));
+      const flat = factors.every((value) => value === factors[0]) ? factors[0] : null;
+      if (target?.type === "target-stat") {
+        const label = targetLabels[target.key] ?? target.key;
+        if (!others.length && !stat) return `${numbers(factors, target.coefficient ?? 1, true)} ${label}`;
+        if (others.length === 1 && !stat && flat !== null) return `(${describeFormula(others[0], true, flat * (target.coefficient ?? 1))}) ${label}`;
+      } else if (stat?.type === "stat" && !others.length) {
+        const coefficient = stat.coefficient ?? 1;
+        return percent
+          ? `${numbers(factors, coefficient * 100, true)} per 100 ${statLabel(stat.key)}`
+          : `${numbers(factors, coefficient, true)} ${statLabel(stat.key)}`;
+      } else if (!stat && others.length === 1 && flat !== null) {
+        return flat === 1 ? describeFormula(others[0], percent) : describeFormula(others[0], percent, flat);
+      }
+      return UNDESCRIBED;
+    }
+    default: return UNDESCRIBED;
+  }
+}

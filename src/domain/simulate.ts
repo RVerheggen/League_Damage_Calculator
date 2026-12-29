@@ -6,6 +6,7 @@ import {
   type ChampionDefinition,
   type DamageType,
   type DamageVector,
+  type EffectEvent,
   type ItemDefinition,
   type ResolvedStats,
   type RuneDefinition,
@@ -26,7 +27,7 @@ import {
   type EffectEventContext,
   type EffectRuntimeState,
 } from "./effect-runtime";
-import { customAbilityHandler } from "./custom-effect-handlers";
+import { describeFormula } from "./describe-formula";
 import { mitigateDamage } from "./mitigation";
 import { validateScenario } from "./scenario";
 import { resolveStats } from "./stats";
@@ -126,7 +127,7 @@ function genericAbilityDamage(
       inputs: Object.fromEntries(Object.entries({ ...inputs, ...parameters }).filter((entry): entry is [string, boolean | number | string] => entry[1] !== undefined)),
       conditions: Object.fromEntries(Object.entries({ ...inputs, ...parameters }).map(([key, value]) => [key, Boolean(value)])),
     });
-    if (Number.isFinite(amount)) return { damage: packet(spell.damageType, amount * hitCount), formula: `${spell.primaryCalculation} CommunityDragon formula tree${hitCount > 1 ? ` x ${hitCount} hits` : ""}` };
+    if (Number.isFinite(amount)) return { damage: packet(spell.damageType, amount * hitCount), formula: `${describeFormula(primaryCalculation.formula)}${hitCount > 1 ? ` x ${hitCount} hits` : ""}` };
   }
   const base = rankValue(spell.baseDamage, rank);
   let amount = base;
@@ -344,6 +345,7 @@ export function simulate(
     const sharedEventValues: Record<string, boolean | number | string> = {
       ...cooldownValues(attackerChampion, scenario.attacker.abilityRanks),
       hitCount: Math.max(1, Number(action.parameters.hitCount ?? 1)),
+      ranged: attackerChampion.stats.attackRange > 300,
       conquerorStacks: attackerChampion.stats.attackRange > 300 ? 1 : 2,
       elapsed: Math.max(0, action.delay),
     };
@@ -389,9 +391,11 @@ export function simulate(
           formula = "One basic attack using current total AD.";
         }
         pre = packet("physical", attackDamage);
-        const effects = executeEffectEvent(attackerPrograms, runtime, eventContext("basic-attack-hit", timestamp, action, source, true, attacker, defender, health, scenario, { ...sharedEventValues, criticalMultiplier }));
-        pre = addDamage(pre, effects.damage);
-        triggers.push(...effects.nodes);
+        for (const event of ["basic-attack-hit", "on-hit"] as const) {
+          const effects = executeEffectEvent(attackerPrograms, runtime, eventContext(event, timestamp, action, source, true, attacker, defender, health, scenario, { ...sharedEventValues, criticalMultiplier }));
+          pre = addDamage(pre, effects.damage);
+          triggers.push(...effects.nodes);
+        }
       }
     } else if (action.kind === "ability") {
       definition = actionDefinition(attackerChampion, action.actionId, action.key, "ability");
@@ -416,15 +420,8 @@ export function simulate(
         attacker = applyRuntimeStatModifiers(baseAttacker, runtime, "attacker", timestamp);
         defender = applyRuntimeResistanceModifiers(applyRuntimeStatModifiers(baseDefender, runtime, "defender", timestamp), runtime, "defender", timestamp);
         const armsState = attackerPrograms.some((entry) => entry.sourceId === source && entry.template === "arm-next-hit");
-        const handler = customAbilityHandler(source);
         if (action.outcome === "miss") {
           formula = `${spell.name} was explicitly selected to miss.`;
-        } else if (handler) {
-          const result = handler({ action, rank, attacker, defender, targetCurrentHealth: health });
-          pre = addDamage(pre, result.damage);
-          formula = result.formula;
-          connectedAbility = result.damage.total > 0;
-          if (result.note) stepWarnings.push(result.note);
         } else if (armsState || !spell.damageType) {
           formula = armsState ? `${spell.name} armed a timed effect and dealt no immediate damage.` : `${spell.name} does not create an immediate damage packet.`;
           if (spell.classification === "unsupported" || spell.classification === "partial") stepWarnings.push(spell.coverageNote);
@@ -438,8 +435,11 @@ export function simulate(
           connectedAbility = direct.damage.total > 0;
           if (spell.classification !== "modeled") stepWarnings.push(spell.coverageNote);
         }
-        if (connectedAbility) {
-          const hit = executeEffectEvent(attackerPrograms, runtime, eventContext("ability-hit", timestamp, action, source, true, attacker, defender, health, scenario, { ...sharedEventValues, criticalMultiplier }));
+        const hitEvents: EffectEvent[] = connectedAbility
+          ? spell.appliesOnHit ? ["ability-hit", "on-hit"] : ["ability-hit"]
+          : spell.appliesCrowdControl && action.outcome !== "miss" ? ["crowd-control-hit"] : [];
+        for (const event of hitEvents) {
+          const hit = executeEffectEvent(attackerPrograms, runtime, eventContext(event, timestamp, action, source, true, attacker, defender, health, scenario, { ...sharedEventValues, criticalMultiplier }));
           pre = addDamage(pre, hit.damage);
           triggers.push(...hit.nodes);
         }
@@ -499,6 +499,12 @@ export function simulate(
     healthDamage: total.healthDamage + step.healthDamage,
   }), { preMitigation: emptyDamage(), postMitigation: emptyDamage(), shieldAbsorbed: 0, healthDamage: 0 });
 
+  const outdated = [
+    ...[attackerChampion, defenderChampion].flatMap((champion) => [champion.passive, ...champion.spells]
+      .filter((source) => source?.review?.status?.state === "needs-review").map((source) => `${champion.name} ${source?.key} - ${source?.name}`)),
+    ...[...attackerItems, ...defenderItems, ...attackerRunes, ...defenderRunes].filter((entry) => entry.reviewStatus?.state === "needs-review").map((entry) => entry.name),
+  ];
+  if (outdated.length) warnings.push(`Changed since last review, so results may be out of date: ${[...new Set(outdated)].join(", ")}.`);
   const incompleteRunes = [...attackerRunes, ...defenderRunes].filter((rune) => rune.classification === "unsupported" || rune.classification === "partial");
   if (incompleteRunes.length) warnings.push(`Partially modeled or unsupported rune effects: ${[...new Set(incompleteRunes.map((rune) => rune.name))].join(", ")}.`);
   const incompleteItems = [...attackerItems, ...defenderItems].filter((item) => item.classification === "unsupported" || item.classification === "partial");

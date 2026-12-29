@@ -9,6 +9,7 @@ export type EffectTemplateId =
   | "direct-damage"
   | "arm-next-hit"
   | "timed-on-hit"
+  | "on-hit"
   | "stacking-proc"
   | "mark-and-consume"
   | "timed-stat-modifier"
@@ -29,6 +30,10 @@ export type EffectEvent =
   | "cast"
   | "basic-attack-hit"
   | "ability-hit"
+  /** Follows every basic attack that lands and every ability that applies on-hit effects. */
+  | "on-hit"
+  /** An ability that deals no direct damage puts crowd control on the target. */
+  | "crowd-control-hit"
   | "before-damage"
   | "after-damage"
   | "action-complete"
@@ -50,15 +55,25 @@ export type EffectCondition =
   | { type: "state-value"; key: string; operator: "eq" | "gte" | "lt"; value: number; scope?: StateScope }
   | { type: "parameter"; key: string; operator: "eq" | "gte" | "lt"; value: boolean | number | string }
   | { type: "target-champion"; value: boolean }
+  | { type: "target-health"; operator: "gte" | "lt"; value: number }
   | { type: "damage-type"; value: DamageType };
 
 export type EffectOperation =
   | { type: "set-state"; key: string; scope?: StateScope; value: FormulaNode; duration?: FormulaNode; label: string }
-  | { type: "increment-state"; key: string; scope?: StateScope; amount: FormulaNode; maximum?: FormulaNode; duration?: FormulaNode; label: string }
+  | { type: "increment-state"; key: string; scope?: StateScope; amount: FormulaNode; maximum?: FormulaNode; duration?: FormulaNode; keepDuration?: boolean; label: string }
   | { type: "decrement-state"; key: string; scope?: StateScope; amount: FormulaNode; refreshDuration?: FormulaNode; label: string }
   | { type: "consume-state"; key: string; scope?: StateScope; label: string }
   | { type: "extend-state"; key: string; scope?: StateScope; duration: FormulaNode; label: string }
-  | { type: "damage"; label: string; damageType: DamageType; formula: FormulaNode; formulaLabel: string; critical?: "never" | "attack" }
+  | {
+      type: "damage";
+      label: string;
+      damageType: DamageType | "adaptive";
+      formula: FormulaNode;
+      formulaLabel: string;
+      critical?: "never" | "attack";
+      /** Weighs AD against AP by these ratios instead of comparing the stats themselves. */
+      adaptive?: { attackDamage: number; abilityPower: number; tie: "physical" | "magic" };
+    }
   | { type: "shield"; label: string; formula: FormulaNode; duration: FormulaNode; lockoutKey?: string; lockoutDuration?: FormulaNode }
   | { type: "stat-modifier"; key: string; stat: RuntimeStat; mode: "flat" | "percent"; formula: FormulaNode; duration?: FormulaNode; activeWhileState?: string; label: string }
   | { type: "damage-amplifier"; key: string; damageType?: DamageType; formula: FormulaNode; duration?: FormulaNode; label: string }
@@ -111,6 +126,13 @@ export type ReviewedEffectComponent = {
   valueBindings?: string[];
 };
 
+/** How a hand-written module compares with the patch data it was reviewed against. */
+export type ReviewStatus = {
+  state: "current" | "auto-updated" | "needs-review";
+  reviewedPatch: string | null;
+  changes: string[];
+};
+
 export type CombatSourceReview = {
   sourceId: string;
   sourceHash: string;
@@ -118,6 +140,7 @@ export type CombatSourceReview = {
   reviewedPatch: string;
   validationNotes: string[];
   components: ReviewedEffectComponent[];
+  status?: ReviewStatus;
 };
 
 export type EffectKind =
@@ -193,9 +216,13 @@ export type ChampionStats = {
   attackDamage: number;
   attackDamagePerLevel: number;
   attackSpeed: number;
+  /** Critical strike damage as a percentage of the normal hit. */
+  critDamage?: number;
   attackSpeedPerLevel: number;
   moveSpeed: number;
   attackRange: number;
+  /** Used for adaptive effects while bonus AD and AP are equal. */
+  adaptiveType?: "physical" | "magic";
 };
 
 export type SpellDefinition = {
@@ -213,6 +240,9 @@ export type SpellDefinition = {
   classification: Coverage;
   coverageNote: string;
   castable?: boolean;
+  appliesOnHit?: boolean;
+  /** Set only on abilities without direct damage, because a damaging hit already counts by itself. */
+  appliesCrowdControl?: boolean;
   actionParameters?: ActionParameterDefinition[];
   scalings?: RankedScaling[];
   calculations?: Record<string, { formula: FormulaNode; displayAsPercent: boolean; unresolvedParts: string[] }>;
@@ -260,6 +290,10 @@ export type ItemStats = {
   moveSpeedPercent: number;
   lethality: number;
   flatMagicPen: number;
+  percentArmorPen: number;
+  percentMagicPen: number;
+  /** Added to the champion's critical strike damage, in percentage points. */
+  critDamagePercent: number;
 };
 
 export type ItemDefinition = {
@@ -274,7 +308,10 @@ export type ItemDefinition = {
   classification: Coverage | "stat-only" | "irrelevant";
   coverageNote?: string;
   inputs?: ScenarioInputDefinition[];
+  /** Multiplies a finished total, such as 0.3 for 30% more ability power. */
+  staticModifiers?: Array<{ stat: "abilityPower"; mode: "total-percent"; value: number }>;
   effectPrograms?: EffectProgramDefinition[];
+  reviewStatus?: ReviewStatus;
 };
 
 export type RuneDefinition = {
@@ -289,6 +326,7 @@ export type RuneDefinition = {
   slot: number;
   slotType: string;
   effectPrograms?: EffectProgramDefinition[];
+  reviewStatus?: ReviewStatus;
   staticModifiers?: Array<{ stat: "health" | "attackDamage" | "abilityPower"; mode: "flat" | "level-linear" | "adaptive"; values: number[] }>;
 };
 
@@ -358,12 +396,15 @@ export type ScenarioV2 = {
 };
 
 export type ResolvedStats = {
+  adaptiveType?: "physical" | "magic";
   maxHealth: number;
   currentHealth: number;
   baseAttackDamage: number;
   bonusAttackDamage: number;
   attackDamage: number;
   abilityPower: number;
+  /** Also applies to ability power gained during the fight. Absent means 1. */
+  abilityPowerMultiplier?: number;
   baseArmor?: number;
   bonusArmor?: number;
   armor: number;

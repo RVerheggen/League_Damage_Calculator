@@ -22,16 +22,17 @@ import { defaultScenario } from "./defaults";
 import { ResultsPanel } from "./results-panel";
 import { useGameData } from "./use-game-data";
 
-const STORAGE_KEY = "damage-lab:scenario-v2";
+const STORAGE_KEY = "all-in:scenario-v2";
 
-function restoredScenario() {
+/** Shared links keep their patch. A visitor's own saved setup follows the current patch. */
+function restoredScenario(): { scenario: ScenarioV2; patch?: string } | null {
   if (typeof window === "undefined") return null;
   const shared = decodeScenario(window.location.hash);
-  if (shared) return shared;
+  if (shared) return { scenario: shared, patch: shared.patch || undefined };
   try {
     const saved = localStorage.getItem(STORAGE_KEY);
     const parsed = saved ? JSON.parse(saved) as ScenarioV2 : null;
-    return parsed?.schemaVersion === 2 ? parsed : null;
+    return parsed?.schemaVersion === 2 ? { scenario: parsed } : null;
   } catch {
     return null;
   }
@@ -55,8 +56,8 @@ export function DamageLab() {
       const restored = restoredScenario();
       setIncompatibleScenario(hasIncompatibleScenario(window.location.hash));
       if (restored) {
-        setScenario(restored);
-        setRequestedPatch(restored.patch || undefined);
+        setScenario(restored.scenario);
+        setRequestedPatch(restored.patch);
       }
       setRestorationComplete(true);
     }, 0);
@@ -78,7 +79,7 @@ export function DamageLab() {
   }, [dataPatch, loadChampion, scenario.attacker.championId, scenario.defender.championId]);
 
   const activeScenario = useMemo(() => {
-    const patched = scenario.patch || !dataPatch ? scenario : { ...scenario, patch: dataPatch };
+    const patched = !dataPatch || scenario.patch === dataPatch ? scenario : { ...scenario, patch: dataPatch };
     if (!attackerChampion || attackerChampion.id !== scenario.attacker.championId) return patched;
     return { ...patched, combo: sanitizeComboForChampion(patched.combo, attackerChampion) };
   }, [scenario, dataPatch, attackerChampion]);
@@ -135,8 +136,8 @@ export function DamageLab() {
           <div className="flex items-center gap-3">
             <div className="brand-mark"><FlaskConical className="size-5" /></div>
             <div>
-              <div className="flex items-center gap-2"><span className="text-lg font-semibold tracking-tight">Damage Lab</span><Badge className="border-primary/30 bg-primary/10 text-primary">PATCH {data.patch || "..."}</Badge></div>
-              <p className="hidden text-xs text-muted-foreground sm:block">Live-Patch League Combat Calculation Workspace</p>
+              <div className="flex items-center gap-2"><span className="text-lg font-semibold tracking-tight">All In</span><Badge className="border-primary/30 bg-primary/10 text-primary">PATCH {data.patch || "..."}</Badge></div>
+              <p className="hidden text-xs text-muted-foreground sm:block">LoL combo damage calculator</p>
             </div>
           </div>
           <div className="flex items-center gap-2">
@@ -151,6 +152,12 @@ export function DamageLab() {
                     <div><strong className="block font-mono text-xl">{data.manifest?.runeCount ?? 0}</strong><span className="text-xs text-muted-foreground">Perks</span></div>
                   </CardContent></Card>
                   <Alert><Database /><AlertTitle>Immutable Source Snapshot</AlertTitle><AlertDescription>CommunityDragon definitions and Riot static base stats are hashed and stored under patch {data.patch}. Share links keep that patch ID.</AlertDescription></Alert>
+                  {data.manifest?.needsReview?.length ? (
+                    <div className="rounded-lg border border-[#f2bc55]/30 bg-[#f2bc55]/5 p-3">
+                      <p className="mb-2 text-xs font-semibold uppercase tracking-[0.1em] text-[#f2bc55]">Changed since last review: {data.manifest.needsReview.length}</p>
+                      <div className="space-y-2 text-xs text-muted-foreground">{data.manifest.needsReview.map((entry) => <p key={entry.id}>{entry.name}</p>)}</div>
+                    </div>
+                  ) : null}
                   {data.manifest?.unsupportedSpells.length ? (
                     <div className="rounded-lg border border-[#f2bc55]/30 bg-[#f2bc55]/5 p-3">
                       <p className="mb-2 text-xs font-semibold uppercase tracking-[0.1em] text-[#f2bc55]">Visible exceptions: {data.manifest.unsupportedSpells.length}</p>
@@ -200,6 +207,8 @@ export function DamageLab() {
         {data.loading && <Alert className="mb-5"><Database /><AlertTitle>Loading Patch Snapshot</AlertTitle><AlertDescription>Preparing champion, item, and rune indexes.</AlertDescription></Alert>}
         {incompatibleScenario && <Alert className="mb-5"><Link2 /><AlertTitle>Incompatible Shared Scenario</AlertTitle><AlertDescription>This link uses an older scenario schema and was not imported. A new schema 2 scenario has been opened instead.</AlertDescription></Alert>}
 
+        {data.unavailablePatch && <Alert className="mb-5"><Link2 /><AlertTitle>Shared Patch No Longer Available</AlertTitle><AlertDescription>This link was made on patch {data.unavailablePatch}. It now uses patch {data.patch}, so results may differ from what was shared.</AlertDescription></Alert>}
+
         <div className="hidden grid-cols-[minmax(270px,0.78fr)_minmax(540px,1.5fr)_minmax(270px,0.78fr)] items-start gap-5 xl:grid">
           {attackerPanel}
           <div className="space-y-5">{comboPanel}{resultsPanel}</div>
@@ -217,7 +226,7 @@ export function DamageLab() {
         </Tabs>
 
         <footer className="mt-8 flex flex-col justify-between gap-4 border-t border-border/60 py-6 text-xs leading-5 text-muted-foreground sm:flex-row">
-          <div><p className="flex items-center gap-2 text-foreground"><Settings2 className="size-3.5 text-primary" /> Damage Lab is a free, unaffiliated fan project.</p><p>League of Legends and Riot Games are trademarks or registered trademarks of Riot Games, Inc. This project is not endorsed by Riot Games.</p></div>
+          <div><p className="flex items-center gap-2 text-foreground"><Settings2 className="size-3.5 text-primary" /> All In is a free, unaffiliated fan project.</p><p>League of Legends and Riot Games are trademarks or registered trademarks of Riot Games, Inc. This project is not endorsed by Riot Games.</p></div>
           <div className="sm:text-right"><p>Game definitions and functional icons from <a className="text-primary hover:underline" href="https://communitydragon.org/" target="_blank" rel="noreferrer">CommunityDragon</a>.</p><p>Snapshot generated {data.manifest ? new Date(data.manifest.generatedAt).toLocaleDateString() : "..."}.</p></div>
         </footer>
       </div>

@@ -1,6 +1,6 @@
 # Gwen combat review
 
-Patch: 16.16
+Patch: 16.24
 
 ## P - A Thousand Cuts
 
@@ -8,10 +8,10 @@ Coverage: unsupported
 
 Description signature: 06a092b79785a7af2c9dc69548f8cb9ced3464e40b26b1a1a8be77ecf83a8a8d
 
-- championDetail: c06a01fe8395855dd44e483ba144389ef37f3e81ff9ec6cefc1ab5ac47533341
-- championBin: 2f0b74b99a6e80e67644089a6dd3d44afb39b4943b8677f457c260dee53290d5
+- championDetail: e92ff0ff4d5e4c0a23beb126b0b49493cf36bbfa116d9d3bac381eaf312b9a5d
+- championBin: 51f8db6d7fde5277f72c33067ad17f158beaf9f865911f3bbd2e8610b9fb1a68
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
 
@@ -31,10 +31,10 @@ Coverage: partial
 
 Description signature: 33658a397c9e4a4cee02c2501172f232ec8a0b9d8abd3fe4852f0134bd943899
 
-- championDetail: c06a01fe8395855dd44e483ba144389ef37f3e81ff9ec6cefc1ab5ac47533341
-- championBin: 2f0b74b99a6e80e67644089a6dd3d44afb39b4943b8677f457c260dee53290d5
+- championDetail: e92ff0ff4d5e4c0a23beb126b0b49493cf36bbfa116d9d3bac381eaf312b9a5d
+- championBin: 51f8db6d7fde5277f72c33067ad17f158beaf9f865911f3bbd2e8610b9fb1a68
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
 
@@ -64,10 +64,10 @@ Coverage: unsupported
 
 Description signature: 69e7c630ed21c2ef030f92869d52f5588eb8b90104d0eb302b12d24c68d88ce0
 
-- championDetail: c06a01fe8395855dd44e483ba144389ef37f3e81ff9ec6cefc1ab5ac47533341
-- championBin: 2f0b74b99a6e80e67644089a6dd3d44afb39b4943b8677f457c260dee53290d5
+- championDetail: e92ff0ff4d5e4c0a23beb126b0b49493cf36bbfa116d9d3bac381eaf312b9a5d
+- championBin: 51f8db6d7fde5277f72c33067ad17f158beaf9f865911f3bbd2e8610b9fb1a68
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The full patch description is retained and assigned to the resistance-modifier family, but a complete reviewed binding has not been compiled yet.
 
@@ -87,10 +87,10 @@ Coverage: modeled
 
 Description signature: ae74346634f9440cb03c1cb67976a0d49e5d8329d359a59c77de210626467e6a
 
-- championDetail: c06a01fe8395855dd44e483ba144389ef37f3e81ff9ec6cefc1ab5ac47533341
-- championBin: 2f0b74b99a6e80e67644089a6dd3d44afb39b4943b8677f457c260dee53290d5
+- championDetail: e92ff0ff4d5e4c0a23beb126b0b49493cf36bbfa116d9d3bac381eaf312b9a5d
+- championBin: 51f8db6d7fde5277f72c33067ad17f158beaf9f865911f3bbd2e8610b9fb1a68
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 Skip 'n Slash applies its four-second attack-speed and magic on-hit buffs, and the first successful attack refunds the patch-ranked share of E's total cooldown. Dash, range, and attack-timer reset behavior are outside manually timed damage.
 
@@ -148,10 +148,10 @@ Coverage: partial
 
 Description signature: 081694781294595f2aefcd578f838ccaaedb4e20cce10ba2b1964c205df8ac07
 
-- championDetail: c06a01fe8395855dd44e483ba144389ef37f3e81ff9ec6cefc1ab5ac47533341
-- championBin: 2f0b74b99a6e80e67644089a6dd3d44afb39b4943b8677f457c260dee53290d5
+- championDetail: e92ff0ff4d5e4c0a23beb126b0b49493cf36bbfa116d9d3bac381eaf312b9a5d
+- championBin: 51f8db6d7fde5277f72c33067ad17f158beaf9f865911f3bbd2e8610b9fb1a68
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the cooldown-modifier family, but a complete reviewed binding has not been compiled yet.
 

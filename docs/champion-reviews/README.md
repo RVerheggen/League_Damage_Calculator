@@ -1,18 +1,18 @@
 # Champion combat reviews
 
-Generated from the machine-readable patch 16.16 review catalog. The catalog contains 173 champions and 865 primary passive and ability sources.
+Generated from the machine-readable patch 16.24 review catalog. The catalog contains 173 champions and 865 primary passive and ability sources.
 
 ## Coverage
 
 - modeled: 28
-- out-of-scope: 116
-- partial: 509
-- unsupported: 212
+- out-of-scope: 113
+- partial: 510
+- unsupported: 214
 
 ## Effect families
 
-- direct-damage: 757
-- conditional-amplifier: 73
+- direct-damage: 764
+- conditional-amplifier: 75
 - stacking-proc: 70
 - shield-with-lockout: 63
 - timed-on-hit: 62

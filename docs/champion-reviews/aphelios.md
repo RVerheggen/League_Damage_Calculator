@@ -1,6 +1,6 @@
 # Aphelios combat review
 
-Patch: 16.16
+Patch: 16.24
 
 ## P - The Hitman and the Seer
 
@@ -8,10 +8,10 @@ Coverage: unsupported
 
 Description signature: 4a9d59e9fce912e86b81dc6d0ff4710fb868606e161139f1f2a6c1b76ed2b3d1
 
-- championDetail: 5458394de2967871b5a307522ecc434989731e73ec2a7ca52b78032725a1a641
-- championBin: 1f757cc057c64ea1ed67271d9b45d7839e4d45c615ac6b170bb02d344e282792
+- championDetail: e222ffd1b1f83969248c2467f28e9da2ca01db284be34a42709ba2f8d5b1c6bd
+- championBin: 0d7e2e83a4c7f9c557514d932458aea12a86b402001e1d99e9830417cd34b765
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 Weapon, off-hand, ammunition, and rotation state change later attacks and abilities. The source is assigned to the recurring-attack-state family, but a complete reviewed binding has not been compiled yet.
 
@@ -27,24 +27,24 @@ Aphelios wields 5 Lunari Weapons made by his sister Alune. He has access to two 
 
 ## Q - Weapon Abilites
 
-Coverage: out-of-scope
+Coverage: unsupported
 
 Description signature: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
 
-- championDetail: 5458394de2967871b5a307522ecc434989731e73ec2a7ca52b78032725a1a641
-- championBin: 1f757cc057c64ea1ed67271d9b45d7839e4d45c615ac6b170bb02d344e282792
+- championDetail: e222ffd1b1f83969248c2467f28e9da2ca01db284be34a42709ba2f8d5b1c6bd
+- championBin: 0d7e2e83a4c7f9c557514d932458aea12a86b402001e1d99e9830417cd34b765
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+The full patch description is retained, but this behavior needs champion-specific review before it can be expressed safely.
 
-### Weapon Abilites
+### Weapon Abilites Remaining Combat Behavior
 
-- Relevance: neither
-- Disposition: out-of-scope
-- Coverage: out-of-scope
-- Template or handler: none
-- Reason: The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+- Relevance: attacker
+- Disposition: custom
+- Coverage: unsupported
+- Template or handler: champion:523:Q:review-required
+- Reason: The full patch description is retained, but this behavior needs champion-specific review before it can be expressed safely.
 
 
 
@@ -54,10 +54,10 @@ Coverage: out-of-scope
 
 Description signature: 897069b11f67783ea0fd73d4d6a50b94196d5fcfcf2d0883683916e777f5a085
 
-- championDetail: 5458394de2967871b5a307522ecc434989731e73ec2a7ca52b78032725a1a641
-- championBin: 1f757cc057c64ea1ed67271d9b45d7839e4d45c615ac6b170bb02d344e282792
+- championDetail: e222ffd1b1f83969248c2467f28e9da2ca01db284be34a42709ba2f8d5b1c6bd
+- championBin: 0d7e2e83a4c7f9c557514d932458aea12a86b402001e1d99e9830417cd34b765
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
 
@@ -73,24 +73,24 @@ Swap main-hand and off-hand weapons, equipping Gravitum.
 
 ## E - Weapon Queue System
 
-Coverage: out-of-scope
+Coverage: unsupported
 
 Description signature: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
 
-- championDetail: 5458394de2967871b5a307522ecc434989731e73ec2a7ca52b78032725a1a641
-- championBin: 1f757cc057c64ea1ed67271d9b45d7839e4d45c615ac6b170bb02d344e282792
+- championDetail: e222ffd1b1f83969248c2467f28e9da2ca01db284be34a42709ba2f8d5b1c6bd
+- championBin: 0d7e2e83a4c7f9c557514d932458aea12a86b402001e1d99e9830417cd34b765
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+The full patch description is retained, but this behavior needs champion-specific review before it can be expressed safely.
 
-### Weapon Queue System
+### Weapon Queue System Remaining Combat Behavior
 
-- Relevance: neither
-- Disposition: out-of-scope
-- Coverage: out-of-scope
-- Template or handler: none
-- Reason: The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+- Relevance: attacker
+- Disposition: custom
+- Coverage: unsupported
+- Template or handler: champion:523:E:review-required
+- Reason: The full patch description is retained, but this behavior needs champion-specific review before it can be expressed safely.
 
 
 
@@ -100,10 +100,10 @@ Coverage: partial
 
 Description signature: 657b0b126683a598a246825751f5a9d70e94f6dd6f7584b93f0495d27ec06e0f
 
-- championDetail: 5458394de2967871b5a307522ecc434989731e73ec2a7ca52b78032725a1a641
-- championBin: 1f757cc057c64ea1ed67271d9b45d7839e4d45c615ac6b170bb02d344e282792
+- championDetail: e222ffd1b1f83969248c2467f28e9da2ca01db284be34a42709ba2f8d5b1c6bd
+- championBin: 0d7e2e83a4c7f9c557514d932458aea12a86b402001e1d99e9830417cd34b765
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
 

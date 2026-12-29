@@ -1,6 +1,6 @@
 # Combat coverage backlog
 
-The machine-readable champion review catalog is the source of truth for champion combat coverage. This file summarizes the generated patch 16.16 report and records the next reusable effect families. An effect must never be labeled Out Of Scope merely because it has not been implemented.
+The machine-readable champion review catalog is the source of truth for champion combat coverage. This file summarizes the generated patch 16.24 report and records the next reusable effect families. An effect must never be labeled Out Of Scope merely because it has not been implemented.
 
 ## Classification contract
 
@@ -11,7 +11,7 @@ The machine-readable champion review catalog is the source of truth for champion
 
 Estimated and Non-Damaging are not valid generated coverage states. Every incomplete state requires a visible, specific reason. Static item and rune stats may still use their separate stat-only presentation because they do not represent champion review coverage.
 
-## Patch 16.16 review audit
+## Patch 16.24 review audit
 
 Schema 3 contains review records for all 865 primary champion sources:
 
@@ -64,9 +64,9 @@ The runtime supports counters, refresh, consumption, expiry, buffs, debuffs, shi
 - Abyssal Mask Unmake
 - Conqueror
 - Scorch
-- Existing reviewed custom handlers for Poppy, Taric, Dr. Mundo, Garen, and Ornn
+- Structured direct-damage formulas for Poppy, Taric, Dr. Mundo, Garen, and Ornn
 
-Custom handlers are keyed by stable source IDs and return generic damage operations. They do not mutate runtime state.
+No champion module needs a custom handler.
 
 ## New representative stacking families
 
@@ -102,8 +102,8 @@ The full patch 16.16 candidate audit and the boundary between these shapes is in
 
 The catalog currently assigns reviewed components to these reusable families:
 
-- direct-damage: 757
-- conditional-amplifier: 73
+- direct-damage: 762
+- conditional-amplifier: 75
 - stacking-proc: 70
 - shield-with-lockout: 63
 - timed-on-hit: 62
@@ -118,7 +118,6 @@ The catalog currently assigns reviewed components to these reusable families:
 - mark-and-consume: 3
 - multi-hit-action: 2
 - automatic-attack-sequence: 1
-- custom handlers: 7
 
 These are component assignments, not counts of fully modeled sources.
 
@@ -155,8 +154,7 @@ These are component assignments, not counts of fully modeled sources.
 
 ### P1: on-hit items and spell-triggered procs
 
-- Replace conservative item text classification with reviewed stable-ID item catalog entries.
-- Add generic on-hit item packet ordering, source lockouts, and trigger-policy tags.
+- Add trigger-policy tags and reduced-strength on-hit effects.
 - Add Dark Harvest, Arcane Comet, Summon Aery, Cheap Shot, Sudden Impact, Shield Bash, and Grasp of the Undying.
 
 ### P1: delayed and defensive effects
@@ -170,12 +168,13 @@ These are component assignments, not counts of fully modeled sources.
 - Only patch resolution may request CommunityDragon latest. Every stored source URL is pinned to the numbered patch.
 - Runtime formulas and values are compiled from named CommunityDragon calculation and data bindings. Required bindings fail when missing, non-numeric, or structurally changed.
 - Structured formula import preserves top-level CommunityDragon calculation multipliers. Percentage bindings must not apply a second manual conversion.
-- The patch 16.16 roster review signature covers all 865 retained source descriptions. A changed signature requires renewed catalog review.
+- `review/ledger.json` holds the data each hand-written module was reviewed against. Changed behavior is flagged per module instead of blocking the patch.
+- A BIN stat with `mStatFormula` 2 is a bonus stat, 1 is base, and an omitted value is total.
 - Every champion source must have review metadata, source hashes, validation notes, and at least one component.
 - Every Modeled template component must compile.
 - Duplicate action, program, trigger, and action-parameter IDs fail validation.
 - Unknown source references, empty rank arrays, non-finite formula values, malformed interpolation arrays, and incomplete or invalid multi-tick schedules fail validation.
-- Raw BIN data and wiki content never ship to browser assets.
+- Raw BIN data and wiki text never ship to browser assets. Single facts read from the wiki are listed in `scripts/wiki-values.ts`.
 
 ## Release checks
 
@@ -184,3 +183,12 @@ These are component assignments, not counts of fully modeled sources.
 - Scan changed application code and documentation for the em dash character.
 - Inspect generated Modeled, Partially Modeled, Unsupported, and Out Of Scope totals after every sync.
 - Do not promote a component to Modeled until its application, ordering, stacking, consumption, expiry, mitigation, timing, and relevant edge cases have golden tests.
+
+## Items and runes
+
+- Modeled items: Abyssal Mask, Blade of the Ruined King, Iceborn Gauntlet, Lich Bane, Nashor's Tooth, Rabadon's Deathcap, Sheen, and Trinity Force
+- Flat and percent penetration and critical strike damage from items apply; a stat line that is not applied marks its item as unsupported
+- Abilities that deal two damage types at once, such as Fizz Q, only count the first
+- Modeled runes: Conqueror, Coup de Grace, Electrocute, Press the Attack, and Scorch
+- Good next candidates for the same patterns: Kraken Slayer, Wit's End, Recurve Bow, Terminus, Guinsoo's Rageblade, Essence Reaver, and Dusk and Dawn
+- Abilities that apply on-hit effects at reduced strength do not trigger on-hit items

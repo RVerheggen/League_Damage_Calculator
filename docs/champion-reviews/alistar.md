@@ -1,6 +1,6 @@
 # Alistar combat review
 
-Patch: 16.16
+Patch: 16.24
 
 ## P - Triumphant Roar
 
@@ -8,10 +8,10 @@ Coverage: out-of-scope
 
 Description signature: d8c42af5acc8f9ad7f827bac32931969d5242baa82957391186d38fd8a6f7f94
 
-- championDetail: 5cb0130f3041731ed05d9a15ecf1bf41bbdd33263e27abfdc9302fb5cf456714
-- championBin: 2dd42b534d8000f75ca0317eb08386591b8aa9b62ef4f1058c8707866e162c9c
+- championDetail: ccc9e4cf60f1baa65d51d78fdb82ff7e0b1377e4132470a999bf728be0dfdf82
+- championBin: 53892fbad8cc2211ce46b07d87a248e92ea32c9f4b10a050f67f04d65eba8425
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
 
@@ -31,10 +31,10 @@ Coverage: partial
 
 Description signature: bc06d190129fd05b0c0da4e2221100c982e72753c263ae6ffa06ebef80d9daad
 
-- championDetail: 5cb0130f3041731ed05d9a15ecf1bf41bbdd33263e27abfdc9302fb5cf456714
-- championBin: 2dd42b534d8000f75ca0317eb08386591b8aa9b62ef4f1058c8707866e162c9c
+- championDetail: ccc9e4cf60f1baa65d51d78fdb82ff7e0b1377e4132470a999bf728be0dfdf82
+- championBin: 53892fbad8cc2211ce46b07d87a248e92ea32c9f4b10a050f67f04d65eba8425
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
 
@@ -64,10 +64,10 @@ Coverage: partial
 
 Description signature: 5fba06c96948b6bdeba208f8f55b273e0f4bbde42ba9b51a7eb135f0cd93230b
 
-- championDetail: 5cb0130f3041731ed05d9a15ecf1bf41bbdd33263e27abfdc9302fb5cf456714
-- championBin: 2dd42b534d8000f75ca0317eb08386591b8aa9b62ef4f1058c8707866e162c9c
+- championDetail: ccc9e4cf60f1baa65d51d78fdb82ff7e0b1377e4132470a999bf728be0dfdf82
+- championBin: 53892fbad8cc2211ce46b07d87a248e92ea32c9f4b10a050f67f04d65eba8425
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
 
@@ -97,10 +97,10 @@ Coverage: partial
 
 Description signature: 1a2d92641939cab1ee168f939fb3b0ae10a2dbe3bf54f1dc79da8ca7f330a191
 
-- championDetail: 5cb0130f3041731ed05d9a15ecf1bf41bbdd33263e27abfdc9302fb5cf456714
-- championBin: 2dd42b534d8000f75ca0317eb08386591b8aa9b62ef4f1058c8707866e162c9c
+- championDetail: ccc9e4cf60f1baa65d51d78fdb82ff7e0b1377e4132470a999bf728be0dfdf82
+- championBin: 53892fbad8cc2211ce46b07d87a248e92ea32c9f4b10a050f67f04d65eba8425
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet.
 
@@ -130,10 +130,10 @@ Coverage: unsupported
 
 Description signature: a51c2c880626c3de9be444d94a49b1668f274a12d87c8beac0f5ccd5b0ee0fb2
 
-- championDetail: 5cb0130f3041731ed05d9a15ecf1bf41bbdd33263e27abfdc9302fb5cf456714
-- championBin: 2dd42b534d8000f75ca0317eb08386591b8aa9b62ef4f1058c8707866e162c9c
+- championDetail: ccc9e4cf60f1baa65d51d78fdb82ff7e0b1377e4132470a999bf728be0dfdf82
+- championBin: 53892fbad8cc2211ce46b07d87a248e92ea32c9f4b10a050f67f04d65eba8425
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
 

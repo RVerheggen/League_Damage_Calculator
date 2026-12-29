@@ -1,6 +1,6 @@
 # Draven combat review
 
-Patch: 16.16
+Patch: 16.24
 
 ## P - League of Draven
 
@@ -8,10 +8,10 @@ Coverage: out-of-scope
 
 Description signature: 3b2dfdb33da42c4063713160798a6848f80ded092ebc6deac823a917d54282d0
 
-- championDetail: 66b2820df8025c583d9c6629e46f495ad39ab6c7abc54af2b619a1ba852c588c
-- championBin: f59e3e064c6eed5e91ac102fa9c0c1a3b2282a95b9bdc80bb701ad086cdc0b82
+- championDetail: caab9f49308ecef1fa9a5541e417946629fba120ac234716df5461c4b8c7cd22
+- championBin: 91d657514ecb0570f85f0e732366eb449bfe80b7e027a36a1a5ece3fc3ef6b01
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
 
@@ -31,10 +31,10 @@ Coverage: unsupported
 
 Description signature: 7d2b02341ac4641cd373b47c526e98ffa164cda4d8ff2ce0ba753e1c435d05b0
 
-- championDetail: 66b2820df8025c583d9c6629e46f495ad39ab6c7abc54af2b619a1ba852c588c
-- championBin: f59e3e064c6eed5e91ac102fa9c0c1a3b2282a95b9bdc80bb701ad086cdc0b82
+- championDetail: caab9f49308ecef1fa9a5541e417946629fba120ac234716df5461c4b8c7cd22
+- championBin: 91d657514ecb0570f85f0e732366eb449bfe80b7e027a36a1a5ece3fc3ef6b01
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 Spinning Axe is mapped to the recurring-attack-state family. A cast can add an axe up to two, each attack consumes one held axe, and a typed catch result must return it after the attack. This recurring weapon state is not compiled yet.
 
@@ -58,10 +58,10 @@ Coverage: unsupported
 
 Description signature: f890519e262ea4e52517c3b352b19ec302c09eb9aec0f62b3b2814f798533e7c
 
-- championDetail: 66b2820df8025c583d9c6629e46f495ad39ab6c7abc54af2b619a1ba852c588c
-- championBin: f59e3e064c6eed5e91ac102fa9c0c1a3b2282a95b9bdc80bb701ad086cdc0b82
+- championDetail: caab9f49308ecef1fa9a5541e417946629fba120ac234716df5461c4b8c7cd22
+- championBin: 91d657514ecb0570f85f0e732366eb449bfe80b7e027a36a1a5ece3fc3ef6b01
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The full patch description is retained and assigned to the timed-stat-modifier family, but a complete reviewed binding has not been compiled yet.
 
@@ -81,10 +81,10 @@ Coverage: partial
 
 Description signature: 822bd543e7c4736ff641ff68028fe11de049332bdc895e836f7604a634831bd8
 
-- championDetail: 66b2820df8025c583d9c6629e46f495ad39ab6c7abc54af2b619a1ba852c588c
-- championBin: f59e3e064c6eed5e91ac102fa9c0c1a3b2282a95b9bdc80bb701ad086cdc0b82
+- championDetail: caab9f49308ecef1fa9a5541e417946629fba120ac234716df5461c4b8c7cd22
+- championBin: 91d657514ecb0570f85f0e732366eb449bfe80b7e027a36a1a5ece3fc3ef6b01
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
 
@@ -114,10 +114,10 @@ Coverage: partial
 
 Description signature: 0c9449c17c4664cc709adf8e8aade5cbd78ba86bf50857d026c36f2dbf9aa3a4
 
-- championDetail: 66b2820df8025c583d9c6629e46f495ad39ab6c7abc54af2b619a1ba852c588c
-- championBin: f59e3e064c6eed5e91ac102fa9c0c1a3b2282a95b9bdc80bb701ad086cdc0b82
+- championDetail: caab9f49308ecef1fa9a5541e417946629fba120ac234716df5461c4b8c7cd22
+- championBin: 91d657514ecb0570f85f0e732366eb449bfe80b7e027a36a1a5ece3fc3ef6b01
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
 

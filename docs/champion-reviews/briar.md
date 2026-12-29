@@ -1,6 +1,6 @@
 # Briar combat review
 
-Patch: 16.16
+Patch: 16.24
 
 ## P - Crimson Curse
 
@@ -8,10 +8,10 @@ Coverage: unsupported
 
 Description signature: ce7d39aa68602f5cb37d170367b8abb419e513881d3e53fa9f7db4fd7c10e63e
 
-- championDetail: 7cf47b100d6648037274e40af3fc4e4a517d842dc0a9650a60bbced346bf2e4f
-- championBin: 016f8fcf998a6c456625579d30f867598e40109b5cd814b5d0449a5c6695d0a4
+- championDetail: 6062af897bf0201cb7f10777268f8aa10af2a7da88d456b4ae7ffc3de31278b8
+- championBin: cedaacb7aa5c4aa214a5b91f47d35849c1840344548b0b0c684c278cabebc009
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
 
@@ -31,10 +31,10 @@ Coverage: partial
 
 Description signature: ec46e993c817b516a85dab88ac16bc125c9b6b8532ace490a59377a1bfddcada
 
-- championDetail: 7cf47b100d6648037274e40af3fc4e4a517d842dc0a9650a60bbced346bf2e4f
-- championBin: 016f8fcf998a6c456625579d30f867598e40109b5cd814b5d0449a5c6695d0a4
+- championDetail: 6062af897bf0201cb7f10777268f8aa10af2a7da88d456b4ae7ffc3de31278b8
+- championBin: cedaacb7aa5c4aa214a5b91f47d35849c1840344548b0b0c684c278cabebc009
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the resistance-modifier family, but a complete reviewed binding has not been compiled yet.
 
@@ -64,10 +64,10 @@ Coverage: unsupported
 
 Description signature: 3ff20dd1c59690c72ebf62a476e8f5088c07a2b855b3bd83ef1bb65a6ff3c1e4
 
-- championDetail: 7cf47b100d6648037274e40af3fc4e4a517d842dc0a9650a60bbced346bf2e4f
-- championBin: 016f8fcf998a6c456625579d30f867598e40109b5cd814b5d0449a5c6695d0a4
+- championDetail: 6062af897bf0201cb7f10777268f8aa10af2a7da88d456b4ae7ffc3de31278b8
+- championBin: cedaacb7aa5c4aa214a5b91f47d35849c1840344548b0b0c684c278cabebc009
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 Blood Frenzy grants timed attack speed and repeated surrounding attack damage. The source is assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet.
 
@@ -87,10 +87,10 @@ Coverage: partial
 
 Description signature: d2e22166e14328fc48b76237eba62e18b0f41f433e42bc7076561b4c1260e03d
 
-- championDetail: 7cf47b100d6648037274e40af3fc4e4a517d842dc0a9650a60bbced346bf2e4f
-- championBin: 016f8fcf998a6c456625579d30f867598e40109b5cd814b5d0449a5c6695d0a4
+- championDetail: 6062af897bf0201cb7f10777268f8aa10af2a7da88d456b4ae7ffc3de31278b8
+- championBin: cedaacb7aa5c4aa214a5b91f47d35849c1840344548b0b0c684c278cabebc009
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
 
@@ -120,10 +120,10 @@ Coverage: partial
 
 Description signature: 81aff8d25ae8698e882b861590030a600d429350e45f701f6386147075aab94c
 
-- championDetail: 7cf47b100d6648037274e40af3fc4e4a517d842dc0a9650a60bbced346bf2e4f
-- championBin: 016f8fcf998a6c456625579d30f867598e40109b5cd814b5d0449a5c6695d0a4
+- championDetail: 6062af897bf0201cb7f10777268f8aa10af2a7da88d456b4ae7ffc3de31278b8
+- championBin: cedaacb7aa5c4aa214a5b91f47d35849c1840344548b0b0c684c278cabebc009
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
 

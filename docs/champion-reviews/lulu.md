@@ -1,6 +1,6 @@
 # Lulu combat review
 
-Patch: 16.16
+Patch: 16.24
 
 ## P - Pix, Faerie Companion
 
@@ -8,10 +8,10 @@ Coverage: out-of-scope
 
 Description signature: 0eed8131be5af9da4024189b3bc2647d1ea6ba4f439aa3c405f1bd3a46646e27
 
-- championDetail: ce50e61e191129957bf440b1832276dc68b62b1ab0c17bcb8056b21ea3b095a3
-- championBin: b0d96fb6c1594d6a127c504e15d23f291e91efce3fa252d75078c9dc39b51f9a
+- championDetail: 46606d4b4ee31b92315747eb0263e1ac57d5b82a27c4a656fde85ec4ede34536
+- championBin: 999d3ee70d51ae78f71c98011a0168808b972b08266fc210d72e6361db370a4c
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
 
@@ -31,10 +31,10 @@ Coverage: partial
 
 Description signature: c06ff030e15c77ec3eb016b87331c5b54ebd51d115dbfea623dfedef64343129
 
-- championDetail: ce50e61e191129957bf440b1832276dc68b62b1ab0c17bcb8056b21ea3b095a3
-- championBin: b0d96fb6c1594d6a127c504e15d23f291e91efce3fa252d75078c9dc39b51f9a
+- championDetail: 46606d4b4ee31b92315747eb0263e1ac57d5b82a27c4a656fde85ec4ede34536
+- championBin: 999d3ee70d51ae78f71c98011a0168808b972b08266fc210d72e6361db370a4c
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
 
@@ -64,10 +64,10 @@ Coverage: out-of-scope
 
 Description signature: b975253c76b6399255b2089470b4c1ba593dd061f9339a3de765f0fdc0ae01c6
 
-- championDetail: ce50e61e191129957bf440b1832276dc68b62b1ab0c17bcb8056b21ea3b095a3
-- championBin: b0d96fb6c1594d6a127c504e15d23f291e91efce3fa252d75078c9dc39b51f9a
+- championDetail: 46606d4b4ee31b92315747eb0263e1ac57d5b82a27c4a656fde85ec4ede34536
+- championBin: 999d3ee70d51ae78f71c98011a0168808b972b08266fc210d72e6361db370a4c
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
 
@@ -87,10 +87,10 @@ Coverage: partial
 
 Description signature: 352cd8a880fb354d800d3a9710961aa0ed4ede62120b3747b9c0e18553054ab4
 
-- championDetail: ce50e61e191129957bf440b1832276dc68b62b1ab0c17bcb8056b21ea3b095a3
-- championBin: b0d96fb6c1594d6a127c504e15d23f291e91efce3fa252d75078c9dc39b51f9a
+- championDetail: 46606d4b4ee31b92315747eb0263e1ac57d5b82a27c4a656fde85ec4ede34536
+- championBin: 999d3ee70d51ae78f71c98011a0168808b972b08266fc210d72e6361db370a4c
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet.
 
@@ -120,10 +120,10 @@ Coverage: out-of-scope
 
 Description signature: 8a598f102676f3ab2a3577b6cace3813bceab2329a6a6f216c9702d64b92d123
 
-- championDetail: ce50e61e191129957bf440b1832276dc68b62b1ab0c17bcb8056b21ea3b095a3
-- championBin: b0d96fb6c1594d6a127c504e15d23f291e91efce3fa252d75078c9dc39b51f9a
+- championDetail: 46606d4b4ee31b92315747eb0263e1ac57d5b82a27c4a656fde85ec4ede34536
+- championBin: 999d3ee70d51ae78f71c98011a0168808b972b08266fc210d72e6361db370a4c
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
 

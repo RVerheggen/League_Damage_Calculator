@@ -1,6 +1,6 @@
 # Varus combat review
 
-Patch: 16.16
+Patch: 16.24
 
 ## P - Living Vengeance
 
@@ -8,10 +8,10 @@ Coverage: unsupported
 
 Description signature: 179d65717a414f9b1ec6a0eef4a35d5dcb1cd6042914d80ade86ca93cb1b737e
 
-- championDetail: 57d221899f6e9d0350cd506b1455f9ae83d33340a28835274db5d49e76d893aa
-- championBin: 2928aa35e5df83d11102ae53a00bf27a2f3c5c22f1523bfa665af6144ea44f28
+- championDetail: c9dacdf90d936b8846f2f8dfa9f1e0ec4cbc62925113c6df8e28ff38a861f486
+- championBin: 12e2415b8bc93c1568e7488d930d941a8130b8e16e2ac97cae0e75a614312325
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The full patch description is retained and assigned to the timed-stat-modifier family, but a complete reviewed binding has not been compiled yet.
 
@@ -29,14 +29,14 @@ On kill or assist, Varus temporarily gains Attack Damage and Ability Power. This
 
 Coverage: modeled
 
-Description signature: 429df625ac4c66d5ca5b059aa1ea7c865974c62b366d44fb4949b802ffb02b85
+Description signature: 971ed1b18f3baed9f745866c9d7edceb735ba1cc4d7a859bd1cb114592c0d0b2
 
-- championDetail: 57d221899f6e9d0350cd506b1455f9ae83d33340a28835274db5d49e76d893aa
-- championBin: 2928aa35e5df83d11102ae53a00bf27a2f3c5c22f1523bfa665af6144ea44f28
+- championDetail: c9dacdf90d936b8846f2f8dfa9f1e0ec4cbc62925113c6df8e28ff38a861f486
+- championBin: 12e2415b8bc93c1568e7488d930d941a8130b8e16e2ac97cae0e75a614312325
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Piercing Arrow uses its structured minimum-charge packet plus a typed 0 to 100 charge parameter for up to 50% additional physical damage and Blight amplification.
+Piercing Arrow uses its structured minimum-charge packet plus a typed 0 to 100 charge parameter for additional physical damage and Blight amplification.
 
 ### Piercing Arrow Damage
 
@@ -46,7 +46,7 @@ Piercing Arrow uses its structured minimum-charge packet plus a typed 0 to 100 c
 - Template or handler: direct-damage
 - Reason: The structured minimum formula and declarative charge packet preserve the full rank array.
 
-Deals minimum-charge physical damage and gains up to 50% additional damage with charge time.
+Deals minimum-charge physical damage and gains additional damage with charge time.
 
 Formula bindings: VarusQ.TotalDamageMinTooltip, VarusQ.TotalDamageMax
 
@@ -76,10 +76,10 @@ Coverage: partial
 
 Description signature: 20d93c7aefc00cc215d7317c7c01dd34f2b842e29ce17eeaabf6a30d633824a5
 
-- championDetail: 57d221899f6e9d0350cd506b1455f9ae83d33340a28835274db5d49e76d893aa
-- championBin: 2928aa35e5df83d11102ae53a00bf27a2f3c5c22f1523bfa665af6144ea44f28
+- championDetail: c9dacdf90d936b8846f2f8dfa9f1e0ec4cbc62925113c6df8e28ff38a861f486
+- championBin: 12e2415b8bc93c1568e7488d930d941a8130b8e16e2ac97cae0e75a614312325
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 Blighted Quiver on-hit damage, Blight stacks, ability detonation, Q charge amplification, expiry, and cooldown reduction are modeled. The active missing-health Q empowerment and Chain of Corruption's delayed stack application remain unsupported.
 
@@ -103,7 +103,7 @@ Formula bindings: VarusW.OnHitDamage
 - Template or handler: mark-and-consume
 - Reason: Compiled by the generic mark-and-consume template.
 
-Q, E, and R consume up to three six-second marks for per-stack maximum-health magic damage. Q charge increases the detonation by up to 50%.
+Q, E, and R consume up to three expiring marks for per-stack maximum-health magic damage. Q charge increases the detonation.
 
 Formula bindings: VarusW.PercentHPPerStack
 
@@ -117,7 +117,7 @@ Value bindings: VarusW.MaxStacks, VarusW.DebuffDuration, VarusW.CDRPerBlightStac
 - Template or handler: cooldown-modifier
 - Reason: Emitted as generic remaining-cooldown operations.
 
-Each consumed stack reduces the remaining Q, W, and E cooldowns by 13% of their total cooldown, with Q charge scaling.
+Each consumed stack reduces the remaining Q, W, and E cooldowns by a share of their total cooldown, with Q charge scaling.
 
 ### Blighted Quiver Active
 
@@ -155,10 +155,10 @@ Coverage: partial
 
 Description signature: dca890e3b2e4b3a01e2c36ec85fb05c291384d661a94374edf466907a51f29f2
 
-- championDetail: 57d221899f6e9d0350cd506b1455f9ae83d33340a28835274db5d49e76d893aa
-- championBin: 2928aa35e5df83d11102ae53a00bf27a2f3c5c22f1523bfa665af6144ea44f28
+- championDetail: c9dacdf90d936b8846f2f8dfa9f1e0ec4cbc62925113c6df8e28ff38a861f486
+- championBin: 12e2415b8bc93c1568e7488d930d941a8130b8e16e2ac97cae0e75a614312325
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
 
@@ -188,10 +188,10 @@ Coverage: partial
 
 Description signature: b160de087eb8d2f3d324fe91e491dc0b7704caea262845942ab6b8a8011d3e8e
 
-- championDetail: 57d221899f6e9d0350cd506b1455f9ae83d33340a28835274db5d49e76d893aa
-- championBin: 2928aa35e5df83d11102ae53a00bf27a2f3c5c22f1523bfa665af6144ea44f28
+- championDetail: c9dacdf90d936b8846f2f8dfa9f1e0ec4cbc62925113c6df8e28ff38a861f486
+- championBin: 12e2415b8bc93c1568e7488d930d941a8130b8e16e2ac97cae0e75a614312325
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
 

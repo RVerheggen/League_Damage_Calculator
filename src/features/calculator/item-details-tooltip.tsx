@@ -35,11 +35,14 @@ const structuredStatLabels: Array<[keyof ItemDefinition["stats"], string, string
   ["moveSpeedPercent", "Move Speed", "%"],
   ["lethality", "Lethality", ""],
   ["flatMagicPen", "Magic Penetration", ""],
+  ["percentMagicPen", "Magic Penetration", "%"],
+  ["percentArmorPen", "Armor Penetration", "%"],
+  ["critDamagePercent", "Critical Strike Damage", "%"],
 ];
 
 function fallbackStats(item: ItemDefinition) {
   return structuredStatLabels
-    .filter(([key]) => item.stats[key] !== 0)
+    .filter(([key]) => item.stats[key])
     .map(([key, label, suffix]) => `${item.stats[key]}${suffix} ${label}`);
 }
 

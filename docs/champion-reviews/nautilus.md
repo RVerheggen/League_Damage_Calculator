@@ -1,6 +1,6 @@
 # Nautilus combat review
 
-Patch: 16.16
+Patch: 16.24
 
 ## P - Staggering Blow
 
@@ -8,10 +8,10 @@ Coverage: unsupported
 
 Description signature: aea3a38fd54ae710e3857902547b3e50023479dbc04a1f3c0ab5feab64364176
 
-- championDetail: d803ed75071a6af9c3d09dfd55dfa8c0e60bf9ccc771a8dcb5baf724754b921c
-- championBin: d80d008e06bf3d01604e2fe433edfd26d246aaff4ce556f42cb50294def62d5f
+- championDetail: 7904105cdd9cb6f004d4cfe0adf0de262608d56a7fec0cbd11392448a75ef72c
+- championBin: 1be26bc83446f9e2f5ffd8dbb0c33f31c24632d0fbbf7201656ff90a8f9b07bd
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
 
@@ -31,10 +31,10 @@ Coverage: partial
 
 Description signature: 422f4857c54c1a5db6376b703491ef9c80c34f144265cc83c12dfd84b380c3c5
 
-- championDetail: d803ed75071a6af9c3d09dfd55dfa8c0e60bf9ccc771a8dcb5baf724754b921c
-- championBin: d80d008e06bf3d01604e2fe433edfd26d246aaff4ce556f42cb50294def62d5f
+- championDetail: 7904105cdd9cb6f004d4cfe0adf0de262608d56a7fec0cbd11392448a75ef72c
+- championBin: 1be26bc83446f9e2f5ffd8dbb0c33f31c24632d0fbbf7201656ff90a8f9b07bd
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
 
@@ -64,10 +64,10 @@ Coverage: unsupported
 
 Description signature: 6a05a802b0f5c4b3be133bfe0278713af113a795cb2f3c43fe568b372f817d86
 
-- championDetail: d803ed75071a6af9c3d09dfd55dfa8c0e60bf9ccc771a8dcb5baf724754b921c
-- championBin: d80d008e06bf3d01604e2fe433edfd26d246aaff4ce556f42cb50294def62d5f
+- championDetail: 7904105cdd9cb6f004d4cfe0adf0de262608d56a7fec0cbd11392448a75ef72c
+- championBin: 1be26bc83446f9e2f5ffd8dbb0c33f31c24632d0fbbf7201656ff90a8f9b07bd
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 Repeated attack damage is active only while the spell's shield persists. The source is assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet.
 
@@ -87,10 +87,10 @@ Coverage: partial
 
 Description signature: e5bf39cbdb636e35434fbe86cc8607dc78a55ebbc528f33d94c37518afdd73cb
 
-- championDetail: d803ed75071a6af9c3d09dfd55dfa8c0e60bf9ccc771a8dcb5baf724754b921c
-- championBin: d80d008e06bf3d01604e2fe433edfd26d246aaff4ce556f42cb50294def62d5f
+- championDetail: 7904105cdd9cb6f004d4cfe0adf0de262608d56a7fec0cbd11392448a75ef72c
+- championBin: 1be26bc83446f9e2f5ffd8dbb0c33f31c24632d0fbbf7201656ff90a8f9b07bd
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the scheduled-damage family, but a complete reviewed binding has not been compiled yet.
 
@@ -120,10 +120,10 @@ Coverage: partial
 
 Description signature: fbee5b091da8fb693745e88e8b120c0cde3a7ff6143ac02050af7102f455704b
 
-- championDetail: d803ed75071a6af9c3d09dfd55dfa8c0e60bf9ccc771a8dcb5baf724754b921c
-- championBin: d80d008e06bf3d01604e2fe433edfd26d246aaff4ce556f42cb50294def62d5f
+- championDetail: 7904105cdd9cb6f004d4cfe0adf0de262608d56a7fec0cbd11392448a75ef72c
+- championBin: 1be26bc83446f9e2f5ffd8dbb0c33f31c24632d0fbbf7201656ff90a8f9b07bd
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
 

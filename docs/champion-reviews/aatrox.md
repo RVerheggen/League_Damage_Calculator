@@ -1,6 +1,6 @@
 # Aatrox combat review
 
-Patch: 16.16
+Patch: 16.24
 
 ## P - Deathbringer Stance
 
@@ -8,10 +8,10 @@ Coverage: unsupported
 
 Description signature: afff51358e480ca664334c97cac741209ed48233e247ee2b4415f0d85c4585fd
 
-- championDetail: 0a4e9a03fae0b70512e9524475a4e4f724cc88a91651c8217acac510f644a606
-- championBin: 259491c9fb08f333d56f4e5eeef2de5838f54e51e2ef788ff4fdc4248c3445e2
+- championDetail: d86f2f937aba2daefe0e716ab1e04d34567c79fbcd971b5d317358740c8de191
+- championBin: fc191e9cc79b87bf17a74329cfaf2378a0300259c69c690124b8dea0fd95d863
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The full patch description is retained and assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet.
 
@@ -31,10 +31,10 @@ Coverage: partial
 
 Description signature: 1760cca346f1e5ca6544dbd38d11853625d5395301448248dcbfd6f5ed0e54f0
 
-- championDetail: 0a4e9a03fae0b70512e9524475a4e4f724cc88a91651c8217acac510f644a606
-- championBin: 259491c9fb08f333d56f4e5eeef2de5838f54e51e2ef788ff4fdc4248c3445e2
+- championDetail: d86f2f937aba2daefe0e716ab1e04d34567c79fbcd971b5d317358740c8de191
+- championBin: fc191e9cc79b87bf17a74329cfaf2378a0300259c69c690124b8dea0fd95d863
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
 
@@ -64,10 +64,10 @@ Coverage: partial
 
 Description signature: 7c18b84d8e24c6819c8054dc8cd5a81355ef0ba552d5bbec0fd534cdc6036d5f
 
-- championDetail: 0a4e9a03fae0b70512e9524475a4e4f724cc88a91651c8217acac510f644a606
-- championBin: 259491c9fb08f333d56f4e5eeef2de5838f54e51e2ef788ff4fdc4248c3445e2
+- championDetail: d86f2f937aba2daefe0e716ab1e04d34567c79fbcd971b5d317358740c8de191
+- championBin: fc191e9cc79b87bf17a74329cfaf2378a0300259c69c690124b8dea0fd95d863
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
 
@@ -97,10 +97,10 @@ Coverage: out-of-scope
 
 Description signature: 5128f5cf7d6cf6c7b523e18b60070e9b2e35e79e1443097b12b6da51959edf97
 
-- championDetail: 0a4e9a03fae0b70512e9524475a4e4f724cc88a91651c8217acac510f644a606
-- championBin: 259491c9fb08f333d56f4e5eeef2de5838f54e51e2ef788ff4fdc4248c3445e2
+- championDetail: d86f2f937aba2daefe0e716ab1e04d34567c79fbcd971b5d317358740c8de191
+- championBin: fc191e9cc79b87bf17a74329cfaf2378a0300259c69c690124b8dea0fd95d863
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
 
@@ -120,10 +120,10 @@ Coverage: unsupported
 
 Description signature: 762e9f8da5181ff7a01747abab35f01fc67559f6b12b401f1765223c9f504230
 
-- championDetail: 0a4e9a03fae0b70512e9524475a4e4f724cc88a91651c8217acac510f644a606
-- championBin: 259491c9fb08f333d56f4e5eeef2de5838f54e51e2ef788ff4fdc4248c3445e2
+- championDetail: d86f2f937aba2daefe0e716ab1e04d34567c79fbcd971b5d317358740c8de191
+- championBin: fc191e9cc79b87bf17a74329cfaf2378a0300259c69c690124b8dea0fd95d863
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The full patch description is retained and assigned to the timed-stat-modifier family, but a complete reviewed binding has not been compiled yet.
 

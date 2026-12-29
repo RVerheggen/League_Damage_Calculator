@@ -5,6 +5,17 @@ export function growthMultiplier(level: number) {
   return levelOffset * (0.7025 + 0.0175 * levelOffset);
 }
 
+/** Adaptive effects follow the higher of bonus AD and AP, and the champion's own type when they are equal. */
+export function prefersAbilityPower(bonusAttackDamage: number, abilityPower: number, adaptiveType?: "physical" | "magic") {
+  return abilityPower === bonusAttackDamage ? adaptiveType === "magic" : abilityPower > bonusAttackDamage;
+}
+
+/** Used only for champion data without its own critical strike damage. The sync requires that value. */
+const DEFAULT_CRIT_DAMAGE = 200;
+
+/** Percentage penetration from several sources multiplies: 30% and 40% leave 42% of the resistance. */
+const combinePenetration = (left: number, right: number) => 100 - (100 - left) * (100 - right) / 100;
+
 export function resolveStats(
   config: CombatantConfig,
   champion: ChampionDefinition,
@@ -20,10 +31,17 @@ export function resolveStats(
   let itemMagicResist = 0;
   let lethality = 0;
   let critChance = 0;
+  let flatMagicPen = 0;
+  let percentArmorPen = 0;
+  let percentMagicPen = 0;
+  let critDamage = champion.stats.critDamage ?? DEFAULT_CRIT_DAMAGE;
+  let abilityPowerMultiplier = 1;
 
   for (const itemId of config.itemIds.slice(0, 6)) {
-    const stats = itemIndex.get(itemId)?.stats;
-    if (!stats) continue;
+    const item = itemIndex.get(itemId);
+    if (!item) continue;
+    const { stats } = item;
+    for (const modifier of item.staticModifiers ?? []) abilityPowerMultiplier *= 1 + modifier.value;
     itemHealth += stats.health;
     itemAttackDamage += stats.attackDamage;
     abilityPower += stats.abilityPower;
@@ -31,6 +49,10 @@ export function resolveStats(
     itemMagicResist += stats.magicResist;
     lethality += stats.lethality;
     critChance += stats.critChancePercent;
+    flatMagicPen += stats.flatMagicPen;
+    percentArmorPen = combinePenetration(percentArmorPen, stats.percentArmorPen ?? 0);
+    percentMagicPen = combinePenetration(percentMagicPen, stats.percentMagicPen ?? 0);
+    critDamage += stats.critDamagePercent ?? 0;
   }
   const selectedRunes = [...config.runeIds, ...(config.shardIds ?? []).filter((id): id is number => typeof id === "number")]
     .map((id) => runeIndex.get(id))
@@ -43,7 +65,7 @@ export function resolveStats(
           ? (modifier.values[0] ?? 0) + ((modifier.values[1] ?? modifier.values[0] ?? 0) - (modifier.values[0] ?? 0)) * (Math.max(1, config.level) - 1) / 17
           : modifier.values[0] ?? 0;
       } else if (modifier.mode === "adaptive") {
-        if (abilityPower > itemAttackDamage * 1.67) abilityPower += modifier.values[1] ?? 0;
+        if (prefersAbilityPower(itemAttackDamage, abilityPower, champion.stats.adaptiveType)) abilityPower += modifier.values[1] ?? 0;
         else itemAttackDamage += modifier.values[0] ?? 0;
       }
     }
@@ -62,12 +84,14 @@ export function resolveStats(
   const baseMagicResist = champion.stats.magicResist + champion.stats.magicResistPerLevel * growth;
 
   return {
+    adaptiveType: champion.stats.adaptiveType,
     maxHealth,
     currentHealth: Math.max(0, Math.min(config.currentHealth ?? maxHealth, maxHealth)),
     baseAttackDamage,
     bonusAttackDamage: attackDamage - baseAttackDamage,
     attackDamage,
-    abilityPower: overrides.abilityPower ?? abilityPower,
+    abilityPower: overrides.abilityPower ?? abilityPower * abilityPowerMultiplier,
+    abilityPowerMultiplier,
     baseArmor,
     bonusArmor: armor - baseArmor,
     armor,
@@ -75,11 +99,11 @@ export function resolveStats(
     bonusMagicResist: magicResist - baseMagicResist,
     magicResist,
     lethality: overrides.lethality ?? lethality,
-    percentArmorPen: overrides.percentArmorPen ?? 0,
-    flatMagicPen: overrides.flatMagicPen ?? 0,
-    percentMagicPen: overrides.percentMagicPen ?? 0,
+    percentArmorPen: overrides.percentArmorPen ?? percentArmorPen,
+    flatMagicPen: overrides.flatMagicPen ?? flatMagicPen,
+    percentMagicPen: overrides.percentMagicPen ?? percentMagicPen,
     critChance: overrides.critChance ?? critChance,
-    critDamage: overrides.critDamage ?? 175,
+    critDamage: overrides.critDamage ?? critDamage,
     attackSpeed: champion.stats.attackSpeed * (1 + champion.stats.attackSpeedPerLevel * growth / 100),
   };
 }

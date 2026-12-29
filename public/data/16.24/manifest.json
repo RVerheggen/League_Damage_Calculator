@@ -1,0 +1,2049 @@
+{
+  "schemaVersion": 3,
+  "patch": "16.24",
+  "gameVersion": "16.24.8469498+branch.releases-16-24.content.release",
+  "generatedAt": "2026-12-29T18:19:33.366Z",
+  "locale": "en_US",
+  "championCount": 173,
+  "itemCount": 222,
+  "runeCount": 69,
+  "spellCoverage": {
+    "partial": 510,
+    "unsupported": 89,
+    "modeled": 26,
+    "out-of-scope": 67
+  },
+  "unsupportedSpells": [
+    {
+      "champion": "Olaf",
+      "key": "W",
+      "name": "Tough It Out",
+      "note": "The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet."
+    },
+    {
+      "champion": "Twisted Fate",
+      "key": "E",
+      "name": "Stacked Deck",
+      "note": "Basic attacks advance a fourth-attack bonus-damage cycle. The source is assigned to the attack-cycle family, but a complete reviewed binding has not been compiled yet."
+    },
+    {
+      "champion": "Xin Zhao",
+      "key": "Q",
+      "name": "Three Talon Strike",
+      "note": "Three attacks add damage and cooldown reduction, with a separate third-hit result. The source is assigned to the limited-attack-state family, but a complete reviewed binding has not been compiled yet."
+    },
+    {
+      "champion": "Master Yi",
+      "key": "W",
+      "name": "Meditate",
+      "note": "The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet."
+    },
+    {
+      "champion": "Master Yi",
+      "key": "R",
+      "name": "Highlander",
+      "note": "The full patch description is retained and assigned to the timed-stat-modifier family, but a complete reviewed binding has not been compiled yet."
+    },
+    {
+      "champion": "Alistar",
+      "key": "R",
+      "name": "Unbreakable Will",
+      "note": "The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet."
+    },
+    {
+      "champion": "Sivir",
+      "key": "W",
+      "name": "Ricochet",
+      "note": "The timed state grants attack speed and adds secondary bounce packets to attacks. The source is assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet."
+    },
+    {
+      "champion": "Sivir",
+      "key": "R",
+      "name": "On The Hunt",
+      "note": "The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet."
+    },
+    {
+      "champion": "Warwick",
+      "key": "W",
+      "name": "Blood Hunt",
+      "note": "The full patch description is retained and assigned to the timed-stat-modifier family, but a complete reviewed binding has not been compiled yet."
+    },
+    {
+      "champion": "Warwick",
+      "key": "E",
+      "name": "Primal Howl",
+      "note": "The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet."
+    },
+    {
+      "champion": "Miss Fortune",
+      "key": "W",
+      "name": "Strut",
+      "note": "The full patch description is retained and assigned to the timed-stat-modifier family, but a complete reviewed binding has not been compiled yet."
+    },
+    {
+      "champion": "Ashe",
+      "key": "Q",
+      "name": "Ranger's Focus",
+      "note": "The active duration changes attack speed and each attack's ordered hit structure. The source is assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet."
+    },
+    {
+      "champion": "Tryndamere",
+      "key": "Q",
+      "name": "Bloodlust",
+      "note": "The full patch description is retained and assigned to the timed-stat-modifier family, but a complete reviewed binding has not been compiled yet."
+    },
+    {
+      "champion": "Tryndamere",
+      "key": "W",
+      "name": "Mocking Shout",
+      "note": "The full patch description is retained and assigned to the timed-stat-modifier family, but a complete reviewed binding has not been compiled yet."
+    },
+    {
+      "champion": "Morgana",
+      "key": "E",
+      "name": "Black Shield",
+      "note": "The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet."
+    },
+    {
+      "champion": "Zilean",
+      "key": "W",
+      "name": "Rewind",
+      "note": "The full patch description is retained and assigned to the cooldown-modifier family, but a complete reviewed binding has not been compiled yet."
+    },
+    {
+      "champion": "Singed",
+      "key": "R",
+      "name": "Insanity Potion",
+      "note": "The full patch description is retained and assigned to the resistance-modifier family, but a complete reviewed binding has not been compiled yet."
+    },
+    {
+      "champion": "Twitch",
+      "key": "Q",
+      "name": "Ambush",
+      "note": "The full patch description is retained and assigned to the timed-stat-modifier family, but a complete reviewed binding has not been compiled yet."
+    },
+    {
+      "champion": "Twitch",
+      "key": "R",
+      "name": "Spray and Pray",
+      "note": "The full patch description is retained and assigned to the timed-stat-modifier family, but a complete reviewed binding has not been compiled yet."
+    },
+    {
+      "champion": "Karthus",
+      "key": "W",
+      "name": "Wall of Pain",
+      "note": "The full patch description is retained and assigned to the resistance-modifier family, but a complete reviewed binding has not been compiled yet."
+    },
+    {
+      "champion": "Sona",
+      "key": "W",
+      "name": "Aria of Perseverance",
+      "note": "The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet."
+    },
+    {
+      "champion": "Sona",
+      "key": "E",
+      "name": "Song of Celerity",
+      "note": "The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet."
+    },
+    {
+      "champion": "Janna",
+      "key": "E",
+      "name": "Eye Of The Storm",
+      "note": "The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet."
+    },
+    {
+      "champion": "Gangplank",
+      "key": "E",
+      "name": "Powder Keg",
+      "note": "The full patch description is retained and assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet."
+    },
+    {
+      "champion": "Karma",
+      "key": "E",
+      "name": "Inspire",
+      "note": "The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet."
+    },
+    {
+      "champion": "Taric",
+      "key": "W",
+      "name": "Bastion",
+      "note": "The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet."
+    },
+    {
+      "champion": "Jarvan IV",
+      "key": "W",
+      "name": "Golden Aegis",
+      "note": "The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet."
+    },
+    {
+      "champion": "Lee Sin",
+      "key": "W",
+      "name": "Safeguard / Iron Will",
+      "note": "The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet."
+    },
+    {
+      "champion": "Rumble",
+      "key": "W",
+      "name": "Scrap Shield",
+      "note": "The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet."
+    },
+    {
+      "champion": "Skarner",
+      "key": "Q",
+      "name": "Shattered Earth / Upheaval",
+      "note": "Three attacks are empowered and the final attack has a separate damage result. The source is assigned to the limited-attack-state family, but a complete reviewed binding has not been compiled yet."
+    },
+    {
+      "champion": "Udyr",
+      "key": "Q",
+      "name": "Wilding Claw",
+      "note": "Claw Stance has both a timed repeated on-hit and separate next-two-attacks damage. The source is assigned to the limited-attack-state family, but a complete reviewed binding has not been compiled yet."
+    },
+    {
+      "champion": "Udyr",
+      "key": "W",
+      "name": "Iron Mantle",
+      "note": "The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet."
+    },
+    {
+      "champion": "Udyr",
+      "key": "E",
+      "name": "Blazing Stampede",
+      "note": "The full patch description is retained and assigned to the cooldown-modifier family, but a complete reviewed binding has not been compiled yet."
+    },
+    {
+      "champion": "Udyr",
+      "key": "R",
+      "name": "Wingborne Storm",
+      "note": "Storm Stance grants separate damage to the next two attacks. The source is assigned to the limited-attack-state family, but a complete reviewed binding has not been compiled yet."
+    },
+    {
+      "champion": "Mordekaiser",
+      "key": "W",
+      "name": "Indestructible",
+      "note": "The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet."
+    },
+    {
+      "champion": "Kennen",
+      "key": "W",
+      "name": "Electrical Surge",
+      "note": "Basic attacks advance a fifth-attack bonus-damage cycle. The source is assigned to the attack-cycle family, but a complete reviewed binding has not been compiled yet."
+    },
+    {
+      "champion": "Garen",
+      "key": "W",
+      "name": "Courage",
+      "note": "The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet."
+    },
+    {
+      "champion": "Riven",
+      "key": "E",
+      "name": "Valor",
+      "note": "The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet."
+    },
+    {
+      "champion": "Shen",
+      "key": "R",
+      "name": "Stand United",
+      "note": "The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet."
+    },
+    {
+      "champion": "Lux",
+      "key": "W",
+      "name": "Prismatic Barrier",
+      "note": "The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet."
+    },
+    {
+      "champion": "Shyvana",
+      "key": "Q",
+      "name": "Emberstrike",
+      "note": "Human and Dragon forms expose different attack and recast sequences. The source is assigned to the recurring-attack-state family, but a complete reviewed binding has not been compiled yet."
+    },
+    {
+      "champion": "Graves",
+      "key": "E",
+      "name": "Quickdraw",
+      "note": "The full patch description is retained and assigned to the resistance-modifier family, but a complete reviewed binding has not been compiled yet."
+    },
+    {
+      "champion": "Rengar",
+      "key": "Q",
+      "name": "Savagery",
+      "note": "Two attacks gain attack speed, while only the first receives Savagery damage. The source is assigned to the limited-attack-state family, but a complete reviewed binding has not been compiled yet."
+    },
+    {
+      "champion": "Nautilus",
+      "key": "W",
+      "name": "Titan's Wrath",
+      "note": "Repeated attack damage is active only while the spell's shield persists. The source is assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet."
+    },
+    {
+      "champion": "Fiora",
+      "key": "E",
+      "name": "Bladework",
+      "note": "The next two attacks have distinct first and second outcomes. The source is assigned to the limited-attack-state family, but a complete reviewed binding has not been compiled yet."
+    },
+    {
+      "champion": "Fiora",
+      "key": "R",
+      "name": "Grand Challenge",
+      "note": "The full patch description is retained and assigned to the scheduled-damage family, but a complete reviewed binding has not been compiled yet."
+    },
+    {
+      "champion": "Draven",
+      "key": "Q",
+      "name": "Spinning Axe",
+      "note": "Spinning Axe is mapped to the recurring-attack-state family. A cast can add an axe up to two, each attack consumes one held axe, and a typed catch result must return it after the attack. This recurring weapon state is not compiled yet."
+    },
+    {
+      "champion": "Draven",
+      "key": "W",
+      "name": "Blood Rush",
+      "note": "The full patch description is retained and assigned to the timed-stat-modifier family, but a complete reviewed binding has not been compiled yet."
+    },
+    {
+      "champion": "Kha'Zix",
+      "key": "R",
+      "name": "Void Assault",
+      "note": "The full patch description is retained and assigned to the cooldown-modifier family, but a complete reviewed binding has not been compiled yet."
+    },
+    {
+      "champion": "Darius",
+      "key": "E",
+      "name": "Apprehend",
+      "note": "The full patch description is retained and assigned to the resistance-modifier family, but a complete reviewed binding has not been compiled yet."
+    },
+    {
+      "champion": "Aurelion Sol",
+      "key": "W",
+      "name": "Astral Flight",
+      "note": "The full patch description is retained and assigned to the cooldown-modifier family, but a complete reviewed binding has not been compiled yet."
+    },
+    {
+      "champion": "Kayn",
+      "key": "E",
+      "name": "Shadow Step",
+      "note": "The full patch description is retained and assigned to the cooldown-modifier family, but a complete reviewed binding has not been compiled yet."
+    },
+    {
+      "champion": "Kai'Sa",
+      "key": "E",
+      "name": "Supercharge",
+      "note": "The cast grants timed attack speed and attacks reduce its cooldown. The source is assigned to the timed-stat-modifier family, but a complete reviewed binding has not been compiled yet."
+    },
+    {
+      "champion": "Kai'Sa",
+      "key": "R",
+      "name": "Killer Instinct",
+      "note": "The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet."
+    },
+    {
+      "champion": "Seraphine",
+      "key": "W",
+      "name": "Surround Sound",
+      "note": "The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet."
+    },
+    {
+      "champion": "Gnar",
+      "key": "W",
+      "name": "Hyper / Wallop",
+      "note": "Attacks and abilities share a per-target third-hit threshold. The source is assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet."
+    },
+    {
+      "champion": "Camille",
+      "key": "R",
+      "name": "The Hextech Ultimatum",
+      "note": "The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet."
+    },
+    {
+      "champion": "Braum",
+      "key": "W",
+      "name": "Stand Behind Me",
+      "note": "The full patch description is retained and assigned to the resistance-modifier family, but a complete reviewed binding has not been compiled yet."
+    },
+    {
+      "champion": "Braum",
+      "key": "E",
+      "name": "Unbreakable",
+      "note": "The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet."
+    },
+    {
+      "champion": "Kindred",
+      "key": "E",
+      "name": "Mounting Dread",
+      "note": "The target mark counts attacks and procs on the third attack within its duration. The source is assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet."
+    },
+    {
+      "champion": "Zeri",
+      "key": "E",
+      "name": "Spark Surge",
+      "note": "The post-dash state adds repeated magic damage and attack-driven cooldown reduction. The source is assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet."
+    },
+    {
+      "champion": "Tahm Kench",
+      "key": "E",
+      "name": "Thick Skin",
+      "note": "The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet."
+    },
+    {
+      "champion": "Briar",
+      "key": "W",
+      "name": "Blood Frenzy / Snack Attack",
+      "note": "Blood Frenzy grants timed attack speed and repeated surrounding attack damage. The source is assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet."
+    },
+    {
+      "champion": "Lucian",
+      "key": "E",
+      "name": "Relentless Pursuit",
+      "note": "The full patch description is retained and assigned to the cooldown-modifier family, but a complete reviewed binding has not been compiled yet."
+    },
+    {
+      "champion": "Kled",
+      "key": "W",
+      "name": "Violent Tendencies",
+      "note": "Violent Tendencies is mapped to the automatic-attack-sequence family. It activates on the first qualifying attack when off cooldown, affects four attacks or four seconds, and gives the fourth attack separate damage and cooldown behavior. That automatic activation shape is not compiled yet."
+    },
+    {
+      "champion": "Qiyana",
+      "key": "W",
+      "name": "Terrashape",
+      "note": "The selected weapon enchantment controls a repeated magic on-hit state. The source is assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet."
+    },
+    {
+      "champion": "Aatrox",
+      "key": "R",
+      "name": "World Ender",
+      "note": "The full patch description is retained and assigned to the timed-stat-modifier family, but a complete reviewed binding has not been compiled yet."
+    },
+    {
+      "champion": "Nami",
+      "key": "E",
+      "name": "Tidecaller's Blessing",
+      "note": "A bounded set of charges can be consumed by an allied participant's attacks or abilities. The source is assigned to the limited-attack-state family, but a complete reviewed binding has not been compiled yet."
+    },
+    {
+      "champion": "Yuumi",
+      "key": "W",
+      "name": "You and Me!",
+      "note": "The full patch description is retained and assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet."
+    },
+    {
+      "champion": "Yuumi",
+      "key": "E",
+      "name": "Zoomies",
+      "note": "The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet."
+    },
+    {
+      "champion": "Thresh",
+      "key": "W",
+      "name": "Dark Passage",
+      "note": "The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet."
+    },
+    {
+      "champion": "Rek'Sai",
+      "key": "Q",
+      "name": "Queen's Wrath / Prey Seeker",
+      "note": "The unburrowed form grants three attacks whose duration refreshes on each attack. The source is assigned to the limited-attack-state family, but a complete reviewed binding has not been compiled yet."
+    },
+    {
+      "champion": "Ivern",
+      "key": "W",
+      "name": "Brushmaker",
+      "note": "Brush presence controls a repeated magic on-hit state. The source is assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet."
+    },
+    {
+      "champion": "Kalista",
+      "key": "W",
+      "name": "Sentinel",
+      "note": "The full patch description is retained and assigned to the cooldown-modifier family, but a complete reviewed binding has not been compiled yet."
+    },
+    {
+      "champion": "Rakan",
+      "key": "E",
+      "name": "Battle Dance",
+      "note": "The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet."
+    },
+    {
+      "champion": "Xayah",
+      "key": "W",
+      "name": "Deadly Plumage",
+      "note": "Deadly Plumage is damage-relevant and mapped to timed-on-hit plus multi-hit-action behavior. Each attack during the buff fires a secondary blade and gains attack speed."
+    },
+    {
+      "champion": "Sylas",
+      "key": "R",
+      "name": "Hijack",
+      "note": "The full patch description is retained and assigned to the cooldown-modifier family, but a complete reviewed binding has not been compiled yet."
+    },
+    {
+      "champion": "Neeko",
+      "key": "W",
+      "name": "Shapesplitter",
+      "note": "Basic attacks advance a third-attack bonus-damage cycle. The source is assigned to the attack-cycle family, but a complete reviewed binding has not been compiled yet."
+    },
+    {
+      "champion": "Aphelios",
+      "key": "Q",
+      "name": "Weapon Abilites",
+      "note": "The full patch description is retained, but this behavior needs champion-specific review before it can be expressed safely."
+    },
+    {
+      "champion": "Aphelios",
+      "key": "E",
+      "name": "Weapon Queue System",
+      "note": "The full patch description is retained, but this behavior needs champion-specific review before it can be expressed safely."
+    },
+    {
+      "champion": "Yunara",
+      "key": "Q",
+      "name": "Cultivation of Spirit",
+      "note": "Unleash activates timed attack speed and repeated on-hit damage. The source is assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet."
+    },
+    {
+      "champion": "Gwen",
+      "key": "W",
+      "name": "Hallowed Mist",
+      "note": "The full patch description is retained and assigned to the resistance-modifier family, but a complete reviewed binding has not been compiled yet."
+    },
+    {
+      "champion": "Aurora",
+      "key": "W",
+      "name": "Across the Veil",
+      "note": "The full patch description is retained and assigned to the cooldown-modifier family, but a complete reviewed binding has not been compiled yet."
+    },
+    {
+      "champion": "Nilah",
+      "key": "W",
+      "name": "Jubilant Veil",
+      "note": "The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet."
+    },
+    {
+      "champion": "K'Sante",
+      "key": "E",
+      "name": "Footwork",
+      "note": "The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet."
+    },
+    {
+      "champion": "Milio",
+      "key": "E",
+      "name": "Warm Hugs",
+      "note": "The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet."
+    },
+    {
+      "champion": "Zaahen",
+      "key": "Q",
+      "name": "The Darkin Glaive",
+      "note": "The first armed attack unlocks a distinct recast attack. The source is assigned to the recurring-attack-state family, but a complete reviewed binding has not been compiled yet."
+    },
+    {
+      "champion": "Hwei",
+      "key": "W",
+      "name": "Subject: Serenity",
+      "note": "Stirring Lights grants three charges consumed by later attacks or abilities. The source is assigned to the limited-attack-state family, but a complete reviewed binding has not been compiled yet."
+    },
+    {
+      "champion": "Naafiri",
+      "key": "R",
+      "name": "Hounds' Pursuit",
+      "note": "The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet."
+    }
+  ],
+  "itemCoverage": {
+    "modeled": 8,
+    "unsupported": 132,
+    "stat-only": 82
+  },
+  "runeCoverage": {
+    "unsupported": 35,
+    "out-of-scope": 26,
+    "stat-only": 3,
+    "modeled": 5
+  },
+  "championSourceCoverage": {
+    "out-of-scope": 113,
+    "partial": 510,
+    "unsupported": 214,
+    "modeled": 28
+  },
+  "reviewedChampionSourceCount": 865,
+  "unreviewedChampionSourceCount": 0,
+  "reviewDisposition": {
+    "out-of-scope": 136,
+    "template": 1275,
+    "custom": 2
+  },
+  "effectFamilies": {
+    "direct-damage": 764,
+    "cooldown-modifier": 49,
+    "shield-with-lockout": 63,
+    "timed-stat-modifier": 53,
+    "resistance-modifier": 38,
+    "timed-on-hit": 62,
+    "scheduled-damage": 56,
+    "conditional-amplifier": 75,
+    "attack-cycle": 9,
+    "limited-attack-state": 19,
+    "stacking-proc": 70,
+    "arm-next-hit": 7,
+    "mark-and-consume": 3,
+    "recurring-attack-state": 4,
+    "multi-hit-action": 2,
+    "automatic-attack-sequence": 1
+  },
+  "unknownCalculationParts": {
+    "{9e9e2e5c}": 4
+  },
+  "needsReview": [],
+  "autoUpdated": [],
+  "unknownCalculationExamples": {
+    "{9e9e2e5c}": {
+      "SourceObject": "Characters/Elise/Spells/EliseSpiderEAbility/EliseSpiderEInitial",
+      "DataValue": "PBonusIncrease",
+      "__type": "{9e9e2e5c}"
+    }
+  },
+  "binInspection": {
+    "itemEntryCount": 2827,
+    "perkEntryCount": 335,
+    "localizedStringCount": 139980
+  },
+  "validation": {
+    "finiteNumbers": true,
+    "rankArraysPreserved": true,
+    "legacyEstimatedStates": 0,
+    "reviewedCoverageReasons": true,
+    "reviewedChampionSources": 865,
+    "unreviewedChampionSources": 0
+  },
+  "sources": [
+    {
+      "url": "https://raw.communitydragon.org/latest/compat-version-metadata.json",
+      "sha256": "d35cef93885917c0c98382926525869bd3b012efc4035b44e485c5eef2f246cc"
+    },
+    {
+      "url": "https://ddragon.leagueoflegends.com/api/versions.json",
+      "sha256": "fe8d5a851924f3f2f23a4d06917a646a9b8ad4d949fbc3d8b5c60837691d87dc"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champion-summary.json",
+      "sha256": "37423f5453298b5735b9c566e0744c60c2ec3cc507ae56abeeee79937c857097"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/items.json",
+      "sha256": "90550ac0b5b72035f49109282d9661d023d913648fbfd3341008fee46ce19225"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/perks.json",
+      "sha256": "dd0948288ac0293caf71675cabbd138a7ad512b7a7cbb15c084fa9662233c13a"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/perkstyles.json",
+      "sha256": "aa6bebc26efebd49587530d2284e84202686ea4c67febcc2f8d8b29b7d91a81b"
+    },
+    {
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/data/en_US/champion.json",
+      "sha256": "c47e02b044da40345fe32c66333c1784fc0c6a7ac95e114a70ef732f3ee9f540"
+    },
+    {
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/data/en_US/item.json",
+      "sha256": "3dcf9d7459ac6d05e3c3611aee1015700e603d9f85ca8a4c5346aa722d5faa68"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/items.cdtb.bin.json",
+      "sha256": "4d5c103e7a0a267b550d369ce8ff91b0bd54a06283af293d999837d03e72fd99"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/perks.cdtb.bin.json",
+      "sha256": "e8197c15f04f567e1297989de1e28c9f7a3656ae0df45646685ccf9a5be9b63d"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/en_us/data/menu/en_us/lol.stringtable.json",
+      "sha256": "9d91ba84ffeff919691ed0880598b1ff76cda66b185f7f463d06d24e6903aa2d"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/1.json",
+      "sha256": "7d7ad71d290d6fd97fea45315a329fa847b720172e00bae16246c9885fef6098"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/2.json",
+      "sha256": "5bc268a33c84ea510859b48ec060fa292b233538ca258f11d2380605757e420d"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/3.json",
+      "sha256": "db7130108302716d9e554319bcaa95ec10ae93ffb21a6fa4269f268ea7243ec7"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/4.json",
+      "sha256": "789b7dab12bf88b0a8e6ca62ce2b672d2808da6df5c3362d1e1e8da4ed0d53bf"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/5.json",
+      "sha256": "3afff4618c9bf5381ad4774d91f720e09086136a89d2d8b6b4bcd0306151b2f4"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/6.json",
+      "sha256": "7add8d11812111225458f0ee67b9c5932c3cba140541d74ee95ca67fe54caa68"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/7.json",
+      "sha256": "fd17b12d72ab231de74dca618c0b4f5f4574ad98bddf890da7324461e264b43f"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/8.json",
+      "sha256": "8c8824e9589de3b123138f7e154b996de31f3edd0712117c553ec3dd7f7e43c7"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/9.json",
+      "sha256": "9757c4a39c1e7f35c1f5d58688ec74e6ae9dc4a37bae192644d03d58fa22ad09"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/10.json",
+      "sha256": "60c773f97b209c2c38806dc276b83ad496c5d7970bdd35fc08a07fbaa13b4530"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/11.json",
+      "sha256": "cb6ca9af9c50fd199515cbec4b7ee03f54480d82b9c6244c072e6f6450b6c6e2"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/12.json",
+      "sha256": "ccc9e4cf60f1baa65d51d78fdb82ff7e0b1377e4132470a999bf728be0dfdf82"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/13.json",
+      "sha256": "aa2f208ba9f90a8480d7b5f16c968632f1cd0a7f5a7e43324143b7926942f52c"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/14.json",
+      "sha256": "f5698fb7a4e7fbc6a733e77d88120a8b30dcdce0f173efb7c5202f1666d92ca5"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/15.json",
+      "sha256": "958b584c6b11d2e9611982faf356b04494545258a79ce9537cbece93c2c29de1"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/16.json",
+      "sha256": "71d5df722de5b21c9b92709fa4e889f7ef449293542022b1bdf822c4c4197077"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/17.json",
+      "sha256": "f5fafc6652877c67910f69a11da8a65576940ac3b7500f07f04d89cce3d8e9b6"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/18.json",
+      "sha256": "3282bcab95e705cf22ab26a404055abbb4ef3cfcdb411930d3c33940bdbe57fb"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/19.json",
+      "sha256": "006cea19d6e6fc194ec7e9d05730c61bca510d364a5b00c2730c57d88f605e14"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/20.json",
+      "sha256": "3309d76ef8f98d8499b677a5f619a6e165bcf1025307f33ee1e485b74b8dade6"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/21.json",
+      "sha256": "a34a334213d57642e521a6854de03d49a6ae8ad17f22ce97e991b9a99b3e783e"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/22.json",
+      "sha256": "966efdda7d54ab0da21f180622e5f8779a1296bcb8d5cd0e20f624752c02c613"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/23.json",
+      "sha256": "531be12940c017af856dc742e4e372094a1fbb195a3743128f02d2fd7fdec9e7"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/24.json",
+      "sha256": "407090f2302ccd1cf06e6699aa2dfa5c8336558dcb1aaf3f5f28973fddfa2b49"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/25.json",
+      "sha256": "02fc532347817355c7052ee658f0437e6b24d780af93fcfd7272630eaf7e2b11"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/26.json",
+      "sha256": "ab273fc45a40ee2bd95da7c6b32dcb930470d2ca82fd0d0c6cdd78da816f4c6b"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/27.json",
+      "sha256": "c31598aa97f6b6920cc60a8046d2d1ac01db54888f0323c1a67b00030bc77faf"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/28.json",
+      "sha256": "4cf3b517a627d3b9ef8ce4206c568870e32b3693212f8a4d696d137f3e4ad71e"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/29.json",
+      "sha256": "debe11d089cb50944d2ea485beaa50984894549e1a3e32fbe7f4ff47ad33e11b"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/30.json",
+      "sha256": "2bcde03c0be8b22473fd1ae5c03bb4aa338cade3f9cd79fa526bd237ba565810"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/31.json",
+      "sha256": "0a2dbdbe6b92305563944cf05e1bfd0640f4a5dc965b44d1fe225ec58197dbde"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/32.json",
+      "sha256": "5a0af0680cdfed0e4f1286765ed489c76eef610722e09696c48efa07ecfb960f"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/33.json",
+      "sha256": "d8762edde686705602d4ac053a8b76f2ddfca80d886749cccda30ba5709e988f"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/34.json",
+      "sha256": "cfb8bd428416dff5fc02dc77b8fd2c30127f55d4450c4cd01d3af59f6f748632"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/35.json",
+      "sha256": "08140e088a7fb963fb4d960540f61e8b1bf805f8cabdcd70e4d16d240123bbe0"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/36.json",
+      "sha256": "f51df0dcd849de40a5b0cfdea26cee5dde2cf9c99b612a3d4a122551800e23a5"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/37.json",
+      "sha256": "aa55022bf8fe5473a5c99c59d3f3b40e48c8d946b39ed75dd3805ecfa6d60c38"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/38.json",
+      "sha256": "54b62152a040aa0d9fa9120c9b9024e13829dcc274280c26672c25618261ce88"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/39.json",
+      "sha256": "b5f4325bf1b51fb705c51f4539c2ab357b679f3ddd804df949e8548356108b04"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/40.json",
+      "sha256": "34ae348aede7ec30c057cabc1ba95188b77172b76e172bb74920168e0077bcb3"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/41.json",
+      "sha256": "91625988c43a881ca80b81eb1c9031f2df8e0bf38d23e7e501bfc93094110ac0"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/42.json",
+      "sha256": "1ec215ca9c44b95f9b432e6eefc3cd8bedb234749b5d03d00193bda4d6d7c9d2"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/43.json",
+      "sha256": "b7d74284b8dbc06318036f6d00c517e279c0862db143a2edce05ca0387c76ccc"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/44.json",
+      "sha256": "2558334ba936a44e9869769c80a3321bf0fc3005f82406335e17080b958adfc8"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/45.json",
+      "sha256": "d94b1b903858da029e7d0cb0fc7368f73ec5b75d79efd00c53623f68a706ae96"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/48.json",
+      "sha256": "268be3e771c670a1e755ca697d49f1ce0d42dafdbc7b41ad581321becf7db8c4"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/50.json",
+      "sha256": "81f8ef15b16f2ca51d35cb5b07be4f281d1c14160edbcd18a6811431a1c798df"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/51.json",
+      "sha256": "340032e29d6f6c5d3b2d99655f2cae1ad89a2c506152a2da0cc009f182aa3074"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/53.json",
+      "sha256": "14c18fa454a10c675fcf1ece19498cff4ca146f92285fe5cd35636d2d69b8838"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/54.json",
+      "sha256": "5b59e6247e1f85b5574eb68a03f88a46577832a0d9784c73276d1507c2e798cf"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/55.json",
+      "sha256": "ff9a6b299e65110f95149014cd01a13a8e002d2df2dfb17799749abf2b9b19d2"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/56.json",
+      "sha256": "f0227449570bff4217843ce456fb9e5eb5afbe19c4fd1d6ddcd41c259960950e"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/57.json",
+      "sha256": "bee273cadda3e4fc2e548341b0d7043f9342e74d9355bdc2f6ebd40392def749"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/58.json",
+      "sha256": "4ae5a897d59c543cb0cafba1861aea74899a186e22fd8713072dea10c37eaee6"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/59.json",
+      "sha256": "0b3f8e7c43eae67dae4ec6f5257c4c6af7121480313784e07762b6a802001cc2"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/60.json",
+      "sha256": "45b8b6b68aca01badebf9ada02dd62022120a84a975132606a45ca154efe96cc"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/61.json",
+      "sha256": "e332eba7759cb335363053de50d3dabb302b38d1306a0ba6e641904e1cf207e7"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/62.json",
+      "sha256": "c58e31e9f479be407586ef5304c1edf4d26470712d9ec2a6fd0457fe9ac494b0"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/63.json",
+      "sha256": "80b2b451bdc178fb0bfd56514dc282b15215e90cf627b6dc222918f6cdca1c53"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/64.json",
+      "sha256": "0237307f0f76ecb78de5316b9b64c61d6c63ccf04594d843fe7d9551eae7b05e"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/67.json",
+      "sha256": "0a207eea1e132745c276cfe517e442e6c0390634414c705bfe31b4e92407bb33"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/68.json",
+      "sha256": "533e6a9fd41d6a5befd99d2c4427cc927b4cedcfa0163902fe11173e7b690e9b"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/69.json",
+      "sha256": "f6096dad5d1d5087f2556bad5becf41b8a3e240adff3913ef164c431b0562626"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/72.json",
+      "sha256": "1fda540490287a94ad0b8d72326b939b73149f988aef3b8dfc508da82567af34"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/74.json",
+      "sha256": "3f49be8178557ba6875d147f1df72da122fc37e5ec75edb86e02cd46049794dc"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/75.json",
+      "sha256": "f1014d26980cef1cef89170171e573290be782d7197ab6801bbf02b56fd9bcb4"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/76.json",
+      "sha256": "2f2fcf5d92cca858c449ffb4c4bac0cbec187a25b26ad9c70d2e2407eabd3cac"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/77.json",
+      "sha256": "9d919c08f164edb7c333e141fa81dfc20e7442b0d3cc258f9239f2e3a75cd980"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/78.json",
+      "sha256": "25a4afbaa14bc61a961b660dbb51fc84025b96013cb9d38cea462d4d3f4cb994"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/79.json",
+      "sha256": "50fe15b1664ec1926ebdeb054a73c428841cbd58faf2641f71cedb209908eda5"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/80.json",
+      "sha256": "07b025a8194cf39843e29fb1ac604307321485f4f8f15711e7ec7822d7b64817"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/81.json",
+      "sha256": "9772050e949f84d5c5b4aa65e9e94b22e4ebfac390bae054458c6d610a5b4d5a"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/82.json",
+      "sha256": "87684effc010f24900c1dad354dc13222dfbc99b5851a9bae17938b8bd4899fa"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/83.json",
+      "sha256": "c53491df107a4d0241a33d78f7ca4a9d803a72836fda27fb239063a276a62283"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/84.json",
+      "sha256": "164e7a98029f64078336461d03f579fbdde8fc882b8d2611e60962b9705aecfd"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/85.json",
+      "sha256": "ec277a625866189b52b2d0e80654f2b479107f992e2bff52f63a6ef7097197e0"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/86.json",
+      "sha256": "52537a6f9fb00faf5806b0b5d180ec41ca6e238429feb48c30fdfd7afabb63d9"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/89.json",
+      "sha256": "774d020fe122c403ab0031522ec37505e76256787c7df27ca8c911cb7c846967"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/90.json",
+      "sha256": "41d73961d2211036e13d881506b1480791c984ea3a0592c4afe2d5fe9b85e805"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/91.json",
+      "sha256": "b483177ba94414bccb744e0d2cf4995bb63b594155604a34eca917680b80fd94"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/92.json",
+      "sha256": "8093273ac29d15db588ff9254f0eeafcfb1370b30e9821fa4defc32999c7c84d"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/96.json",
+      "sha256": "733617b9eb5c8dd11880e21ae108ada20d18eda2162eb95f8f7345cbb5e7f551"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/98.json",
+      "sha256": "542b091404b64a486f7a54ef5d11ae4856c17f8dff09dceeb072278c26c3e685"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/99.json",
+      "sha256": "a37857771f0d31bdc07c83990978dd7a196e028c35693f3182e7decf6ed2a4ca"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/101.json",
+      "sha256": "c14e0b5ba74051c8219c356dbeba5c5513533ad827d6ecf8c6c9ce8fe4787c5e"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/102.json",
+      "sha256": "0b2c4e19e55061038006d71489572392adf5c295e5203b80da1f777e976b93f3"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/103.json",
+      "sha256": "c0fdce0fef253eaea789cd08d712f84338eeecb233a08731ad2bec40126f26ac"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/104.json",
+      "sha256": "13405bf1220fb48cdb0df0113bd8e965a81bd8b65439d96e9a47a7a63b88db58"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/105.json",
+      "sha256": "c6e465c930007a251838fb1fba7a29c1049559c36819d32706831423f99d5be5"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/106.json",
+      "sha256": "fcd32f7aac22137335503ee6f25635bf75eb411574da94fe1c1e4178e25b2ab1"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/107.json",
+      "sha256": "64b412596d83daa64506aa796c3fb3fdb18824f597e4740eb2de47f7753ba625"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/110.json",
+      "sha256": "c9dacdf90d936b8846f2f8dfa9f1e0ec4cbc62925113c6df8e28ff38a861f486"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/111.json",
+      "sha256": "7904105cdd9cb6f004d4cfe0adf0de262608d56a7fec0cbd11392448a75ef72c"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/112.json",
+      "sha256": "4c769fa8327fb6f1cb0b7589df4666964e515050a56f7b9dd9db1a9fe1021682"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/113.json",
+      "sha256": "748e769f0208ab95a61a90b04c13d38f29c2580d6a5ffd1f914a52403b994394"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/114.json",
+      "sha256": "805f31878b47dde0eb550d85d14113fb72aa873d73c1613b465e2772250bb00f"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/115.json",
+      "sha256": "15e4956db5e5d381cbda6993caf2ea9fe742073df78117c2555d80867a3e0503"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/117.json",
+      "sha256": "46606d4b4ee31b92315747eb0263e1ac57d5b82a27c4a656fde85ec4ede34536"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/119.json",
+      "sha256": "caab9f49308ecef1fa9a5541e417946629fba120ac234716df5461c4b8c7cd22"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/120.json",
+      "sha256": "4c2894577f55e078a4b486fc72316ab38a7e66af2aad9ad8298fb784da0965be"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/121.json",
+      "sha256": "6a8c9df30a28f07952158440bae03b14a2cc86c062af0c660234ce105155c3b7"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/122.json",
+      "sha256": "a803f513c83f1d430cb804d222f50fa7b2db41fa2424c0bd643762a81c5a204c"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/126.json",
+      "sha256": "5dba7ebd519608605b99c654e15cf4b2028dcf1bcd84dd738be7819e48f26bbd"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/127.json",
+      "sha256": "85bf535dc50351d32ecf807584baa0621ee9ca0ab2f0a383d4e7dec977677ee7"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/131.json",
+      "sha256": "a22319e17fe7db1657d8d3aef0c10413d1742e45d7df08b885f8eeee4c8490ba"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/133.json",
+      "sha256": "933e0e6702dc604bf621cf50fe271a3ae386fe59ce2077fc4fde7a002a3f430d"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/134.json",
+      "sha256": "3ad5b901db244bea2cd2a951371b1e15363edb7300928e8765dc7af9516838cc"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/136.json",
+      "sha256": "8abfc3f1273391a3ccb019986ee1d21fc3c729200419a584421fd4646e902a4d"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/141.json",
+      "sha256": "0631b2f192467978934a83d47ece153a80ad54fcc5dcb39ac79aabeddd1c3c74"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/142.json",
+      "sha256": "e3a559d2be2965fe830365c592b4405cb54e2322c59de68caba435a657275fe3"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/143.json",
+      "sha256": "fffa452ccf76bf07ea5b9eab6c8071e955927f592cdb37ad7266add8cef13bd0"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/145.json",
+      "sha256": "8c3245610f103b32e2fc1ad4cde07bae630f91134f57f2d8af3e60c345ec1569"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/147.json",
+      "sha256": "685c07abffdf9a1bad36813d6b4803365b4b18088db9dcacdd8046ed0a84e17b"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/150.json",
+      "sha256": "b954f8d2730336dca279bdd029663aece070327d08b9cd6025c30d2580b81a19"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/154.json",
+      "sha256": "eb909ea4c5a73739720238a51d05949aec5a97546ea0f5cedd6e9e598a319bfe"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/157.json",
+      "sha256": "dda8815596e303332a230d3f2779b030c7704ef89cd3e9c4574895e9f68878de"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/161.json",
+      "sha256": "c628abdd47c078313e5302453d15d34bc8aa3b0b2288f3331fc5431f40c934f2"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/163.json",
+      "sha256": "4348df8920cfe855fe0e418e6aa733270ae178fe134b01780a7fed567b6261fb"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/164.json",
+      "sha256": "f56ebdb2a66a88796f7e1cfa8ab8eabd9968f8016ad948d6313c0982002cd406"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/166.json",
+      "sha256": "cb762bf2ba839190fe9ced31177509bb1dde4612bacf25f78078f37eab09c9ae"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/200.json",
+      "sha256": "7ebf3bfbac8e9f850d0b48f34b44a629a524bc219a294605e3fe3a8be8c887e6"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/201.json",
+      "sha256": "6f389b690660350f300681681bc182bbe043ae09c9c67d3de31469ff1b83ae49"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/202.json",
+      "sha256": "4e2a52329ef36d08d9153f16e836918711f25cbf2d6919ccc08872e6b6d3a0b8"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/203.json",
+      "sha256": "b67865c49a6324b3b4b2213f656928278fc47240d7b0fa21240a4f1f548fe67f"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/221.json",
+      "sha256": "7cd1027a42d1f7724ad1ade9a9b9516be939646cf84ed05f4effef30b11c7437"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/222.json",
+      "sha256": "c75d43f5f0983438b47a22ce479543deaed05a3b84d7fa075a96330dfd3224c8"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/223.json",
+      "sha256": "430461ccaaca13d3c154e76ca6e950e2860b5c4696f2274ce7e3daeca0582f73"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/233.json",
+      "sha256": "6062af897bf0201cb7f10777268f8aa10af2a7da88d456b4ae7ffc3de31278b8"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/234.json",
+      "sha256": "d6b149b52d0e0cc3c24e3df483a10363c98111a7b734a4262cece9f8d413de16"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/235.json",
+      "sha256": "de5d1d5010e87b6f2a0dadde416eacdd483d2548a4a14271e6b8aa95bc83683c"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/236.json",
+      "sha256": "178a5f2dc602482e37cf3d85d75aca398df5a0dbf0da0a28c76780287c070111"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/238.json",
+      "sha256": "62c23d30babcab28a96e68a2a4ae43ade5ad511852cf7e75ebbf7c6466e724bf"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/240.json",
+      "sha256": "3c75ba21421d0ca331d515199d2dbc29619be7245d5a403f9ee86e45a5e09964"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/245.json",
+      "sha256": "e7c2a49900d24305412634ed432c3064f1a109578fac131828ed19253119a649"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/246.json",
+      "sha256": "e0d621b3b3f28a784f0357ce0e6712d676334ac97128685d8f87716d92f7f5ef"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/254.json",
+      "sha256": "7175a482c100e59b847518430226131cac53f83f9b3120426198fd8f1996e906"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/266.json",
+      "sha256": "d86f2f937aba2daefe0e716ab1e04d34567c79fbcd971b5d317358740c8de191"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/267.json",
+      "sha256": "75980ca08b7da310598bccb17449b681b50028be7dba707548b6b9eaae6c663a"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/268.json",
+      "sha256": "21e8d889b871ca04acb74ddc06fe3a07e0087efdcf3de4095e5c5c3558b62225"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/350.json",
+      "sha256": "c49830352dc2f2a159833711b42a3d896842519c0df10525cda19819ec884cf7"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/360.json",
+      "sha256": "ab96d2ee20bcd37e5b79ba56ca928e474826daf8ee06fb7daa131c959d38c97c"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/412.json",
+      "sha256": "ad0f2d756bfdf8b0181f6b672287df4390384556f1c8e90102f2dab861eb433a"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/420.json",
+      "sha256": "4e9746e04db858f1b17dd2752c76d30e4380b3272d32111c554ac9f0e86bfef3"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/421.json",
+      "sha256": "dcc87034f8c150b0c63c241ba6bab2282cb0fd6de7ab2e3c9eccd89290c37b09"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/427.json",
+      "sha256": "eef8e2064f8f12ba23c4838169351e0c0cd645bc4e91e288ff862b0110365d4d"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/429.json",
+      "sha256": "c11b74039365f76f600dc39323c7bba2c7a1a6414ab0356cf90bf1f26cfaaf30"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/432.json",
+      "sha256": "068fa27650f41a53a80f6457e2190a9986fcd23369af674b455af9bc4d3d0d9f"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/497.json",
+      "sha256": "f312127fdb63a9c6f41f7b9c0f007c0409685be459313ed9fa3e07c7d6fe5d2d"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/498.json",
+      "sha256": "c5779ec972b584bd6ba42c4a0e242e4a6419bb0c7afe51fc5945448e4341fcf6"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/516.json",
+      "sha256": "3fec332ac7cea1caa7ecf7340444979ad871d2c9673170e8b5b61e59876ac207"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/517.json",
+      "sha256": "18873655ff7c4228beaa27832e865e922fc8ca87a6a1a2789d686a209017e6d9"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/518.json",
+      "sha256": "6f6e744c73a68a126bf688887ff6dbd305118df3d338fe0adff8b804d7d75ad2"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/523.json",
+      "sha256": "e222ffd1b1f83969248c2467f28e9da2ca01db284be34a42709ba2f8d5b1c6bd"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/526.json",
+      "sha256": "02a5c9f42f1d67cf1f1b7a9ee6883f05edd517f9bf997f46acdd11f6188ef140"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/555.json",
+      "sha256": "9f20046f5442330a6fb1427e0c6413a29da3dffdf28842e16a6f11d1dd8927f1"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/711.json",
+      "sha256": "8279fe8171d93d6666a67c05d0eff85189b2ab8d6c0e7080213197242c57daeb"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/777.json",
+      "sha256": "3647c68eacab9132273d6b85ea72fcf8e4b7ee17b3fe70af97fd34bcbad58a50"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/799.json",
+      "sha256": "7864193f9f02e247178b958ba38e6e16a2e9325ef25d62feca37e2c93ca11bda"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/800.json",
+      "sha256": "ee8ff228824d01f4096baeebcd88161a90f5f221f08a51568f9941e201a5ca23"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/804.json",
+      "sha256": "32f18e0552ca3c9d212f5eb2bdd3e5684b6926d74ee8b719738e59c91b21acaf"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/805.json",
+      "sha256": "a3b7d2b585deab4eb963d102fa5f4e554a9d9cad66bc810fe7e51529dbcc9b08"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/875.json",
+      "sha256": "93b7ec74a957e14f5a8262626dd07a868812995678346be7c8166b5e9e4a715d"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/876.json",
+      "sha256": "be3163c76465b118d536504c15ea2ac0baaaa40a790b03c05021da00538e7649"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/887.json",
+      "sha256": "e92ff0ff4d5e4c0a23beb126b0b49493cf36bbfa116d9d3bac381eaf312b9a5d"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/888.json",
+      "sha256": "43bdc0364ec50ab31ef5abe44aac171c66beda57d034d79183b3e417038cf5db"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/893.json",
+      "sha256": "e75adeb1dc6f2b0e6ab8ff1bc85daf031f6667c268cad79c4a19c81aa7ebaaf8"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/895.json",
+      "sha256": "a3554efcc9ed18531bdf335dc32ab28b7976ea3525aacf7fd6d755019394be09"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/897.json",
+      "sha256": "310c2897908204c0ca4095e80acc04f37d55bf0ea70de8d45663dae2fb190ab2"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/901.json",
+      "sha256": "5ebb49aeb53a9dfb9753b77f7e8c5d8e70511e223ea9bbc1f584f5bd9f78b314"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/902.json",
+      "sha256": "70430a0910a5b3da8bfce60526a68e952041d5bb7a435a4a608b0d7c85157f7a"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/904.json",
+      "sha256": "02ca2d08f0092b71bdf86a20c166d696fe477bc7c356937c7ed3e193bb717c93"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/910.json",
+      "sha256": "2c30cd12447f68b07d7e99f08a8f22b90592bfb6b40c34b8d133fa6dabbb309b"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/950.json",
+      "sha256": "c12d1a620045d664443812b17005ab2d309dea78df9bde0caad5e57caa44b272"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/annie/annie.bin.json",
+      "sha256": "178447d00b4704d132fdd553bc266f0f56ea27f8da909564221a836cd3536fd9"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/olaf/olaf.bin.json",
+      "sha256": "e9c60b142018bd1254835e71c18b0d14c703662cee093f0a2296b5ef609eaedd"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/galio/galio.bin.json",
+      "sha256": "0ecfce1cf9edf207d241ee0aa714a106880532daa9375ea7227d3617c844402b"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/twistedfate/twistedfate.bin.json",
+      "sha256": "7cb69fd5056151f61d76460ba3dbcca658490aee4fb9d4446f45db313f43b4ad"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/xinzhao/xinzhao.bin.json",
+      "sha256": "77ade07d29cc3aa5bbe9dbb500bac16bbba88f70c290a155feeefcb0c2f3cd22"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/urgot/urgot.bin.json",
+      "sha256": "c7ef9801355e407493133a85c32814a89b968173e67f6b061992471445b38773"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/leblanc/leblanc.bin.json",
+      "sha256": "bde6e20e947077439edc6082e7d4b9d8904af7fab7a8e706f5be8411be748a35"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/vladimir/vladimir.bin.json",
+      "sha256": "753aa2612836fcced6ad92f40a1363b3b47b3345896c7527b39acba663834cac"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/fiddlesticks/fiddlesticks.bin.json",
+      "sha256": "33837bb0654b444ff45208d80769e3efcb53623671ffbb0050700c021e625476"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/kayle/kayle.bin.json",
+      "sha256": "ecfc2d5add856f4e5f1596c81625518d3e54e389e0c2b28b8cbea46e463c6953"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/masteryi/masteryi.bin.json",
+      "sha256": "94b85e6f22c658f912d63561074da34af46d322b25831d938c344d306dedafe6"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/alistar/alistar.bin.json",
+      "sha256": "53892fbad8cc2211ce46b07d87a248e92ea32c9f4b10a050f67f04d65eba8425"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/ryze/ryze.bin.json",
+      "sha256": "6eb779fbe419c6eec58da436a341883d61870168da3e570f95707a1a3b80e2da"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/sion/sion.bin.json",
+      "sha256": "5f38cf6a533060049360cf233f4c3d09ec24821e908c961b425262c379fc7c3b"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/sivir/sivir.bin.json",
+      "sha256": "28ebe130c5c22299fbb7a4a2bb2ff5fde1bc680c8cd9c0c21220be7c1ed8dab5"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/soraka/soraka.bin.json",
+      "sha256": "7d331d2bf215e9836d74af174a306233aecee648003887b39358326c9f184760"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/teemo/teemo.bin.json",
+      "sha256": "4ebb3ae2cb82f6398ebccbb9de0ae8a3329630e52d941da011066cfb7afc0316"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/tristana/tristana.bin.json",
+      "sha256": "b6a8f48c0fd96d3ddc57acff08672b67b08d3e34e0c0d7f2447b0fd90a2dbf21"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/warwick/warwick.bin.json",
+      "sha256": "f3a05f234ba0fb1ed8f151d2c9539c7e8c03a686eb11fe05d17277485a67c246"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/nunu/nunu.bin.json",
+      "sha256": "2198bc579c124d423bd7cb78804625308947816fcaba946f96d03d1368505684"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/missfortune/missfortune.bin.json",
+      "sha256": "dd12897704f473465fefd4fc96f7a40ad539b9a45c18c7727c1a4d54e825e167"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/ashe/ashe.bin.json",
+      "sha256": "fc24fdf67d42bb0697f729ce57963b718a2368cb950595c069a230afdf3983f3"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/tryndamere/tryndamere.bin.json",
+      "sha256": "b9678765ad9907191c78ab996a9eb4de3187d1e04cf57d73c45b85d8c115413a"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/jax/jax.bin.json",
+      "sha256": "e061b6e345ec3432b69ee86ccc2e5452bd87d51ba4c14f50fcd868b50a1e9b20"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/morgana/morgana.bin.json",
+      "sha256": "bce24c1500a45f69b9ea823d50af74a686c8614c740a5bb8bb7d8469ce79917b"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/zilean/zilean.bin.json",
+      "sha256": "a220bd46761776fa9f20b06c3a2838bd7657447f8b59688bb3e5cc96a883f1b2"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/singed/singed.bin.json",
+      "sha256": "02aabe7cf04e5ed2876ac04ab5be312f6876bfc0eafd46cda85b5009dfa0dca8"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/evelynn/evelynn.bin.json",
+      "sha256": "49b262f3dae145bbd00ce785e1e8cdafeb3fa3cee8f655750ae1dc2cff2aefb3"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/twitch/twitch.bin.json",
+      "sha256": "7c493bbd5ea975a0007e87ce53a1c4c8199f05ab3a2d5a6dc825a3c0cc6d4864"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/karthus/karthus.bin.json",
+      "sha256": "7f65b68c05553e86e054b83b06790998595ede025242e7a37ff0bea9b416f461"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/chogath/chogath.bin.json",
+      "sha256": "ec62fb70ae933f2664f70cbb2c653bf641d1e6a0f8673b8e31a40c3be4a38852"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/amumu/amumu.bin.json",
+      "sha256": "391267235ae1547a83edc5d3e5af19b3414b77766f1cd6cc065309190ad2648f"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/rammus/rammus.bin.json",
+      "sha256": "14eff5968219b58a71c71725349cb2c817364d0ca0411955386c5086dbd6c7c7"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/anivia/anivia.bin.json",
+      "sha256": "84d98c4219de1953d1efa4df5508df711579af19c3d6ebfe471048c9e38e865f"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/shaco/shaco.bin.json",
+      "sha256": "4e695ef7321b280d55bdcbb78d16b3c43e8a0ebaa8a13c6672a103e54cfb2663"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/drmundo/drmundo.bin.json",
+      "sha256": "257a8f0362f0be38547c3d15d964caae1d3a2f40264140749f49c53e22d5b677"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/sona/sona.bin.json",
+      "sha256": "7dd1b34568ede18099fa9899a59d96bd5a858acff1c61f78f3f5e3bb07313af0"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/kassadin/kassadin.bin.json",
+      "sha256": "fc35309e0a1875c9e1b5278a8960f532fa73bdbdaa6eb0cc57b7939dd753e5da"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/irelia/irelia.bin.json",
+      "sha256": "b42543abbd52667c00a3ca7647db7c40c23658bca05275914988d2e906585b7d"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/janna/janna.bin.json",
+      "sha256": "9d2b40589b7996046297c52100800a30bc5de094676a9d7b8bbd66d777781870"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/gangplank/gangplank.bin.json",
+      "sha256": "315d82c75f96975edc7bddf9f4afeabb3a4d03656b18972f710a69a4c7ba5189"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/corki/corki.bin.json",
+      "sha256": "6da4abe2b1432c96bda85b298c11fa5b065d1db5c6b511413ac460810bb62332"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/karma/karma.bin.json",
+      "sha256": "c71a87f9739baf93a3ae87700e51f0b317b86c1695e52d1aff1f1161226858e2"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/taric/taric.bin.json",
+      "sha256": "8e74437cd6ba9795280f17f2fccf2ae2d5be94afdf3fd89aa0cb932fd8ff8474"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/veigar/veigar.bin.json",
+      "sha256": "a175123c0daf2f165f0f75bdc5586ccc93c4a8f9a202fa78071806feaa554d99"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/trundle/trundle.bin.json",
+      "sha256": "bb0fcf3e8bbcb37b56816b1b1b04686d471eb02547fd663dcefa179823271e0c"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/swain/swain.bin.json",
+      "sha256": "40981d6b7b7158055b7383b460a3129f4facdcb4e35b82588562e3e5d5d6c359"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/caitlyn/caitlyn.bin.json",
+      "sha256": "df1ccf3f839cd7ec7e54cf593dc5e3555e10b66d8f0d9a7995b7ef5683786ef9"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/blitzcrank/blitzcrank.bin.json",
+      "sha256": "aaeae9ec9fb72a8020ea159e0e563528c504f7ac2972614b0a35c8a0a222c66a"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/malphite/malphite.bin.json",
+      "sha256": "1bba857d44609dfbb0eb6c68f6419f5a0cb6178803fc17df7df1996d06b697e9"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/katarina/katarina.bin.json",
+      "sha256": "d7b3f80357f34a92a66e6d79542ee22588d7de731acb11b8b74a8a48e6f61502"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/nocturne/nocturne.bin.json",
+      "sha256": "4bb624e0920ecb96ed4e0e66b7766a699f8377a6dffb0d9339cb4ffe409aae9e"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/maokai/maokai.bin.json",
+      "sha256": "e7322b9f0ad0b7a7e78e15970e3e61a8c78849f887c5767c965a0d829ae62bc5"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/renekton/renekton.bin.json",
+      "sha256": "22850a248f026d1d26af5e3d0730f723b95246c03a7fc547ed22563eb0829e6e"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/jarvaniv/jarvaniv.bin.json",
+      "sha256": "efdf2140f55efef89e579614bb04048e91ac8d73941dc6023ab3979b13ecacc5"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/elise/elise.bin.json",
+      "sha256": "d46da9d15cb5af24a37ab2c56a6d4f07536bc532d7b0635656574ac9f1125db7"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/orianna/orianna.bin.json",
+      "sha256": "6aaa75defc664695fbcd452d78606fa1141866f9cbc42df0566be838c7846e17"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/monkeyking/monkeyking.bin.json",
+      "sha256": "4421e36c4e72a45e4d15b9eab67eca11850615241f928bda57f2bee69e70479b"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/brand/brand.bin.json",
+      "sha256": "a340413a2d1643124d7d5db0e2e678377e19599172f9dd757e1d356a616cc445"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/leesin/leesin.bin.json",
+      "sha256": "df91c75166a1bc6fecd0783a986155fcfba9a50a64b6bd0503b30fb94efa12f9"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/vayne/vayne.bin.json",
+      "sha256": "61de21db34e7ec0a696e7be061de3d45adf8880c3cfee87b323845234c1c5331"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/rumble/rumble.bin.json",
+      "sha256": "323299941a72d4b9a10c7f5234cd3fd891277c377ab8fd4c178fe7933622b942"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/cassiopeia/cassiopeia.bin.json",
+      "sha256": "b9b45c2dbd9590bb76f4174297c26c1d945ddb8c7420ccbaa7b5668ee2778427"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/skarner/skarner.bin.json",
+      "sha256": "4fd635aaaa93e8a7fb191f96b97b6e23a06ca78fcc705373a59ad5d13903ddb1"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/heimerdinger/heimerdinger.bin.json",
+      "sha256": "da089075421ad8b012521838cb2d88e007426e61c328cf771fd5effed0f2c52d"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/nasus/nasus.bin.json",
+      "sha256": "568189bbffbead59336a90cc7be61cfdb59205ceafdca4dc0c2476b4b5a70663"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/nidalee/nidalee.bin.json",
+      "sha256": "7b8429142bf5d9c870fde1b63704eb34a578f93e749095c6d89712f88afd6a4f"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/udyr/udyr.bin.json",
+      "sha256": "6d599a7e6bf5cdf5b2d7756bbd4ae3bd1b2ec5a95917a5e126cc2e0bd1baf479"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/poppy/poppy.bin.json",
+      "sha256": "4702b9b98904a8eda78de6c2e1070360612b9d771a40bcdf6c61a2dff8c7569b"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/gragas/gragas.bin.json",
+      "sha256": "8b9cc41fa2e36fddb69eb6a4af9b52754d4b166595b26bff663baef0119cdcb2"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/pantheon/pantheon.bin.json",
+      "sha256": "9ce82a3a35b11cf21df196971523596d54ad9b2e956d215eab78bd53b93f17d5"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/ezreal/ezreal.bin.json",
+      "sha256": "94197af4b168e432615a65643bce3d63913db10e1ebfbe961b4cbc5180233483"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/mordekaiser/mordekaiser.bin.json",
+      "sha256": "66a4195f4b05494ecba7255ef2a9482a879b6e2347913a87c7899dbd7c14118b"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/yorick/yorick.bin.json",
+      "sha256": "1bda48b8663b07ea6888a21f75ab959419d4f97b37e3cc87784b3883cf510ed6"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/akali/akali.bin.json",
+      "sha256": "b403405c23b417a94ef4556d7f9c6e35b3b4eb9955025671c611558f39701ef4"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/kennen/kennen.bin.json",
+      "sha256": "8920bb86a75d54e3186a5d6a0290a38af8e2f55e687f814fb2c0aefcf97271e4"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/garen/garen.bin.json",
+      "sha256": "6a6b44e2773d3e9cccebefbdae925367e3240793b0fb8302a228fe0ab6d328b0"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/leona/leona.bin.json",
+      "sha256": "a69c3d595f1c31aff39343ac264f6871cf2ea5aa5b65bf8530f32b3ba506493b"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/malzahar/malzahar.bin.json",
+      "sha256": "7389daeec5fc4d7c7e1f0636d2e3815ec2c9c183ecb040ed2c1c9f50c1bbf4cb"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/talon/talon.bin.json",
+      "sha256": "a6352500794db5faf889313751353e7083869c4bb5b04d68935cc93b35217373"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/riven/riven.bin.json",
+      "sha256": "ff55dd58230e1fc8160c38e19d5914ae53b0db30fbef4367d3addbdf734f8fb9"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/kogmaw/kogmaw.bin.json",
+      "sha256": "225aa5240d672f8118713205f91889cd82f3147f78b25a2e612780477c777802"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/shen/shen.bin.json",
+      "sha256": "cdc309cd3eb8f49217a5c9d4e6fe9bb650f16ec6963f85413471a6cea0d1c1b3"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/lux/lux.bin.json",
+      "sha256": "86a433dbe0ee32c909cc4e6e0e03122b9f4933acedf5260c121e866f8432e77f"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/xerath/xerath.bin.json",
+      "sha256": "7cd2b996bc8fbdb6151d873a41daeeeff494bbef69a7e3f77a34813f1c942824"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/shyvana/shyvana.bin.json",
+      "sha256": "a545990f1df31cd576080b03f4833d798f1f6833b56a4697b833350d54498f56"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/ahri/ahri.bin.json",
+      "sha256": "14aab97b0d1f11b3073d2221c6e3ba0704892a40a7193867b8783fcac1b5e4ba"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/graves/graves.bin.json",
+      "sha256": "e1b014d3364aaa191eefc9fb5ea240ff7cb07dfadaea4734ee9178a80b9f27c2"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/fizz/fizz.bin.json",
+      "sha256": "1050b1a97453b2e571e4cbd9ab6e936bf7ca6fdbe0780c54a5dda7041b021fea"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/volibear/volibear.bin.json",
+      "sha256": "a538c1ac683172ead20a84a150def0a2b6ffa141bd801f605d43c1cf1f81c279"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/rengar/rengar.bin.json",
+      "sha256": "ba055f85a690cce091cb96cc10c7d76c781789aa1f3923e97bef91e3426e4a84"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/varus/varus.bin.json",
+      "sha256": "12e2415b8bc93c1568e7488d930d941a8130b8e16e2ac97cae0e75a614312325"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/nautilus/nautilus.bin.json",
+      "sha256": "1be26bc83446f9e2f5ffd8dbb0c33f31c24632d0fbbf7201656ff90a8f9b07bd"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/viktor/viktor.bin.json",
+      "sha256": "08ced6db39844006931b2c48174129a6fae0864e09d0d7cc282c0481ac7ee0eb"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/sejuani/sejuani.bin.json",
+      "sha256": "7b69ce2425aeaf5fe9e17b259c15d72545fc21eddfb8234cf4e17c6fdabdf9cc"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/fiora/fiora.bin.json",
+      "sha256": "d3e9edbbdea11c65acf03831f7b474471134f62e305b8bdef0071f7358eebf9e"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/ziggs/ziggs.bin.json",
+      "sha256": "8392a6debba9b5eedeee3e96d0dcbfcca5625966b94451438c72308770c11f2c"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/lulu/lulu.bin.json",
+      "sha256": "999d3ee70d51ae78f71c98011a0168808b972b08266fc210d72e6361db370a4c"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/draven/draven.bin.json",
+      "sha256": "91d657514ecb0570f85f0e732366eb449bfe80b7e027a36a1a5ece3fc3ef6b01"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/hecarim/hecarim.bin.json",
+      "sha256": "ee4779cdbec2ccdabe5e037df9a4f72be011dc58cefc67604578653f6a346d69"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/khazix/khazix.bin.json",
+      "sha256": "8543221cf753ce773dcbf32248f84565c39e079172308e32ffdbf5480d9ba51f"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/darius/darius.bin.json",
+      "sha256": "06dd4d2d55669a48f7ff2b8e6325af9868c3a8d78886e5a7e475807937de52be"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/jayce/jayce.bin.json",
+      "sha256": "a0e43165c6a27024e2286a14685cf953a8c331320f866861e1cb2fd8fa17cf51"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/lissandra/lissandra.bin.json",
+      "sha256": "927d47a0df6b7d39328cedfd8db7534b905c9d3343b0fdfd1d83962c6587b472"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/diana/diana.bin.json",
+      "sha256": "03e31566f50f4e30552c20fed5d07cfa2b11e3308bcaa210f0845f830ae4db27"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/quinn/quinn.bin.json",
+      "sha256": "b43f3b9abc8096c87333f3248e929a3a2a7e736ec1c3cc74866a681c914bbf0b"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/syndra/syndra.bin.json",
+      "sha256": "c64ec636d613c50bb9beb727e8dc2814c6c565bd43c01ebcc6fdc6e39b688a33"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/aurelionsol/aurelionsol.bin.json",
+      "sha256": "b23256967c4aad88ef0869950c43cf00d322b1c688cfbba5c0f9df07cfd52f27"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/kayn/kayn.bin.json",
+      "sha256": "d00739d34cb651507ebf72a30fc309770fdb69610dd99af8a486a9984a158263"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/zoe/zoe.bin.json",
+      "sha256": "8ba44f39c76cce29c4af8e29fc1ab49e3e1e3e7b33bf6b2983462a43cb2674ee"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/zyra/zyra.bin.json",
+      "sha256": "44de75055c571d64f7209f6cb08ef6320ba5b354ca30910616f8fcd89d6aacd2"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/kaisa/kaisa.bin.json",
+      "sha256": "8d7c38c8f2f608296ea1b6b3ef00ede6ea8fcb12965e86913a566ea2abf8707a"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/seraphine/seraphine.bin.json",
+      "sha256": "376cc34c438d853b397457388a2a159b42fc1e543d2dbd254df85bbf43faa531"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/gnar/gnar.bin.json",
+      "sha256": "40d914d9e6f6cb5152ad6c1f6520dbde1dee95d72be33928c634289540723202"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/zac/zac.bin.json",
+      "sha256": "53240d351222b73a14c84c61d31ce2e4e2375d43e77620b3a1d12b2c37a88be7"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/yasuo/yasuo.bin.json",
+      "sha256": "0b852260ab720fe4e8cc743fd7abbecb201bd556590dba4a4c81bd9f0315ac88"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/velkoz/velkoz.bin.json",
+      "sha256": "7f3185f46234112a51a6ff32efc93957b34df891edd5a77a6c82a4e5f092575b"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/taliyah/taliyah.bin.json",
+      "sha256": "3b31c7e40265fcea31137bf06bcb81d32f8c5e24ef3545484ff54707de3f1dfc"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/camille/camille.bin.json",
+      "sha256": "4cb787a179524f337d13bf88ec96a903ff8498776ba478e2ef557fb6136affff"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/akshan/akshan.bin.json",
+      "sha256": "13787e7b0be4419a553bd3c6865e526aa8f6710e9a35852e5b70e2cae03b601e"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/belveth/belveth.bin.json",
+      "sha256": "6fd0c238e727f9cc8435c599f4b8d567f969379d00fc508eabfb6e2b10fb8490"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/braum/braum.bin.json",
+      "sha256": "6a5e88dc4bd55a556b16b5235bf0c16cc681088385bbcf2fc2367a8ef522dc9d"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/jhin/jhin.bin.json",
+      "sha256": "80a59ac91082d2740397f9a111a284c8c6c11a046c1493f4491d50b349cff47f"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/kindred/kindred.bin.json",
+      "sha256": "410d05933e9a9493b4948e3e8fa5ed5199fbcad87782cd6162bfbddc8d5c9cdd"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/zeri/zeri.bin.json",
+      "sha256": "fae04f527c7cb1bb2ba99ab6f7bf3d39163133a3e49bb5ad1e88bed77ed639b8"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/jinx/jinx.bin.json",
+      "sha256": "cd7f148d3189ab2f59e52eca2670eb59d71d9104c55ae7d3855f3ecbbb7d5407"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/tahmkench/tahmkench.bin.json",
+      "sha256": "e34a5750192aa6521d517e832d8b52ab3cbeb59a62185b63bf95f24761650770"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/briar/briar.bin.json",
+      "sha256": "cedaacb7aa5c4aa214a5b91f47d35849c1840344548b0b0c684c278cabebc009"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/viego/viego.bin.json",
+      "sha256": "3cd727de06f5908830d4e46634317dc4e141b4617805eb044456fdd7d69aa997"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/senna/senna.bin.json",
+      "sha256": "e1b41f038162a38a7441711ef683b7b94d6f823d4ffdff3a28996a83eb8c218f"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/lucian/lucian.bin.json",
+      "sha256": "9a2c4eb62ee1a8c3ad98b50079234e03d4ed167d25c075be4b8439c92a6aa14c"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/zed/zed.bin.json",
+      "sha256": "1f5fe200a7f140d45369628a394bf5e6d802af5a18f3c5bcc9dcd86ed902bc5e"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/kled/kled.bin.json",
+      "sha256": "5d70e8924a74a800f68220921d4fbffa3982970afbf1669dbcfe6723d02c4bbe"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/ekko/ekko.bin.json",
+      "sha256": "a4b8833f75af7a23ba0b22d735327f08fde212cd77dd30b9cccbea73a8980b25"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/qiyana/qiyana.bin.json",
+      "sha256": "5b38920d0071b75bce95eee38969c713e1fc13b90e73661b036519a473cf377e"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/vi/vi.bin.json",
+      "sha256": "9216aaa22032f18b068e0b65254bceb2ef6914ae895ab4bbc8721d9042640dff"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/aatrox/aatrox.bin.json",
+      "sha256": "fc191e9cc79b87bf17a74329cfaf2378a0300259c69c690124b8dea0fd95d863"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/nami/nami.bin.json",
+      "sha256": "1d8137f8da46549c622e852a72aa64bf3c8a6c9895c9ee00d0d20f1d4b7267a5"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/azir/azir.bin.json",
+      "sha256": "67be6e35ee42eecea39702350ec9a0801a4e2d9d1e862aa7619f54a27b0c9584"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/yuumi/yuumi.bin.json",
+      "sha256": "d3aa73491f9e9006b4e1dcf58d93a1a78f7ffc80afeabddc5ea31789bd2bc606"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/samira/samira.bin.json",
+      "sha256": "a0ad64865bd95a4820d90df2d81f597b2ac7e70211efca2f55a2f58ca88a73d0"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/thresh/thresh.bin.json",
+      "sha256": "3146bdad4b326ca53dcff50fd93afedb67432cde250396c40825eaf6fc3ee20a"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/illaoi/illaoi.bin.json",
+      "sha256": "f0d80a438e786df4ef62e2235eec92f7e48f96c093ab2e82c23d0b84ee4006a2"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/reksai/reksai.bin.json",
+      "sha256": "62e542718ffaabd6300e340630e78da247369f0622a813f2af043e32777d8ea8"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/ivern/ivern.bin.json",
+      "sha256": "6806a0bb20cc581fd7314e4de0dda0450b77f251f274bd4fe6801ae0cad136aa"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/kalista/kalista.bin.json",
+      "sha256": "ac863eb84c20acc4e7bc776eae6d07c588003c5746778f3c7c5d5f5000e37ee2"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/bard/bard.bin.json",
+      "sha256": "f09b3bec8b5650d00acf3e4497854060ce49e0de4ddb5a16e2dc5c4900f361e8"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/rakan/rakan.bin.json",
+      "sha256": "13894c94b0a85e25c9bf352ab00366e3e84370ebf872679bfcb656d0ae1fd5f6"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/xayah/xayah.bin.json",
+      "sha256": "537de161fa7627bd0ebeac5c6fff6c8ff157d123c4ea375c571ca9c111f418c1"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/ornn/ornn.bin.json",
+      "sha256": "3de59fd502d18c2f16ebac97abf1ac053fb4e351d512617785fbea83ff58526e"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/sylas/sylas.bin.json",
+      "sha256": "49998d09ecc1ffe63b7741225456156722fd1ae05db4e631162b014f94d8beb5"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/neeko/neeko.bin.json",
+      "sha256": "f6f36bd07702bb6080aba19d849a05def21948653ee56b72ca5ae3b76b099590"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/aphelios/aphelios.bin.json",
+      "sha256": "0d7e2e83a4c7f9c557514d932458aea12a86b402001e1d99e9830417cd34b765"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/rell/rell.bin.json",
+      "sha256": "26eb2800d9e69d98326c2da8ebcb6e3dc6a2a456ead3f198951f6cef80fdadfd"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/pyke/pyke.bin.json",
+      "sha256": "4ab8dc486fb42da8c338c8b33815d23b7bcaf58b16fab29f6a95a15ed2681cac"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/vex/vex.bin.json",
+      "sha256": "7b7aecd9dd4cf6a7685276a9fd83cbaacf78483bab63978e35a4d7b7b2a93857"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/yone/yone.bin.json",
+      "sha256": "b6395a744826c82be157693b96cab038f5884c1d481719ea9e7b1409ad87c11e"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/ambessa/ambessa.bin.json",
+      "sha256": "a23dd8998082b441a80620bb48e22b872ec994beafb69d0904db18dff17e43db"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/mel/mel.bin.json",
+      "sha256": "ef5db66d03fc104ec1fd12a35eb8d93af50175f1bee57658e67a80f50f1efd90"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/yunara/yunara.bin.json",
+      "sha256": "01f0036489d6f927dd0dfd519236acec77757b228a30efea4741b657d0ee0f6d"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/locke/locke.bin.json",
+      "sha256": "e71c00e2fcf18213703e7073581ddaaf77f19c124a6ce9e5d139b1116efbaffe"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/sett/sett.bin.json",
+      "sha256": "9a701017295995c3136f6846c203285ea0fe5e6ca3b6b45ae0e8959470de3852"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/lillia/lillia.bin.json",
+      "sha256": "ee5bb53444bdd0907e089b012bc69115d6715fe73f64b4ffabe1ef3b2950de58"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/gwen/gwen.bin.json",
+      "sha256": "51f8db6d7fde5277f72c33067ad17f158beaf9f865911f3bbd2e8610b9fb1a68"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/renata/renata.bin.json",
+      "sha256": "c0cbe3048234ffc0d5a1eb7bf5650e2aab0225350812af58aed34afa6a7f8e1a"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/aurora/aurora.bin.json",
+      "sha256": "328d6e6139c8689bac5dc404cd61483c672614f699574862ddb426a25825f9fc"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/nilah/nilah.bin.json",
+      "sha256": "61b30545864de951baec4895a57d344f9a1b32409936d976efca87ef78673d02"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/ksante/ksante.bin.json",
+      "sha256": "2f32d1c6ae7237edfb51ea2a5afb87768fa7cf790fcd73ed665335ea71189012"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/smolder/smolder.bin.json",
+      "sha256": "0530b186f6100fd31b2f7c6e9728f1395742f30003cbd22b0dbbe23f95c771d4"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/milio/milio.bin.json",
+      "sha256": "26f712b4cb07ae2bccaa91427d3cec9208323b0b5dd9f4e0affe678708f3273b"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/zaahen/zaahen.bin.json",
+      "sha256": "28298c4854b9f2a8fa9be96946d6969b973d3284bdcd02d75a4d65c53b7491c7"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/hwei/hwei.bin.json",
+      "sha256": "1ecfa12d16d5a525822ac49d2a06155d0b5c9d7bba8ab01f73e77e2522d170f9"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/naafiri/naafiri.bin.json",
+      "sha256": "4e839c0d531d4fe39f0867f37075e64b6e2201e6c0d3d42940b3ad1591ea9e86"
+    }
+  ]
+}

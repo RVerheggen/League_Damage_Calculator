@@ -1,6 +1,6 @@
 # Darius combat review
 
-Patch: 16.16
+Patch: 16.24
 
 ## P - Hemorrhage
 
@@ -8,10 +8,10 @@ Coverage: unsupported
 
 Description signature: a08988be67ef3b3856201a871be61885fc7022fe9f17d6a1e9b486f9c251e13f
 
-- championDetail: 05816da1c626130a235e1a5e33539cf16ff4eef35c02acb7a21e7083adf4bfc3
-- championBin: f89a1fb96317d0188db7e5d4a386f64ab8a9be97e36b6195063af6db5baf5735
+- championDetail: a803f513c83f1d430cb804d222f50fa7b2db41fa2424c0bd643762a81c5a204c
+- championBin: 06dd4d2d55669a48f7ff2b8e6325af9868c3a8d78886e5a7e475807937de52be
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The full patch description is retained and assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
 
@@ -31,10 +31,10 @@ Coverage: partial
 
 Description signature: 3311f882663c3c1340b084887d0592ed0f965df0fff228907f094bb1a477706e
 
-- championDetail: 05816da1c626130a235e1a5e33539cf16ff4eef35c02acb7a21e7083adf4bfc3
-- championBin: f89a1fb96317d0188db7e5d4a386f64ab8a9be97e36b6195063af6db5baf5735
+- championDetail: a803f513c83f1d430cb804d222f50fa7b2db41fa2424c0bd643762a81c5a204c
+- championBin: 06dd4d2d55669a48f7ff2b8e6325af9868c3a8d78886e5a7e475807937de52be
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
 
@@ -64,10 +64,10 @@ Coverage: modeled
 
 Description signature: 0890b2b65718b9dd7e84e70b96c0b32eb199e5a2fbb6a1dab326acd18fd2acc1
 
-- championDetail: 05816da1c626130a235e1a5e33539cf16ff4eef35c02acb7a21e7083adf4bfc3
-- championBin: f89a1fb96317d0188db7e5d4a386f64ab8a9be97e36b6195063af6db5baf5735
+- championDetail: a803f513c83f1d430cb804d222f50fa7b2db41fa2424c0bd643762a81c5a204c
+- championBin: 06dd4d2d55669a48f7ff2b8e6325af9868c3a8d78886e5a7e475807937de52be
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 Crippling Strike is compiled as a timed single-use empowered attack.
 
@@ -87,10 +87,10 @@ Coverage: unsupported
 
 Description signature: 7a2b8e353ab77ad98c82ce67093650beeb47ba037bb95ed66c9f77597f79654b
 
-- championDetail: 05816da1c626130a235e1a5e33539cf16ff4eef35c02acb7a21e7083adf4bfc3
-- championBin: f89a1fb96317d0188db7e5d4a386f64ab8a9be97e36b6195063af6db5baf5735
+- championDetail: a803f513c83f1d430cb804d222f50fa7b2db41fa2424c0bd643762a81c5a204c
+- championBin: 06dd4d2d55669a48f7ff2b8e6325af9868c3a8d78886e5a7e475807937de52be
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The full patch description is retained and assigned to the resistance-modifier family, but a complete reviewed binding has not been compiled yet.
 
@@ -110,10 +110,10 @@ Coverage: partial
 
 Description signature: d2f0a162dc9384a97619ff00256a4ba8b30c6f8e706cafeb00bbf5d5f964d97f
 
-- championDetail: 05816da1c626130a235e1a5e33539cf16ff4eef35c02acb7a21e7083adf4bfc3
-- championBin: f89a1fb96317d0188db7e5d4a386f64ab8a9be97e36b6195063af6db5baf5735
+- championDetail: a803f513c83f1d430cb804d222f50fa7b2db41fa2424c0bd643762a81c5a204c
+- championBin: 06dd4d2d55669a48f7ff2b8e6325af9868c3a8d78886e5a7e475807937de52be
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the cooldown-modifier family, but a complete reviewed binding has not been compiled yet.
 

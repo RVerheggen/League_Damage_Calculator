@@ -1,6 +1,6 @@
 # Warwick combat review
 
-Patch: 16.16
+Patch: 16.24
 
 ## P - Eternal Hunger
 
@@ -8,10 +8,10 @@ Coverage: unsupported
 
 Description signature: 2f62494097dab7a1d73a96160d721da46cf3d30eaf2612ef3a8dfd9fd03f760c
 
-- championDetail: 58b7fd67ba1010fd0a38bdd299972a08c85289ee8fda07cbf2966d4e51b44fd6
-- championBin: 25f5d63424b067bbb5d96b7c257dd6f39a15ff97a8fb9fa29b220f28eda7c28f
+- championDetail: 006cea19d6e6fc194ec7e9d05730c61bca510d364a5b00c2730c57d88f605e14
+- championBin: f3a05f234ba0fb1ed8f151d2c9539c7e8c03a686eb11fe05d17277485a67c246
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The full patch description is retained and assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet.
 
@@ -31,10 +31,10 @@ Coverage: partial
 
 Description signature: c0b87a16c4fd300457714803b0870a9d54faab689386c2db5d911b637d174f9b
 
-- championDetail: 58b7fd67ba1010fd0a38bdd299972a08c85289ee8fda07cbf2966d4e51b44fd6
-- championBin: 25f5d63424b067bbb5d96b7c257dd6f39a15ff97a8fb9fa29b220f28eda7c28f
+- championDetail: 006cea19d6e6fc194ec7e9d05730c61bca510d364a5b00c2730c57d88f605e14
+- championBin: f3a05f234ba0fb1ed8f151d2c9539c7e8c03a686eb11fe05d17277485a67c246
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
 
@@ -64,10 +64,10 @@ Coverage: unsupported
 
 Description signature: 29f12d6abc019cbeb3402d0a13c31e7be6e2137b092401d3e04330830f7fcec1
 
-- championDetail: 58b7fd67ba1010fd0a38bdd299972a08c85289ee8fda07cbf2966d4e51b44fd6
-- championBin: 25f5d63424b067bbb5d96b7c257dd6f39a15ff97a8fb9fa29b220f28eda7c28f
+- championDetail: 006cea19d6e6fc194ec7e9d05730c61bca510d364a5b00c2730c57d88f605e14
+- championBin: f3a05f234ba0fb1ed8f151d2c9539c7e8c03a686eb11fe05d17277485a67c246
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The full patch description is retained and assigned to the timed-stat-modifier family, but a complete reviewed binding has not been compiled yet.
 
@@ -87,10 +87,10 @@ Coverage: unsupported
 
 Description signature: c96a9c927fa4f747ec1a8ba20289052ffabf98200b8b196025110cde99ee8d57
 
-- championDetail: 58b7fd67ba1010fd0a38bdd299972a08c85289ee8fda07cbf2966d4e51b44fd6
-- championBin: 25f5d63424b067bbb5d96b7c257dd6f39a15ff97a8fb9fa29b220f28eda7c28f
+- championDetail: 006cea19d6e6fc194ec7e9d05730c61bca510d364a5b00c2730c57d88f605e14
+- championBin: f3a05f234ba0fb1ed8f151d2c9539c7e8c03a686eb11fe05d17277485a67c246
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
 
@@ -110,10 +110,10 @@ Coverage: partial
 
 Description signature: 29767383900ef3e9aa904d9213d82e30764b07674fc26cee702c1163403cf043
 
-- championDetail: 58b7fd67ba1010fd0a38bdd299972a08c85289ee8fda07cbf2966d4e51b44fd6
-- championBin: 25f5d63424b067bbb5d96b7c257dd6f39a15ff97a8fb9fa29b220f28eda7c28f
+- championDetail: 006cea19d6e6fc194ec7e9d05730c61bca510d364a5b00c2730c57d88f605e14
+- championBin: f3a05f234ba0fb1ed8f151d2c9539c7e8c03a686eb11fe05d17277485a67c246
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
 

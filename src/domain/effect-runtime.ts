@@ -15,6 +15,7 @@ import {
   type StateScope,
   type StepTrigger,
 } from "./model";
+import { prefersAbilityPower } from "./stats";
 
 export type RuntimeSide = "attacker" | "defender";
 
@@ -205,7 +206,7 @@ function formulaContext(
     state: values,
     inputs: Object.fromEntries(Object.entries({ ...context.inputs, ...context.action?.parameters }).filter((entry): entry is [string, boolean | number | string] => entry[1] !== undefined)),
     event: context.eventValues,
-    conditions: Object.fromEntries(Object.entries({ ...context.inputs, ...context.action?.parameters })
+    conditions: Object.fromEntries(Object.entries({ ...context.inputs, ...context.action?.parameters, ...context.eventValues })
       .map(([key, value]) => [key, Boolean(value)])),
   };
 }
@@ -233,6 +234,7 @@ function matchesCondition(condition: EffectCondition, state: EffectRuntimeState,
   if (condition.type === "rank-at-least") return (context.ranks[condition.sourceId] ?? 0) >= condition.value;
   if (condition.type === "hit") return context.hit === condition.value;
   if (condition.type === "target-champion") return condition.value;
+  if (condition.type === "target-health") return compare(context.targetCurrentHealth / Math.max(1, context.defender.maxHealth), condition.operator, condition.value);
   if (condition.type === "damage-type") return context.damageType === condition.value;
   if (condition.type === "state-active") return Boolean(getStateValue(state, program, context, condition.key, condition.scope));
   if (condition.type === "state-inactive") return !getStateValue(state, program, context, condition.key, condition.scope);
@@ -255,6 +257,15 @@ function stateNode(source: StepTrigger["source"], label: string, note: string): 
   return { source, label, note, kind: "state", preMitigation: emptyDamage(), postMitigation: emptyDamage() };
 }
 
+function resolveDamageType(operation: Extract<EffectOperation, { type: "damage" }>, stats: ResolvedStats): DamageType {
+  if (operation.damageType !== "adaptive") return operation.damageType;
+  const weights = operation.adaptive;
+  const magic = weights
+    ? prefersAbilityPower(stats.bonusAttackDamage * weights.attackDamage, stats.abilityPower * weights.abilityPower, weights.tie)
+    : prefersAbilityPower(stats.bonusAttackDamage, stats.abilityPower, stats.adaptiveType);
+  return magic ? "magic" : "physical";
+}
+
 function executeOperation(
   operation: EffectOperation,
   state: EffectRuntimeState,
@@ -266,7 +277,8 @@ function executeOperation(
   const scope = "scope" in operation ? operation.scope ?? "source-target" : "source-target";
   if (operation.type === "set-state" || operation.type === "increment-state") {
     const key = scopedKey(program, context.side, scope, operation.key, context.targetId);
-    const previous = state.values.get(key)?.value ?? 0;
+    const existing = state.values.get(key);
+    const previous = existing?.value ?? 0;
     const raw = operation.type === "set-state"
       ? evaluate(operation.value, state, program, context)
       : previous + evaluate(operation.amount, state, program, context);
@@ -280,7 +292,9 @@ function executeOperation(
       side: context.side,
       sourceId: program.sourceId,
       value,
-      expiresAt: durationExpiry(operation.duration, state, program, context),
+      expiresAt: existing && operation.type === "increment-state" && operation.keepDuration
+        ? existing.expiresAt
+        : durationExpiry(operation.duration, state, program, context),
       label: operation.label,
     });
     nodes.push(stateNode(source, operation.label, `${operation.key} is now ${Number(value.toFixed(4))}.`));
@@ -318,7 +332,7 @@ function executeOperation(
   if (operation.type === "damage") {
     let amount = evaluate(operation.formula, state, program, context);
     if (operation.critical === "attack") amount *= Number(context.eventValues?.criticalMultiplier ?? 1);
-    const raw = packet(operation.damageType, Math.max(0, amount));
+    const raw = packet(resolveDamageType(operation, context.attacker), Math.max(0, amount));
     nodes.push({ source, label: operation.label, kind: "damage", preMitigation: raw, postMitigation: emptyDamage(), note: operation.formulaLabel });
     return raw;
   }
@@ -473,7 +487,8 @@ export function expireRuntimeState(state: EffectRuntimeState, timestamp: number)
     if (entry.expiresAt === null || timestamp < entry.expiresAt) continue;
     state.values.delete(key);
     const label = entry.label.replace(/ (?:Armed|Attacks?|Stacks?|Cooldown|Active)$/, "");
-    nodes.push(stateNode(entry.sourceId.includes(":P") ? "passive" : "champion", `${label} Expired`, `${entry.key} expired.`));
+    const source = entry.sourceId.startsWith("item:") ? "item" : entry.sourceId.startsWith("rune:") ? "rune" : entry.sourceId.endsWith(":P") ? "passive" : "champion";
+    nodes.push(stateNode(source, `${label} Expired`, `${entry.key} expired.`));
   }
   for (const [key, entry] of state.statModifiers) {
     if (entry.expiresAt !== null && timestamp >= entry.expiresAt) {
@@ -526,7 +541,7 @@ export function applyRuntimeStatModifiers(base: ResolvedStats, state: EffectRunt
       const delta = modifier.mode === "percent" ? base.attackDamage * amount : amount;
       next = { ...next, attackDamage: next.attackDamage + delta, bonusAttackDamage: next.bonusAttackDamage + delta };
     } else if (modifier.stat === "abilityPower") {
-      next = { ...next, abilityPower: next.abilityPower + (modifier.mode === "percent" ? base.abilityPower * amount : amount) };
+      next = { ...next, abilityPower: next.abilityPower + (modifier.mode === "percent" ? base.abilityPower * amount : amount * (base.abilityPowerMultiplier ?? 1)) };
     } else if (modifier.stat === "armor") {
       next = { ...next, armor: next.armor + (modifier.mode === "percent" ? base.armor * amount : amount) };
     } else if (modifier.stat === "magicResist") {
@@ -534,8 +549,8 @@ export function applyRuntimeStatModifiers(base: ResolvedStats, state: EffectRunt
     } else if (modifier.stat === "attackSpeed") {
       const attackSpeed = next.attackSpeed ?? 0;
       next = { ...next, attackSpeed: attackSpeed + (modifier.mode === "percent" ? (base.attackSpeed ?? 0) * amount : amount) };
-    } else if (next.abilityPower > next.bonusAttackDamage * (5 / 3)) {
-      next = { ...next, abilityPower: next.abilityPower + amount };
+    } else if (prefersAbilityPower(next.bonusAttackDamage, next.abilityPower, next.adaptiveType)) {
+      next = { ...next, abilityPower: next.abilityPower + amount * (base.abilityPowerMultiplier ?? 1) };
     } else {
       const attackDamage = amount * 0.6;
       next = { ...next, attackDamage: next.attackDamage + attackDamage, bonusAttackDamage: next.bonusAttackDamage + attackDamage };

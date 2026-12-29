@@ -1,6 +1,6 @@
 # Illaoi combat review
 
-Patch: 16.16
+Patch: 16.24
 
 ## P - Prophet of an Elder God
 
@@ -8,10 +8,10 @@ Coverage: unsupported
 
 Description signature: 0a1c6b09e0f5449f7e0209a50df80b292fddd9aa7a988ff98f2fc0d56b84899a
 
-- championDetail: 24fe888026cc7f2a1202ac8dea06875a80d68bf0f77aa5535e722f4aed9f1bd7
-- championBin: 1265c962dc6487c8b1eb802fd4a2597e74d2d0e949f5ab44250dde30a8bc5847
+- championDetail: 4e9746e04db858f1b17dd2752c76d30e4380b3272d32111c554ac9f0e86bfef3
+- championBin: f0d80a438e786df4ef62e2235eec92f7e48f96c093ab2e82c23d0b84ee4006a2
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
 
@@ -31,10 +31,10 @@ Coverage: partial
 
 Description signature: 65e259655ad35384eb49304a41f7936fe21d2981b0f5e1f6d2fe0c0a5c8dd474
 
-- championDetail: 24fe888026cc7f2a1202ac8dea06875a80d68bf0f77aa5535e722f4aed9f1bd7
-- championBin: 1265c962dc6487c8b1eb802fd4a2597e74d2d0e949f5ab44250dde30a8bc5847
+- championDetail: 4e9746e04db858f1b17dd2752c76d30e4380b3272d32111c554ac9f0e86bfef3
+- championBin: f0d80a438e786df4ef62e2235eec92f7e48f96c093ab2e82c23d0b84ee4006a2
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
 
@@ -64,10 +64,10 @@ Coverage: partial
 
 Description signature: b5e9f26715ffa495153fe4b7346fb79a519f9b47e359b7394831a2d2e9e954b1
 
-- championDetail: 24fe888026cc7f2a1202ac8dea06875a80d68bf0f77aa5535e722f4aed9f1bd7
-- championBin: 1265c962dc6487c8b1eb802fd4a2597e74d2d0e949f5ab44250dde30a8bc5847
+- championDetail: 4e9746e04db858f1b17dd2752c76d30e4380b3272d32111c554ac9f0e86bfef3
+- championBin: f0d80a438e786df4ef62e2235eec92f7e48f96c093ab2e82c23d0b84ee4006a2
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet.
 
@@ -97,10 +97,10 @@ Coverage: out-of-scope
 
 Description signature: 86d29563f27d036774d7cbdec231230711e1c784554d19c38e656f2400dfc5c1
 
-- championDetail: 24fe888026cc7f2a1202ac8dea06875a80d68bf0f77aa5535e722f4aed9f1bd7
-- championBin: 1265c962dc6487c8b1eb802fd4a2597e74d2d0e949f5ab44250dde30a8bc5847
+- championDetail: 4e9746e04db858f1b17dd2752c76d30e4380b3272d32111c554ac9f0e86bfef3
+- championBin: f0d80a438e786df4ef62e2235eec92f7e48f96c093ab2e82c23d0b84ee4006a2
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
 
@@ -120,10 +120,10 @@ Coverage: partial
 
 Description signature: ea26b15313b66b82fb21392621db5e8724b76aa74134fbd9b798ac3893fd84cb
 
-- championDetail: 24fe888026cc7f2a1202ac8dea06875a80d68bf0f77aa5535e722f4aed9f1bd7
-- championBin: 1265c962dc6487c8b1eb802fd4a2597e74d2d0e949f5ab44250dde30a8bc5847
+- championDetail: 4e9746e04db858f1b17dd2752c76d30e4380b3272d32111c554ac9f0e86bfef3
+- championBin: f0d80a438e786df4ef62e2235eec92f7e48f96c093ab2e82c23d0b84ee4006a2
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the cooldown-modifier family, but a complete reviewed binding has not been compiled yet.
 

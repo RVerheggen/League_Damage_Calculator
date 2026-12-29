@@ -1,10 +1,14 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { createHash } from "node:crypto";
-import { mkdir, rm, writeFile } from "node:fs/promises";
+import { mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
-import { applyChampionCatalog, reviewedRosterSignatureByPatch } from "./champion-effect-catalog.ts";
-import { applyItemEffectCatalog, applyRuneEffectCatalog } from "./global-effect-catalog.ts";
+import { applyChampionCatalog, reviewedModules } from "./champion-effect-catalog.ts";
+import type { DamageType, ItemDefinition, RuneDefinition } from "../src/domain/model.ts";
+import { itemModules, runeModules, type PatchSource } from "./global-effect-catalog.ts";
+import { abilitiesApplyingOnHit, crowdControlWithoutDamage } from "./wiki-values.ts";
 import { validateReviewCatalog } from "./catalog-validation.ts";
+import { compareEvidence, spellValues, type EvidenceFile, type Ledger, type SourceEvidence } from "./review-ledger.ts";
+import { buildPatchReport, type ReviewedSource, type Snapshot } from "./patch-report.ts";
 import { validateActionDefinitions, validateEffectPrograms } from "../src/domain/effect-program-validation.ts";
 
 const CDRAGON = "https://raw.communitydragon.org";
@@ -21,7 +25,7 @@ type SourceRecord = {
 };
 
 async function getJson<T extends Json>(url: string): Promise<{ data: T; source: SourceRecord }> {
-  const response = await fetch(url, { headers: { "user-agent": "DamageLabDataSync/1.0" } });
+  const response = await fetch(url, { headers: { "user-agent": "patch-data-sync/1.0" } });
   if (!response.ok) throw new Error(`${url} returned ${response.status}`);
   const text = await response.text();
   return {
@@ -69,7 +73,23 @@ function rankValues(spell: any): number[] {
   return progressive ?? candidates[0] ?? [0, 0, 0, 0, 0];
 }
 
-function damageType(description: string) {
+/** Some descriptions only point at another text. Mode 1 is Summoner's Rift. */
+function resolveTextPointers(value: string, strings: Record<string, string>, depth = 0): string {
+  if (depth > 3) return value;
+  return value.replace(/\{\{\s*([^{}]+?)\s*\}\}/g, (pointer, name: string) => {
+    const text = strings[name.replace(/@GameModeInteger@/gi, "1").toLowerCase()];
+    return typeof text === "string" ? resolveTextPointers(text, strings, depth + 1) : pointer;
+  });
+}
+
+/** Descriptions can name several damage types, so the tag around the used calculation decides. */
+function damageType(description: string, calculationName?: string | null) {
+  if (calculationName) {
+    for (const [, tag, body] of description.matchAll(/<(true|magic|physical)Damage>(.*?)<\/\1Damage>/gi)) {
+      const tokens = [...body.matchAll(/@([^@*]+)(?:\*[^@]+)?@/g)].map((token) => token[1].toLowerCase());
+      if (tokens.includes(calculationName.toLowerCase())) return tag.toLowerCase() as DamageType;
+    }
+  }
   if (/<trueDamage>/i.test(description)) return "true";
   if (/<magicDamage>/i.test(description)) return "magic";
   if (/<physicalDamage>/i.test(description)) return "physical";
@@ -84,6 +104,12 @@ type ResolvedBinFormula = {
   magicResist: ScopedRankedValues;
   unsupportedParts: string[];
 };
+
+/** BIN stat scopes: 1 is base, 2 is bonus, and an omitted or zero value is total. */
+function statScope(part: any): "base" | "bonus" | "total" | null {
+  const formula = Number(part.mStatFormula ?? 0);
+  return formula === 0 ? "total" : formula === 1 ? "base" : formula === 2 ? "bonus" : null;
+}
 
 type ScopedRankedValues = {
   base: number[];
@@ -175,9 +201,8 @@ function resolveBinCalculation(name: string, spellData: any, seen = new Set<stri
 
   const statRatio = (part: any, coefficient: number[]): ResolvedBinFormula => {
     const stat = Number(part.mStat ?? 0);
-    const formula = Number(part.mStatFormula ?? 2);
-    const scope = formula === 0 ? "base" : formula === 1 ? "bonus" : formula === 2 ? "total" : null;
-    if (!scope) return { ...zero(), unsupportedParts: [`StatFormula:${formula}`] };
+    const scope = stat === 0 ? "total" : statScope(part);
+    if (!scope) return { ...zero(), unsupportedParts: [`StatFormula:${part.mStatFormula}`] };
     if (stat === 2) return { ...zero(), attackDamage: { ...scoped(), [scope]: coefficient } };
     if (stat === 1) return { ...zero(), armor: { ...scoped(), [scope]: coefficient } };
     if (stat === 6) return { ...zero(), magicResist: { ...scoped(), [scope]: coefficient } };
@@ -236,9 +261,8 @@ function parseBinCalculation(name: string, spellData: any, seen = new Set<string
   const statKey = (part: any) => {
     const stat = Number(part.mStat ?? 0);
     const statName = stat === 2 ? "attackDamage" : stat === 1 ? "armor" : stat === 6 ? "magicResist" : stat === 0 ? "abilityPower" : `unknownStat${stat}`;
-    const rawFormula = Number(part.mStatFormula ?? 2);
-    const scope = rawFormula === 0 ? "base" : rawFormula === 1 ? "bonus" : rawFormula === 2 ? "total" : `unknownFormula${rawFormula}`;
-    if (scope.startsWith("unknown")) unresolvedParts.push(`StatFormula:${rawFormula}`);
+    const scope = stat === 0 ? "total" : statScope(part) ?? `unknownFormula${part.mStatFormula}`;
+    if (scope.startsWith("unknown")) unresolvedParts.push(`StatFormula:${part.mStatFormula}`);
     return `${scope}${statName.charAt(0).toUpperCase()}${statName.slice(1)}`;
   };
   const parsePart = (part: any): SerializedFormulaNode => {
@@ -352,8 +376,8 @@ function findDamageCalculationName(spell: any, spellData: any) {
 }
 
 function normalizeSpell(spell: any, binSpellData?: any) {
-  const type = damageType(spell.dynamicDescription ?? "");
   const calculationName = findDamageCalculationName(spell, binSpellData);
+  const type = damageType(spell.dynamicDescription ?? "", calculationName);
   const resolved = calculationName ? resolveBinCalculation(calculationName, binSpellData) : null;
   const fallbackCoefficient = Number(spell.coefficients?.coefficient1 ?? 0);
   const fallbackValues = rankValues(spell);
@@ -380,10 +404,16 @@ function normalizeSpell(spell: any, binSpellData?: any) {
     .flatMap(([stat, scopes]) => (Object.entries(scopes) as Array<["base" | "bonus" | "total", number[]]>)
       .filter(([, ranked]) => ranked.some(Boolean))
       .map(([scope, ranked]) => ({ stat, scope, values: ranked })));
+  // A calculation shape this parser does not know must not block the patch or produce a guessed number.
+  const unreadableParts = [...new Set(parsedPrimaryCalculation?.unresolvedParts ?? [])];
+  const unreadable = unreadableParts.length > 0;
+  const description = cleanHtml(spell.dynamicDescription ?? spell.description);
+  // Without a readable text nobody can say that an ability has no effect on the fight.
+  const missingText = !description || description.includes("{{");
   return {
     key: String(spell.spellKey ?? "?").toUpperCase(),
     name: String(spell.name ?? "Unknown ability"),
-    description: cleanHtml(spell.dynamicDescription ?? spell.description),
+    description,
     icon: assetUrl(spell.abilityIconPath),
     damageType: type,
     baseDamage: values,
@@ -394,19 +424,23 @@ function normalizeSpell(spell: any, binSpellData?: any) {
     cooldown: Array.isArray(spell.cooldownCoefficients)
       ? spell.cooldownCoefficients.slice(0, 5).map(Number)
       : [],
-    classification: resolvedDamage ? "partial" : unsupported || combatRelevantNonDamage ? "unsupported" : "out-of-scope",
-    coverageNote: resolvedDamage
-      ? `CommunityDragon calculation ${calculationName ?? "fallback effect values"} was preserved. ${parsedPrimaryCalculation?.unresolvedParts.length ? `Unresolved parts: ${[...new Set(parsedPrimaryCalculation.unresolvedParts)].join(", ")}.` : "Stateful and alternate effects require an explicit module."}`
+    classification: unreadable ? "unsupported" : resolvedDamage ? "partial" : unsupported || missingText || combatRelevantNonDamage ? "unsupported" : "out-of-scope",
+    coverageNote: unreadable
+      ? `CommunityDragon calculation ${calculationName} uses parts that cannot be read yet: ${unreadableParts.join(", ")}.`
+      : resolvedDamage
+      ? `CommunityDragon calculation ${calculationName ?? "fallback effect values"} was preserved. Stateful and alternate effects require an explicit module.`
       : unsupported
         ? "The tooltip identifies damage, but the current BIN calculation structure could not be reduced safely."
+        : missingText
+          ? "The patch data has no readable description for this ability, so its effect is unknown."
         : combatRelevantNonDamage
           ? "This cast changes combat state, but no complete state module is registered yet."
           : "This cast has no damage-calculation effect in the current one-on-one scope.",
     castable: true,
     scalings,
     calculations: Object.fromEntries(calculationEntries),
-    primaryCalculation: calculationName ?? undefined,
-    effects: resolvedDamage ? [{
+    primaryCalculation: unreadable ? undefined : calculationName ?? undefined,
+    effects: resolvedDamage && !unreadable ? [{
       id: `${String(spell.spellKey ?? "spell").toLowerCase()}-primary`,
       label: "Primary Damage",
       kind: "direct-damage",
@@ -473,7 +507,27 @@ function normalizeBinStats(record: any) {
   };
 }
 
-function itemStats(stats: any, description: string) {
+const DAMAGE_NEUTRAL_STATS = /^(Ability Haste|Mana|Base Mana Regen|Move Speed|Heal and Shield Power|Attack Speed|Life Steal|Omnivamp|Base Health Regen|Gold Per 10 Seconds|Tenacity)$/i;
+
+/** Lists the stat lines shown in the shop that the calculator does not apply, so none is dropped silently. */
+function unreadStats(lines: string[], stats: ItemDefinition["stats"]) {
+  const applied: Record<string, number> = {
+    "Health": stats.health, "Attack Damage": stats.attackDamage, "Ability Power": stats.abilityPower, "Armor": stats.armor,
+    "Magic Resist": stats.magicResist, "Lethality": stats.lethality, "% Critical Strike Chance": stats.critChancePercent,
+    "% Critical Strike Damage": stats.critDamagePercent, "Magic Penetration": stats.flatMagicPen,
+    "% Magic Penetration": stats.percentMagicPen, "% Armor Penetration": stats.percentArmorPen,
+  };
+  return lines.filter((line) => {
+    const match = line.match(/^([\d.]+)(%?)\s*(.+)$/);
+    if (!match) return true;
+    if (DAMAGE_NEUTRAL_STATS.test(match[3])) return false;
+    const value = applied[`${match[2] ? "% " : ""}${match[3]}`];
+    return value === undefined || Math.abs(value - Number(match[1])) > 0.51;
+  });
+}
+
+function itemStats(stats: any, description: string, record: any) {
+  const percentage = (key: string) => Number((Number(record?.[key] ?? 0) * 100).toFixed(2));
   const read = (key: string) => Number(stats?.[key] ?? 0);
   const lethalityMatch = description.match(/<attention>\s*([\d.]+)\s*<\/attention>\s*Lethality/i);
   const magicPenMatch = description.match(/<attention>\s*([\d.]+)\s*<\/attention>\s*Magic Penetration/i);
@@ -489,11 +543,13 @@ function itemStats(stats: any, description: string) {
     moveSpeedPercent: read("PercentMovementSpeedMod") * 100,
     lethality: Number(lethalityMatch?.[1] ?? 0),
     flatMagicPen: Number(magicPenMatch?.[1] ?? 0),
+    percentArmorPen: percentage("mPercentArmorPenetrationMod"),
+    percentMagicPen: percentage("mPercentMagicPenetrationMod"),
+    critDamagePercent: percentage("mFlatCritDamageMod"),
   };
 }
 
 function runeClassification(name: string) {
-  const modeled = new Set(["Press the Attack", "Electrocute", "Scorch", "Coup de Grace", "Conqueror"]);
   const statOnly = new Set(["Adaptive Force", "Health", "Health Scaling"]);
   const irrelevant = new Set([
     "Taste of Blood", "Deep Ward", "Grisly Mementos", "Sixth Sense", "Relentless Hunter", "Treasure Hunter",
@@ -502,29 +558,26 @@ function runeClassification(name: string) {
     "Guardian", "Demolish", "Font of Life", "Second Wind", "Stormraider's Surge", "Nimbus Cloak", "Celerity",
     "Move Speed", "Tenacity and Slow Resist",
   ]);
-  if (modeled.has(name)) return "modeled";
   if (statOnly.has(name)) return "stat-only";
   if (irrelevant.has(name)) return "out-of-scope";
   return "unsupported";
 }
 
-function runeCoverageNote(name: string, classification: string) {
-  if (name === "Conqueror") return "Melee and ranged stacks, five-second expiry, the 12-stack cap, and adaptive AD or AP are modeled. Full-stack healing is outside the current healing scope.";
-  if (classification === "modeled") return "A reviewed engine hook applies this perk's damage-affecting behavior.";
+function runeCoverageNote(classification: string) {
   if (classification === "stat-only") return "The structured stat is applied during combatant stat setup and requires no separate proc.";
   if (classification === "out-of-scope") return "The reviewed effect changes healing, movement, economy, vision, resources, or crowd control without changing the supported damage result.";
   return "The perk can change a supported combat result, but a complete reviewed effect module is not registered yet.";
 }
 
-function itemClassification(name: string, description: string) {
-  if (/Sheen|Trinity Force|Lich Bane|Iceborn Gauntlet|Blade of The Ruined King|Nashor's Tooth|Abyssal Mask/i.test(name)) return "modeled";
+/** Never answers "modeled": only a module that built an effect may claim that. */
+function itemClassification(description: string, effectText: string) {
   if (/\bdeal(?:s|ing)?\b|on-hit|spellblade|burn|wound|shield|detonat|explode|immolate|lifeline|stasis|invulnerab|reduce incoming|damage reduction|take(?:s)?\s+\d+(?:\.\d+)?%\s+more\s+(?:physical|magic|true|adaptive)?\s*damage|amplif(?:y|ies)|increased?\s+(?:physical|magic|true|adaptive)?\s*damage/i.test(description)) return "unsupported";
+  // An effect that changes offensive or defensive stats, executes, or adds damage also changes the result.
+  if (/attack damage|ability power|adaptive force|critical strike chance|vulnerable|executes?\b|bonus (?:physical|magic|true) damage|(?:increase|gain)(?![^.]*restore)[^.]*(?:armor|magic resist|health)\b|reduc(?:e|es|ing) (?:all|incoming)|receive \d+% less|damage taken is/i.test(effectText)) return "unsupported";
   return "stat-only";
 }
 
-function itemCoverageNote(name: string, classification: string) {
-  if (name === "Abyssal Mask") return "Unmake applies 12% increased incoming magic damage when the Within 700 Range condition is enabled.";
-  if (classification === "modeled") return "A reviewed engine hook applies this item's one-on-one damage effect in addition to its structured stats.";
+function itemCoverageNote(classification: string) {
   if (classification === "stat-only") return "Only the structured item stats affect the current one-on-one damage result.";
   return "The description contains a damage, mitigation, shield, or proc effect that still needs a complete reviewed module.";
 }
@@ -544,7 +597,7 @@ function validateSnapshot(champions: any[], items: any[], runes: any[], patch: s
   if (items.some((item) => !item.coverageNote) || runes.some((rune) => !rune.coverageNote)) throw new Error("Every item and rune classification must include a reviewed reason.");
   const sources = champions.flatMap((champion) => [champion.passive, ...champion.spells].filter(Boolean));
   const expectedSources = champions.length + spells.length;
-  const reviewValidation = validateReviewCatalog(sources, patch, expectedSources, reviewedRosterSignatureByPatch[patch]);
+  const reviewValidation = validateReviewCatalog(sources, patch, expectedSources);
   if (reviewValidation.errors.length) throw new Error(`Champion review validation failed:\n${reviewValidation.errors.join("\n")}`);
   const duplicateProgramIds = champions.flatMap((champion) => champion.effectPrograms ?? [])
     .map((program) => program.id)
@@ -581,19 +634,64 @@ function validateSnapshot(champions: any[], items: any[], runes: any[], patch: s
   assertFiniteNumbers({ champions, items, runes });
 }
 
+const dataRoot = path.join(process.cwd(), "public", "data");
+const reviewRoot = path.join(process.cwd(), "review");
+const KEPT_PATCHES = 2;
+
+async function readJson<T>(file: string): Promise<T | null> {
+  try {
+    return JSON.parse(await readFile(file, "utf8")) as T;
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code === "ENOENT") return null;
+    throw error;
+  }
+}
+
+async function loadSnapshot(patch: string | undefined): Promise<Snapshot | null> {
+  if (!patch) return null;
+  const root = path.join(dataRoot, patch);
+  const [index, items, runes] = await Promise.all(["champions", "items", "runes"].map((name) => readJson<any[]>(path.join(root, `${name}.json`))));
+  if (!index || !items || !runes) return null;
+  const champions = await Promise.all(index.map((entry) => readJson<any>(path.join(root, "champions", `${entry.id}.json`))));
+  return { patch, champions: champions.filter(Boolean), items, runes };
+}
+
+const patchOrder = (left: string, right: string) => {
+  const [a, b] = [left, right].map((value) => value.split(".").map(Number));
+  return a[0] - b[0] || a[1] - b[1];
+};
+
+async function bundledPatches() {
+  const entries = await readdir(dataRoot, { withFileTypes: true }).catch(() => []);
+  return entries.filter((entry) => entry.isDirectory() && /^\d+\.\d+$/.test(entry.name)).map((entry) => entry.name).sort(patchOrder);
+}
+
+function parseArguments(args: string[]) {
+  const options: { patch?: string; check: boolean } = { check: false };
+  for (let index = 0; index < args.length; index += 1) {
+    if (args[index] === "--check") options.check = true;
+    else if (args[index] === "--patch" && /^\d+\.\d+$/.test(args[index + 1] ?? "")) options.patch = args[index += 1];
+    else throw new Error(`Unknown option ${args[index]}. Use --check or --patch <major.minor>.`);
+  }
+  return options;
+}
+
 async function main() {
-  const metadataResult = await getJson<{ version: string }>(`${CDRAGON}/latest/compat-version-metadata.json`);
+  const options = parseArguments(process.argv.slice(2));
+  const ledger = await readJson<Ledger>(path.join(reviewRoot, "ledger.json")) ?? { sources: {} };
+  const evidence: Record<string, SourceEvidence> = {};
+  const bindingErrors = new Map<string, string>();
+  const metadataResult = await getJson<{ version: string }>(`${CDRAGON}/${options.patch ?? "latest"}/compat-version-metadata.json`);
   const patchMatch = metadataResult.data.version.match(/releases-(\d+)-(\d+)/);
   if (!patchMatch) throw new Error(`Unable to resolve a numbered patch from ${metadataResult.data.version}`);
   const patch = `${Number(patchMatch[1])}.${Number(patchMatch[2])}`;
   resolvedAssetPatch = patch;
+  const previous = await loadSnapshot((await bundledPatches()).filter((entry) => patchOrder(entry, patch) < 0).at(-1));
   cdragonGameData = `${CDRAGON}/${patch}/plugins/rcp-be-lol-game-data/global/default/v1`;
   const versionsResult = await getJson<string[]>("https://ddragon.leagueoflegends.com/api/versions.json");
   const ddragonPatch = versionsResult.data.find((version) => version.startsWith(`${patch}.`)) ?? versionsResult.data[0];
-  const outputDir = path.join(process.cwd(), "public", "data", patch);
+  const outputDir = path.join(dataRoot, patch);
   const championDir = path.join(outputDir, "champions");
-  await rm(outputDir, { recursive: true, force: true });
-  await mkdir(championDir, { recursive: true });
 
   const [summaryResult, itemsResult, perksResult, stylesResult, ddragonChampions, ddragonItems, itemBinResult, perkBinResult, stringsResult] = await Promise.all([
     getJson<any[]>(`${cdragonGameData}/champion-summary.json`),
@@ -607,6 +705,8 @@ async function main() {
     getJson<any>(`${CDRAGON}/${patch}/game/en_us/data/menu/en_us/lol.stringtable.json`),
   ]);
 
+  const localizedStringData = (stringsResult.data as any).entries ?? (stringsResult.data as any).strings ?? stringsResult.data;
+  const uncheckedCrowdControl: string[] = [];
   const summaries = summaryResult.data.filter((champion) => champion.id > 0 && champion.id < 1000 && champion.name);
   const champions: any[] = [];
   const detailSources: SourceRecord[] = [];
@@ -641,8 +741,14 @@ async function main() {
         ? { ...binStats, mana: riotStats.mana, manaPerLevel: riotStats.manaPerLevel, magicResistPerLevel: riotStats.magicResistPerLevel }
         : binStats ?? riotStats;
       if (!resolvedStats) throw new Error(`No resolved base stats found for ${summary.name}.`);
-      const normalizedSpells = (detail.spells ?? []).map((spell: any, spellIndex: number) =>
-        normalizeSpell(spell, binSpells[spellIndex]));
+      const detailSpells = (detail.spells ?? []).map((spell: any) => typeof spell.dynamicDescription === "string"
+        ? { ...spell, dynamicDescription: resolveTextPointers(spell.dynamicDescription, localizedStringData) }
+        : spell);
+      const normalizedSpells = detailSpells.map((spell: any, spellIndex: number) => normalizeSpell(spell, binSpells[spellIndex]));
+      const critDamage = Number(binRecord?.critDamageMultiplier) * 100;
+      if (!Number.isFinite(critDamage)) throw new Error(`Missing critical strike damage for ${summary.name}.`);
+      const adaptiveType = Number(binRecord?.mAdaptiveForceToAbilityPowerWeight ?? 0) > 0 ? "magic" as const : "physical" as const;
+      for (const spell of normalizedSpells) if (abilitiesApplyingOnHit[`champion:${summary.id}:${spell.key}`] === spell.name) spell.appliesOnHit = true;
       const champion = applyChampionCatalog({
         id: summary.id,
         alias: summary.alias,
@@ -650,7 +756,7 @@ async function main() {
         title: detail.title ?? summary.description,
         roles: summary.roles ?? detail.roles ?? [],
         icon: assetUrl(summary.squarePortraitPath),
-        stats: resolvedStats,
+        stats: { ...resolvedStats, critDamage, adaptiveType },
         passive: detail.passive
           ? { name: detail.passive.name, description: cleanHtml(detail.passive.description), icon: assetUrl(detail.passive.abilityIconPath) }
           : null,
@@ -658,13 +764,37 @@ async function main() {
       }, patch, {
         championDetail: details[batchIndex].source.sha256,
         championBin: bins[batchIndex].source.sha256,
-      }, binObject);
+      }, binObject, bindingErrors);
+      // Runs after the catalog, which moves the damage of some abilities to a later attack.
+      for (const [spellIndex, spell] of champion.spells.entries()) {
+        if (spell.damageType || !/<status>/i.test(detailSpells[spellIndex].dynamicDescription ?? "")) continue;
+        const checked = crowdControlWithoutDamage[`champion:${summary.id}:${spell.key}`];
+        if (checked?.name !== spell.name) uncheckedCrowdControl.push(`${summary.name} ${spell.key} - ${spell.name}`);
+        else if (checked.effect === "applies") spell.appliesCrowdControl = true;
+      }
+      const passiveSpell = binObject[binRecord?.mCharacterPassiveSpell ?? ""]?.mSpell;
+      for (const [index, source] of [champion.passive, ...champion.spells].entries()) {
+        const binding = source && reviewedModules.get(source.review?.sourceId ?? "");
+        if (!source?.review || !binding) continue;
+        const spellData = index === 0 ? passiveSpell : binSpells[index - 1];
+        const calculations = Object.fromEntries(Object.keys(spellData?.mSpellCalculations ?? {})
+          .map((name) => [name, parseBinCalculation(name, spellData)] as const)
+          .filter((entry): entry is readonly [string, ParsedBinCalculation] => Boolean(entry[1])));
+        const bindingError = bindingErrors.get(source.review.sourceId) ?? (spellData ? undefined : "The ability record is missing.");
+        evidence[source.review.sourceId] = {
+          name: `${champion.name} ${source.key} - ${source.name}`,
+          binding,
+          description: source.description,
+          values: spellValues(spellData, calculations, "cooldown" in source ? source.cooldown : []),
+          ...(bindingError ? { bindingError } : {}),
+        };
+      }
       if (!champion.spells.length) throw new Error(`No ability definitions found for ${champion.name}`);
       champions.push(champion);
-      await writeFile(path.join(championDir, `${champion.id}.json`), JSON.stringify(champion));
     }
   }
 
+  const itemRecords = Object.values<any>(itemBinResult.data);
   const cdragonItems = new Map(itemsResult.data.map((item) => [String(item.id), item]));
   const itemCandidates = Object.entries<any>(ddragonItems.data.data ?? {})
     .filter(([, item]) => item.maps?.["11"] && item.gold?.purchasable && item.gold?.total > 0)
@@ -673,18 +803,23 @@ async function main() {
       const description = cdragon?.description ?? item.description ?? "";
       const name = cdragon?.name ?? item.name;
       const cleanedDescription = cleanHtml(description);
-      const classification = itemClassification(name, cleanedDescription);
-      return applyItemEffectCatalog({
+      const sections = itemTextSections(description);
+      const stats = itemStats(item.stats, description, itemRecords.find((entry) => entry?.itemID === Number(id)));
+      const missingStats = unreadStats(sections.statsText, stats);
+      const classification = missingStats.length ? "unsupported" : itemClassification(cleanedDescription, sections.effectText);
+      return {
         id: Number(id),
         name,
         description: cleanedDescription,
-        ...itemTextSections(description),
+        ...sections,
         icon: cdragon ? assetUrl(cdragon.iconPath) : `${CDRAGON}/${resolvedAssetPatch}/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/${id}.png`,
         price: Number(item.gold.total),
-        stats: itemStats(item.stats, description),
+        stats,
         classification,
-        coverageNote: itemCoverageNote(name, classification),
-      });
+        coverageNote: missingStats.length ? `These stats are not applied yet: ${missingStats.join(", ")}.` : itemCoverageNote(classification),
+        inputs: [],
+        effectPrograms: [],
+      } as ItemDefinition;
     });
   const items = [...new Map(
     itemCandidates
@@ -726,29 +861,96 @@ async function main() {
     .map((perk) => {
       const slot = perkSlots.get(perk.id);
       const classification = runeClassification(perk.name);
-      return applyRuneEffectCatalog({
+      return {
         id: perk.id,
         name: perk.name,
         description: cleanHtml(perk.longDesc ?? perk.shortDesc),
         icon: assetUrl(perk.iconPath),
         classification,
-        coverageNote: runeCoverageNote(perk.name, classification),
+        coverageNote: runeCoverageNote(classification),
         styleId: slot?.styleId ?? -1,
         styleName: slot?.styleName ?? "Unassigned",
         slot: slot?.slot ?? -1,
         slotType: slot?.slotType ?? "unknown",
-        staticModifiers: perk.id === 5011
-          ? [{ stat: "health", mode: "flat", values: [65] }]
-          : perk.id === 5001
-            ? [{ stat: "health", mode: "level-linear", values: [10, 180] }]
-            : perk.id === 5008
-              ? [{ stat: "attackDamage", mode: "adaptive", values: [5.4, 9] }]
-              : [],
-      });
+        staticModifiers: [],
+        effectPrograms: [],
+      } as RuneDefinition;
     })
     .sort((a, b) => a.name.localeCompare(b.name));
 
+  const perkRecords = Object.values<any>(perkBinResult.data);
+  /** Reads an item or rune record through the same parser as champion abilities. */
+  const patchSource = (values: Array<[string, unknown]>, calculations: Record<string, unknown> = {}) => {
+    const numbers = new Map(values.filter((entry): entry is [string, number] => typeof entry[1] === "number"));
+    const spellData = { DataValues: [...numbers].map(([name, value]) => ({ name, values: five(value) })), mSpellCalculations: calculations };
+    const used: Record<string, ParsedBinCalculation> = {};
+    const source: PatchSource = {
+      value(name) {
+        const value = numbers.get(name);
+        if (value === undefined) throw new Error(`Patch value ${name} is missing or non-numeric.`);
+        return Number(value.toPrecision(6));
+      },
+      formula(name) {
+        const parsed = parseBinCalculation(name, spellData);
+        if (!parsed || parsed.unresolvedParts.length) throw new Error(`Patch formula ${name} is missing or has an unknown part.`);
+        used[name] = parsed;
+        return parsed.formula;
+      },
+    };
+    return { source, evidence: () => spellValues(spellData, used) };
+  };
+  /** Runs a module and derives its coverage from what it built, so a label can never outrun the code. */
+  const applyModule = <T extends ItemDefinition | RuneDefinition>(kind: "item" | "rune", entry: T, module: ((entry: T, source: PatchSource) => void) | undefined, values: Array<[string, unknown]>, calculations?: Record<string, unknown>) => {
+    if (!module) return;
+    const patchData = patchSource(values, calculations);
+    let bindingError: string | undefined;
+    try {
+      module(entry, patchData.source);
+      if (entry.effectPrograms?.length || (kind === "item" && entry.staticModifiers?.length)) entry.classification = "modeled";
+    } catch (error) {
+      bindingError = error instanceof Error ? error.message : String(error);
+      entry.classification = "unsupported";
+      entry.coverageNote = "The reviewed module could not read this patch's values, so its effect is not applied.";
+    }
+    evidence[`${kind}:${entry.id}`] = {
+      name: entry.name, binding: "bound", description: ("effectText" in entry && entry.effectText) || entry.description,
+      values: patchData.evidence(), ...(bindingError ? { bindingError } : {}),
+    };
+  };
+  for (const item of items) {
+    const record = itemRecords.find((entry) => entry?.itemID === item.id);
+    applyModule("item", item, itemModules.get(item.id), (record?.mDataValues ?? []).map((entry: any) => [String(entry.mName), entry.mValue]), record?.mItemCalculations);
+  }
+  for (const rune of runes) {
+    const script = perkRecords.find((entry) => entry?.mPerkId === rune.id)?.mScript?.mSpellScriptData;
+    applyModule("rune", rune, runeModules.get(rune.id), Object.entries(script?.mEffectAmount ?? {}), script?.mCalculations);
+  }
+
+  const reviewed: ReviewedSource[] = Object.entries(evidence).map(([id, entry]) => ({ id, name: entry.name, status: compareEvidence(id, entry, ledger) }));
+  const statusById = new Map(reviewed.map((entry) => [entry.id, entry.status]));
+  const reviewNote = (id: string) => {
+    const status = statusById.get(id);
+    if (status?.state === "needs-review") return ` This effect changed after its last review${status.reviewedPatch ? ` for patch ${status.reviewedPatch}` : ""}, so its result may be out of date.`;
+    if (status?.state === "auto-updated") return ` Its numbers were updated for patch ${patch}. Written descriptions may still quote earlier values.`;
+    return "";
+  };
+  for (const source of champions.flatMap((champion) => [champion.passive, ...champion.spells].filter(Boolean))) {
+    const status = statusById.get(source.review.sourceId);
+    if (!status) continue;
+    source.review.status = status;
+    source.coverageNote += reviewNote(source.review.sourceId);
+  }
+  for (const [kind, entries] of [["item", items], ["rune", runes]] as const) {
+    for (const entry of entries) {
+      const status = statusById.get(`${kind}:${entry.id}`);
+      if (!status) continue;
+      entry.reviewStatus = status;
+      entry.coverageNote = `${entry.coverageNote ?? ""}${reviewNote(`${kind}:${entry.id}`)}`;
+    }
+  }
+
   validateSnapshot(champions, items, runes, patch);
+  if (uncheckedCrowdControl.length) console.log(`Crowd control to check in scripts/wiki-values.ts: ${uncheckedCrowdControl.join(", ")}`);
 
   const sources = [
     metadataResult.source,
@@ -803,16 +1005,6 @@ async function main() {
       counts[part] = (counts[part] ?? 0) + 1;
       return counts;
     }, {} as Record<string, number>);
-  const unknownPrimaryCalculationParts = allSpells
-    .flatMap((spell) => spell.primaryCalculation ? (spell.calculations?.[spell.primaryCalculation]?.unresolvedParts ?? []) : [])
-    .reduce((counts, part) => {
-      counts[part] = (counts[part] ?? 0) + 1;
-      return counts;
-    }, {} as Record<string, number>);
-  if (Object.keys(unknownPrimaryCalculationParts).length) {
-    throw new Error(`Unknown calculation structures affect primary combat results: ${Object.keys(unknownPrimaryCalculationParts).join(", ")}`);
-  }
-  const localizedStringData = (stringsResult.data as any).entries ?? (stringsResult.data as any).strings ?? stringsResult.data;
   const manifest = {
     schemaVersion: SCHEMA_VERSION,
     patch,
@@ -832,7 +1024,8 @@ async function main() {
     reviewDisposition,
     effectFamilies,
     unknownCalculationParts,
-    unknownPrimaryCalculationParts,
+    needsReview: reviewed.filter((entry) => entry.status.state === "needs-review").map(({ id, name, status }) => ({ id, name, reviewedPatch: status.reviewedPatch, changes: status.changes })),
+    autoUpdated: reviewed.filter((entry) => entry.status.state === "auto-updated").map(({ id, name }) => ({ id, name })),
     unknownCalculationExamples: Object.fromEntries(unknownCalculationExamples),
     binInspection: {
       itemEntryCount: Object.keys(itemBinResult.data).length,
@@ -846,11 +1039,27 @@ async function main() {
       reviewedCoverageReasons: true,
       reviewedChampionSources: allChampionSources.length,
       unreviewedChampionSources: 0,
-      unknownRequiredCalculationParts: 0,
     },
     sources,
   };
 
+  const report = buildPatchReport(previous, { patch, champions, items, runes }, reviewed);
+  if (options.check) {
+    console.log(report);
+    console.log("\nCheck only. No files were written.");
+    return;
+  }
+
+  // Everything above validates in memory, so a failed sync never damages the bundled data.
+  await rm(outputDir, { recursive: true, force: true });
+  await mkdir(championDir, { recursive: true });
+  await mkdir(reviewRoot, { recursive: true });
+  const reportDir = path.join(process.cwd(), "docs", "patch-reports");
+  await mkdir(reportDir, { recursive: true });
+  const observed: EvidenceFile = { patch, sources: evidence };
+  if (previous) await writeFile(path.join(reportDir, `${patch}.md`), report);
+  await writeFile(path.join(reviewRoot, "observed.json"), `${JSON.stringify(observed, null, 2)}\n`);
+  await Promise.all(champions.map((champion) => writeFile(path.join(championDir, `${champion.id}.json`), JSON.stringify(champion))));
   await Promise.all([
     writeFile(path.join(outputDir, "manifest.json"), JSON.stringify(manifest, null, 2)),
     writeFile(path.join(outputDir, "champions.json"), JSON.stringify(champions.map(({ id, alias, name, title, roles, icon }) => ({ id, alias, name, title, roles, icon })))),
@@ -861,7 +1070,12 @@ async function main() {
     writeFile(path.join(process.cwd(), "public", "data", "current.json"), JSON.stringify({ schemaVersion: SCHEMA_VERSION, patch })),
   ]);
   await writeChampionReviewDocs(champions, patch, championSourceCoverage, effectFamilies);
-  console.log(`Damage Lab snapshot ${patch}: ${champions.length} champions, ${items.length} items, ${runes.length} runes`);
+  for (const expired of (await bundledPatches()).slice(0, -KEPT_PATCHES)) {
+    if (expired !== patch) await rm(path.join(dataRoot, expired), { recursive: true, force: true });
+  }
+  const waiting = manifest.needsReview.length;
+  console.log(waiting ? `${waiting} module(s) need review. Run npm run data:review to list them.` : "No modules need review.");
+  console.log(`All In snapshot ${patch}: ${champions.length} champions, ${items.length} items, ${runes.length} runes`);
 }
 
 async function writeChampionReviewDocs(champions: any[], patch: string, coverage: Record<string, number>, families: Record<string, number>) {

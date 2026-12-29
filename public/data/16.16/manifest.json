@@ -2,16 +2,16 @@
   "schemaVersion": 3,
   "patch": "16.16",
   "gameVersion": "16.16.8049184+branch.releases-16-16.content.release",
-  "generatedAt": "2026-08-22T16:04:25.526Z",
+  "generatedAt": "2026-12-29T18:19:23.990Z",
   "locale": "en_US",
   "championCount": 173,
   "itemCount": 222,
   "runeCount": 69,
   "spellCoverage": {
-    "partial": 509,
-    "unsupported": 87,
+    "partial": 510,
+    "unsupported": 89,
     "modeled": 26,
-    "out-of-scope": 70
+    "out-of-scope": 67
   },
   "unsupportedSpells": [
     {
@@ -483,6 +483,18 @@
       "note": "Basic attacks advance a third-attack bonus-damage cycle. The source is assigned to the attack-cycle family, but a complete reviewed binding has not been compiled yet."
     },
     {
+      "champion": "Aphelios",
+      "key": "Q",
+      "name": "Weapon Abilites",
+      "note": "The full patch description is retained, but this behavior needs champion-specific review before it can be expressed safely."
+    },
+    {
+      "champion": "Aphelios",
+      "key": "E",
+      "name": "Weapon Queue System",
+      "note": "The full patch description is retained, but this behavior needs champion-specific review before it can be expressed safely."
+    },
+    {
       "champion": "Yunara",
       "key": "Q",
       "name": "Cultivation of Spirit",
@@ -538,9 +550,9 @@
     }
   ],
   "itemCoverage": {
-    "modeled": 7,
-    "unsupported": 107,
-    "stat-only": 108
+    "modeled": 8,
+    "unsupported": 132,
+    "stat-only": 82
   },
   "runeCoverage": {
     "unsupported": 35,
@@ -549,20 +561,20 @@
     "modeled": 5
   },
   "championSourceCoverage": {
-    "out-of-scope": 116,
-    "partial": 509,
-    "unsupported": 212,
+    "out-of-scope": 113,
+    "partial": 510,
+    "unsupported": 214,
     "modeled": 28
   },
   "reviewedChampionSourceCount": 865,
   "unreviewedChampionSourceCount": 0,
   "reviewDisposition": {
-    "out-of-scope": 139,
-    "template": 1266,
-    "custom": 7
+    "out-of-scope": 136,
+    "template": 1275,
+    "custom": 2
   },
   "effectFamilies": {
-    "direct-damage": 757,
+    "direct-damage": 766,
     "cooldown-modifier": 49,
     "shield-with-lockout": 63,
     "timed-stat-modifier": 53,
@@ -582,7 +594,8 @@
   "unknownCalculationParts": {
     "{9e9e2e5c}": 4
   },
-  "unknownPrimaryCalculationParts": {},
+  "needsReview": [],
+  "autoUpdated": [],
   "unknownCalculationExamples": {
     "{9e9e2e5c}": {
       "SourceObject": "Characters/Elise/Spells/EliseSpiderEAbility/EliseSpiderEInitial",
@@ -601,17 +614,16 @@
     "legacyEstimatedStates": 0,
     "reviewedCoverageReasons": true,
     "reviewedChampionSources": 865,
-    "unreviewedChampionSources": 0,
-    "unknownRequiredCalculationParts": 0
+    "unreviewedChampionSources": 0
   },
   "sources": [
     {
-      "url": "https://raw.communitydragon.org/latest/compat-version-metadata.json",
+      "url": "https://raw.communitydragon.org/16.16/compat-version-metadata.json",
       "sha256": "362c0c748f7afe0ddba7c2e4847b99f90bab7b8daa9551d8f8c2e5372fe751fb"
     },
     {
       "url": "https://ddragon.leagueoflegends.com/api/versions.json",
-      "sha256": "c2eede780ca5a85ab58877fcadcd6af3b43bafaddc4f6169840c18142e5ac382"
+      "sha256": "fe8d5a851924f3f2f23a4d06917a646a9b8ad4d949fbc3d8b5c60837691d87dc"
     },
     {
       "url": "https://raw.communitydragon.org/16.16/plugins/rcp-be-lol-game-data/global/default/v1/champion-summary.json",

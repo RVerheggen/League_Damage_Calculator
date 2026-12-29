@@ -1,6 +1,6 @@
 # Fizz combat review
 
-Patch: 16.16
+Patch: 16.24
 
 ## P - Nimble Fighter
 
@@ -8,10 +8,10 @@ Coverage: unsupported
 
 Description signature: 901a7123efba4660d5076ab7e6a19906ddd1d1826a7b62d7d9092b6536317913
 
-- championDetail: da4ffce52eb7a54e2f8b8d31db624ac2ede386868b2e8cac0668abd40180eb14
-- championBin: d55d752a4ae85ec25448db0a5e0e8e26a3f4407cc9ea818e916906949d1a03b2
+- championDetail: c6e465c930007a251838fb1fba7a29c1049559c36819d32706831423f99d5be5
+- championBin: 1050b1a97453b2e571e4cbd9ab6e936bf7ca6fdbe0780c54a5dda7041b021fea
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
 
@@ -31,10 +31,10 @@ Coverage: partial
 
 Description signature: a4e3759d09834ebd5ff1ec38de9d9def9e11d3e2332239c9d3ddeadd6d7d5cb4
 
-- championDetail: da4ffce52eb7a54e2f8b8d31db624ac2ede386868b2e8cac0668abd40180eb14
-- championBin: d55d752a4ae85ec25448db0a5e0e8e26a3f4407cc9ea818e916906949d1a03b2
+- championDetail: c6e465c930007a251838fb1fba7a29c1049559c36819d32706831423f99d5be5
+- championBin: 1050b1a97453b2e571e4cbd9ab6e936bf7ca6fdbe0780c54a5dda7041b021fea
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
 
@@ -64,10 +64,10 @@ Coverage: modeled
 
 Description signature: 8ac282fe4f436b0ce0277dd63314cb7438fdf2ece9aa03eac0eb64a5158f04ec
 
-- championDetail: da4ffce52eb7a54e2f8b8d31db624ac2ede386868b2e8cac0668abd40180eb14
-- championBin: d55d752a4ae85ec25448db0a5e0e8e26a3f4407cc9ea818e916906949d1a03b2
+- championDetail: c6e465c930007a251838fb1fba7a29c1049559c36819d32706831423f99d5be5
+- championBin: 1050b1a97453b2e571e4cbd9ab6e936bf7ca6fdbe0780c54a5dda7041b021fea
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 Seastone Trident applies a refreshable six-tick bleed, arms the next attack for four seconds, and empowers later attacks for five seconds after the armed hit. Kill-only mana and cooldown behavior is outside the supported same-target continuation.
 
@@ -139,10 +139,10 @@ Coverage: partial
 
 Description signature: 54332ff247434546933b94d7345d11de4a92ca4f3156c834914331cad17c7c92
 
-- championDetail: da4ffce52eb7a54e2f8b8d31db624ac2ede386868b2e8cac0668abd40180eb14
-- championBin: d55d752a4ae85ec25448db0a5e0e8e26a3f4407cc9ea818e916906949d1a03b2
+- championDetail: c6e465c930007a251838fb1fba7a29c1049559c36819d32706831423f99d5be5
+- championBin: 1050b1a97453b2e571e4cbd9ab6e936bf7ca6fdbe0780c54a5dda7041b021fea
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the scheduled-damage family, but a complete reviewed binding has not been compiled yet.
 
@@ -172,10 +172,10 @@ Coverage: partial
 
 Description signature: cdf7f64888c5ab8a99984a912c707d8169545e007a35b36209d9c5987b0785dc
 
-- championDetail: da4ffce52eb7a54e2f8b8d31db624ac2ede386868b2e8cac0668abd40180eb14
-- championBin: d55d752a4ae85ec25448db0a5e0e8e26a3f4407cc9ea818e916906949d1a03b2
+- championDetail: c6e465c930007a251838fb1fba7a29c1049559c36819d32706831423f99d5be5
+- championBin: 1050b1a97453b2e571e4cbd9ab6e936bf7ca6fdbe0780c54a5dda7041b021fea
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the scheduled-damage family, but a complete reviewed binding has not been compiled yet.
 

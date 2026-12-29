@@ -1,6 +1,6 @@
 # Udyr combat review
 
-Patch: 16.16
+Patch: 16.24
 
 ## P - Bridge Between
 
@@ -8,10 +8,10 @@ Coverage: unsupported
 
 Description signature: 0baa17f177914a2cbf5eb2123cf5e623097798a42612d7ee9065e00e6fe2ed66
 
-- championDetail: 37aa326986acb6dbe25b4fc32c4db42168327d4e5d9f3e8ede2bf33222830521
-- championBin: 5d7363ffcfaef12ca4fcc7f05b933affe4fcf761477a5e906a0bc326022ff47c
+- championDetail: 9d919c08f164edb7c333e141fa81dfc20e7442b0d3cc258f9239f2e3a75cd980
+- championBin: 6d599a7e6bf5cdf5b2d7756bbd4ae3bd1b2ec5a95917a5e126cc2e0bd1baf479
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 A stance cast grants attack speed to the next two attacks. The source is assigned to the limited-attack-state family, but a complete reviewed binding has not been compiled yet.
 
@@ -31,10 +31,10 @@ Coverage: unsupported
 
 Description signature: 0fa34d94efa5b886fc3629dbeb6969ed2f74d924b7eebf3a24ae60d26d362cf5
 
-- championDetail: 37aa326986acb6dbe25b4fc32c4db42168327d4e5d9f3e8ede2bf33222830521
-- championBin: 5d7363ffcfaef12ca4fcc7f05b933affe4fcf761477a5e906a0bc326022ff47c
+- championDetail: 9d919c08f164edb7c333e141fa81dfc20e7442b0d3cc258f9239f2e3a75cd980
+- championBin: 6d599a7e6bf5cdf5b2d7756bbd4ae3bd1b2ec5a95917a5e126cc2e0bd1baf479
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 Claw Stance has both a timed repeated on-hit and separate next-two-attacks damage. The source is assigned to the limited-attack-state family, but a complete reviewed binding has not been compiled yet.
 
@@ -54,10 +54,10 @@ Coverage: unsupported
 
 Description signature: 0433cbb220c3bf17ab2c5bffc7af1bbb419f4d71de83942247da7bb55876ef59
 
-- championDetail: 37aa326986acb6dbe25b4fc32c4db42168327d4e5d9f3e8ede2bf33222830521
-- championBin: 5d7363ffcfaef12ca4fcc7f05b933affe4fcf761477a5e906a0bc326022ff47c
+- championDetail: 9d919c08f164edb7c333e141fa81dfc20e7442b0d3cc258f9239f2e3a75cd980
+- championBin: 6d599a7e6bf5cdf5b2d7756bbd4ae3bd1b2ec5a95917a5e126cc2e0bd1baf479
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet.
 
@@ -77,10 +77,10 @@ Coverage: unsupported
 
 Description signature: 055560a3d2e2d1f493db8d7518c7413fd01c27823f347a078d57fc5f0efe86f4
 
-- championDetail: 37aa326986acb6dbe25b4fc32c4db42168327d4e5d9f3e8ede2bf33222830521
-- championBin: 5d7363ffcfaef12ca4fcc7f05b933affe4fcf761477a5e906a0bc326022ff47c
+- championDetail: 9d919c08f164edb7c333e141fa81dfc20e7442b0d3cc258f9239f2e3a75cd980
+- championBin: 6d599a7e6bf5cdf5b2d7756bbd4ae3bd1b2ec5a95917a5e126cc2e0bd1baf479
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The full patch description is retained and assigned to the cooldown-modifier family, but a complete reviewed binding has not been compiled yet.
 
@@ -100,10 +100,10 @@ Coverage: unsupported
 
 Description signature: 21b96866ea58ae3f9301375dad7fbaa08578f1fb0be2e53ab4dec4943ede7317
 
-- championDetail: 37aa326986acb6dbe25b4fc32c4db42168327d4e5d9f3e8ede2bf33222830521
-- championBin: 5d7363ffcfaef12ca4fcc7f05b933affe4fcf761477a5e906a0bc326022ff47c
+- championDetail: 9d919c08f164edb7c333e141fa81dfc20e7442b0d3cc258f9239f2e3a75cd980
+- championBin: 6d599a7e6bf5cdf5b2d7756bbd4ae3bd1b2ec5a95917a5e126cc2e0bd1baf479
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 Storm Stance grants separate damage to the next two attacks. The source is assigned to the limited-attack-state family, but a complete reviewed binding has not been compiled yet.
 

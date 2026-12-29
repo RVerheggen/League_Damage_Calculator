@@ -93,7 +93,7 @@ Ziggs flings an explosive charge that detonates after seconds, or when this abil
 
 ## E - Hexplosive Minefield
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 2420e4d877a39e79b85ada00f4f1d25672819dfd16c529c927489eb728fd75bc
 
@@ -102,31 +102,21 @@ Description signature: 2420e4d877a39e79b85ada00f4f1d25672819dfd16c529c927489eb72
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Hexplosive Minefield Primary Damage
+### Hexplosive Minefield Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Hexplosive Minefield Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: stacking-proc
-- Reason: The full patch description is retained and assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
-
-Ziggs scatters proximity mines that detonate on enemy contact, dealing magic damage and Slows by % for seconds. Mines last seconds.
+All damage parts come from the patch data.
 
 ## R - Mega Inferno Bomb
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: c8b69f7e6969d3ca7030eb411529b5ae12970406e31755034b43e8f47df106ad
 
@@ -135,24 +125,14 @@ Description signature: c8b69f7e6969d3ca7030eb411529b5ae12970406e31755034b43e8f47
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Mega Inferno Bomb Primary Damage
+### Mega Inferno Bomb Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Mega Inferno Bomb Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Ziggs hurls his ultimate creation, dealing magic damage in the center of the blast radius, or magic damage at the edge.
+All damage parts come from the patch data.

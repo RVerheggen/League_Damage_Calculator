@@ -126,7 +126,7 @@ Corki fires a gatling gun in front of him, dealing physical damage over seconds 
 
 ## R - Missile Barrage
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: b011a14c37d2fafecd447d91d6f2478f29e6ceced697a0714d9078afb10f514f
 
@@ -135,24 +135,14 @@ Description signature: b011a14c37d2fafecd447d91d6f2478f29e6ceced697a0714d9078afb
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Missile Barrage Primary Damage
+### Missile Barrage Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Missile Barrage Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Corki fires a missile that explodes on the first enemy hit, dealing physical damage to surrounding enemies. Every third missile instead deals physical damage. This Ability has up to charges. Basic attacks against champions reduce the time between charges by seconds on hit.
+All damage parts come from the patch data.

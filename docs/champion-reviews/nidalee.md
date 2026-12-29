@@ -36,27 +36,27 @@ Description signature: 217d5c787205221fbdcc4af80d184656052b93668464706dd70240368
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: The cougar form attack is not included.
 
-### Javelin Toss / Takedown Primary Damage
+### Javelin Toss / Takedown Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Javelin Toss / Takedown Remaining Combat Behavior
+### Javelin Toss / Takedown Other Effects
 
 - Relevance: attacker
-- Disposition: template
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:76:Q:review-required
+- Reason: Not included yet: The cougar form attack is not included.
 
-Human Form: Nidalee throws her javelin, dealing magic damage, increased up to magic damage based on distance flown.
+The cougar form attack is not included.
 
 ## W - Bushwhack / Pounce
 
@@ -69,27 +69,27 @@ Description signature: 6fec5f87fda00a1d7b48b52aff091614864cbf06f3881ccd08ba87608
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the scheduled-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: The cougar form pounce is not included.
 
-### Bushwhack / Pounce Primary Damage
+### Bushwhack / Pounce Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Bushwhack / Pounce Remaining Combat Behavior
+### Bushwhack / Pounce Other Effects
 
 - Relevance: attacker
-- Disposition: template
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: scheduled-damage
-- Reason: The full patch description is retained and assigned to the scheduled-damage family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:76:W:review-required
+- Reason: Not included yet: The cougar form pounce is not included.
 
-Human Form: Nidalee places an invisible trap for 2 minutes. When an enemy walks over it, they are dealt magic damage per second for seconds. traps may be active at once.
+The cougar form pounce is not included.
 
 ## E - Primal Surge / Swipe
 

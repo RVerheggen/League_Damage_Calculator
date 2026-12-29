@@ -27,7 +27,7 @@ Pix fires magical bolts of energy whenever the champion he's following attacks a
 
 ## Q - Glitterlance
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: c06ff030e15c77ec3eb016b87331c5b54ebd51d115dbfea623dfedef64343129
 
@@ -36,27 +36,17 @@ Description signature: c06ff030e15c77ec3eb016b87331c5b54ebd51d115dbfea623dfedef6
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Glitterlance Primary Damage
+### Glitterlance Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Glitterlance Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: conditional-amplifier
-- Reason: The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
-
-Lulu and Pix each fire a piercing bolt dealing magic damage and Slowing by %, decaying over seconds. Enemies take magic damage from additional bolts.
+All damage parts come from the patch data.
 
 ## W - Whimsy
 

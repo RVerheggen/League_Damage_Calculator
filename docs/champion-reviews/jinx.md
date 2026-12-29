@@ -126,7 +126,7 @@ Jinx tosses out 3 chompers that last for seconds. They explode on contact with e
 
 ## R - Super Mega Death Rocket!
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 13c627e518615830b1461f9fe71ab38dd52421a41110c7aa44b22d450e3fc434
 
@@ -135,24 +135,14 @@ Description signature: 13c627e518615830b1461f9fe71ab38dd52421a41110c7aa44b22d450
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Super Mega Death Rocket! Primary Damage
+### Super Mega Death Rocket! Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Super Mega Death Rocket! Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: conditional-amplifier
-- Reason: The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
-
-Jinx fires a rocket that explodes on the first enemy champion hit, dealing to + % missing Health physical damage, gaining damage over the first second of travel time. Nearby enemies take % Damage. Missing Health damage cannot exceed against Monsters.
+All damage parts come from the patch data.

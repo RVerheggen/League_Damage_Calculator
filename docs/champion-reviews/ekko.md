@@ -27,7 +27,7 @@ Every third attack or damaging spell on the same target deals bonus magic damage
 
 ## Q - Timewinder
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: dda4bc4ade7bbe21705bd6e8d2026e09936573d1d99cffba147adf8be62ef6c0
 
@@ -36,27 +36,17 @@ Description signature: dda4bc4ade7bbe21705bd6e8d2026e09936573d1d99cffba147adf8be
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Timewinder Primary Damage
+### Timewinder Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Timewinder Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Ekko throws a device dealing magic damage. On hitting a champion or reaching the end of its range, it expands into a field that Slows enemies inside by %. After it expands, Ekko recalls it, dealing magic damage.
+All damage parts come from the patch data.
 
 ## W - Parallel Convergence
 

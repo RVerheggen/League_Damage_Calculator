@@ -27,7 +27,7 @@ Nearby enemies that are Isolated from their allies are marked. Kha'Zix's abiliti
 
 ## Q - Taste Their Fear
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: c785eceb39329ad4740a68cec9bdfe4fe48b33d8aab14a5df732ceafd6eca784
 
@@ -36,27 +36,17 @@ Description signature: c785eceb39329ad4740a68cec9bdfe4fe48b33d8aab14a5df732ceafd
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Taste Their Fear Primary Damage
+### Taste Their Fear Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Taste Their Fear Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Kha'Zix slashes a nearby enemy, dealing physical damage. This deals damage instead to enemies Isolated from their allies.
+All damage parts come from the patch data.
 
 ## W - Void Spike
 

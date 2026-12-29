@@ -27,7 +27,7 @@ Swain's ravens collect Soul Fragments that heal him and permanently increase his
 
 ## Q - Death's Hand
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: e42ff5bfc850db7d8b8d74a38526638e21915ea54b056c240e801ae43a0e08ad
 
@@ -36,27 +36,17 @@ Description signature: e42ff5bfc850db7d8b8d74a38526638e21915ea54b056c240e801ae43
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Death's Hand Primary Damage
+### Death's Hand Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Death's Hand Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Swain unleashes 5 eldritch bolts, dealing magic damage plus magic damage per bolt past the first (max magic damage).
+All damage parts come from the patch data.
 
 ## W - Vision of Empire
 
@@ -126,7 +116,7 @@ Swain launches a wave of demonic power that returns, detonating on the first ene
 
 ## R - Demonic Ascension
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: b63972eb4bfeed0b5c090528e4274470795c2700d42cafdaaeeaba20c6bb0324
 
@@ -135,24 +125,14 @@ Description signature: b63972eb4bfeed0b5c090528e4274470795c2700d42cafdaaeeaba20c
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the scheduled-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Demonic Ascension Primary Damage
+### Demonic Ascension Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Demonic Ascension Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: scheduled-damage
-- Reason: The full patch description is retained and assigned to the scheduled-damage family, but a complete reviewed binding has not been compiled yet.
-
-Swain frees the demon, which deals magic damage and drains Health per second from nearby enemies. His Demonic Energy depletes over time but can be recharged indefinitely by draining enemy Champions and is fully restored on Champion takedowns. After seconds and every seconds thereafter, Swain can cast Demonflare while transformed, which deals magic damage and Slows enemies by %, decaying over s.
+All damage parts come from the patch data.

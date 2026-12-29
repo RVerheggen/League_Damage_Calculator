@@ -27,7 +27,7 @@ Every 30 points of bonus Health gives Vladimir 1 Ability Power and every 1 point
 
 ## Q - Transfusion
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 168ad3c0cae5eaa48bfa477dcbba6bfdc25727350bba15656581e2096e45f5e4
 
@@ -36,27 +36,17 @@ Description signature: 168ad3c0cae5eaa48bfa477dcbba6bfdc25727350bba15656581e2096
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the scheduled-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Transfusion Primary Damage
+### Transfusion Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Transfusion Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: scheduled-damage
-- Reason: The full patch description is retained and assigned to the scheduled-damage family, but a complete reviewed binding has not been compiled yet.
-
-Vladimir drains his target's lifeforce, dealing magic damage and restoring Health. After using this Ability twice, Vladimir gains % Move Speed for 0.5 seconds and empowers the next use of this Ability for seconds. The empowered version of this Ability deals magic damage instead and restores an additional plus missing Health.
+All damage parts come from the patch data.
 
 ## W - Sanguine Pool
 
@@ -93,7 +83,7 @@ Vladimir sinks into a pool of blood for 2 seconds, gaining % decaying Move Speed
 
 ## E - Tides of Blood
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 3dc985f3e755a8e09870cb1d86fdc1aa4831695c96f13c7112378535a43f4970
 
@@ -102,27 +92,17 @@ Description signature: 3dc985f3e755a8e09870cb1d86fdc1aa4831695c96f13c7112378535a
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Tides of Blood Primary Damage
+### Tides of Blood Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Tides of Blood Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Begin Charging: Vladimir charges up a reservoir of blood, spending up to Health. While at full charge, Vladimir is Slowed by 20%. Release: Vladimir unleashes a torrent of blood missiles at surrounding enemies, dealing between and magic damage based on charge time. If this Ability was charged for at least 1 second, it also Slows targets by % for 0.5 seconds.
+All damage parts come from the patch data.
 
 ## R - Hemoplague
 

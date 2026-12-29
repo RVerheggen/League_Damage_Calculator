@@ -27,7 +27,7 @@ Sivir gains a short burst of Move Speed when she attacks an enemy champion.
 
 ## Q - Boomerang Blade
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: dd1c1c18681dba3970e19e4ec196d0b6e9e03dca1604c51d4f0f702b522ac5a0
 
@@ -36,27 +36,17 @@ Description signature: dd1c1c18681dba3970e19e4ec196d0b6e9e03dca1604c51d4f0f702b5
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Boomerang Blade Primary Damage
+### Boomerang Blade Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Boomerang Blade Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: conditional-amplifier
-- Reason: The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
-
-Sivir hurls her crossblade like a boomerang, dealing to all enemies it cuts through. Hitting non-champions reduces the damage to subsequent targets, down to a minimum of %.
+All damage parts come from the patch data.
 
 ## W - Ricochet
 

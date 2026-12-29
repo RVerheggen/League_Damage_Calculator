@@ -92,27 +92,27 @@ Description signature: 851861e81c2200f3e349830d94876cf5801bcb00e8e1ad37c725492b5
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: The bonus damage on attacks is not included. Also open: its passive part.
 
-### Flay Primary Damage
+### Flay Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Flay Remaining Combat Behavior
+### Flay Other Effects
 
 - Relevance: attacker
-- Disposition: template
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: conditional-amplifier
-- Reason: The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:412:E:review-required
+- Reason: Not included yet: The bonus damage on attacks is not included. Also open: its passive part.
 
-Passive: Thresh's Attacks deal additional damage based on how long since he last Attacked. They deal between and magic damage. Active: Thresh whips his chains, Pulling or Pushing enemies in the direction of the swing. Enemies hit are also Slowed by % for second and take magic damage.
+The bonus damage on attacks is not included. Also open: its passive part.
 
 ## R - The Box
 

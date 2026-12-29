@@ -27,7 +27,7 @@ After killing 9 minions or monsters, Ahri heals. After taking down an enemy cham
 
 ## Q - Orb of Deception
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 04fcaff27f1a3a675d09d45ff4af123a6790d18cd7ea39e3930322c2fcadee08
 
@@ -36,31 +36,21 @@ Description signature: 04fcaff27f1a3a675d09d45ff4af123a6790d18cd7ea39e3930322c2f
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Orb of Deception Primary Damage
+### Orb of Deception Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Orb of Deception Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Ahri throws then pulls back her orb, dealing magic damage on the way out and true damage on the way back.
+All damage parts come from the patch data.
 
 ## W - Fox-Fire
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 5455bd8275a09f48d67287b648d11edef7f35a04073cf2807a6826bf68f712d2
 
@@ -69,27 +59,17 @@ Description signature: 5455bd8275a09f48d67287b648d11edef7f35a04073cf2807a6826bf6
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Fox-Fire Primary Damage
+### Fox-Fire Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Fox-Fire Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: conditional-amplifier
-- Reason: The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
-
-Ahri releases 3 fox-fires that seek nearby enemies and deal magic damage, reduced to damage beyond the first. She also gains % Move Speed decaying over seconds.
+All damage parts come from the patch data.
 
 ## E - Charm
 
@@ -126,7 +106,7 @@ Ahri blows a kiss that Charms the first enemy hit for seconds and deals magic da
 
 ## R - Spirit Rush
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: f45bd084a16208b148c7f47fda4626732a78fa3247761cff486976d9126d5d65
 
@@ -135,24 +115,14 @@ Description signature: f45bd084a16208b148c7f47fda4626732a78fa3247761cff486976d91
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Spirit Rush Primary Damage
+### Spirit Rush Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Spirit Rush Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Ahri nimbly dashes, firing essence bolts at nearby enemies, prioritizing champions. These bolts deal magic damage each. Spirit Rush can be Recast up to 2 more times within seconds. Consuming a champion's Essence with Essence Theft during this period extends the recast window by up to seconds and grants an additional recast of Spirit Rush (up to stored).
+All damage parts come from the patch data.

@@ -34,6 +34,8 @@ export type FormulaNode =
   | { type: "clamp"; node: FormulaNode; min: number; max: number }
   | { type: "min"; nodes: FormulaNode[] }
   | { type: "max"; nodes: FormulaNode[] }
+  /** A value that grows from one formula to another. A position of 0 gives the first, 1 or more gives the second. */
+  | { type: "between"; from: FormulaNode; to: FormulaNode; position: FormulaNode; scale: string }
   | { type: "modifier"; node: FormulaNode; add?: number; multiply?: number }
   | { type: "conditional"; condition: string; whenTrue: FormulaNode; whenFalse: FormulaNode };
 
@@ -103,6 +105,11 @@ export function evaluateFormula(node: FormulaNode, context: FormulaContext): num
     case "clamp": return Math.max(node.min, Math.min(node.max, evaluateFormula(node.node, context)));
     case "min": return Math.min(...node.nodes.map((child) => evaluateFormula(child, context)));
     case "max": return Math.max(...node.nodes.map((child) => evaluateFormula(child, context)));
+    case "between": {
+      const from = evaluateFormula(node.from, context);
+      const position = Math.max(0, Math.min(1, evaluateFormula(node.position, context)));
+      return from + (evaluateFormula(node.to, context) - from) * position;
+    }
     case "modifier": return (evaluateFormula(node.node, context) + (node.add ?? 0)) * (node.multiply ?? 1);
     case "conditional": return evaluateFormula(context.conditions[node.condition] ? node.whenTrue : node.whenFalse, context);
   }

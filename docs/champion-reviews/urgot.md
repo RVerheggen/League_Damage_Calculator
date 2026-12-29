@@ -69,27 +69,27 @@ Description signature: 14152c4f38d9179d2826577ac235228ef6a8a134c18a9ab5170b2927f
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: Also open: its passive part, on-hit effects at reduced strength.
 
-### Purge Primary Damage
+### Purge Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Purge Remaining Combat Behavior
+### Purge Other Effects
 
 - Relevance: attacker
-- Disposition: template
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: stacking-proc
-- Reason: The full patch description is retained and assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:6:W:review-required
+- Reason: Not included yet: Also open: its passive part, on-hit effects at reduced strength.
 
-Passive: Urgot's other Abilities mark the last champion hit for 5 seconds. Active: Urgot begins firing his chain gun at the closest enemy, prioritizing marked enemies. He Attacks them times a second dealing physical damage per shot. Urgot can move while firing and has % Slow resistance, but loses Move Speed. At max rank, this Ability lasts indefinitely and can be Toggled on and off.
+Also open: its passive part, on-hit effects at reduced strength.
 
 ## E - Disdain
 

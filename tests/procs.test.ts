@@ -14,7 +14,7 @@ const runes = new Map(read<RuneDefinition[]>("./fixtures/16.16/runes.json").map(
 const champions = new Map([67, 81, 103, 2, 41, 45, 22].map((id) => [id, read<ChampionDefinition>(`./fixtures/16.16/champions/${id}.json`)]));
 const closeTo = (actual: number, expected: number) => assert.ok(Math.abs(actual - expected) < 0.01, `${actual} is not close to ${expected}`);
 
-type Step = [key: string, delay?: number, outcome?: "normal" | "miss" | "crit"];
+type Step = [key: string, delay?: number, outcome?: "normal" | "miss" | "crit", parameters?: Record<string, boolean | number | string>];
 /** Level 1 against 1000 health without resistances, so every number in a test can be checked by hand. */
 function run(championId: number, steps: Step[], build: { items?: number[]; runes?: number[]; ad?: number; ap?: number; health?: number; armor?: number; magicResist?: number; derived?: boolean } = {}) {
   const scenario = defaultScenario("16.16");
@@ -22,7 +22,7 @@ function run(championId: number, steps: Step[], build: { items?: number[]; runes
   Object.assign(scenario.attacker, { championId, level: 1, itemIds: build.items ?? [], runeIds: build.runes ?? [], shardIds: [null, null, null], abilityRanks: { Q: 1, W: 0, E: 0, R: 0 }, overrides: build.derived ? {} : { attackDamage: build.ad ?? base, abilityPower: build.ap ?? 0 } });
   Object.assign(scenario.defender, { championId: 67, level: 1, itemIds: [], runeIds: [], shardIds: [null, null, null], currentHealth: build.health, overrides: { maxHealth: 1000, armor: build.armor ?? 0, magicResist: build.magicResist ?? 0 } });
   scenario.settings.continueAfterLethal = true;
-  scenario.combo = steps.map(([key, delay = 0, outcome = "normal"], index) => ({ id: `s${index}`, actionId: `unresolved:${key}`, kind: key === "AA" ? "attack" : key === "WAIT" ? "wait" : "ability", key, delay, enabled: true, outcome, parameters: {} }));
+  scenario.combo = steps.map(([key, delay = 0, outcome = "normal", parameters = {}], index) => ({ id: `s${index}`, actionId: `unresolved:${key}`, kind: key === "AA" ? "attack" : key === "WAIT" ? "wait" : "ability", key, delay, enabled: true, outcome, parameters }));
   const result = simulate(scenario, champions, items, runes);
   return { steps: result.steps, stats: result.attackerStats, base };
 }
@@ -155,7 +155,7 @@ test("item penetration applies, combines by multiplying, and never goes below ze
   const { base } = run(67, [["AA"]]);
   closeTo(physical([3036], 100), base * 100 / (100 + 65));
   closeTo(run(67, [], { items: [3036, 3033] }).stats.percentArmorPen, 100 - 65 * 70 / 100);
-  const magic = (ids: number[], magicResist: number) => run(103, [["Q"]], { items: ids, magicResist }).steps[0].healthDamage;
+  const magic = (ids: number[], magicResist: number) => run(103, [["Q", 0, "normal", { returnHit: false }]], { items: ids, magicResist }).steps[0].healthDamage;
   const plain = magic([], 0);
   closeTo(magic([3135], 100), plain * 100 / 160);
   closeTo(magic([3020], 50), plain * 100 / (100 + 50 - items.get(3020)!.stats.flatMagicPen));
@@ -200,5 +200,9 @@ test("current data applies every penetration and crit stat in the shop text or s
 test("an ability that names several damage types uses the type of the formula in use", () => {
   const spell = champions.get(103)!.spells.find((entry) => entry.key === "Q")!;
   assert.equal(spell.damageType, "magic");
-  closeTo(run(103, [["Q"]], { magicResist: 100 }).steps[0].healthDamage, run(103, [["Q"]]).steps[0].healthDamage / 2);
+  const [firstHit, bothHits] = [false, true].map((returnHit) => run(103, [["Q", 0, "normal", { returnHit }]], { magicResist: 100 }).steps[0]);
+  closeTo(firstHit.healthDamage, firstHit.preMitigation.magic / 2);
+  assert.equal(firstHit.preMitigation.true, 0);
+  // The orb comes back as true damage, which ignores magic resist.
+  closeTo(bothHits.healthDamage, firstHit.healthDamage + firstHit.preMitigation.magic);
 });

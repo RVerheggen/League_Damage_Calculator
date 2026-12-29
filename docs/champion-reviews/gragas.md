@@ -27,7 +27,7 @@ Gragas periodically heals upon using a skill.
 
 ## Q - Barrel Roll
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 574ecb7adc58d78033154cf47249d2025d7655ba8f950999474a0cf5f8508c4e
 
@@ -36,27 +36,17 @@ Description signature: 574ecb7adc58d78033154cf47249d2025d7655ba8f950999474a0cf5f
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Barrel Roll Primary Damage
+### Barrel Roll Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Barrel Roll Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: stacking-proc
-- Reason: The full patch description is retained and assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
-
-Gragas rolls a cask that explodes after seconds, dealing between magic damage and magic damage and Slowing for between and % for seconds. The damage and Slow increase with time the cask spent before exploding. Gragas can Recast to detonate the cask early.
+All damage parts come from the patch data.
 
 ## W - Drunken Rage
 
@@ -69,27 +59,27 @@ Description signature: 4b70607f31d84481e16837d5651febc9bcec8dd369124d035a1b90e43
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: Also open: the exact moment of the empowered attack.
 
-### Drunken Rage Primary Damage
+### Drunken Rage Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Drunken Rage Remaining Combat Behavior
+### Drunken Rage Other Effects
 
 - Relevance: attacker
-- Disposition: template
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: timed-on-hit
-- Reason: The full patch description is retained and assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:79:W:review-required
+- Reason: Not included yet: Also open: the exact moment of the empowered attack.
 
-Gragas samples his brew, reducing incoming damage by for seconds and empowering his next Attack to deal an additional plus % max Health magic damage to the target and surrounding enemies.
+Also open: the exact moment of the empowered attack.
 
 ## E - Body Slam
 

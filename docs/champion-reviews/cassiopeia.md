@@ -60,7 +60,7 @@ Cassiopeia blasts noxious gas, Poisoning enemies and dealing magic damage over s
 
 ## W - Miasma
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 2be6d2af13f91de622fed1a771afc0b5977c6cb25ac3436107f820c56431aca1
 
@@ -69,27 +69,17 @@ Description signature: 2be6d2af13f91de622fed1a771afc0b5977c6cb25ac3436107f820c56
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Miasma Primary Damage
+### Miasma Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Miasma Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: conditional-amplifier
-- Reason: The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
-
-Cassiopeia spews venom, leaving toxic clouds for seconds. Enemies in the clouds take magic damage per second, are Poisoned, Grounded, and Slowed by %.
+All damage parts come from the patch data.
 
 ## E - Twin Fang
 
@@ -102,27 +92,27 @@ Description signature: 949ab82be8160f255f48deb4f7bbf1f83d351a272b606ac3fab9c4718
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: Also open: the kill threshold or kill bonus.
 
-### Twin Fang Primary Damage
+### Twin Fang Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Twin Fang Remaining Combat Behavior
+### Twin Fang Other Effects
 
 - Relevance: attacker
-- Disposition: template
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: conditional-amplifier
-- Reason: The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:69:E:review-required
+- Reason: Not included yet: Also open: the kill threshold or kill bonus.
 
-Cassiopeia launches deadly fangs, dealing magic damage. If the enemy is Poisoned, they take an additional magic damage and Cassiopeia restores Health, reduced to Health against lane minions and small monsters. If this kills the target, Cassiopeia restores Mana.
+Also open: the kill threshold or kill bonus.
 
 ## R - Petrifying Gaze
 

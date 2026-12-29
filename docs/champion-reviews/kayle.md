@@ -92,27 +92,27 @@ Description signature: ff7163baf9e5aec7467ba5600675cc510a0f19f57d7b56e092a7d4fde
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: The bonus damage on every attack is not included, and the empowered attack is counted when the ability is used. Also open: its passive part, the exact moment of the empowered attack.
 
-### Starfire Spellblade Primary Damage
+### Starfire Spellblade Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Starfire Spellblade Remaining Combat Behavior
+### Starfire Spellblade Other Effects
 
 - Relevance: attacker
-- Disposition: template
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: timed-on-hit
-- Reason: The full patch description is retained and assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:10:E:review-required
+- Reason: Not included yet: The bonus damage on every attack is not included, and the empowered attack is counted when the ability is used. Also open: its passive part, the exact moment of the empowered attack.
 
-Passive: Attacks deal an additional magic damage. Active: Kayle's next attack becomes ranged and deals an additional missing Health magic damage. This attack upgrades when Kayle reaches Level , causing it to explode when it hits the target, dealing damage to nearby enemies.
+The bonus damage on every attack is not included, and the empowered attack is counted when the ability is used. Also open: its passive part, the exact moment of the empowered attack.
 
 ## R - Divine Judgment
 

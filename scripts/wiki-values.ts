@@ -92,3 +92,11 @@ export const crowdControlWithoutDamage: Readonly<Record<string, { name: string; 
   "champion:420:E": { name: "Test of Spirit", effect: "conditional" },
   "champion:98:Q": { name: "Twilight Assault", effect: "conditional" },
 };
+
+/**
+ * Share of max health at which damage by missing health stops growing, for abilities whose patch data
+ * does not say so. Source: League of Legends Wiki, https://wiki.leagueoflegends.com/en-us/Riven
+ */
+export const missingHealthStopsAt: Record<string, number> = {
+  "champion:92:R": 0.25,
+};

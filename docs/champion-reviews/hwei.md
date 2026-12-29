@@ -27,7 +27,7 @@ Hwei primes enemy champions he damages with his abilities for his signature fini
 
 ## Q - Subject: Disaster
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: dd1ceceab6258b1638f666bdf2ec54eb2ad4eabaf734e48c69e3a7f73e15b52c
 
@@ -36,27 +36,17 @@ Description signature: dd1ceceab6258b1638f666bdf2ec54eb2ad4eabaf734e48c69e3a7f73
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the scheduled-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Subject: Disaster Primary Damage
+### Subject: Disaster Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Subject: Disaster Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: scheduled-damage
-- Reason: The full patch description is retained and assigned to the scheduled-damage family, but a complete reviewed binding has not been compiled yet.
-
-Hwei paints visions of disaster that deal large damage to enemies. Devastating Fire Hwei launches a blazing fast fireball that explodes on the first enemy hit, dealing plus % max health magic damage. Severing Bolt Hwei strikes over far distances with a delayed lightning bolt, dealing magic damage. Hitting an Isolated or Immobilized target increases the damage up to magic damage, based on the target's missing health. Molten Fissure Hwei unleashes a path of eruptions, dealing magic damage in an area and leaving behind pools of lava that Slow enemies by % and deal magic damage per second for seconds.
+All damage parts come from the patch data.
 
 ## W - Subject: Serenity
 
@@ -83,7 +73,7 @@ Hwei paints visions of serenity that provide utility for himself and allied cham
 
 ## E - Subject: Torment
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: c017b365d5536c9707dbae89797f3120f7de8150b4e7bcb19f0b9ef0694a12bf
 
@@ -92,31 +82,21 @@ Description signature: c017b365d5536c9707dbae89797f3120f7de8150b4e7bcb19f0b9ef06
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Subject: Torment Primary Damage
+### Subject: Torment Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Subject: Torment Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: conditional-amplifier
-- Reason: The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
-
-Hwei paints visions of torment that control enemies. Grim Visage Hwei launches a terrifying face that causes the first enemy hit to Flee for second(s) and take magic damage. Gaze of the Abyss Hwei forms an eye that lingers and provides vision locking onto the first enemy champion that enters and launching a homing missile that Roots the first enemy hit for seconds dealing magic damage. Crushing Maw Hwei paints a set of jaws at a target location that Drags enemies to the center dealing magic damage and Slowing enemies caught by % decaying over 1.25 seconds.
+All damage parts come from the patch data.
 
 ## R - Spiraling Despair
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 31fc36c2834e22a1018eefe3574d9b176b245147b0d93ee11144099671d30245
 
@@ -125,24 +105,14 @@ Description signature: 31fc36c2834e22a1018eefe3574d9b176b245147b0d93ee1114409967
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the scheduled-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Spiraling Despair Primary Damage
+### Spiraling Despair Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Spiraling Despair Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: scheduled-damage
-- Reason: The full patch description is retained and assigned to the scheduled-damage family, but a complete reviewed binding has not been compiled yet.
-
-Hwei launches a vision of pure despair that sticks to an enemy champion for seconds. The vision expands over time applying a Slow to enemies for % stacking every 0.25 seconds, and dealing magic damage per second. Upon completion, the vision shatters, dealing magic damage.
+All damage parts come from the patch data.

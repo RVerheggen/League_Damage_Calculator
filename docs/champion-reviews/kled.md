@@ -27,7 +27,7 @@ Kled rides his trusty steed, Skaarl, who takes damage for him. When Skaarl's hea
 
 ## Q - Bear Trap on a Rope
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: c00fc5e62ba3ba7df24c5ffdf1b97413c77070986883f9b514c274b209c63477
 
@@ -36,27 +36,17 @@ Description signature: c00fc5e62ba3ba7df24c5ffdf1b97413c77070986883f9b514c274b20
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Bear Trap on a Rope Primary Damage
+### Bear Trap on a Rope Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Bear Trap on a Rope Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Mounted: Kled throws a bear trap that deals physical damage and hooks onto the first enemy champion or large jungle monster hit. If Kled stays near a hooked enemy for seconds, he yanks out the trap, dealing physical damage, Pulling them, and Slowing by % for seconds.
+All damage parts come from the patch data.
 
 ## W - Violent Tendencies
 
@@ -97,7 +87,7 @@ The fourth-hit maximum-health damage is capped against monsters.
 
 ## E - Jousting
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: c62cfd6a331b4ac0db95ce1aeb84cf940389d52645206c6077b99175e835a7a6
 
@@ -106,27 +96,17 @@ Description signature: c62cfd6a331b4ac0db95ce1aeb84cf940389d52645206c6077b99175e
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Jousting Primary Damage
+### Jousting Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Jousting Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Kled dashes, dealing physical damage to enemies he passes through, pulling minions and small monsters towards him. If this Ability hits an enemy champion or large jungle monster, Kled gains % Move Speed for second(s) and can Recast within seconds to dash back through the same target.
+All damage parts come from the patch data.
 
 ## R - Chaaaaaaaarge!!!
 
@@ -139,24 +119,24 @@ Description signature: 8ecc67b4f70ff22f2f2ee3ecfacdb65c57a43d3574f7d0376ef0294f9
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: Also open: the shield.
 
-### Chaaaaaaaarge!!! Primary Damage
+### Chaaaaaaaarge!!! Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Chaaaaaaaarge!!! Remaining Combat Behavior
+### Chaaaaaaaarge!!! Other Effects
 
 - Relevance: attacker
-- Disposition: template
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: shield-with-lockout
-- Reason: The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:240:R:review-required
+- Reason: Not included yet: Also open: the shield.
 
-Kled charges toward an area, leaving a trail that grants allies increasing Move Speed. While charging and for 2 seconds after Kled gains up to Shield. Skaarl rams the first enemy champion encountered, dealing to max Health magic damage (based on distance travelled) and briefly Knocking Back.
+Also open: the shield.

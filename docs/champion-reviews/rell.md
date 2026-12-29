@@ -102,27 +102,27 @@ Description signature: 02ca596d7b75d10f60269dac0abc2b4b0a3629ffcdd3708d2257fe2c0
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: Also open: the exact moment of the empowered attack.
 
-### Full Tilt Primary Damage
+### Full Tilt Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Full Tilt Remaining Combat Behavior
+### Full Tilt Other Effects
 
 - Relevance: attacker
-- Disposition: template
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: timed-on-hit
-- Reason: The full patch description is retained and assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:526:E:review-required
+- Reason: Not included yet: Also open: the exact moment of the empowered attack.
 
-Rell and an ally charge, gaining % Move Speed, increased to % when facing enemy champions or each other for seconds. Rell's next Attack or Shattering Strike explodes in an area for max Health magic damage.
+Also open: the exact moment of the empowered attack.
 
 ## R - Magnet Storm
 

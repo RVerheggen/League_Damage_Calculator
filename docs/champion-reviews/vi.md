@@ -27,7 +27,7 @@ Vi charges a shield over time. The shield can be activated by hitting an enemy w
 
 ## Q - Vault Breaker
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 6894ebea53b807f683d4789ff1ce0e97472f97af834d588c669ca498f136862d
 
@@ -36,27 +36,17 @@ Description signature: 6894ebea53b807f683d4789ff1ce0e97472f97af834d588c669ca498f
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Vault Breaker Primary Damage
+### Vault Breaker Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Vault Breaker Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Begin Charging: Vi begins charging a powerful punch, Slowing herself by %. Release: Vi dashes forward dealing between and physical damage based on charge time and applying Denting Blows to all enemies hit. Vi stops upon colliding with an enemy champion, and Knocks them Back.
+All damage parts come from the patch data.
 
 ## W - Denting Blows
 

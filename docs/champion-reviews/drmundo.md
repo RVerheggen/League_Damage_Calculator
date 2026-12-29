@@ -59,27 +59,27 @@ Description signature: 57e6ea30d469413f59ce7cb5aa105b3bc3cc0e56ceae396bed6f1c6db
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: Also open: damage reduced or avoided by the caster.
 
-### Heart Zapper Primary Damage
+### Heart Zapper Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Heart Zapper Remaining Combat Behavior
+### Heart Zapper Other Effects
 
 - Relevance: attacker
-- Disposition: template
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: stacking-proc
-- Reason: The full patch description is retained and assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:36:W:review-required
+- Reason: Not included yet: Also open: damage reduced or avoided by the caster.
 
-Dr. Mundo charges up a defibrilator, dealing magic damage each second for up to seconds to nearby enemies. Additionally he stores of damage taken for the first seconds and % for the remaining duration as gray health and can Recast. Recast: Detonate the defibrilator, dealing magic damage to nearby enemies. If this hits at least one champion, Dr. Mundo restores % of gray health, otherwise he instead restores % of gray health.
+Also open: damage reduced or avoided by the caster.
 
 ## E - Blunt Force Trauma
 
@@ -92,27 +92,27 @@ Description signature: 139bca3e5a8a00a282909d610388378446bd62bf8689848fec7225f7d
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: The increase from Dr. Mundo's own missing health is not included. Also open: its passive part, the exact moment of the empowered attack, attack speed or attack damage gained.
 
-### Blunt Force Trauma Primary Damage
+### Blunt Force Trauma Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Blunt Force Trauma Remaining Combat Behavior
+### Blunt Force Trauma Other Effects
 
 - Relevance: attacker
-- Disposition: template
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: timed-on-hit
-- Reason: The full patch description is retained and assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:36:E:review-required
+- Reason: Not included yet: The increase from Dr. Mundo's own missing health is not included. Also open: its passive part, the exact moment of the empowered attack, attack speed or attack damage gained.
 
-Passive: Dr Mundo gains Attack Damage. Active: Dr Mundo violently swings his "medical" bag, causing his next Attack to deal an additional physical damage, increased by up to based on his missing Health. If the enemy is killed, Mundo swats them away, dealing physical damage to enemies they pass through.
+The increase from Dr. Mundo's own missing health is not included. Also open: its passive part, the exact moment of the empowered attack, attack speed or attack damage gained.
 
 ## R - Maximum Dosage
 

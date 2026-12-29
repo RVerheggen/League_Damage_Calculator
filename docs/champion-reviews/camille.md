@@ -36,31 +36,31 @@ Description signature: d226e0f1995f5f6e60a87906e2afabe95ede30f3516859e44c68ac18f
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: The conversion of the second attack to true damage is not included. Also open: the exact moment of the empowered attack.
 
-### Precision Protocol Primary Damage
+### Precision Protocol Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Precision Protocol Remaining Combat Behavior
+### Precision Protocol Other Effects
 
 - Relevance: attacker
-- Disposition: template
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: timed-on-hit
-- Reason: The full patch description is retained and assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:164:Q:review-required
+- Reason: Not included yet: The conversion of the second attack to true damage is not included. Also open: the exact moment of the empowered attack.
 
-Camille's next Attack deals an additional physical damage and grants her % Move Speed for second. This ability can be Recast in the next seconds. If the Recast Attack hits at least seconds after the first, the bonus damage is increased to and of the Attack's damage is converted into true damage. This Ability triggers spell effects upon dealing damage.
+The conversion of the second attack to true damage is not included. Also open: the exact moment of the empowered attack.
 
 ## W - Tactical Sweep
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 564ef919d87306c0a3e9d7d53265e82e8ed04e54e4776739f5fdb8351c710acb
 
@@ -69,27 +69,17 @@ Description signature: 564ef919d87306c0a3e9d7d53265e82e8ed04e54e4776739f5fdb8351
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Tactical Sweep Primary Damage
+### Tactical Sweep Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Tactical Sweep Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: conditional-amplifier
-- Reason: The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
-
-Camille winds up and slices, dealing physical damage. Enemies hit by the outer half are Slowed by % decaying over seconds, and they take an additional max Health physical damage. Camille restores % of the bonus damage dealt to champions as Health.
+All damage parts come from the patch data.
 
 ## E - Hookshot
 

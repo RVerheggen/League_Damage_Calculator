@@ -60,7 +60,7 @@ Sejuani charges, dealing magic damage to enemies and Knocking them Up for second
 
 ## W - Winter's Wrath
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: eb2cfffcb47b5087d2dde53853e37706f9a223ed825f5d99b9442241d0c90d06
 
@@ -69,27 +69,17 @@ Description signature: eb2cfffcb47b5087d2dde53853e37706f9a223ed825f5d99b9442241d
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Winter's Wrath Primary Damage
+### Winter's Wrath Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Winter's Wrath Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Sejuani swings her flail, dealing physical damage and Knocking Back minions and jungle monsters. She then lashes out again, dealing physical damage and briefly Slowing targets. Both swings apply stacks of Permafrost.
+All damage parts come from the patch data.
 
 ## E - Permafrost
 
@@ -126,7 +116,7 @@ Passive: Nearby melee allied champions' Attacks apply a stack to champions and j
 
 ## R - Glacial Prison
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 6e45d4f79f876a1eb126bb7a4e425ed3fe0a0e0574a4470db89b8cbc6d03a2a0
 
@@ -135,24 +125,14 @@ Description signature: 6e45d4f79f876a1eb126bb7a4e425ed3fe0a0e0574a4470db89b8cbc6
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Glacial Prison Primary Damage
+### Glacial Prison Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Glacial Prison Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: conditional-amplifier
-- Reason: The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
-
-Sejuani throws her True Ice bola, Stunning and revealing the first enemy champion hit for second and dealing magic damage. If the bola travels at least 25% of its range, it Stuns and reveals for seconds instead. It then also creates an ice storm that Slows surrounding enemies by % for seconds. All affected enemies take magic damage.
+All damage parts come from the patch data.

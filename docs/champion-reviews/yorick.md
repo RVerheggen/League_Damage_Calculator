@@ -92,27 +92,27 @@ Description signature: 64f98c8806d53c464db123e59b21b7e7668d4838ccab4363456af1be7
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: Also open: changes to armor or magic resist.
 
-### Mourning Mist Primary Damage
+### Mourning Mist Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Mourning Mist Remaining Combat Behavior
+### Mourning Mist Other Effects
 
 - Relevance: attacker
-- Disposition: template
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: stacking-proc
-- Reason: The full patch description is retained and assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:83:E:review-required
+- Reason: Not included yet: Also open: changes to armor or magic resist.
 
-Yorick throws a globule of Black Mist that deals max Health magic damage, Slows by for seconds and marks champions and monsters for seconds. Marked enemies continuously Awaken nearby graves (but not exceeding the maximum of ) and suffer % reduced Armor. Yorick and his summoned units gain % Move Speed toward the mark. Mist Walkers will leap once at marked enemies that get away from them.
+Also open: changes to armor or magic resist.
 
 ## R - Eulogy of the Isles
 

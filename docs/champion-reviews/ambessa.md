@@ -36,27 +36,27 @@ Description signature: 50354315a9ae155c9e8b676c8cd35b40e0b8cd55924bc4536b89a4c08
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: Weaker hits outside the best area are not included.
 
-### Cunning Sweep / Sundering Slam Primary Damage
+### Cunning Sweep / Sundering Slam Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Cunning Sweep / Sundering Slam Remaining Combat Behavior
+### Cunning Sweep / Sundering Slam Other Effects
 
 - Relevance: attacker
-- Disposition: template
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: conditional-amplifier
-- Reason: The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:799:Q:review-required
+- Reason: Not included yet: Weaker hits outside the best area are not included.
 
-Cunning Sweep: Ambessa sweeps her blades forward, dealing + max Health physical damage to enemies at the edge of the strike. All other enemies take damage. Striking an enemy readies a Sundering Slam. Sundering Slam: Ambessa slams her blades down, dealing + max Health physical damage against the first enemy hit. All other enemies take damage.
+Weaker hits outside the best area are not included.
 
 ## W - Repudiation
 
@@ -69,27 +69,27 @@ Description signature: 566fdae5de846cf11645b30d9eb01c1972945b387544e1a8e7f9dc4d4
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: Also open: the shield.
 
-### Repudiation Primary Damage
+### Repudiation Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Repudiation Remaining Combat Behavior
+### Repudiation Other Effects
 
 - Relevance: attacker
-- Disposition: template
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: shield-with-lockout
-- Reason: The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:799:W:review-required
+- Reason: Not included yet: Also open: the shield.
 
-Ambessa gains Shield for seconds and braces herself for seconds. She then slams the ground, dealing physical damage to nearby enemies, which increases to physical damage if she braced herself from damage from an enemy champion, large monster, or structure.
+Also open: the shield.
 
 ## E - Lacerate
 

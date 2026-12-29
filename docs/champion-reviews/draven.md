@@ -119,24 +119,24 @@ Description signature: 0c9449c17c4664cc709adf8e8aade5cbd78ba86bf50857d026c36f2db
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: Also open: the kill threshold or kill bonus, damage reduced or avoided by the caster.
 
-### Whirling Death Primary Damage
+### Whirling Death Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Whirling Death Remaining Combat Behavior
+### Whirling Death Other Effects
 
 - Relevance: attacker
-- Disposition: template
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:119:R:review-required
+- Reason: Not included yet: Also open: the kill threshold or kill bonus, damage reduced or avoided by the caster.
 
-Draven hurls two massive axes that deal physical damage. Upon hitting a champion or Recasting, they reverse direction and return to Draven. The axes deal % less damage for each enemy hit, down to a minimum of %. If Whirling Death would leave an enemy champion with less health than % of Draven's current League of Draven stacks (), he will execute them.
+Also open: the kill threshold or kill bonus, damage reduced or avoided by the caster.

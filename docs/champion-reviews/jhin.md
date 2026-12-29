@@ -135,24 +135,24 @@ Description signature: 08ab07bc077ff537e8c14cba3a2a2fb63a7fa11e50de255096b15aef7
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: Also open: critical strikes.
 
-### Curtain Call Primary Damage
+### Curtain Call Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Curtain Call Remaining Combat Behavior
+### Curtain Call Other Effects
 
 - Relevance: attacker
-- Disposition: template
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:202:R:review-required
+- Reason: Not included yet: Also open: critical strikes.
 
-Jhin sets up and channels, enabling him to fire 4 super shots, each dealing between and physical damage to the first champion hit based on their percentage missing health and Slowing them by % for seconds. The fourth shot critically strikes for % damage.
+Also open: critical strikes.

@@ -1,4 +1,4 @@
-import type { ActionDefinition, ChampionDefinition, ComboAction } from "@/src/domain/model";
+import type { ActionDefinition, ActionParameterDefinition, ChampionDefinition, ComboAction } from "@/src/domain/model";
 
 export type ActionControl = string;
 
@@ -27,4 +27,10 @@ export function sanitizeComboForChampion(combo: ComboAction[], champion: Champio
       parameters,
     }];
   });
+}
+
+/** Hides options that belong to a version or cast which is not chosen on this step. */
+export function isParameterRelevant(parameter: ActionParameterDefinition, chosen: ComboAction["parameters"], definitions: ActionParameterDefinition[]) {
+  return (parameter.when ?? []).every((condition) => condition.values.some((value) =>
+    value === (chosen[condition.parameter] ?? definitions.find((entry) => entry.id === condition.parameter)?.defaultValue)));
 }

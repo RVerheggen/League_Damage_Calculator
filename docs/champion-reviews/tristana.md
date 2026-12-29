@@ -92,27 +92,27 @@ Description signature: 40119df30a83aca74370f817982a3d21214df1f0bc2674687ea6911d6
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the scheduled-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: Also open: its passive part.
 
-### Explosive Charge Primary Damage
+### Explosive Charge Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Explosive Charge Remaining Combat Behavior
+### Explosive Charge Other Effects
 
 - Relevance: attacker
-- Disposition: template
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: scheduled-damage
-- Reason: The full patch description is retained and assigned to the scheduled-damage family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:18:E:review-required
+- Reason: Not included yet: Also open: its passive part.
 
-Passive: Tristana's Attacks that kill enemies deal magic damage to surrounding enemies. Active: Tristana attaches a bomb to an enemy or turret that deals physical damage to surrounding enemies after seconds. The damage is increased by % each time Tristana hits an Attack or Ability (max 4 stacks). At stacks, the bomb explodes immediately (max physical damage).
+Also open: its passive part.
 
 ## R - Buster Shot
 

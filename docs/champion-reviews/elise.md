@@ -36,27 +36,27 @@ Description signature: 48312da58e6526b8c42b415b8b9efc0a0fdb0261b90fcea1f8d8ad5dd
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: The spider form bite is not included.
 
-### Neurotoxin / Venomous Bite Primary Damage
+### Neurotoxin / Venomous Bite Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Neurotoxin / Venomous Bite Remaining Combat Behavior
+### Neurotoxin / Venomous Bite Other Effects
 
 - Relevance: attacker
-- Disposition: template
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:60:Q:review-required
+- Reason: Not included yet: The spider form bite is not included.
 
-Human Form: Elise injects neurotoxin, dealing plus current Health magic damage.
+The spider form bite is not included.
 
 ## W - Volatile Spiderling / Skittering Frenzy
 

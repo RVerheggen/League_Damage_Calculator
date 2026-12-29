@@ -116,7 +116,7 @@ Ornn charges, dealing physical damage. If Ornn rams into terrain, he creates a s
 
 ## R - Call of the Forge God
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 904dac494ff419957b853a93bbdeb201ba953dd4e2c2be191c04ef8605883fae
 
@@ -125,24 +125,14 @@ Description signature: 904dac494ff419957b853a93bbdeb201ba953dd4e2c2be191c04ef860
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Call of the Forge God Primary Damage
+### Call of the Forge God Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Call of the Forge God Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Ornn summons a massive lava elemental, which stampedes towards him, dealing magic damage, applying Brittle to, and Slowing enemies hit by % for seconds. Ornn can Recast to dash with a headbutt. If he dashes into the elemental, he redirects and empowers it, causing it to Knock Up the first champion for second and subsequent champions for seconds. The elemental also deals magic damage and reapplies Brittle.
+All damage parts come from the patch data.

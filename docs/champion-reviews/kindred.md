@@ -69,27 +69,27 @@ Description signature: 7ce8996fa48cfcd76ccafa168b899f33ccbdc4a13812f1765523939c6
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: Also open: its passive part, the exact moment of the empowered attack, scaling with stacks collected during the game.
 
-### Wolf's Frenzy Primary Damage
+### Wolf's Frenzy Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Wolf's Frenzy Remaining Combat Behavior
+### Wolf's Frenzy Other Effects
 
 - Relevance: attacker
-- Disposition: template
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: timed-on-hit
-- Reason: The full patch description is retained and assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:203:W:review-required
+- Reason: Not included yet: Also open: its passive part, the exact moment of the empowered attack, scaling with stacks collected during the game.
 
-Passive: Kindred gains stacks as they move and attack. At 100 stacks, Kindred's next Attack restores up to Health based on their missing Health. Active: Kindred claims a territory, ordering Wolf to bite at the last enemy Lamb Attacked. Wolf's bites deal plus current Health magic damage.
+Also open: its passive part, the exact moment of the empowered attack, scaling with stacks collected during the game.
 
 ## E - Mounting Dread
 

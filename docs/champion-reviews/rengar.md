@@ -59,31 +59,31 @@ Description signature: 39debe94860fa65e4e35cb326721a44292b168b8e4481b5fb5c50d306
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: Also open: damage reduced or avoided by the caster.
 
-### Battle Roar Primary Damage
+### Battle Roar Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Battle Roar Remaining Combat Behavior
+### Battle Roar Other Effects
 
 - Relevance: attacker
-- Disposition: template
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:107:W:review-required
+- Reason: Not included yet: Also open: damage reduced or avoided by the caster.
 
-Rengar roars, dealing magic damage to nearby enemies and restoring % of the damage taken in the last seconds as Health. Max Ferocity: Deals magic damage and additionally cleanses Rengar of crowd control.
+Also open: damage reduced or avoided by the caster.
 
 ## E - Bola Strike
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: d7de7ae80ee47b652e7852fc7a33f6ad682ea24522d8013a07e5fe0c12b1939b
 
@@ -92,27 +92,17 @@ Description signature: d7de7ae80ee47b652e7852fc7a33f6ad682ea24522d8013a07e5fe0c1
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Bola Strike Primary Damage
+### Bola Strike Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Bola Strike Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Rengar throws a bola, dealing physical damage to the first enemy hit, revealing and Slowing them by % for seconds. Max Ferocity: Deals physical damage and Roots for seconds.
+All damage parts come from the patch data.
 
 ## R - Thrill of the Hunt
 

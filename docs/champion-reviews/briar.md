@@ -92,27 +92,27 @@ Description signature: d2e22166e14328fc48b76237eba62e18b0f41f433e42bc7076561b4c1
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: Only the fully charged scream is included.
 
-### Chilling Scream Primary Damage
+### Chilling Scream Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Chilling Scream Remaining Combat Behavior
+### Chilling Scream Other Effects
 
 - Relevance: attacker
-- Disposition: template
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: conditional-amplifier
-- Reason: The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:233:E:review-required
+- Reason: Not included yet: Only the fully charged scream is included.
 
-Begin Charging: Briar removes Blood Frenzy and gathers energy, gaining % damage reduction and restoring Health over 1 second. Release: Briar unleashes a scream that deals up to magic damage based on time charged, and Slows by % for seconds. When fully charged, the scream Knocks Back enemies, dealing magic damage to those who hit a wall and Stunning them for seconds.
+Only the fully charged scream is included.
 
 ## R - Certain Death
 

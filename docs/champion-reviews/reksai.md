@@ -73,7 +73,7 @@ Unburrowed: Rek'Sai burrows into the ground, gaining access to new Abilities but
 
 ## E - Furious Bite / Tunnel
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 2104f2c6a723fa9f2e104a4e262e5304789234affb3c9cb82889a71277bf80b5
 
@@ -82,27 +82,17 @@ Description signature: 2104f2c6a723fa9f2e104a4e262e5304789234affb3c9cb82889a7127
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Furious Bite / Tunnel Primary Damage
+### Furious Bite / Tunnel Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Furious Bite / Tunnel Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Unburrowed: Rek'Sai bites a target, dealing physical damage. At max Fury, the bite deals true damage instead.
+All damage parts come from the patch data.
 
 ## R - Void Rush
 

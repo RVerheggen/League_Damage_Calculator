@@ -27,7 +27,7 @@ Every third basic spell will cast twice from Seraphine. Additionally, casting sp
 
 ## Q - High Note
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: c8206610410c4d0d33ef77d36064195b496e87fcbb7abc88ba58416b5b880866
 
@@ -36,27 +36,17 @@ Description signature: c8206610410c4d0d33ef77d36064195b496e87fcbb7abc88ba58416b5
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### High Note Primary Damage
+### High Note Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### High Note Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Seraphine projects a pure note, dealing magic damage, increased against champions and monsters by the target's missing Health percentage up to damage below % Health.
+All damage parts come from the patch data.
 
 ## W - Surround Sound
 

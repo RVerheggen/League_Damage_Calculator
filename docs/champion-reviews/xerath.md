@@ -60,7 +60,7 @@ Begin Charging: Xerath begins charging an arcane beam, Slowing himself gradually
 
 ## W - Eye of Destruction
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 9810ba137b30568b157eacffab2fef762cd97913e0033d23684640fb57f861b0
 
@@ -69,27 +69,17 @@ Description signature: 9810ba137b30568b157eacffab2fef762cd97913e0033d23684640fb5
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Eye of Destruction Primary Damage
+### Eye of Destruction Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Eye of Destruction Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: conditional-amplifier
-- Reason: The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
-
-Xerath calls down a blast of arcane energy, dealing magic damage and Slowing them by % for seconds. Enemies in the center take magic damage instead and are Slowed by %, decaying over seconds.
+All damage parts come from the patch data.
 
 ## E - Shocking Orb
 
@@ -126,7 +116,7 @@ Xerath fires an orb of raw magic, Stunning the first enemy hit for up to seconds
 
 ## R - Rite of the Arcane
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 79d457c2e0601e7a09ffbbd4409d795c1a93e0d663444c8d5812d961ae013bf1
 
@@ -135,24 +125,14 @@ Description signature: 79d457c2e0601e7a09ffbbd4409d795c1a93e0d663444c8d5812d961a
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Rite of the Arcane Primary Damage
+### Rite of the Arcane Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Rite of the Arcane Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Xerath ascends to his true form and channels for seconds. During this time he may Recast up to times. Recast: Xerath launches a magical artillery, dealing magic damage. For each champion hit, the artillery deals an additional magic damage.
+All damage parts come from the patch data.

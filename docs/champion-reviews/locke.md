@@ -36,27 +36,27 @@ Description signature: 75e897b37aaa55110a033e37d38d2c787d73cb473053a24aa2df34f3d
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: Consuming Soul Nails is not included.
 
-### Ritual Nails Primary Damage
+### Ritual Nails Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Ritual Nails Remaining Combat Behavior
+### Ritual Nails Other Effects
 
 - Relevance: attacker
-- Disposition: template
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: stacking-proc
-- Reason: The full patch description is retained and assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:805:Q:review-required
+- Reason: Not included yet: Consuming Soul Nails is not included.
 
-Locke readies a set of Soul Nails to throw, dealing magic damage and marking enemies hit. Nails apply a //% Slow for // seconds, stacking with the amount of nails hit. Attacking the enemy consumes the Soul Nails, dealing magic damage per stack, increased by % and % for two and three nails respectively.
+Consuming Soul Nails is not included.
 
 ## W - Soul Ignition
 
@@ -102,27 +102,27 @@ Description signature: c713d7d6d24602d5a3c40f134b85579e1e9e02ed735ac3b7b61757de0
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: Consuming Soul Nails is not included. Also open: the exact moment of the empowered attack, cooldown changes.
 
-### Ashen Pursuit Primary Damage
+### Ashen Pursuit Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Ashen Pursuit Remaining Combat Behavior
+### Ashen Pursuit Other Effects
 
 - Relevance: attacker
-- Disposition: template
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: timed-on-hit
-- Reason: The full patch description is retained and assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:805:E:review-required
+- Reason: Not included yet: Consuming Soul Nails is not included. Also open: the exact moment of the empowered attack, cooldown changes.
 
-Locke teleports to a location, dealing magic damage to nearby enemies on arrival. On his next Attack, he dashes to his target, dealing magic damage to all enemies in his path. Each hit consumes Soul Nails. If Locke scores a takedown, the Cooldown of this Ability is reset.
+Consuming Soul Nails is not included. Also open: the exact moment of the empowered attack, cooldown changes.
 
 ## R - Purgatory
 

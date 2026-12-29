@@ -36,27 +36,27 @@ Description signature: f315f1bff8dddbea449dff48061354bd4f7158870a18d6fbe3cb2b54d
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the cooldown-modifier family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: Also open: cooldown changes, damage reduced or avoided by the caster.
 
-### Threaded Volley Primary Damage
+### Threaded Volley Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Threaded Volley Remaining Combat Behavior
+### Threaded Volley Other Effects
 
 - Relevance: attacker
-- Disposition: template
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: cooldown-modifier
-- Reason: The full patch description is retained and assigned to the cooldown-modifier family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:163:Q:review-required
+- Reason: Not included yet: Also open: cooldown changes, damage reduced or avoided by the caster.
 
-Taliyah hurls 5 rocks, each dealing magic damage in an area around the first enemy hit while creating Worked Ground at that area. Subsequent hits against the same enemy deal % less damage. Casts on worked ground cost Mana and have % less Cooldown, consume the Worked Ground, and hurl a boulder that Slows enemies it hits by % for seconds, dealing magic damage to the primary target. Monsters hit by the boulder are Stunned for seconds.
+Also open: cooldown changes, damage reduced or avoided by the caster.
 
 ## W - Seismic Shove
 
@@ -92,27 +92,27 @@ Description signature: ee0e639e42e7bc814f1f2099a8aa9e155d6bedc21e65d635b69f336f8
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: Detonating more than one stone is not included.
 
-### Unraveled Earth Primary Damage
+### Unraveled Earth Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Unraveled Earth Remaining Combat Behavior
+### Unraveled Earth Other Effects
 
 - Relevance: attacker
-- Disposition: template
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: stacking-proc
-- Reason: The full patch description is retained and assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:163:E:review-required
+- Reason: Not included yet: Detonating more than one stone is not included.
 
-Taliyah scatters loose stones in an area, Slowing enemies hit by % and dealing magic damage. The stones detonate when enemies dash or are Knocked through them, Stunning for the remaining movement duration + seconds and dealing magic damage.
+Detonating more than one stone is not included.
 
 ## R - Weaver's Wall
 

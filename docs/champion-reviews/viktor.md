@@ -83,7 +83,7 @@ Viktor deploys a gravitational imprisonment device for seconds, Slowing enemies 
 
 ## E - Hextech Ray
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 1e24be1b07cad930126e01334ac91d4867e67ac5791fc43e3720705416f71996
 
@@ -92,31 +92,21 @@ Description signature: 1e24be1b07cad930126e01334ac91d4867e67ac5791fc43e372070541
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Hextech Ray Primary Damage
+### Hextech Ray Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Hextech Ray Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Viktor fires a hextech ray in a chosen direction, dealing magic damage to any enemies it hits. Upgraded: An aftershock follows Hextech Ray, dealing magic damage.
+All damage parts come from the patch data.
 
 ## R - Arcane Storm
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: d37c1f7500669633a04d45f0e90a53223e175ea03a8496c8b96e45ee899685a8
 
@@ -125,24 +115,14 @@ Description signature: d37c1f7500669633a04d45f0e90a53223e175ea03a8496c8b96e45ee8
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Arcane Storm Primary Damage
+### Arcane Storm Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Arcane Storm Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Viktor conjures an Arcane Storm in an area for seconds, which instantly deals magic damage followed by magic damage per second to surrounding enemies. The storm automatically follows champions it has recently damaged. Recast: Viktor can manually move the storm. Upgraded: The storm moves % faster. If a champion that the storm has damaged dies, the storm increases its size and its duration by seconds (up to times).
+All damage parts come from the patch data.

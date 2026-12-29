@@ -82,27 +82,27 @@ Description signature: e7dd87a4eeb373c7e80cab93c49442af2960a588448e7ba3c451521cc
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the resistance-modifier family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: Extra spins from attack speed and critical strikes are not included. Also open: changes to armor or magic resist.
 
-### Judgment Primary Damage
+### Judgment Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Judgment Remaining Combat Behavior
+### Judgment Other Effects
 
 - Relevance: attacker
-- Disposition: template
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: resistance-modifier
-- Reason: The full patch description is retained and assigned to the resistance-modifier family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:86:E:review-required
+- Reason: Not included yet: Extra spins from attack speed and critical strikes are not included. Also open: changes to armor or magic resist.
 
-Garen rapidly spins his sword for seconds, dealing physical damage times over the duration. The nearest enemy takes % increased damage. Champions hit by strikes lose % Armor for seconds. Recast: Garen ends this Ability early.
+Extra spins from attack speed and critical strikes are not included. Also open: changes to armor or magic resist.
 
 ## R - Demacian Justice
 

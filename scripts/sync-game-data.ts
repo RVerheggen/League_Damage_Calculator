@@ -2,7 +2,11 @@
 import { createHash } from "node:crypto";
 import { mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
+import { compileAbilityDamage, remainingBehavior } from "./ability-damage.ts";
+import { abilityDamageCatalog } from "./ability-damage-catalog.ts";
 import { applyChampionCatalog, reviewedModules } from "./champion-effect-catalog.ts";
+import { describeFormula } from "../src/domain/describe-formula.ts";
+import { evaluateFormula } from "../src/domain/formula.ts";
 import type { DamageType, ItemDefinition, RuneDefinition } from "../src/domain/model.ts";
 import { itemModules, runeModules, type PatchSource } from "./global-effect-catalog.ts";
 import { abilitiesApplyingOnHit, crowdControlWithoutDamage } from "./wiki-values.ts";
@@ -104,6 +108,9 @@ type ResolvedBinFormula = {
   magicResist: ScopedRankedValues;
   unsupportedParts: string[];
 };
+
+/** Numbers the game files use for champion stats. Health, attack speed, crit and lethality were checked against wiki formulas. */
+const binStatNames: Record<number, string> = { 0: "abilityPower", 1: "armor", 2: "attackDamage", 4: "attackSpeed", 6: "magicResist", 7: "moveSpeed", 8: "critChance", 9: "critDamage", 12: "maxHealth", 29: "lethality" };
 
 /** BIN stat scopes: 1 is base, 2 is bonus, and an omitted or zero value is total. */
 function statScope(part: any): "base" | "bonus" | "total" | null {
@@ -260,7 +267,7 @@ function parseBinCalculation(name: string, spellData: any, seen = new Set<string
   const unresolvedParts: string[] = [];
   const statKey = (part: any) => {
     const stat = Number(part.mStat ?? 0);
-    const statName = stat === 2 ? "attackDamage" : stat === 1 ? "armor" : stat === 6 ? "magicResist" : stat === 0 ? "abilityPower" : `unknownStat${stat}`;
+    const statName = binStatNames[stat] ?? `unknownStat${stat}`;
     const scope = stat === 0 ? "total" : statScope(part) ?? `unknownFormula${part.mStatFormula}`;
     if (scope.startsWith("unknown")) unresolvedParts.push(`StatFormula:${part.mStatFormula}`);
     return `${scope}${statName.charAt(0).toUpperCase()}${statName.slice(1)}`;
@@ -284,7 +291,7 @@ function parseBinCalculation(name: string, spellData: any, seen = new Set<string
       { type: "ranked", values: dataValues.get(String(part.mDataValue).toLowerCase()) ?? five() },
     ] };
     if (type === "ByCharLevelInterpolationCalculationPart") return { type: "level-interpolation", start: Number(part.mStartValue ?? 0), end: Number(part.mEndValue ?? 0) };
-    if (type === "ByCharLevelFormulaCalculationPart") return { type: "level-table", values: Array.isArray(part.mValues) ? part.mValues.map(Number) : [] };
+    if (type === "ByCharLevelFormulaCalculationPart") return { type: "level-table", values: (Array.isArray(part.mValues) ? part.mValues : Array.isArray(part.values) ? part.values : []).map(Number) };
     if (type === "ByCharLevelBreakpointsCalculationPart") {
       const initialEntry = Object.entries(part).find(([key, value]) => !["mLevel1Value", "mBreakpoints", "__type"].includes(key) && typeof value === "number");
       const breakpoints = (Array.isArray(part.mBreakpoints) ? part.mBreakpoints : []).flatMap((breakpoint: any) => {
@@ -295,7 +302,8 @@ function parseBinCalculation(name: string, spellData: any, seen = new Set<string
     }
     if (type === "AbilityResourceByCoefficientCalculationPart") {
       const resource = Number(part.mAbilityResource ?? 0);
-      const formula = Number(part.mStatFormula ?? 2);
+      const formula = Number(part.mStatFormula ?? 0);
+      if (resource === 0) return { type: "stat", key: `${statScope(part) ?? "total"}Mana`, coefficient: Number(part.mCoefficient ?? 0) };
       return { type: "stat", key: `resource${resource}Formula${formula}`, coefficient: Number(part.mCoefficient ?? 0) };
     }
     if (type === "CooldownMultiplierCalculationPart") return { type: "stat", key: "cooldownMultiplier" };
@@ -450,6 +458,49 @@ function normalizeSpell(spell: any, binSpellData?: any) {
       formula: parsedPrimaryCalculation?.formula,
     }] : [],
   };
+}
+
+/** Applies the reviewed damage parts. When a name is gone from the patch data, the ability keeps its plain single calculation. */
+function applyAbilityDamage(key: string, spell: any, detail: any, binSpell: any, binObject: Record<string, any>, bindingErrors: Map<string, string>) {
+  const fragments = abilityDamageCatalog[key];
+  if (!fragments) return;
+  const ranks = spell.key === "R" ? 3 : 5;
+  const recordFor = (name: string): [any, string] => {
+    const reference = name.match(/^spell\.(\w+):(.+)$/i);
+    if (!reference) return [binSpell, name];
+    const record = Object.keys(binObject).find((entry) => entry.toLowerCase().endsWith(`/${reference[1].toLowerCase()}`) && binObject[entry]?.mSpell?.mSpellCalculations);
+    return [record && binObject[record]?.mSpell, reference[2]];
+  };
+  try {
+    const { damage, parameters, gap } = compileAbilityDamage(fragments, {
+      ranks,
+      description: String(detail?.dynamicDescription ?? ""),
+      calculation: (name) => {
+        const [record, own] = recordFor(name);
+        return parseBinCalculation(own, record) as ReturnType<Parameters<typeof compileAbilityDamage>[1]["calculation"]>;
+      },
+      data: (name) => {
+        const [record, own] = recordFor(name);
+        const effect = own.match(/^Effect(\d+)Amount$/i);
+        const values = effect ? record?.mEffectAmount?.[Number(effect[1]) - 1]?.value
+          : (record?.DataValues ?? []).find((entry: any) => String(entry.name).toLowerCase() === own.toLowerCase())?.values;
+        return Array.isArray(values) ? rankedBinValues(values).slice(0, ranks) : null;
+      },
+    });
+    const first = damage.parts[0];
+    const plain = { championLevel: 1, effects: {}, named: {}, stats: {}, targetStats: {}, inputs: Object.fromEntries(parameters.map((entry) => [entry.id, entry.defaultValue])), conditions: {} };
+    spell.damage = damage;
+    spell.actionParameters = parameters;
+    spell.damageType = first.damageType;
+    spell.baseDamage = five().map((_, index) => evaluateFormula(first.formula, { ...plain, spellRank: index + 1 }));
+    spell.effects = damage.parts.map((part, index) => ({
+      id: `${spell.key.toLowerCase()}-part-${index + 1}`, label: part.label ?? "Damage", kind: "direct-damage", coverage: "modeled",
+      description: `${part.damageType.charAt(0).toUpperCase()}${part.damageType.slice(1)} damage${part.hits ? " per hit" : ""}.`, damageType: part.damageType, formula: part.formula, formulaLabel: describeFormula(part.formula),
+    }));
+    spell.remainingBehavior = remainingBehavior(spell.description, JSON.stringify(damage), gap, (binSpell?.DataValues ?? []).map((entry: any) => String(entry.name)));
+  } catch (error) {
+    bindingErrors.set(`champion:${key}`, (error as Error).message);
+  }
 }
 
 function normalizeStats(stats: any) {
@@ -749,6 +800,7 @@ async function main() {
       if (!Number.isFinite(critDamage)) throw new Error(`Missing critical strike damage for ${summary.name}.`);
       const adaptiveType = Number(binRecord?.mAdaptiveForceToAbilityPowerWeight ?? 0) > 0 ? "magic" as const : "physical" as const;
       for (const spell of normalizedSpells) if (abilitiesApplyingOnHit[`champion:${summary.id}:${spell.key}`] === spell.name) spell.appliesOnHit = true;
+      for (const [spellIndex, spell] of normalizedSpells.entries()) applyAbilityDamage(`${summary.id}:${spell.key}`, spell, detailSpells[spellIndex], binSpells[spellIndex], binObject, bindingErrors);
       const champion = applyChampionCatalog({
         id: summary.id,
         alias: summary.alias,

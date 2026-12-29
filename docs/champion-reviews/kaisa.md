@@ -27,7 +27,7 @@ Kai'Sa's basic attacks stack Plasma, dealing increasing bonus magic damage. Alli
 
 ## Q - Icathian Rain
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: aa2523de3542f31e14510d2fc04d38b728d0d96a09ba5a9d221d378bf73efe9a
 
@@ -36,27 +36,17 @@ Description signature: aa2523de3542f31e14510d2fc04d38b728d0d96a09ba5a9d221d378bf
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the timed-stat-modifier family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Icathian Rain Primary Damage
+### Icathian Rain Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Icathian Rain Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: timed-stat-modifier
-- Reason: The full patch description is retained and assigned to the timed-stat-modifier family, but a complete reviewed binding has not been compiled yet.
-
-Kai'Sa launches missiles that split among nearby enemies, each dealing physical damage, up to a maximum of . Additional missile hits on champions or monsters deal % damage. Evolved: Kai'Sa instead fires missiles. Current: / Bonus Attack Damage
+All damage parts come from the patch data.
 
 ## W - Void Seeker
 

@@ -1,4 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
+import { abilityDamageCatalog } from "./ability-damage-catalog.ts";
 import { createHash } from "node:crypto";
 import type { FormulaNode } from "../src/domain/formula";
 import { describeFormula } from "../src/domain/describe-formula.ts";
@@ -618,7 +619,7 @@ function knownSources(): Map<string, KnownSource> {
   const poppyE = sources.get(sourceId(78, "E"));
   if (poppyE) poppyE.parameters = [{ id: "wallCollision", type: "boolean", label: "Hits Terrain", defaultValue: false }];
   const poppyR = sources.get(sourceId(78, "R"));
-  if (poppyR) poppyR.parameters = [{ id: "chargePercent", type: "number", label: "Charge", defaultValue: 0, min: 0, max: 100, step: 5 }];
+  if (poppyR) poppyR.parameters = [{ id: "chargePercent", type: "number", label: "Charge", defaultValue: 100, min: 0, max: 100, step: 5 }];
 
   set(2, "R", {
     coverage: "modeled",
@@ -700,7 +701,7 @@ function knownSources(): Map<string, KnownSource> {
   set(110, "Q", {
     coverage: "modeled",
     coverageNote: "Piercing Arrow uses its structured minimum-charge packet plus a typed 0 to 100 charge parameter for additional physical damage and Blight amplification.",
-    parameters: [{ id: "chargePercent", type: "number", label: "Charge", defaultValue: 0, min: 0, max: 100, step: 5 }],
+    parameters: [{ id: "chargePercent", type: "number", label: "Charge", defaultValue: 100, min: 0, max: 100, step: 5 }],
     components: [
       component("varus-q-damage", "Piercing Arrow Damage", "Deals minimum-charge physical damage and gains additional damage with charge time.", "modeled", "direct-damage", "The structured minimum formula and declarative charge packet preserve the full rank array.", { formulaBindings: ["VarusQ.TotalDamageMinTooltip", "VarusQ.TotalDamageMax"] }),
       component("varus-q-pierce", "Piercing Reduction", "Damage falls after passing through earlier enemies.", "out-of-scope", null, "A one-on-one calculation targets the first champion hit."),
@@ -800,6 +801,15 @@ function genericComponents(key: string, name: string, description: string, cover
     template ? {} : { customHandlerId: `${key}:review-required` },
   ));
   return components;
+}
+
+/** Coverage for abilities whose hits are all listed in the ability damage catalog. */
+function damageComponents(key: string, name: string, remaining: string[]): ReviewedEffectComponent[] {
+  const reason = remaining.length ? "Every hit of this ability can be chosen." : "Every hit of this ability can be chosen, and nothing else in its text changes the damage.";
+  return [
+    component(`${key}:primary`, `${name} Damage`, "All damage parts come from the patch data.", "modeled", "direct-damage", reason),
+    ...(remaining.length ? [component(`${key}:remaining`, `${name} Other Effects`, remaining.join(" "), "unsupported", null, `Not included yet: ${remaining.join(" ")}`, { customHandlerId: `${key}:review-required` })] : []),
+  ];
 }
 
 function aggregateCoverage(components: ReviewedEffectComponent[]): Coverage {
@@ -1376,7 +1386,8 @@ export function applyChampionCatalog(champion: ChampionLike, patch: string, sour
       spell.ratioMagicResist = 0;
       spell.scalings = [];
     }
-    const components = knownSpell?.components ?? genericComponents(source, spell.name, spell.description, spell.classification, Boolean(spell.primaryCalculation));
+    const components = knownSpell?.components ?? (spell.damage ? damageComponents(source, spell.name, (spell as { remainingBehavior?: string[] }).remainingBehavior ?? []) : genericComponents(source, spell.name, spell.description, spell.classification, Boolean(spell.primaryCalculation)));
+    delete (spell as { remainingBehavior?: string[] }).remainingBehavior;
     spell.review = review(source, spell.description, patch, components, sourceHashes);
     if (!knownSpell) {
       spell.classification = aggregateCoverage(components);
@@ -1422,6 +1433,6 @@ const boundSourceIds = new Set([
 ]);
 
 /** Every hand-written module that produces results and must be checked against new patches. */
-export const reviewedModules: ReadonlyMap<string, "bound" | "hand-typed"> = new Map([...known]
+export const reviewedModules: ReadonlyMap<string, "bound" | "hand-typed"> = new Map([...Object.keys(abilityDamageCatalog).map((key) => [`champion:${key}`, "bound"] as [string, "bound" | "hand-typed"]), ...[...known]
   .filter(([, value]) => value.coverage === "modeled" || value.coverage === "partial")
-  .map(([id]) => [id, boundSourceIds.has(id) ? "bound" as const : "hand-typed" as const]));
+  .map(([id]) => [id, boundSourceIds.has(id) ? "bound" as const : "hand-typed" as const] as [string, "bound" | "hand-typed"])]);

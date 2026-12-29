@@ -135,24 +135,24 @@ Description signature: f5a63a78efd1400c147e7e1aba0b1b844904b48a4716ff60a36ceef1c
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the scheduled-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: Critical strikes are not included. Also open: critical strikes.
 
-### Inferno Trigger Primary Damage
+### Inferno Trigger Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Inferno Trigger Remaining Combat Behavior
+### Inferno Trigger Other Effects
 
 - Relevance: attacker
-- Disposition: template
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: scheduled-damage
-- Reason: The full patch description is retained and assigned to the scheduled-damage family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:360:R:review-required
+- Reason: Not included yet: Critical strikes are not included. Also open: critical strikes.
 
-Samira can only use this Ability if her current Style rating is S. Using this Ability consumes all Style rating. Samira unleashes a torrent of shots from her weapons, wildly shooting all enemies surrounding her 10 times over 2 seconds, each shot dealing physical damage and applying Life Steal at % effectiveness. Each shot can also critically strike.
+Critical strikes are not included. Also open: critical strikes.

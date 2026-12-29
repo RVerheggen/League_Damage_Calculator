@@ -83,7 +83,7 @@ Akali drops a smoke bomb, unleashing a spreading cover of smoke lasting seconds 
 
 ## E - Shuriken Flip
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: b3f945263f593b04b992829250a84d1dd04d0ff19c6f8591e7eed41141c2ae13
 
@@ -92,27 +92,17 @@ Description signature: b3f945263f593b04b992829250a84d1dd04d0ff19c6f8591e7eed4114
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Shuriken Flip Primary Damage
+### Shuriken Flip Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Shuriken Flip Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: stacking-proc
-- Reason: The full patch description is retained and assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
-
-Akali flips backwards as she throws a shuriken, dealing magic damage and marking the first enemy or smoke cloud hit. Akali can Recast this once to dash to the marked target, dealing magic damage.
+All damage parts come from the patch data.
 
 ## R - Perfect Execution
 
@@ -125,24 +115,24 @@ Description signature: fc46ee8458b10fa7540643c7f66045d1d191045caf1e377ed3053c44c
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the scheduled-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: Also open: the kill threshold or kill bonus.
 
-### Perfect Execution Primary Damage
+### Perfect Execution Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Perfect Execution Remaining Combat Behavior
+### Perfect Execution Other Effects
 
 - Relevance: attacker
-- Disposition: template
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: scheduled-damage
-- Reason: The full patch description is retained and assigned to the scheduled-damage family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:84:R:review-required
+- Reason: Not included yet: Also open: the kill threshold or kill bonus.
 
-Akali vaults over an enemy champion, dealing magic damage to all enemies in her path. Akali can Recast after seconds to execute a piercing thrust, dashing and dealing to magic damage based on missing Health.
+Also open: the kill threshold or kill bonus.

@@ -69,27 +69,27 @@ Description signature: a342481c65ec7a8a1d4e210df9ad6b5e097f8b7fe7504a976cb4d558e
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: Also open: damage reduced or avoided by the caster.
 
-### Defiant Dance Primary Damage
+### Defiant Dance Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Defiant Dance Remaining Combat Behavior
+### Defiant Dance Other Effects
 
 - Relevance: attacker
-- Disposition: template
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:39:W:review-required
+- Reason: Not included yet: Also open: damage reduced or avoided by the caster.
 
-Begin Charging: Irelia enters a defensive stance for up to seconds, becoming unable to act but reducing physical damage taken by % and magic damage taken by %. Release: Irelia lashes out with her blades, dealing physical damage increased up to based on charge time.
+Also open: damage reduced or avoided by the caster.
 
 ## E - Flawless Duet
 
@@ -126,7 +126,7 @@ Irelia throws a blade into the ground and can Recast for up to seconds. Recast: 
 
 ## R - Vanguard's Edge
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: a1a937bc72365d4168cfe28cc6ea669879d1fc24ae82ecf8ebf270acf3f5599d
 
@@ -135,24 +135,14 @@ Description signature: a1a937bc72365d4168cfe28cc6ea669879d1fc24ae82ecf8ebf270acf
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Vanguard's Edge Primary Damage
+### Vanguard's Edge Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Vanguard's Edge Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Irelia launches a barrage of blades, dealing magic damage and making champions and large jungle monsters Unsteady for seconds. The barrage explodes into a cage around the first champion hit for seconds. The cage deals magic damage and Slows by % for seconds.
+All damage parts come from the patch data.

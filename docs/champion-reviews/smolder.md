@@ -69,27 +69,27 @@ Description signature: 8b4894e2a4f1118accddbe27eaf15d91a320437f6cab19652a182b5b2
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: The bonus from Dragon Practice stacks is not included.
 
-### Achooo! Primary Damage
+### Achooo! Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Achooo! Remaining Combat Behavior
+### Achooo! Other Effects
 
 - Relevance: attacker
-- Disposition: template
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:901:W:review-required
+- Reason: Not included yet: The bonus from Dragon Practice stacks is not included.
 
-Smolder lets out an adorable flaming sneeze, dealing physical damage and Slowing by % for seconds. Hitting champions causes an explosion, dealing physical + magic damage.
+The bonus from Dragon Practice stacks is not included.
 
 ## E - Flap, Flap, Flap
 
@@ -102,31 +102,31 @@ Description signature: 4a5c07787a98ce20dec3b971192e00229e34f783665d6a88c761e141c
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: The bonus from Dragon Practice stacks is not included.
 
-### Flap, Flap, Flap Primary Damage
+### Flap, Flap, Flap Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Flap, Flap, Flap Remaining Combat Behavior
+### Flap, Flap, Flap Other Effects
 
 - Relevance: attacker
-- Disposition: template
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: conditional-amplifier
-- Reason: The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:901:E:review-required
+- Reason: Not included yet: The bonus from Dragon Practice stacks is not included.
 
-Smolder takes flight, gaining % Move Speed and ignoring terrain for seconds. While flying, Smolder bombards the lowest Health enemy (rounded down) times for physical damage + magic damage per hit.
+The bonus from Dragon Practice stacks is not included.
 
 ## R - MMOOOMMMM!
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 736c2f93464ba6b82cf0b174cd7c63cc523d07a04d8b25bb5cc8f6892f9f0ae1
 
@@ -135,24 +135,14 @@ Description signature: 736c2f93464ba6b82cf0b174cd7c63cc523d07a04d8b25bb5cc8f6892
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### MMOOOMMMM! Primary Damage
+### MMOOOMMMM! Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### MMOOOMMMM! Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: conditional-amplifier
-- Reason: The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
-
-Smolder's mom breathes fire from above, dealing physical damage. Enemies in the center take physical damage instead and are Slowed by % for seconds. Smolder's mom heals her son for Health if she hits him.
+All damage parts come from the patch data.

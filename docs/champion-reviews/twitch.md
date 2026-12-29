@@ -73,7 +73,7 @@ Twitch hurls a cask that adds a stack of Deadly Venom to all enemies struck and 
 
 ## E - Contaminate
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 4ecc6447efe38297a3bd4a99c908867e869004dbacbf6da6eb5e7df67dcce146
 
@@ -82,27 +82,17 @@ Description signature: 4ecc6447efe38297a3bd4a99c908867e869004dbacbf6da6eb5e7df67
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Contaminate Primary Damage
+### Contaminate Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Contaminate Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Deals physical damage to all nearby enemies affected by Deadly Venom, plus an additional physical damage and magical damage per stack of Deadly Venom. Max Damage: physical damage and magical damage.
+All damage parts come from the patch data.
 
 ## R - Spray and Pray
 

@@ -125,24 +125,24 @@ Description signature: 0750df0ae0fb632b98c84818e121e59b876a91f4811cc0172ee5c80f5
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the scheduled-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: Also open: on-hit effects at reduced strength.
 
-### Death Lotus Primary Damage
+### Death Lotus Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Death Lotus Remaining Combat Behavior
+### Death Lotus Other Effects
 
 - Relevance: attacker
-- Disposition: template
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: scheduled-damage
-- Reason: The full patch description is retained and assigned to the scheduled-damage family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:55:R:review-required
+- Reason: Not included yet: Also open: on-hit effects at reduced strength.
 
-Katarina becomes a flurry of blades, rapidly attacking the three nearest enemy champions with a flurry of knives. Each knife deals magic damage and physical damage, and applies % Grievous Wounds for seconds. Total over seconds to each enemy: magic damage and physical damage.
+Also open: on-hit effects at reduced strength.

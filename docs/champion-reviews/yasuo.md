@@ -92,27 +92,27 @@ Description signature: 3620abe77b81eacb7cb3d7017b52faa032bec5879e1a7f8358b8eb273
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: Also open: cooldown changes.
 
-### Sweeping Blade Primary Damage
+### Sweeping Blade Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Sweeping Blade Remaining Combat Behavior
+### Sweeping Blade Other Effects
 
 - Relevance: attacker
-- Disposition: template
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: stacking-proc
-- Reason: The full patch description is retained and assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:157:E:review-required
+- Reason: Not included yet: Also open: cooldown changes.
 
-Yasuo dashes through a target, dealing magic damage. Each use of this Ability grants bonus damage to subsequent uses for seconds, stacking up to times. This Ability has a second per-target Cooldown.
+Also open: cooldown changes.
 
 ## R - Last Breath
 

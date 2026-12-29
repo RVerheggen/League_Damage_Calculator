@@ -60,7 +60,7 @@ Amumu launches a bandage, pulling himself to the first enemy hit, Stunning them 
 
 ## W - Despair
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 4f6383a3b042746e1f9c3da2cd43e856d49024b374cfb95f1246c198df871915
 
@@ -69,27 +69,17 @@ Description signature: 4f6383a3b042746e1f9c3da2cd43e856d49024b374cfb95f1246c198d
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Despair Primary Damage
+### Despair Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Despair Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Toggle: Amumu begins crying, dealing plus % max Health magic damage to nearby enemies every second and refreshing Curse.
+All damage parts come from the patch data.
 
 ## E - Tantrum
 

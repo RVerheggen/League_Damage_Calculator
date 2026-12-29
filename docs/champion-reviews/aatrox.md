@@ -27,7 +27,7 @@ Periodically, Aatrox's next basic attack deals bonus magic damage and heals him,
 
 ## Q - The Darkin Blade
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 1760cca346f1e5ca6544dbd38d11853625d5395301448248dcbfd6f5ed0e54f0
 
@@ -36,31 +36,21 @@ Description signature: 1760cca346f1e5ca6544dbd38d11853625d5395301448248dcbfd6f5e
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### The Darkin Blade Primary Damage
+### The Darkin Blade Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### The Darkin Blade Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: conditional-amplifier
-- Reason: The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
-
-Aatrox slams his greatsword, dealing physical damage. If they are hit on the edge, they are briefly Knocked Up and they take instead. This Ability can be Recast twice, each one changing shape and dealing 25% more damage than the previous one.
+All damage parts come from the patch data.
 
 ## W - Infernal Chains
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 7c18b84d8e24c6819c8054dc8cd5a81355ef0ba552d5bbec0fd534cdc6036d5f
 
@@ -69,27 +59,17 @@ Description signature: 7c18b84d8e24c6819c8054dc8cd5a81355ef0ba552d5bbec0fd534cdc
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Infernal Chains Primary Damage
+### Infernal Chains Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Infernal Chains Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Aatrox fires a chain, Slowing the first enemy hit by % for seconds and dealing physical damage. Champions and large jungle monsters have seconds to leave the impact area or be Pulled back to the center and damaged again for the same amount.
+All damage parts come from the patch data.
 
 ## E - Umbral Dash
 

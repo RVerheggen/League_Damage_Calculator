@@ -50,7 +50,7 @@ Heimerdinger constructs a Turret that attacks nearby enemies. Heimerdinger can h
 
 ## W - Hextech Micro-Rockets
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: f648b164afc68b345f7520270c801466739e14400736eb721ca4a0ca617ee8ad
 
@@ -59,27 +59,17 @@ Description signature: f648b164afc68b345f7520270c801466739e14400736eb721ca4a0ca6
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Hextech Micro-Rockets Primary Damage
+### Hextech Micro-Rockets Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Hextech Micro-Rockets Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: conditional-amplifier
-- Reason: The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
-
-Heimerdinger unleashes a barrage of rockets that deal magic damage to the first enemy hit. Additional rocket hits deal reduced damage. Max Damage: magic damage. Nearby Turrets gain 20% charge per rocket that hits a champion.
+All damage parts come from the patch data.
 
 ## E - CH-2 Electron Storm Grenade
 
@@ -125,24 +115,24 @@ Description signature: 92424804172ca64b85039d9ef5d6e6d0175c042794151aad6a8c584bd
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: Also open: its passive part.
 
-### UPGRADE!!! Primary Damage
+### UPGRADE!!! Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### UPGRADE!!! Remaining Combat Behavior
+### UPGRADE!!! Other Effects
 
 - Relevance: attacker
-- Disposition: template
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: conditional-amplifier
-- Reason: The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:74:R:review-required
+- Reason: Not included yet: Also open: its passive part.
 
-Heimerdinger upgrades his next non-ultimate Ability. H-28Q Apex Turret: Place an upgraded Turret for 8 seconds that doesn't count towards Heimerdinger's max turrets, deals magic damage per shot and magic damage per charged shot. Its attacks deal damage in an area, Slow by 25% for 2 seconds, and it is immune to crowd control. Hextech Rocket Swarm: Fires 4 waves of rockets that each deal magic damage. Champions and jungle monsters hit by additional rockets take reduced damage, and minions take increased damage. Max Damage: magic damage. CH-3X Lightning Grenade: Throws a bouncing grenade that discharges three times, dealing magic damage. The Stun and Slow areas are larger. Recast: Cancel this Ability.
+Also open: its passive part.

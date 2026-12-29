@@ -27,7 +27,7 @@ Every few seconds, Galio's next basic attack deals bonus magic damage in an area
 
 ## Q - Winds of War
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: a1404cf680e284b140561a20fd3adabc7ce520106d588861337e892756378e39
 
@@ -36,27 +36,17 @@ Description signature: a1404cf680e284b140561a20fd3adabc7ce520106d588861337e89275
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the scheduled-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Winds of War Primary Damage
+### Winds of War Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Winds of War Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: scheduled-damage
-- Reason: The full patch description is retained and assigned to the scheduled-damage family, but a complete reviewed binding has not been compiled yet.
-
-Galio fires two windblasts that deal magic damage each. When the windblasts meet, they combine into a tornado that deals % max Health magic damage over seconds.
+All damage parts come from the patch data.
 
 ## W - Shield of Durand
 
@@ -69,27 +59,27 @@ Description signature: ece2f953c029ea58f6dea54f35fb323c656163e9ffa927c63d8ddee8c
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: Also open: its passive part, the shield.
 
-### Shield of Durand Primary Damage
+### Shield of Durand Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Shield of Durand Remaining Combat Behavior
+### Shield of Durand Other Effects
 
 - Relevance: attacker
-- Disposition: template
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: shield-with-lockout
-- Reason: The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:3:W:review-required
+- Reason: Not included yet: Also open: its passive part, the shield.
 
-Passive: Galio gains a Magic Shield after not taking damage for seconds. Begin Charging: Galio reduces incoming magic damage by and incoming physical damage by and Slows himself by %. Release: Galio Taunts enemy champions for between to seconds, deals between and magic damage, and refreshes the damage reduction for seconds. Taunt duration, damage, and range increase with charge time.
+Also open: its passive part, the shield.
 
 ## E - Justice Punch
 

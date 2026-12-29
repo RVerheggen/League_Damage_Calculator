@@ -27,7 +27,7 @@ Fizz can move through units and takes a flat amount of reduced damage from all s
 
 ## Q - Urchin Strike
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: a4e3759d09834ebd5ff1ec38de9d9def9e11d3e2332239c9d3ddeadd6d7d5cb4
 
@@ -36,27 +36,17 @@ Description signature: a4e3759d09834ebd5ff1ec38de9d9def9e11d3e2332239c9d3ddeadd6
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Urchin Strike Primary Damage
+### Urchin Strike Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Urchin Strike Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Fizz dashes through an enemy, dealing physical damage plus magic damage.
+All damage parts come from the patch data.
 
 ## W - Seastone Trident
 
@@ -168,7 +158,7 @@ Fizz hops onto his trident, becoming Untargetable for 0.75 seconds, after which 
 
 ## R - Chum the Waters
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: cdf7f64888c5ab8a99984a912c707d8169545e007a35b36209d9c5987b0785dc
 
@@ -177,24 +167,14 @@ Description signature: cdf7f64888c5ab8a99984a912c707d8169545e007a35b36209d9c5987
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the scheduled-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Chum the Waters Primary Damage
+### Chum the Waters Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Chum the Waters Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: scheduled-damage
-- Reason: The full patch description is retained and assigned to the scheduled-damage family, but a complete reviewed binding has not been compiled yet.
-
-Fizz launches a fish that attaches to the first champion hit. The victim is afflicted with True Sight and Slowed by between 40% to 80% based on how far the fish travelled before attaching. After seconds a shark erupts on the target, Knocking Up the target with the fish for 1 second, Knocking Back everything else, and dealing between to magic damage based on how far the fish travelled before attaching.
+All damage parts come from the patch data.

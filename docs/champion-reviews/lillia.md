@@ -36,31 +36,31 @@ Description signature: d928cfae09732dd34c8b8fe5420ddd9aebdce31aca61dcbab0178fe1a
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: Also open: its passive part.
 
-### Blooming Blows Primary Damage
+### Blooming Blows Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Blooming Blows Remaining Combat Behavior
+### Blooming Blows Other Effects
 
 - Relevance: attacker
-- Disposition: template
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: stacking-proc
-- Reason: The full patch description is retained and assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:876:Q:review-required
+- Reason: Not included yet: Also open: its passive part.
 
-Passive: Lillia's Ability hits grant Move Speed for seconds, stacking up to times. Active: Lillia whirls her censer, dealing magic damage, plus an additional true damage at the outer edge.
+Also open: its passive part.
 
 ## W - Watch Out! Eep!
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 2957cacf73d792ebcf0a09a7f01abe7f8f0f1fbca18c4f621d4dad40e9195c13
 
@@ -69,27 +69,17 @@ Description signature: 2957cacf73d792ebcf0a09a7f01abe7f8f0f1fbca18c4f621d4dad40e
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Watch Out! Eep! Primary Damage
+### Watch Out! Eep! Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Watch Out! Eep! Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: conditional-amplifier
-- Reason: The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
-
-Lillia winds up a huge strike, dealing magic damage. Enemies in the center take damage instead.
+All damage parts come from the patch data.
 
 ## E - Swirlseed
 

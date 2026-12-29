@@ -60,7 +60,7 @@ Vel'Koz shoots a plasma bolt that deals magic damage and Slows by % decaying ove
 
 ## W - Void Rift
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 538571b0a026a83271aefc4719ceebd5e23eb539bc6b5a695d54d8c895842a81
 
@@ -69,27 +69,17 @@ Description signature: 538571b0a026a83271aefc4719ceebd5e23eb539bc6b5a695d54d8c89
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Void Rift Primary Damage
+### Void Rift Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Void Rift Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Vel'Koz opens a rift to the void, dealing magic damage. The rift then erupts, dealing magic damage. This Ability has 2 charges ( second refresh).
+All damage parts come from the patch data.
 
 ## E - Tectonic Disruption
 
@@ -126,7 +116,7 @@ Vel'Koz disrupts a nearby area, causing it to explode, Knocking Up for seconds a
 
 ## R - Life Form Disintegration Ray
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 8ddca1877517c48ed9a8f9c9b5698c0997ec22d6b656dcb471bc36783a60e18e
 
@@ -135,24 +125,14 @@ Description signature: 8ddca1877517c48ed9a8f9c9b5698c0997ec22d6b656dcb471bc36783
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the scheduled-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Life Form Disintegration Ray Primary Damage
+### Life Form Disintegration Ray Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Life Form Disintegration Ray Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: scheduled-damage
-- Reason: The full patch description is retained and assigned to the scheduled-damage family, but a complete reviewed binding has not been compiled yet.
-
-Vel'Koz channels a ray of energy that follows the cursor, dealing a total of magic damage over 2.5 seconds and Slowing by %. Deals true damage instead to enemies recently damaged by Organic Deconstruction. Enemies gain stacks of Deconstruction periodically while in the beam.
+All damage parts come from the patch data.

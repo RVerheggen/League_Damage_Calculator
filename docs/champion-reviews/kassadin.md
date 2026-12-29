@@ -69,27 +69,27 @@ Description signature: 59f269a6b96bb35331f52d943e19629dfbc361e775c2036685e7b8f77
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: The bonus damage on every attack is not included. Also open: its passive part, the exact moment of the empowered attack.
 
-### Nether Blade Primary Damage
+### Nether Blade Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Nether Blade Remaining Combat Behavior
+### Nether Blade Other Effects
 
 - Relevance: attacker
-- Disposition: template
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: timed-on-hit
-- Reason: The full patch description is retained and assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:38:W:review-required
+- Reason: Not included yet: The bonus damage on every attack is not included. Also open: its passive part, the exact moment of the empowered attack.
 
-Passive: Kassadin's Attacks deal an additional magic damage. Active: Kassadin charges his blade, causing his next Attack to deal magic damage and restore % missing Mana, increased to % against champions.
+The bonus damage on every attack is not included. Also open: its passive part, the exact moment of the empowered attack.
 
 ## E - Force Pulse
 
@@ -126,7 +126,7 @@ Passive: Force Pulse's Cooldown is reduced by second whenever any Ability is use
 
 ## R - Riftwalk
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 4d79a66c749c7c69085beaecceffb11bc9ef80d9da4134bdda28c12385a03bf3
 
@@ -135,24 +135,14 @@ Description signature: 4d79a66c749c7c69085beaecceffb11bc9ef80d9da4134bdda28c1238
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Riftwalk Primary Damage
+### Riftwalk Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Riftwalk Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: stacking-proc
-- Reason: The full patch description is retained and assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
-
-Kassadin teleports to a nearby location, dealing magic damage. Each subsequent use of this Ability within the next seconds doubles the Mana cost and deals an additional magic damage. The cost and damage increases can stack up to times.
+All damage parts come from the patch data.

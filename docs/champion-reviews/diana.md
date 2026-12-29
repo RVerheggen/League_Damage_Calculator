@@ -93,27 +93,27 @@ Description signature: 3d0ff9545bbf4b8e6ecdd466ea7d1872b10bff5780ab66fd922bf313a
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: Also open: the shield.
 
-### Pale Cascade Primary Damage
+### Pale Cascade Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Pale Cascade Remaining Combat Behavior
+### Pale Cascade Other Effects
 
 - Relevance: attacker
-- Disposition: template
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: stacking-proc
-- Reason: The full patch description is retained and assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:131:W:review-required
+- Reason: Not included yet: Also open: the shield.
 
-Diana creates three orbiting spheres for seconds that explode on contact, each dealing magic damage, up to a max of damage. Diana also gains Shield for the same duration. When the last sphere detonates, she gains an additional Shield and refreshes the duration.
+Also open: the shield.
 
 ## E - Lunar Rush
 

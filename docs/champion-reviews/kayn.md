@@ -27,7 +27,7 @@ Kayn wields an ancient weapon and fights Rhaast, the darkin within it, for contr
 
 ## Q - Reaping Slash
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: abc4a09c58ecddcdd36f2fb318f719cc555009edbb4710d29d52fb46b8ba8142
 
@@ -36,27 +36,17 @@ Description signature: abc4a09c58ecddcdd36f2fb318f719cc555009edbb4710d29d52fb46b
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Reaping Slash Primary Damage
+### Reaping Slash Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Reaping Slash Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Kayn dashes then spins his scythe, dealing physical damage to enemies he passes through, then deals the damage again to nearby enemies. Darkin Slayer: Instead deal plus max Health physical damage.
+All damage parts come from the patch data.
 
 ## W - Blade's Reach
 
@@ -125,24 +115,24 @@ Description signature: a130b784871c38723b04bd28d233d807c02fbae8bd68b2514fcede8df
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: Also open: its passive part, cooldown changes.
 
-### Umbral Trespass Primary Damage
+### Umbral Trespass Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Umbral Trespass Remaining Combat Behavior
+### Umbral Trespass Other Effects
 
 - Relevance: attacker
-- Disposition: template
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: stacking-proc
-- Reason: The full patch description is retained and assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:141:R:review-required
+- Reason: Not included yet: Also open: its passive part, cooldown changes.
 
-Passive: Champions damaged by Kayn are marked for 3.15 seconds. Kayn infests a marked enemy, becoming Untargetable. After seconds or after Recasting, Kayn bursts out, dealing physical damage to the enemy. Shadow Assassin: Increases this Ability's range, the distance Kayn exits, and refreshes The Darkin Scythe's Cooldown on exit. Darkin Slayer: Instead deals max Health physical damage and restores Health (% damage amount).
+Also open: its passive part, cooldown changes.

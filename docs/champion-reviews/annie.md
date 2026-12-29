@@ -135,24 +135,24 @@ Description signature: ff05ba62089ec10bd19f367c33a0da815640a353dc83cad023f71846d
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the timed-stat-modifier family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: Tibbers' own attacks are not included. Also open: its passive part, attack speed or attack damage gained.
 
-### Summon: Tibbers Primary Damage
+### Summon: Tibbers Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Summon: Tibbers Remaining Combat Behavior
+### Summon: Tibbers Other Effects
 
 - Relevance: attacker
-- Disposition: template
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: timed-stat-modifier
-- Reason: The full patch description is retained and assigned to the timed-stat-modifier family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:1:R:review-required
+- Reason: Not included yet: Tibbers' own attacks are not included. Also open: its passive part, attack speed or attack damage gained.
 
-Passive: Annie gains % Magic Penetration. Annie summons her bear Tibbers, dealing magic damage. For the next seconds, Tibbers burns nearby enemies for magic damage per second. Tibbers becomes enraged when summoned, if Annie stuns an enemy champion, and if Annie dies. When enraged, Tibbers gains 275% Attack Speed and 100% Move Speed decaying over 3 seconds. Recast: Manually issue orders to Tibbers.
+Tibbers' own attacks are not included. Also open: its passive part, attack speed or attack damage gained.

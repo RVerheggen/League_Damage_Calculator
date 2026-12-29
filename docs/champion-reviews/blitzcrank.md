@@ -115,24 +115,24 @@ Description signature: 8a4330b67488d3a07d72418277b00071a20e52778514dac5b67192b10
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: The passive lightning on attacks is not included. Also open: its passive part, the shield.
 
-### Static Field Primary Damage
+### Static Field Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Static Field Remaining Combat Behavior
+### Static Field Other Effects
 
 - Relevance: attacker
-- Disposition: template
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: stacking-proc
-- Reason: The full patch description is retained and assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:53:R:review-required
+- Reason: Not included yet: The passive lightning on attacks is not included. Also open: its passive part, the shield.
 
-Passive: While this ability is available, lightning charges Blitzcrank's fists, marking those Attacked. After 1 second, they are shocked for magic damage. Active: Blitzcrank overcharges, dealing magic damage and Silencing nearby enemies for seconds. Their shields are also destroyed.
+The passive lightning on attacks is not included. Also open: its passive part, the shield.

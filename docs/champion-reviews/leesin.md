@@ -27,7 +27,7 @@ After Lee Sin uses an ability, his next 2 basic attacks gain Attack Speed and re
 
 ## Q - Sonic Wave / Resonating Strike
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 803f9b7e27f8a1cda82077f9f7f763f111d0d26e70c1ac33b97ad91c7cf10036
 
@@ -36,27 +36,17 @@ Description signature: 803f9b7e27f8a1cda82077f9f7f763f111d0d26e70c1ac33b97ad91c7
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Sonic Wave / Resonating Strike Primary Damage
+### Sonic Wave / Resonating Strike Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Sonic Wave / Resonating Strike Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Lee Sin projects a discordant wave of sound, dealing physical damage to the first enemy hit, granting True Sight of them, and allows Lee Sin to Recast for the next seconds. Recast: Lee Sin dashes to the enemy hit by the sound wave, dealing between to physical damage scaling with the target's missing Health.
+All damage parts come from the patch data.
 
 ## W - Safeguard / Iron Will
 

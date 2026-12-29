@@ -25,6 +25,8 @@ export function resolveStats(
   const growth = growthMultiplier(config.level);
   const baseAttackDamage = champion.stats.attackDamage + champion.stats.attackDamagePerLevel * growth;
   let itemHealth = 0;
+  let itemMana = 0;
+  let itemAttackSpeed = 0;
   let itemAttackDamage = 0;
   let abilityPower = 0;
   let itemArmor = 0;
@@ -43,6 +45,8 @@ export function resolveStats(
     const { stats } = item;
     for (const modifier of item.staticModifiers ?? []) abilityPowerMultiplier *= 1 + modifier.value;
     itemHealth += stats.health;
+    itemMana += stats.mana ?? 0;
+    itemAttackSpeed += stats.attackSpeedPercent ?? 0;
     itemAttackDamage += stats.attackDamage;
     abilityPower += stats.abilityPower;
     itemArmor += stats.armor;
@@ -71,7 +75,9 @@ export function resolveStats(
     }
   }
 
-  const maxHealthDerived = champion.stats.health + champion.stats.healthPerLevel * growth + itemHealth + runeHealth;
+  const baseHealth = champion.stats.health + champion.stats.healthPerLevel * growth;
+  const maxHealthDerived = baseHealth + itemHealth + runeHealth;
+  const attackSpeedGrowth = champion.stats.attackSpeedPerLevel * growth / 100;
   const armorDerived = champion.stats.armor + champion.stats.armorPerLevel * growth + itemArmor;
   const magicResistDerived = champion.stats.magicResist + champion.stats.magicResistPerLevel * growth + itemMagicResist;
   const attackDamageDerived = baseAttackDamage + itemAttackDamage;
@@ -86,6 +92,9 @@ export function resolveStats(
   return {
     adaptiveType: champion.stats.adaptiveType,
     maxHealth,
+    bonusHealth: Math.max(0, maxHealth - baseHealth),
+    mana: champion.stats.mana + champion.stats.manaPerLevel * growth + itemMana,
+    bonusMana: itemMana,
     currentHealth: Math.max(0, Math.min(config.currentHealth ?? maxHealth, maxHealth)),
     baseAttackDamage,
     bonusAttackDamage: attackDamage - baseAttackDamage,
@@ -104,6 +113,7 @@ export function resolveStats(
     percentMagicPen: overrides.percentMagicPen ?? percentMagicPen,
     critChance: overrides.critChance ?? critChance,
     critDamage: overrides.critDamage ?? critDamage,
-    attackSpeed: champion.stats.attackSpeed * (1 + champion.stats.attackSpeedPerLevel * growth / 100),
+    attackSpeed: champion.stats.attackSpeed * (1 + attackSpeedGrowth),
+    bonusAttackSpeed: attackSpeedGrowth + itemAttackSpeed / 100,
   };
 }

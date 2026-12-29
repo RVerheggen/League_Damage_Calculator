@@ -15,6 +15,7 @@ import {
   type StateScope,
   type StepTrigger,
 } from "./model";
+import { formulaStats } from "./formula-stats";
 import { prefersAbilityPower } from "./stats";
 
 export type RuntimeSide = "attacker" | "defender";
@@ -182,21 +183,7 @@ function formulaContext(
     championLevel: context.level,
     effects: {},
     named: {},
-    stats: {
-      baseAttackDamage: stats.baseAttackDamage,
-      bonusAttackDamage: stats.bonusAttackDamage,
-      totalAttackDamage: stats.attackDamage,
-      baseAbilityPower: 0,
-      bonusAbilityPower: stats.abilityPower,
-      totalAbilityPower: stats.abilityPower,
-      baseArmor: stats.baseArmor ?? stats.armor,
-      bonusArmor: stats.bonusArmor ?? 0,
-      totalArmor: stats.armor,
-      baseMagicResist: stats.baseMagicResist ?? stats.magicResist,
-      bonusMagicResist: stats.bonusMagicResist ?? 0,
-      totalMagicResist: stats.magicResist,
-      attackSpeed: stats.attackSpeed ?? 0,
-    },
+    stats: formulaStats(stats),
     targetStats: {
       currentHealth: context.targetCurrentHealth,
       maxHealth: context.defender.maxHealth,
@@ -516,15 +503,7 @@ function modifierFormulaContext(base: ResolvedStats, modifier: RuntimeStatModifi
     championLevel: modifier.level,
     effects: {},
     named: {},
-    stats: {
-      baseAttackDamage: base.baseAttackDamage,
-      bonusAttackDamage: base.bonusAttackDamage,
-      totalAttackDamage: base.attackDamage,
-      totalAbilityPower: base.abilityPower,
-      totalArmor: base.armor,
-      totalMagicResist: base.magicResist,
-      attackSpeed: base.attackSpeed ?? 0,
-    },
+    stats: formulaStats(base),
     state: values,
     counters: values,
     conditions: {},
@@ -548,7 +527,7 @@ export function applyRuntimeStatModifiers(base: ResolvedStats, state: EffectRunt
       next = { ...next, magicResist: next.magicResist + (modifier.mode === "percent" ? base.magicResist * amount : amount) };
     } else if (modifier.stat === "attackSpeed") {
       const attackSpeed = next.attackSpeed ?? 0;
-      next = { ...next, attackSpeed: attackSpeed + (modifier.mode === "percent" ? (base.attackSpeed ?? 0) * amount : amount) };
+      next = { ...next, attackSpeed: attackSpeed + (modifier.mode === "percent" ? (base.attackSpeed ?? 0) * amount : amount), bonusAttackSpeed: (next.bonusAttackSpeed ?? 0) + (modifier.mode === "percent" ? amount : 0) };
     } else if (prefersAbilityPower(next.bonusAttackDamage, next.abilityPower, next.adaptiveType)) {
       next = { ...next, abilityPower: next.abilityPower + amount * (base.abilityPowerMultiplier ?? 1) };
     } else {

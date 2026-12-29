@@ -36,27 +36,27 @@ Description signature: 0f1848249523eaaf132b32b0f2f345c707fdfbc1a5011033644850bb1
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: Also open: cooldown changes.
 
-### Radiant Barrage Primary Damage
+### Radiant Barrage Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Radiant Barrage Remaining Combat Behavior
+### Radiant Barrage Other Effects
 
 - Relevance: attacker
-- Disposition: template
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: conditional-amplifier
-- Reason: The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:800:Q:review-required
+- Reason: Not included yet: Also open: cooldown changes.
 
-Mel unleashes a barrage of missiles that explode at the target location. The first time an enemy is struck, they take magic damage, with subsequent hits dealing magic damage each, for a maximum of magic damage. If the volley hits an enemy champion at least once, this ability's cooldown is reduced by seconds.
+Also open: cooldown changes.
 
 ## W - Rebuttal
 
@@ -93,7 +93,7 @@ Mel unleashes a refraction nova that destroys enemy projectiles it collides with
 
 ## E - Solar Snare
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: eed7c91db0b8b72b227aac9ecfb55473b6d0db620d078434735e38c64b0b0434
 
@@ -102,27 +102,17 @@ Description signature: eed7c91db0b8b72b227aac9ecfb55473b6d0db620d078434735e38c64
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Solar Snare Primary Damage
+### Solar Snare Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Solar Snare Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Mel fires a radiating orb, Rooting enemies at its center for to seconds (based on distance travelled) and dealing magic damage. The orb builds up a hostile area around it that Slows enemies by % and deals magic damage per second.
+All damage parts come from the patch data.
 
 ## R - Golden Eclipse
 
@@ -135,24 +125,24 @@ Description signature: 43d8f4e33cfa1bdaf1895f861e9e85694f03938a039504fa1a8f11560
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: Also open: its passive part.
 
-### Golden Eclipse Primary Damage
+### Golden Eclipse Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Golden Eclipse Remaining Combat Behavior
+### Golden Eclipse Other Effects
 
 - Relevance: attacker
-- Disposition: template
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:800:R:review-required
+- Reason: Not included yet: Also open: its passive part.
 
-Passive: Overwhelm damage is increased to magic damage plus magic damage per stack. Active: Mel unleashes her power on all enemies affected by Overwhelm, dealing magic damage plus magic damage per Overwhelm stack. Can only be cast when an enemy champion is affected by Overwhelm.
+Also open: its passive part.

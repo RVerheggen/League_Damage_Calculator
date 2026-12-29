@@ -36,27 +36,27 @@ Description signature: 355e100cf3a5d316881ac743d664a2a4f370ada2e91c6fd539020a024
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: The bonus damage on attacks is not included. Also open: its passive part.
 
-### Blade of the Ruined King Primary Damage
+### Blade of the Ruined King Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Blade of the Ruined King Remaining Combat Behavior
+### Blade of the Ruined King Other Effects
 
 - Relevance: attacker
-- Disposition: template
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:234:Q:review-required
+- Reason: Not included yet: The bonus damage on attacks is not included. Also open: its passive part.
 
-Passive: Viego's Attacks deal an additional current Health physical damage. His first Attack against an enemy he has recently damaged with an Ability hits a second time, dealing physical damage and restoring % of damage dealt as Health. These bonuses are kept during Possession. Active: Viego stabs forward, dealing physical damage.
+The bonus damage on attacks is not included. Also open: its passive part.
 
 ## W - Spectral Maw
 
@@ -116,7 +116,7 @@ Viego sends forth a spectre to haunt the first terrain hit, surrounding it with 
 
 ## R - Heartbreaker
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 56f801fabaf9634d70a98fba6f718d29552a215fe9351dba9b2d4b2e1426f5ed
 
@@ -125,24 +125,14 @@ Description signature: 56f801fabaf9634d70a98fba6f718d29552a215fe9351dba9b2d4b2e1
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Heartbreaker Primary Damage
+### Heartbreaker Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Heartbreaker Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: conditional-amplifier
-- Reason: The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
-
-Viego discards any souls he is currently Possessing and teleports. On arrival he Attacks the champion with the lowest percent Health, briefly Slowing them by % and dealing + % missing Health physical damage. Other nearby enemies are Knocked Back and take physical damage.
+All damage parts come from the patch data.

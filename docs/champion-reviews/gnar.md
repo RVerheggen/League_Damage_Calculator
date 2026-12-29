@@ -36,27 +36,27 @@ Description signature: 002e3d95ac0f2c59ec786a705786406f2bdbc2df422ea99155a7ecefe
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: Also open: cooldown changes.
 
-### Boomerang Throw / Boulder Toss Primary Damage
+### Boomerang Throw / Boulder Toss Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Boomerang Throw / Boulder Toss Remaining Combat Behavior
+### Boomerang Throw / Boulder Toss Other Effects
 
 - Relevance: attacker
-- Disposition: template
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: conditional-amplifier
-- Reason: The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:150:Q:review-required
+- Reason: Not included yet: Also open: cooldown changes.
 
-Mini Gnar: Gnar throws a boomerang that deals physical damage and Slows by % for seconds. The boomerang returns after hitting an enemy, dealing reduced damage to subsequent targets. Each enemy can only be hit once. Catching the boomerang reduces its Cooldown by %.
+Also open: cooldown changes.
 
 ## W - Hyper / Wallop
 
@@ -92,27 +92,27 @@ Description signature: 2596513a5bfc011a02e4459090e08087fb2e68ed1c83d5792c48d1632
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the timed-stat-modifier family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: Also open: attack speed or attack damage gained.
 
-### Hop / Crunch Primary Damage
+### Hop / Crunch Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Hop / Crunch Remaining Combat Behavior
+### Hop / Crunch Other Effects
 
 - Relevance: attacker
-- Disposition: template
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: timed-stat-modifier
-- Reason: The full patch description is retained and assigned to the timed-stat-modifier family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:150:E:review-required
+- Reason: Not included yet: Also open: attack speed or attack damage gained.
 
-Mini Gnar: Gnar leaps, gaining % Attack Speed for seconds. If Gnar lands on a unit he will bounce off it, traveling further. Bouncing off an enemy deals physical damage and briefly Slows by %.
+Also open: attack speed or attack damage gained.
 
 ## R - GNAR!
 
@@ -125,24 +125,24 @@ Description signature: 96b492232f801c3ba0c98f60326c116f518eec9684fa70e50506956e4
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: Also open: its passive part.
 
-### GNAR! Primary Damage
+### GNAR! Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### GNAR! Remaining Combat Behavior
+### GNAR! Other Effects
 
 - Relevance: attacker
-- Disposition: template
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: conditional-amplifier
-- Reason: The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:150:R:review-required
+- Reason: Not included yet: Also open: its passive part.
 
-Mini Gnar Passive: Increase Hyper's Move Speed. Mega Gnar: Gnar tosses nearby enemies, dealing physical damage, Knocking Back, and Slowing them by % for seconds. Enemies that hit a wall instead take physical damage and are Stunned.
+Also open: its passive part.

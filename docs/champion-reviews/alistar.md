@@ -102,27 +102,27 @@ Description signature: 1a2d92641939cab1ee168f939fb3b0ae10a2dbe3bf54f1dc79da8ca7f
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: Also open: the exact moment of the empowered attack.
 
-### Trample Primary Damage
+### Trample Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Trample Remaining Combat Behavior
+### Trample Other Effects
 
 - Relevance: attacker
-- Disposition: template
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: timed-on-hit
-- Reason: The full patch description is retained and assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:12:E:review-required
+- Reason: Not included yet: Also open: the exact moment of the empowered attack.
 
-Alistar begins trampling the ground, becoming Ghosted and dealing magic damage over seconds to nearby enemies. Each pulse that damages a champion grants a stack. At stacks, Alistar's next Attack against champions Stuns for second and deals an additional magic damage.
+Also open: the exact moment of the empowered attack.
 
 ## R - Unbreakable Will
 

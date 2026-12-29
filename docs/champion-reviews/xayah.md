@@ -27,7 +27,7 @@ After using an ability, Xayah's next basic attacks will hit all targets along th
 
 ## Q - Double Daggers
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: ac5033f934e1a9d9a30d7e34f48757c482142866f8281615808fc45c72bca27b
 
@@ -36,27 +36,17 @@ Description signature: ac5033f934e1a9d9a30d7e34f48757c482142866f8281615808fc45c7
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Double Daggers Primary Damage
+### Double Daggers Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Double Daggers Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: conditional-amplifier
-- Reason: The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
-
-Xayah throws two daggers, dealing physical damage each and leaving two Feathers. Targets hit after the first take damage from each dagger.
+All damage parts come from the patch data.
 
 ## W - Deadly Plumage
 

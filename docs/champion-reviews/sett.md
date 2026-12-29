@@ -83,27 +83,27 @@ Description signature: a27701d388a845a3c83e686354a19b926593d5c3c96ec6e2c281c4466
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: Also open: its passive part, the shield, damage reduced or avoided by the caster.
 
-### Haymaker Primary Damage
+### Haymaker Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Haymaker Remaining Combat Behavior
+### Haymaker Other Effects
 
 - Relevance: attacker
-- Disposition: template
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: shield-with-lockout
-- Reason: The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:875:W:review-required
+- Reason: Not included yet: Also open: its passive part, the shield, damage reduced or avoided by the caster.
 
-Passive: Sett stores % of damage taken as Grit, up to . Grit decays quickly seconds after the damage was taken. Active: Sett consumes all Grit, gaining a % Grit consumed Shield decaying over seconds. Sett then delivers a massive punch, dealing plus Grit consumed true damage to enemies in the center (max damage). Enemies not in the center instead take physical damage.
+Also open: its passive part, the shield, damage reduced or avoided by the caster.
 
 ## E - Facebreaker
 

@@ -69,27 +69,27 @@ Description signature: 51803c65c6ad18ef2b272837929779a52cd740d31410633ded48b3c98
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the scheduled-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: Also open: its passive part.
 
-### Jack In The Box Primary Damage
+### Jack In The Box Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Jack In The Box Remaining Combat Behavior
+### Jack In The Box Other Effects
 
 - Relevance: attacker
-- Disposition: template
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: scheduled-damage
-- Reason: The full patch description is retained and assigned to the scheduled-damage family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:35:W:review-required
+- Reason: Not included yet: Also open: its passive part.
 
-Shaco creates a trap that stealths itself after seconds and lasts for seconds. It activates when an enemy comes near or when revealed, Fearing nearby enemy Champions for seconds, or seconds for minions and jungle monsters. Once activated, the trap fires at all nearby enemies for 5 seconds, dealing magic damage, or damage if focused on a single target. Jack in the Box's attacks deal an additional damage to monsters.
+Also open: its passive part.
 
 ## E - Two-Shiv Poison
 
@@ -102,27 +102,27 @@ Description signature: 20b171cafb5e856731ef9147cbb353c2203ae49912e73f32fdf6190fd
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the cooldown-modifier family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: Also open: its passive part, cooldown changes.
 
-### Two-Shiv Poison Primary Damage
+### Two-Shiv Poison Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Two-Shiv Poison Remaining Combat Behavior
+### Two-Shiv Poison Other Effects
 
 - Relevance: attacker
-- Disposition: template
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: cooldown-modifier
-- Reason: The full patch description is retained and assigned to the cooldown-modifier family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:35:E:review-required
+- Reason: Not included yet: Also open: its passive part, cooldown changes.
 
-Passive: While this Ability is off Cooldown, Shaco's Attacks Slow the target by % for seconds. Active: Shaco throws a shiv, dealing magic damage and Slowing by % for seconds. If the target has less than % Health, the shiv deals damage instead.
+Also open: its passive part, cooldown changes.
 
 ## R - Hallucinate
 

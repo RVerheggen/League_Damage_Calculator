@@ -36,27 +36,27 @@ Description signature: 33658a397c9e4a4cee02c2501172f232ec8a0b9d8abd3fe4852f0134b
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: Her passive on each snip is not included. Also open: its passive part.
 
-### Snip Snip! Primary Damage
+### Snip Snip! Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Snip Snip! Remaining Combat Behavior
+### Snip Snip! Other Effects
 
 - Relevance: attacker
-- Disposition: template
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: stacking-proc
-- Reason: The full patch description is retained and assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:887:Q:review-required
+- Reason: Not included yet: Her passive on each snip is not included. Also open: its passive part.
 
-Passive: Gwen gains 1 stack when she hits an enemy with an attack (max 4, lasts seconds). Active: Consumes stacks. Gwen snips once for magic damage, snips again for each ammo consumed, and then snips a final time for magic damage. The center of each strikes converts % of the damage into true damage instead and applies A Thousand Cuts to enemies hit. Deals % damage to minions. Minions below % health take % bonus damage instead of reduced damage.
+Her passive on each snip is not included. Also open: its passive part.
 
 ## W - Hallowed Mist
 
@@ -153,24 +153,24 @@ Description signature: 081694781294595f2aefcd578f838ccaaedb4e20cce10ba2b1964c205
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the cooldown-modifier family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: Her passive on each needle is not included. Also open: cooldown changes.
 
-### Needlework Primary Damage
+### Needlework Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Needlework Remaining Combat Behavior
+### Needlework Other Effects
 
 - Relevance: attacker
-- Disposition: template
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: cooldown-modifier
-- Reason: The full patch description is retained and assigned to the cooldown-modifier family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:887:R:review-required
+- Reason: Not included yet: Her passive on each needle is not included. Also open: cooldown changes.
 
-First Cast: Hurl a needle that deals magic damage, Slows by % for seconds, and applies A Thousand Cuts to all enemies hit. Gwen can Recast this ability up to 2 additional times within 6 seconds (s cooldown between casts). Second Cast: Fire three needles to deal magic damage Third Cast: Fire five needles to deal magic damage
+Her passive on each needle is not included. Also open: cooldown changes.

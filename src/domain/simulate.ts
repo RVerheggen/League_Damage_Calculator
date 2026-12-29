@@ -2,8 +2,11 @@ import {
   addDamage,
   damageVector,
   emptyDamage,
+  type AbilityDamageDefinition,
   type ActionDefinition,
+  type ActionParameterDefinition,
   type ChampionDefinition,
+  type DamageCondition,
   type DamageType,
   type DamageVector,
   type EffectEvent,
@@ -15,7 +18,7 @@ import {
   type SpellDefinition,
   type StepTrigger,
 } from "./model";
-import { evaluateFormula } from "./formula";
+import { evaluateFormula, type FormulaContext } from "./formula";
 import {
   absorbRuntimeShield,
   applyRuntimeResistanceModifiers,
@@ -28,6 +31,7 @@ import {
   type EffectRuntimeState,
 } from "./effect-runtime";
 import { describeFormula } from "./describe-formula";
+import { formulaStats } from "./formula-stats";
 import { mitigateDamage } from "./mitigation";
 import { validateScenario } from "./scenario";
 import { resolveStats } from "./stats";
@@ -85,6 +89,35 @@ function statValue(stats: ResolvedStats, scaling: NonNullable<SpellDefinition["s
   return stats.magicResist;
 }
 
+function matchesCondition(condition: DamageCondition, parameters: Record<string, boolean | number | string | undefined>, definitions: ActionParameterDefinition[]) {
+  const value = parameters[condition.parameter] ?? definitions.find((entry) => entry.id === condition.parameter)?.defaultValue;
+  return condition.values.some((expected) => expected === value);
+}
+
+/** Adds up every part of an ability that the chosen options switch on. */
+function combinedAbilityDamage(
+  damage: AbilityDamageDefinition,
+  context: FormulaContext,
+  parameters: Record<string, boolean | number | string | undefined>,
+  definitions: ActionParameterDefinition[],
+  healthShare: number,
+) {
+  const inputs = { ...Object.fromEntries(definitions.map((entry) => [entry.id, entry.defaultValue])), ...context.inputs };
+  let total = emptyDamage();
+  const terms: string[] = [];
+  for (const part of damage.parts) {
+    if (part.when?.some((condition) => !matchesCondition(condition, parameters, definitions))) continue;
+    if (part.belowHealth !== undefined && healthShare >= part.belowHealth) continue;
+    if (part.aboveHealth !== undefined && healthShare < part.aboveHealth) continue;
+    const hits = part.hits ? Math.max(0, Math.floor(evaluateFormula(part.hits, { ...context, inputs }) + 1e-6)) : 1;
+    const amount = evaluateFormula(part.formula, { ...context, inputs }) * hits;
+    if (!hits || !Number.isFinite(amount)) continue;
+    total = addDamage(total, packet(part.damageType, amount));
+    terms.push(`${part.label ? `${part.label}: ` : ""}${describeFormula(part.formula)} ${part.damageType}${hits > 1 ? ` x ${hits}` : ""}`);
+  }
+  return { damage: total, formula: terms.join("; ") || "No damage with the chosen options." };
+}
+
 function genericAbilityDamage(
   spell: SpellDefinition,
   rank: number,
@@ -97,37 +130,29 @@ function genericAbilityDamage(
   parameters: Record<string, boolean | number | string | undefined>,
 ) {
   const primaryCalculation = spell.primaryCalculation ? spell.calculations?.[spell.primaryCalculation] : undefined;
-  if (primaryCalculation && primaryCalculation.unresolvedParts.length === 0) {
+  if (spell.damage || (primaryCalculation && primaryCalculation.unresolvedParts.length === 0)) {
     const numericInputs = Object.fromEntries(Object.entries(inputs).filter((entry): entry is [string, number] => typeof entry[1] === "number"));
-    const amount = evaluateFormula(primaryCalculation.formula, {
+    const context: FormulaContext = {
       spellRank: rank,
       championLevel,
       effects: {},
       named: numericInputs,
       stats: {
-        baseAttackDamage: attacker.baseAttackDamage,
-        bonusAttackDamage: attacker.bonusAttackDamage,
-        totalAttackDamage: attacker.attackDamage,
-        baseAbilityPower: 0,
-        bonusAbilityPower: attacker.abilityPower,
-        totalAbilityPower: attacker.abilityPower,
-        baseArmor: attacker.baseArmor ?? attacker.armor,
-        bonusArmor: attacker.bonusArmor ?? 0,
-        totalArmor: attacker.armor,
-        baseMagicResist: attacker.baseMagicResist ?? attacker.magicResist,
-        bonusMagicResist: attacker.bonusMagicResist ?? 0,
-        totalMagicResist: attacker.magicResist,
+        ...formulaStats(attacker),
         ...numericInputs,
       },
       targetStats: {
         currentHealth: targetCurrentHealth,
         maxHealth: defender.maxHealth,
         missingHealth: Math.max(0, defender.maxHealth - targetCurrentHealth),
+        missingHealthShare: defender.maxHealth > 0 ? Math.max(0, 1 - targetCurrentHealth / defender.maxHealth) : 0,
       },
       inputs: Object.fromEntries(Object.entries({ ...inputs, ...parameters }).filter((entry): entry is [string, boolean | number | string] => entry[1] !== undefined)),
       conditions: Object.fromEntries(Object.entries({ ...inputs, ...parameters }).map(([key, value]) => [key, Boolean(value)])),
-    });
-    if (Number.isFinite(amount)) return { damage: packet(spell.damageType, amount * hitCount), formula: `${describeFormula(primaryCalculation.formula)}${hitCount > 1 ? ` x ${hitCount} hits` : ""}` };
+    };
+    if (spell.damage) return combinedAbilityDamage(spell.damage, context, parameters, spell.actionParameters ?? [], defender.maxHealth > 0 ? targetCurrentHealth / defender.maxHealth : 0);
+    const amount = evaluateFormula(primaryCalculation!.formula, context);
+    if (Number.isFinite(amount)) return { damage: packet(spell.damageType, amount * hitCount), formula: `${describeFormula(primaryCalculation!.formula)}${hitCount > 1 ? ` x ${hitCount} hits` : ""}` };
   }
   const base = rankValue(spell.baseDamage, rank);
   let amount = base;
@@ -412,8 +437,9 @@ export function simulate(
         source = definition.sourceId;
         const cooldown = rankValue(spell.cooldown, rank);
         const readyAt = runtime.cooldownReadyAt[source] ?? 0;
-        if (timestamp < readyAt) stepWarnings.push(`${spell.name} was used ${(readyAt - timestamp).toFixed(2)} seconds before its modeled cooldown ended. Sandbox execution continued.`);
-        if (definition.cooldownPolicy !== "consume-or-expire") runtime.cooldownReadyAt[source] = timestamp + cooldown;
+        const continuesCast = spell.damage?.recasts?.some((condition) => matchesCondition(condition, action.parameters, spell.actionParameters ?? [])) ?? false;
+        if (!continuesCast && timestamp < readyAt) stepWarnings.push(`${spell.name} was used ${(readyAt - timestamp).toFixed(2)} seconds before its modeled cooldown ended. Sandbox execution continued.`);
+        if (!continuesCast && definition.cooldownPolicy !== "consume-or-expire") runtime.cooldownReadyAt[source] = timestamp + cooldown;
         const cast = executeEffectEvent(attackerPrograms, runtime, eventContext("cast", timestamp, action, source, action.outcome !== "miss", attacker, defender, health, scenario, sharedEventValues));
         pre = addDamage(pre, cast.damage);
         triggers.push(...cast.nodes);

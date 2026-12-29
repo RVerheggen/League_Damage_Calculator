@@ -135,24 +135,24 @@ Description signature: ecf1011a6aceada9ce1b4b3e6a0db89b46941af18afa38f3fea4ba70c
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: Also open: cooldown changes.
 
-### Shadow Surge Primary Damage
+### Shadow Surge Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Shadow Surge Remaining Combat Behavior
+### Shadow Surge Other Effects
 
 - Relevance: attacker
-- Disposition: template
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: stacking-proc
-- Reason: The full patch description is retained and assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:711:R:review-required
+- Reason: Not included yet: Also open: cooldown changes.
 
-Shadow excitedly surges forward, dealing magic damage and marking the first enemy champion hit for 4 seconds. Recast: Dash to the marked champion, dealing magic damage on arrival. If the marked champion dies within seconds of taking damage from this Ability, its Cooldown is temporarily reset.
+Also open: cooldown changes.

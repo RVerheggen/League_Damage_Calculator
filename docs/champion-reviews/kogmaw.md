@@ -140,7 +140,7 @@ Kog'Maw spits bile, dealing magic damage and leaving a trail of ooze for seconds
 
 ## R - Living Artillery
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: d6d034dea9cafaac5523b15604d3c6c6d1b6e75501037d5d8f9d8bb9f4f9997c
 
@@ -149,24 +149,14 @@ Description signature: d6d034dea9cafaac5523b15604d3c6c6d1b6e75501037d5d8f9d8bb9f
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Living Artillery Primary Damage
+### Living Artillery Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Living Artillery Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: conditional-amplifier
-- Reason: The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
-
-Kog'Maw shoots acid at an area, dealing plus % per 1% missing Health magic damage and revealing enemies hit for 2 seconds. Enemies below 40% Health instead take magic damage. Subsequent shots within seconds cost an additional Mana (max: Mana).
+All damage parts come from the patch data.

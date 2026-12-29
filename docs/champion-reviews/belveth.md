@@ -102,27 +102,27 @@ Description signature: b8d6429a16e252fbfa3ed51f96e6776297d7a2862fb11cbefc494c887
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: Also open: attack speed or attack damage gained, on-hit effects at reduced strength.
 
-### Royal Maelstrom Primary Damage
+### Royal Maelstrom Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Royal Maelstrom Remaining Combat Behavior
+### Royal Maelstrom Other Effects
 
 - Relevance: attacker
-- Disposition: template
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: conditional-amplifier
-- Reason: The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:200:E:review-required
+- Reason: Not included yet: Also open: attack speed or attack damage gained, on-hit effects at reduced strength.
 
-Bel'Veth channels and slashes around herself, gaining % Damage Reduction, Life Steal, and Attacking times over seconds with the number of Attacks increasing based on her Attack Speed. Each Attack strikes the lowest-health enemy, dealing to physical damage based on the target's missing Health. Using another Ability or Recasting ends this Ability early.
+Also open: attack speed or attack damage gained, on-hit effects at reduced strength.
 
 ## R - Endless Banquet
 
@@ -135,24 +135,24 @@ Description signature: 641c51b04eb5a908d6cbd9bc83681f9484a13c16b98a92e1302766d2f
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: The true damage on every attack is not included. Also open: its passive part, attack speed or attack damage gained.
 
-### Endless Banquet Primary Damage
+### Endless Banquet Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Endless Banquet Remaining Combat Behavior
+### Endless Banquet Other Effects
 
 - Relevance: attacker
-- Disposition: template
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: stacking-proc
-- Reason: The full patch description is retained and assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:200:R:review-required
+- Reason: Not included yet: The true damage on every attack is not included. Also open: its passive part, attack speed or attack damage gained.
 
-Passive: Attacks deal an additional true damage, stacking infinitely. Takedowns against champions and epic monsters leave behind a piece of Void Coral. Active: Bel'Veth consumes a Void Coral, gaining Lavender stack and activating her true form. Void Coral from void epic monsters causes minions that die nearby to become Void Remora. While casting, Bel'Veth Slows nearby enemies before exploding, dealing + % missing-Health true damage. In her true form, Bel'Veth gains max Health, Attack range, % Total Attack Speed, and Void Surge can pass through walls. True form lasts seconds, increased to seconds at Lavender stacks. At Lavender stacks, true form lasts until death.
+The true damage on every attack is not included. Also open: its passive part, attack speed or attack damage gained.

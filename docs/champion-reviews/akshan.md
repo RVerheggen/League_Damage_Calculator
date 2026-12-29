@@ -163,24 +163,24 @@ Description signature: ef0b44a2269508a49751fadf4f3c02f6a98700759a003964def8cffa7
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: Also open: on-hit effects at reduced strength.
 
-### Comeuppance Primary Damage
+### Comeuppance Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Comeuppance Remaining Combat Behavior
+### Comeuppance Other Effects
 
 - Relevance: attacker
-- Disposition: template
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:166:R:review-required
+- Reason: Not included yet: Also open: on-hit effects at reduced strength.
 
-Akshan locks onto a champion and begins overcharging his gun for up to seconds, storing up to bullets. Recast: Akshan unleashes the stored bullets, each dealing at least physical damage to the first enemy or structure hit, increased up to physical damage based on missing Health.
+Also open: on-hit effects at reduced strength.

@@ -27,7 +27,7 @@ Upon dying, Karthus enters a spirit form that allows him to continue casting spe
 
 ## Q - Lay Waste
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: dee3264c58a9dbef36cecbd4cb6c0c0f6f6ec8001e65f3bdc6d08504bcb4b5ed
 
@@ -36,27 +36,17 @@ Description signature: dee3264c58a9dbef36cecbd4cb6c0c0f6f6ec8001e65f3bdc6d08504b
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Lay Waste Primary Damage
+### Lay Waste Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Lay Waste Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Karthus creates a blast of magic, dealing magic damage. If the blast hits only one enemy, it instead deals magic damage.
+All damage parts come from the patch data.
 
 ## W - Wall of Pain
 
@@ -92,27 +82,27 @@ Description signature: cc2f283fe0b570a16deec4d0ed27ad217e0e330daff9e833f805be4b5
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: Also open: its passive part.
 
-### Defile Primary Damage
+### Defile Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Defile Remaining Combat Behavior
+### Defile Other Effects
 
 - Relevance: attacker
-- Disposition: template
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:30:E:review-required
+- Reason: Not included yet: Also open: its passive part.
 
-Passive: When Karthus kills a unit, he restores Mana. Toggle: Karthus creates a necrotic aura, dealing magic damage per second to nearby enemies.
+Also open: its passive part.
 
 ## R - Requiem
 

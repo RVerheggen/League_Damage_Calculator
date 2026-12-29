@@ -60,7 +60,7 @@ Zeri fires a burst of rounds that deals physical damage to the first enemy hit. 
 
 ## W - Ultrashock Laser
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: b3846ed6c7b0d2ef89755704595b1a0327e15c3ef32fdf50e21864d4dcd3e45b
 
@@ -69,27 +69,17 @@ Description signature: b3846ed6c7b0d2ef89755704595b1a0327e15c3ef32fdf50e21864d4d
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Ultrashock Laser Primary Damage
+### Ultrashock Laser Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Ultrashock Laser Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Zeri fires an electric pulse that deals physical damage and Slows the first enemy hit by % for seconds. If the pulse hits terrain, it expands into a laser that applies the effects in an area and Critically Strikes champions and monsters for physical damage.
+All damage parts come from the patch data.
 
 ## E - Spark Surge
 

@@ -69,27 +69,27 @@ Description signature: dad143e9a7bfb72a19db48d727a64e0617e17bcf8ecb5d871a88ecec7
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: Also open: its passive part.
 
-### Void Swarm Primary Damage
+### Void Swarm Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Void Swarm Remaining Combat Behavior
+### Void Swarm Other Effects
 
 - Relevance: attacker
-- Disposition: template
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:90:W:review-required
+- Reason: Not included yet: Also open: its passive part.
 
-Passive: Malzahar's other Abilities give him a stack when cast (max ). Active: Malzahar summons a Voidling plus an additional Voidling per stack. Voidlings last seconds and deal magic damage each hit.
+Also open: its passive part.
 
 ## E - Malefic Visions
 
@@ -126,7 +126,7 @@ Malzahar inflicts terrible visions, dealing magic damage over seconds. Applying 
 
 ## R - Nether Grasp
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 7dea945292d1cf0c9537c6434b3571ae04e7d21bef7d690a5a00dd0476c74f30
 
@@ -135,24 +135,14 @@ Description signature: 7dea945292d1cf0c9537c6434b3571ae04e7d21bef7d690a5a00dd047
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the scheduled-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Nether Grasp Primary Damage
+### Nether Grasp Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Nether Grasp Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: scheduled-damage
-- Reason: The full patch description is retained and assigned to the scheduled-damage family, but a complete reviewed binding has not been compiled yet.
-
-Malzahar Suppresses an enemy champion and deals magic damage over seconds. A zone of negative energy is created around his target dealing max Health magic damage over seconds.
+All damage parts come from the patch data.

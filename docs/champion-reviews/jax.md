@@ -92,27 +92,27 @@ Description signature: 2a4ba93a3872182f966e2bba39743eab1758b80030fb3ccf7a307d4c7
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the scheduled-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: Also open: damage reduced or avoided by the caster.
 
-### Counter Strike Primary Damage
+### Counter Strike Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Counter Strike Remaining Combat Behavior
+### Counter Strike Other Effects
 
 - Relevance: attacker
-- Disposition: template
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: scheduled-damage
-- Reason: The full patch description is retained and assigned to the scheduled-damage family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:24:E:review-required
+- Reason: Not included yet: Also open: damage reduced or avoided by the caster.
 
-Jax enters a defensive stance for up to seconds, dodging incoming Attacks and taking % less damage from area of effect Abilities. After seconds or Recasting, Jax deals + % max Health magic damage and Stuns nearby enemies for second. The damage is increased by % per Attack dodged, up to a maximum of + % max Health.
+Also open: damage reduced or avoided by the caster.
 
 ## R - Grandmaster-at-Arms
 
@@ -125,24 +125,24 @@ Description signature: 356c7cdfaf721225c1c03a5c7bc5d1b1197e51e477c903ee532163c60
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. Attacks advance a third-hit cycle whose threshold changes during the active state. The source is assigned to the attack-cycle family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: The bonus damage on every third attack is not included. Also open: its passive part, changes to armor or magic resist.
 
-### Grandmaster-at-Arms Primary Damage
+### Grandmaster-at-Arms Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Grandmaster-at-Arms Remaining Combat Behavior
+### Grandmaster-at-Arms Other Effects
 
 - Relevance: attacker
-- Disposition: template
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: attack-cycle
-- Reason: Attacks advance a third-hit cycle whose threshold changes during the active state. The source is assigned to the attack-cycle family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:24:R:review-required
+- Reason: Not included yet: The bonus damage on every third attack is not included. Also open: its passive part, changes to armor or magic resist.
 
-Passive: Every third Attack within seconds deals an additional magic damage. Active: Jax slams his lantern down, dealing magic damage to nearby enemies. If he hits a champion he gains Armor and Magic Resist plus Armor and Magic Resist per additional champion hit for seconds. During this time every second Attack deals additional magic damage instead of every third.
+The bonus damage on every third attack is not included. Also open: its passive part, changes to armor or magic resist.

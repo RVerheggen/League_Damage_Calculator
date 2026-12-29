@@ -69,27 +69,27 @@ Description signature: 7cbfb88163cea01263f4a0cae5b9de12a61bb37b4d5b6c2d7e5fe719d
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: Also open: the shield.
 
-### Spirit Cleave Primary Damage
+### Spirit Cleave Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Spirit Cleave Remaining Combat Behavior
+### Spirit Cleave Other Effects
 
 - Relevance: attacker
-- Disposition: template
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: shield-with-lockout
-- Reason: The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:777:W:review-required
+- Reason: Not included yet: Also open: the shield.
 
-Yone cleaves forward, dealing + % max Health physical damage and + % max Health magic damage. If Yone hits, he gains Shield for seconds. The amount of Shield increases for each champion struck.
+Also open: the shield.
 
 ## E - Soul Unbound
 
@@ -116,7 +116,7 @@ Yone enters a spirit form for seconds, leaving his body behind for the duration 
 
 ## R - Fate Sealed
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 63c96ed87a977735a60cd4a10388d299876c854d5ba4b70d06f3f46a0506de7a
 
@@ -125,24 +125,14 @@ Description signature: 63c96ed87a977735a60cd4a10388d299876c854d5ba4b70d06f3f46a0
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Fate Sealed Primary Damage
+### Fate Sealed Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Fate Sealed Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Yone strikes all enemies along a path for physical damage and magic damage, teleporting behind the last champion hit and Knocking Up victims towards Yone.
+All damage parts come from the patch data.

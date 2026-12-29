@@ -116,7 +116,7 @@ Veigar twists the edges of space, creating a cage that Stuns enemies that pass t
 
 ## R - Primordial Burst
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: f9d8c464aace5c3776eeb834a58384749e60f064719bf8c9d043225b99a6b4ca
 
@@ -125,24 +125,14 @@ Description signature: f9d8c464aace5c3776eeb834a58384749e60f064719bf8c9d043225b9
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Primordial Burst Primary Damage
+### Primordial Burst Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Primordial Burst Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Veigar blasts an enemy champion with primal magic to deal between and magic damage, increasing with the target's missing Health. Damage is maximized against enemies below 33% Health.
+All damage parts come from the patch data.

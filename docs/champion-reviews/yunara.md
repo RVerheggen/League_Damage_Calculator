@@ -59,27 +59,27 @@ Description signature: b50b964815c5f15225aee00802368503b8c209c4854cd60c521aeb7d5
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the scheduled-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: The laser version during the ultimate is not included.
 
-### Arc of Judgment | Arc of Ruin Primary Damage
+### Arc of Judgment | Arc of Ruin Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Arc of Judgment | Arc of Ruin Remaining Combat Behavior
+### Arc of Judgment | Arc of Ruin Other Effects
 
 - Relevance: attacker
-- Disposition: template
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: scheduled-damage
-- Reason: The full patch description is retained and assigned to the scheduled-damage family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:804:W:review-required
+- Reason: Not included yet: The laser version during the ultimate is not included.
 
-Yunara lets rip a prayer bead that deals magic damage and Slows by decaying over seconds. It deals an additional magic damage per second. Transcendent State - Arc of Ruin: Yunara fires a laser that deals magic damage and Slows by decaying over second.
+The laser version during the ultimate is not included.
 
 ## E - Kanmei's Steps | Untouchable Shadow
 

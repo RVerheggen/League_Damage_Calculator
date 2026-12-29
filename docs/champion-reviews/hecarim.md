@@ -36,27 +36,27 @@ Description signature: 3d8c4ce7486f6e56ce9759bec0625df288c14b82d254302a57f252303
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: Also open: cooldown changes.
 
-### Rampage Primary Damage
+### Rampage Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Rampage Remaining Combat Behavior
+### Rampage Other Effects
 
 - Relevance: attacker
-- Disposition: template
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: stacking-proc
-- Reason: The full patch description is retained and assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:120:Q:review-required
+- Reason: Not included yet: Also open: cooldown changes.
 
-Hecarim cleaves nearby enemies for physical damage. If this Ability hits, he gains a stack that decreases its Cooldown by seconds and increases its damage by % for seconds. Stacks up to times.
+Also open: cooldown changes.
 
 ## W - Spirit of Dread
 
@@ -102,27 +102,27 @@ Description signature: 1c9b918c32b5acc65444f0aa0b0b6675b989e323355c0599b04e5af83
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: Also open: the exact moment of the empowered attack.
 
-### Devastating Charge Primary Damage
+### Devastating Charge Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Devastating Charge Remaining Combat Behavior
+### Devastating Charge Other Effects
 
 - Relevance: attacker
-- Disposition: template
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: timed-on-hit
-- Reason: The full patch description is retained and assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:120:E:review-required
+- Reason: Not included yet: Also open: the exact moment of the empowered attack.
 
-Hecarim becomes Ghosted and gains % Move Speed increasing to % over seconds. His next Attack Knocks Back and deals between and physical damage. Knock Back distance and damage scales with distance travelled during this Ability.
+Also open: the exact moment of the empowered attack.
 
 ## R - Onslaught of Shadows
 

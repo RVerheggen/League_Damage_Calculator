@@ -27,7 +27,7 @@ Singed drafts off nearby champions, gaining a burst of Move Speed when passing t
 
 ## Q - Poison Trail
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 7d4fcd216b0ebb630acc555c99f1306268db48b0092e3924ed4c6b9413733ab8
 
@@ -36,27 +36,17 @@ Description signature: 7d4fcd216b0ebb630acc555c99f1306268db48b0092e3924ed4c6b941
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Poison Trail Primary Damage
+### Poison Trail Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Poison Trail Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Toggle: Singed lays a poisonous trail that deals magic damage per second.
+All damage parts come from the patch data.
 
 ## W - Mega Adhesive
 

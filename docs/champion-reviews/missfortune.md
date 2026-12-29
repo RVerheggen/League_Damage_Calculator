@@ -83,7 +83,7 @@ Passive: After seconds of not taking damage, Miss Fortune gains Move Speed. Afte
 
 ## E - Make It Rain
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 40cd7e3a70afe824b5a782b9f6efd9d38425714f75bd72c7911aeff78c7926d1
 
@@ -92,27 +92,17 @@ Description signature: 40cd7e3a70afe824b5a782b9f6efd9d38425714f75bd72c7911aeff78
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Make It Rain Primary Damage
+### Make It Rain Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Make It Rain Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Miss Fortune rains bullets, revealing an area, Slowing by and dealing magic damage per second for seconds (total magic damage).
+All damage parts come from the patch data.
 
 ## R - Bullet Time
 
@@ -125,24 +115,24 @@ Description signature: e75867260db4985c2b3135d691206cb949a3f7f0986238cfe35a2250c
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the scheduled-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: Critical strikes are not included. Also open: critical strikes.
 
-### Bullet Time Primary Damage
+### Bullet Time Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Bullet Time Remaining Combat Behavior
+### Bullet Time Other Effects
 
 - Relevance: attacker
-- Disposition: template
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: scheduled-damage
-- Reason: The full patch description is retained and assigned to the scheduled-damage family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:21:R:review-required
+- Reason: Not included yet: Critical strikes are not included. Also open: critical strikes.
 
-Miss Fortune channels a barrage of bullets, firing waves over seconds, dealing physical damage per wave (total physical damage). Each wave can critically strike for %i:scaleCrit% physical damage.
+Critical strikes are not included. Also open: critical strikes.

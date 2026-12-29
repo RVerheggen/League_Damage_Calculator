@@ -50,7 +50,7 @@ Xin Zhao's next 3 Attacks deal an additional physical damage and reduces his oth
 
 ## W - Wind Becomes Lightning
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 3faeccf4d8d0492f01b3438b3bba18afea232ec8c1cbc0718a9a19f11d6463e3
 
@@ -59,27 +59,17 @@ Description signature: 3faeccf4d8d0492f01b3438b3bba18afea232ec8c1cbc0718a9a19f11
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Wind Becomes Lightning Primary Damage
+### Wind Becomes Lightning Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Wind Becomes Lightning Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: stacking-proc
-- Reason: The full patch description is retained and assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
-
-Xin Zhao slashes, dealing physical damage, then thrusts, dealing . Enemies hit by the thrust are Slowed by % for seconds. Champions and Large Monsters hit by the thrust are marked as Challenged for seconds and revealed unless Stealthed.
+All damage parts come from the patch data.
 
 ## E - Audacious Charge
 
@@ -125,24 +115,24 @@ Description signature: b736aa02acc1d2f30f7e173598eee2e979ecb33f7e3c96517117a4ac8
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: Also open: its passive part.
 
-### Crescent Guard Primary Damage
+### Crescent Guard Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Crescent Guard Remaining Combat Behavior
+### Crescent Guard Other Effects
 
 - Relevance: attacker
-- Disposition: template
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:5:R:review-required
+- Reason: Not included yet: Also open: its passive part.
 
-Passive: The last champion Xin Zhao damaged with an Attack or Audacious Charge is Challenged for seconds. Active: Xin Zhao unleashes a sweep around him that deals plus % current Health physical damage and Knocks Back all non-Challenged enemies. Afterwards, Xin Zhao becomes immune to damage from enemies outside the sweep range for seconds.
+Also open: its passive part.

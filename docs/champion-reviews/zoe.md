@@ -27,7 +27,7 @@ Zoe's next basic attack after casting a spell deals bonus magic damage.
 
 ## Q - Paddle Star!
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 7d17ed32b6b7b1a2da7236490ce382cfde68430db1ca7d3935d9c68ecbc406a0
 
@@ -36,27 +36,17 @@ Description signature: 7d17ed32b6b7b1a2da7236490ce382cfde68430db1ca7d3935d9c68ec
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Paddle Star! Primary Damage
+### Paddle Star! Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Paddle Star! Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Zoe fires a star that deals increasing damage the further it travels to the first enemy hit and surrounding enemies -- between to magic damage. Zoe can Recast this Ability to redirect the missile to a new position near Zoe.
+All damage parts come from the patch data.
 
 ## W - Spell Thief
 

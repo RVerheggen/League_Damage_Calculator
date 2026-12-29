@@ -135,24 +135,24 @@ Description signature: fa0d187fbeaad7a645fb4d47266be497c093dd71e8606c6a0c1fc18fd
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: Also open: its passive part, the kill threshold or kill bonus.
 
-### Unleashed Power Primary Damage
+### Unleashed Power Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Unleashed Power Remaining Combat Behavior
+### Unleashed Power Other Effects
 
 - Relevance: attacker
-- Disposition: template
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:134:R:review-required
+- Reason: Not included yet: Also open: its passive part, the kill threshold or kill bonus.
 
-Passive: Dark Sphere gains an additional Ability Haste for each rank of Unleashed Power. Syndra draws on her full cataclysmic power, launching the 3 Dark Spheres orbiting her plus up to 4 more nearby at an enemy champion. Each Dark Sphere deals magic damage (max magic damage). Splinters of Wrath: This Ability executes enemies below % Health.
+Also open: its passive part, the kill threshold or kill bonus.

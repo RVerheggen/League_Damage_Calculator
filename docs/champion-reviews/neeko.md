@@ -27,7 +27,7 @@ Neeko can look like an ally champion or as other units on the map. Receiving imm
 
 ## Q - Blooming Burst
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: dd401ba3152b6040116d7f1af8b6c9fbd6b2a07fd24c38f962cba62736b07a90
 
@@ -36,27 +36,17 @@ Description signature: dd401ba3152b6040116d7f1af8b6c9fbd6b2a07fd24c38f962cba6273
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Blooming Burst Primary Damage
+### Blooming Burst Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Blooming Burst Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Neeko throws a seed that blooms to deal magic damage. If it kills a unit or hits a champion or large monster, it will bloom again, dealing magic damage. Max 2 extra blooms.
+All damage parts come from the patch data.
 
 ## W - Shapesplitter
 

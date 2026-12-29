@@ -36,27 +36,27 @@ Description signature: 0e69e4154685351d8d766e7faf8882db8e0d263491d7588b5e68aab8c
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: Also open: the exact moment of the empowered attack.
 
-### Stretching Strikes Primary Damage
+### Stretching Strikes Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Stretching Strikes Remaining Combat Behavior
+### Stretching Strikes Other Effects
 
 - Relevance: attacker
-- Disposition: template
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: timed-on-hit
-- Reason: The full patch description is retained and assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:154:Q:review-required
+- Reason: Not included yet: Also open: the exact moment of the empowered attack.
 
-Zac stretches his arm out, attaching it to the first enemy hit to deal magic damage and briefly Slow them. Zac's next Attack gains increased range and applies the same damage and Slow. If Zac hits a different enemy with this Attack, he Knocks Up both towards each other. If they collide, they and surrounding enemies take magic damage and are briefly Slowed.
+Also open: the exact moment of the empowered attack.
 
 ## W - Unstable Matter
 
@@ -69,27 +69,27 @@ Description signature: 7e69deea54b986382d8812af25b1820ec2692e6b86b9d6c1cd67d3bd4
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the cooldown-modifier family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: Also open: cooldown changes.
 
-### Unstable Matter Primary Damage
+### Unstable Matter Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Unstable Matter Remaining Combat Behavior
+### Unstable Matter Other Effects
 
 - Relevance: attacker
-- Disposition: template
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: cooldown-modifier
-- Reason: The full patch description is retained and assigned to the cooldown-modifier family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:154:W:review-required
+- Reason: Not included yet: Also open: cooldown changes.
 
-Zac's body erupts, dealing + max Health magic damage to nearby enemies. Absorbing Goo reduces this Ability's Cooldown by 1 second.
+Also open: cooldown changes.
 
 ## E - Elastic Slingshot
 
@@ -126,7 +126,7 @@ Begin Charging: Zac pulls himself taut, charging up a dash over seconds. Release
 
 ## R - Let's Bounce!
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: e315a429944bfa2d8ddda0969e6a36789b3b53e868a3017cd027c0cea6503a1d
 
@@ -135,24 +135,14 @@ Description signature: e315a429944bfa2d8ddda0969e6a36789b3b53e868a3017cd027c0cea
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Let's Bounce! Primary Damage
+### Let's Bounce! Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Let's Bounce! Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Zac bounces times. The first bounce to hit each enemy Knocks them back and deals magic damage. Subsequent bounces deal magic damage and Slow by % for second. Zac gains up to % Move Speed over time and can cast Unstable Matter while bouncing.
+All damage parts come from the patch data.

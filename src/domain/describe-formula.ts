@@ -7,6 +7,12 @@ const statLabels: Record<string, string> = {
   AbilityPower: "AP",
   Armor: "armor",
   MagicResist: "magic resist",
+  MaxHealth: "health",
+  Mana: "mana",
+  AttackSpeed: "attack speed",
+  CritChance: "critical chance",
+  CritDamage: "critical damage",
+  Lethality: "lethality",
 };
 
 const targetLabels: Record<string, string> = {
@@ -33,6 +39,14 @@ function statLabel(key: string) {
 function constantValues(node: FormulaNode): number[] | null {
   if (node.type === "literal") return [node.value];
   if (node.type === "ranked") return node.values;
+  if ((node.type === "sum" || node.type === "product") && node.nodes.length) {
+    const parts = node.nodes.map(constantValues);
+    if (parts.some((entry) => entry === null)) return null;
+    const known = parts as number[][];
+    const adds = node.type === "sum";
+    return Array.from({ length: Math.max(...known.map((entry) => entry.length)) }, (_, index) =>
+      known.reduce((total, entry) => adds ? total + (entry[index] ?? entry.at(-1) ?? 0) : total * (entry[index] ?? entry.at(-1) ?? 1), adds ? 0 : 1));
+  }
   return null;
 }
 
@@ -87,6 +101,7 @@ export function describeFormula(node: FormulaNode, percent = false, scale = 1): 
     }
     case "target-stat": return `${round((node.coefficient ?? 1) * scale * 100)}% ${targetLabels[node.key] ?? node.key}`;
     case "input": return `${round((node.coefficient ?? 1) * scale * (percent ? 100 : 1))}${percent ? "%" : ""} per ${node.key}`;
+    case "counter": return "collected stacks";
     case "state": return `${node.key} stacks`;
     case "level-interpolation": return `${numbers([node.start], scale, percent)} to ${numbers([node.end], scale, percent)} by level`;
     case "breakpoints": return `${numbers(node.values.map((entry) => entry.value), scale, percent)} by level`;
@@ -94,7 +109,12 @@ export function describeFormula(node: FormulaNode, percent = false, scale = 1): 
       const atLevel = (championLevel: number) => numbers([evaluateFormula(node, { spellRank: 1, championLevel, effects: {}, named: {}, stats: {}, conditions: {} })], scale, percent);
       return `${atLevel(1)} to ${atLevel(18)} by level`;
     }
-    case "sum": return mergeStatTerms(node.nodes).map((entry) => describeFormula(entry, percent, scale)).join(" + ");
+    case "level-table": {
+      const values = [node.values[1] ?? node.values[0] ?? 0, node.values[18] ?? node.values.at(-1) ?? 0];
+      return values[0] === values[1] ? numbers([values[0]], scale, percent) : `${numbers([values[0]], scale, percent)} to ${numbers([values[1]], scale, percent)} by level`;
+    }
+    case "sum": return mergeStatTerms(node.nodes).map((entry) => describeFormula(entry, percent, scale)).join(" + ").replaceAll("+ -", "- ");
+    case "between": return `${describeFormula(node.from, percent, scale)} to ${describeFormula(node.to, percent, scale)} by ${node.scale}`;
     case "max": return `max(${node.nodes.map((entry) => describeFormula(entry, percent, scale)).join(", ")})`;
     case "min": return `min(${node.nodes.map((entry) => describeFormula(entry, percent, scale)).join(", ")})`;
     case "product": {
@@ -118,7 +138,11 @@ export function describeFormula(node: FormulaNode, percent = false, scale = 1): 
       } else if (!stat && others.length === 1 && flat !== null) {
         return flat === 1 ? describeFormula(others[0], percent) : describeFormula(others[0], percent, flat);
       }
-      return UNDESCRIBED;
+      // Anything else reads as its factors, so no part of the result stays hidden.
+      const constant = constants.length ? numbers(factors, 1, percent && !target) : scale !== 1 || (percent && !target) ? numbers([scale], 1, percent) : null;
+      const described = [...others.map((entry) => `(${describeFormula(entry)})`), ...(stat ? [describeFormula(stat)] : []), ...(target ? [describeFormula(target)] : [])];
+      if (described.some((entry) => entry.includes(UNDESCRIBED))) return UNDESCRIBED;
+      return [...described, ...(constant && constant !== "1" ? [constant] : [])].join(" x ");
     }
     default: return UNDESCRIBED;
   }

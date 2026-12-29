@@ -27,7 +27,7 @@ Janna's allies gain Move Speed moving towards her. Janna deals a portion of bonu
 
 ## Q - Howling Gale
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: a05ee3aa50930cc11e1a3861c2f196a2f1322afacc3e6b74d37f42174b73c8ee
 
@@ -36,27 +36,17 @@ Description signature: a05ee3aa50930cc11e1a3861c2f196a2f1322afacc3e6b74d37f42174
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the scheduled-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Howling Gale Primary Damage
+### Howling Gale Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Howling Gale Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: scheduled-damage
-- Reason: The full patch description is retained and assigned to the scheduled-damage family, but a complete reviewed binding has not been compiled yet.
-
-Janna summons a tornado that grows stronger over seconds then blows along its path. It deals - magic damage and Knocks Up for - seconds. The distance, damage, and Knock Up duration increase based on how much the tornado grew. Janna can Recast to send the tornado early.
+All damage parts come from the patch data.
 
 ## W - Zephyr
 
@@ -69,27 +59,27 @@ Description signature: 783c6091f8caed899219e95a6ac0ff778ddd372279086f6a55272ed25
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: Also open: its passive part, scaling with a stat the calculator does not track.
 
-### Zephyr Primary Damage
+### Zephyr Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Zephyr Remaining Combat Behavior
+### Zephyr Other Effects
 
 - Relevance: attacker
-- Disposition: template
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:40:W:review-required
+- Reason: Not included yet: Also open: its passive part, scaling with a stat the calculator does not track.
 
-Passive: Janna gains Move Speed and is Ghosted. Active: Janna's elemental strikes an enemy, Slowing them by for seconds, and dealing + magic damage.
+Also open: its passive part, scaling with a stat the calculator does not track.
 
 ## E - Eye Of The Storm
 

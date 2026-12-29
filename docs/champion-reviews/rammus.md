@@ -126,7 +126,7 @@ Rammus Taunts an enemy champion or monster for seconds. Monsters are dealt magic
 
 ## R - Soaring Slam
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 22034548cffe17f60e800afeffbe3dacf549f2b438b39c4df2d87aef496a7dc8
 
@@ -135,24 +135,14 @@ Description signature: 22034548cffe17f60e800afeffbe3dacf549f2b438b39c4df2d87aef4
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Soaring Slam Primary Damage
+### Soaring Slam Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Soaring Slam Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: conditional-amplifier
-- Reason: The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
-
-Rammus hops into the air and slams down in an area, dealing magic damage and Slowing by % for seconds. If used during Powerball, enemies in the center take an additional magic damage and are Knocked Up for seconds. Rammus then creates aftershocks in the area over seconds, repeating the Slow. The range of this Ability is increased by Rammus's Move Speed.
+All damage parts come from the patch data.

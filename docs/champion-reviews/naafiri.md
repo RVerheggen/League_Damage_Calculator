@@ -36,27 +36,27 @@ Description signature: 118effa8303ce166bc202b529a646b3c80db6fa42e63078440612db6a
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the scheduled-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: The recast does not remove bleed damage that the first cast already counted, and packmates are not included.
 
-### Darkin Daggers Primary Damage
+### Darkin Daggers Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Darkin Daggers Remaining Combat Behavior
+### Darkin Daggers Other Effects
 
 - Relevance: attacker
-- Disposition: template
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: scheduled-damage
-- Reason: The full patch description is retained and assigned to the scheduled-damage family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:950:Q:review-required
+- Reason: Not included yet: The recast does not remove bleed damage that the first cast already counted, and packmates are not included.
 
-Naafiri hurls Darkin-tainted blades, dealing physical damage and inflicting a bleed, dealing physical damage over seconds. Naafiri can Recast this Ability. If enemies hit are already bleeding from this Ability, it instead deals the remaining bleed damage plus between and physical damage, based on their missing Health. If that target was a champion or large monster, Naafiri restores Health. Packmates will leap at the first champion or monster hit and attack them for seconds.
+The recast does not remove bleed damage that the first cast already counted, and packmates are not included.
 
 ## W - The Call of the Pack
 
@@ -93,7 +93,7 @@ Naafiri becomes Untargetable for second and prepares to hunt, spawning additiona
 
 ## E - Eviscerate
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 12a2b5cf9edbfc050b94a610261c5cd116db1bce8727b4d2e50e218ce8f87f8a
 
@@ -102,27 +102,17 @@ Description signature: 12a2b5cf9edbfc050b94a610261c5cd116db1bce8727b4d2e50e218ce
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Eviscerate Primary Damage
+### Eviscerate Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Eviscerate Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Naafiri surges forward, dealing physical damage, then explodes in a flurry of blades, dealing physical damage. Packmates become Untargetable and are recalled to Naafiri restoring 100% Health.
+All damage parts come from the patch data.
 
 ## R - Hounds' Pursuit
 

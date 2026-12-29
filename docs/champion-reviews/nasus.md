@@ -92,27 +92,27 @@ Description signature: 2faf081b8647e76a17745a78e1bbc3826f83d824cf24f8b12ad8a66e5
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the resistance-modifier family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: Also open: changes to armor or magic resist.
 
-### Spirit Fire Primary Damage
+### Spirit Fire Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Spirit Fire Remaining Combat Behavior
+### Spirit Fire Other Effects
 
 - Relevance: attacker
-- Disposition: template
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: resistance-modifier
-- Reason: The full patch description is retained and assigned to the resistance-modifier family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:75:E:review-required
+- Reason: Not included yet: Also open: changes to armor or magic resist.
 
-Nasus ignites a spirit flame, dealing magic damage. Enemies in the area lose % Armor and take magic damage over seconds.
+Also open: changes to armor or magic resist.
 
 ## R - Fury of the Sands
 
@@ -125,24 +125,24 @@ Description signature: fa38a2a78a0f01e997185c3c32d2e1c019590c37e47c886eeebd5cdf2
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the resistance-modifier family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: Also open: changes to armor or magic resist, cooldown changes.
 
-### Fury of the Sands Primary Damage
+### Fury of the Sands Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Fury of the Sands Remaining Combat Behavior
+### Fury of the Sands Other Effects
 
 - Relevance: attacker
-- Disposition: template
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: resistance-modifier
-- Reason: The full patch description is retained and assigned to the resistance-modifier family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:75:R:review-required
+- Reason: Not included yet: Also open: changes to armor or magic resist, cooldown changes.
 
-Nasus becomes empowered in the sandstorm for 15 seconds, increasing his maximum Health by and Armor and Magic Resistance by . While the storm rages, nearby enemies take of their maximum Health as magic damage each second and Siphoning Strike has a % reduced Cooldown.
+Also open: changes to armor or magic resist, cooldown changes.

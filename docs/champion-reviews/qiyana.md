@@ -27,7 +27,7 @@ Qiyana's first basic attack or ability against each enemy deals bonus damage.
 
 ## Q - Elemental Wrath / Edge of Ixtal
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 349ad08823fe26321e6f6b6889ee171f1f418802ed663dc31170dae07cb1740b
 
@@ -36,27 +36,17 @@ Description signature: 349ad08823fe26321e6f6b6889ee171f1f418802ed663dc31170dae07
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Elemental Wrath / Edge of Ixtal Primary Damage
+### Elemental Wrath / Edge of Ixtal Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Elemental Wrath / Edge of Ixtal Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-If Qiyana does not have an Enchantment, she slashes, dealing physical damage to enemies in a small area. If she does, this Ability gains extra range and an additional effect based on the type of Enchantment:Ice Enchantment: Briefly Roots, then Slows by % for second.Rock Enchantment: Deals an additional physical damage to units below % Health.Wild Enchantment: Leaves a trail that turns Qiyana Invisible and grants % Move Speed.
+All damage parts come from the patch data.
 
 ## W - Terrashape
 
@@ -116,7 +106,7 @@ Qiyana dashes through an enemy and deals physical damage to them.
 
 ## R - Supreme Display of Talent
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: c3549355862eba59331ee81c0a73c4cffc31d528a8b60c1b50772965176893a1
 
@@ -125,24 +115,14 @@ Description signature: c3549355862eba59331ee81c0a73c4cffc31d528a8b60c1b507729651
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Supreme Display of Talent Primary Damage
+### Supreme Display of Talent Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Supreme Display of Talent Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: stacking-proc
-- Reason: The full patch description is retained and assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
-
-Qiyana launches a shockwave that Knocks Back enemies and detonates when it hits terrain. The explosion follows the entire edge of the terrain, Stunning for between 0.5 and seconds and dealing plus max Health physical damage. Stun duration scales down with distance the shockwave has travelled. Any river or brush the shockwave passes through also explode after a delay for the same damage and Stun.
+All damage parts come from the patch data.

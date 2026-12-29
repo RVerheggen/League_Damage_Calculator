@@ -163,6 +163,8 @@ export type ActionParameterDefinition = {
   max?: number;
   step?: number;
   options?: Array<{ value: string; label: string }>;
+  /** The control only matters while these other options are chosen. */
+  when?: DamageCondition[];
 };
 
 export type ScenarioInputDefinition = ActionParameterDefinition & {
@@ -225,6 +227,27 @@ export type ChampionStats = {
   adaptiveType?: "physical" | "magic";
 };
 
+export type DamageCondition = { parameter: string; values: Array<boolean | string> };
+
+export type AbilityDamagePart = {
+  label?: string;
+  damageType: DamageType;
+  formula: FormulaNode;
+  /** How often this part lands. Absent means once. */
+  hits?: FormulaNode;
+  /** Every condition must match the options chosen on the combo step. */
+  when?: DamageCondition[];
+  /** Shares of the target's max health, for damage that changes at a health threshold. */
+  aboveHealth?: number;
+  belowHealth?: number;
+};
+
+export type AbilityDamageDefinition = {
+  parts: AbilityDamagePart[];
+  /** A step that matches one of these continues an earlier cast, so it ignores the cooldown. */
+  recasts?: DamageCondition[];
+};
+
 export type SpellDefinition = {
   key: string;
   name: string;
@@ -247,6 +270,8 @@ export type SpellDefinition = {
   scalings?: RankedScaling[];
   calculations?: Record<string, { formula: FormulaNode; displayAsPercent: boolean; unresolvedParts: string[] }>;
   primaryCalculation?: string;
+  /** Replaces the single primary calculation when an ability has several hits, versions or damage types. */
+  damage?: AbilityDamageDefinition;
   effects?: SpellEffectDefinition[];
   review?: CombatSourceReview;
   actions?: ActionDefinition[];
@@ -418,6 +443,11 @@ export type ResolvedStats = {
   critChance: number;
   critDamage: number;
   attackSpeed?: number;
+  /** Bonus attack speed from levels and items as a fraction. */
+  bonusAttackSpeed?: number;
+  bonusHealth?: number;
+  mana?: number;
+  bonusMana?: number;
 };
 
 export type StepTrigger = {

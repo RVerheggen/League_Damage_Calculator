@@ -36,27 +36,27 @@ Description signature: 6986d4cb42f691410068c9c7c17938755ec246d0a1f8806957d27c16c
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: Also open: the kill threshold or kill bonus, cooldown changes.
 
-### Sigil of Malice Primary Damage
+### Sigil of Malice Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Sigil of Malice Remaining Combat Behavior
+### Sigil of Malice Other Effects
 
 - Relevance: attacker
-- Disposition: template
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: stacking-proc
-- Reason: The full patch description is retained and assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:7:Q:review-required
+- Reason: Not included yet: Also open: the kill threshold or kill bonus, cooldown changes.
 
-LeBlanc projects a sigil to an enemy, dealing magic damage and marking them for seconds. Damaging the marked enemy with an Ability detonates the sigil, dealing magic damage. If either part kills the target, Leblanc refunds % of the Mana cost and % of this spell's remaining Cooldown. The initial sigil deals an additional damage to minions.
+Also open: the kill threshold or kill bonus, cooldown changes.
 
 ## W - Distortion
 
@@ -93,7 +93,7 @@ LeBlanc dashes then deals magic damage to nearby enemies. For seconds after dash
 
 ## E - Ethereal Chains
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: ab20702a29d7bfdad3a2f6a95127d4baf09ce14e84c7e63760274bc130abc502
 
@@ -102,31 +102,21 @@ Description signature: ab20702a29d7bfdad3a2f6a95127d4baf09ce14e84c7e63760274bc13
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Ethereal Chains Primary Damage
+### Ethereal Chains Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Ethereal Chains Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-LeBlanc launches a chain that shackles the first enemy hit, dealing magic damage and granting True Sight. If they remain shackled for seconds, LeBlanc Roots them for seconds and deals an additional magic damage.
+All damage parts come from the patch data.
 
 ## R - Mimic
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 83f18851d52690ea8766cc8da0cb7e0f9f2b09a8462347f694155b453a636082
 
@@ -135,24 +125,14 @@ Description signature: 83f18851d52690ea8766cc8da0cb7e0f9f2b09a8462347f694155b453
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Mimic Primary Damage
+### Mimic Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Mimic Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: conditional-amplifier
-- Reason: The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
-
-LeBlanc mimics her most recent Ability, using it again. The mimicked Ability deals increased damage. Mimicked Sigil of Malice deals magic damage when applied, and magic damage when consumed. Mimicked Distortion deals magic damage. Mimicked Ethereal Chains deals magic damage when shackled and magic damage when Rooting.
+All damage parts come from the patch data.

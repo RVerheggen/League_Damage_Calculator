@@ -51,6 +51,8 @@ The game files do not state a few facts: how long Jax W, Darius W, Blitzcrank E,
 
 ## Stack-and-proc effects
 
+`scripts/ability-damage-catalog.ts` describes which hits an ability deals and which options the combo builder offers, using the names from the patch data. `scripts/ability-damage.ts` compiles those lines during a sync. If a name disappears, the ability falls back to its single main calculation and is listed for review.
+
 `stackThenProc` in `scripts/effect-templates.ts` is the one definition behind three-hit passives, marks that another ability detonates, and single charges that empower the next hit. A module states what builds stacks, what releases them, and what happens then. Vayne W, Akshan P, Diana P, Varus W, the Spellblade items, Electrocute, and Press the Attack use it.
 
 Items and runes are labelled as modeled only when their module in `scripts/global-effect-catalog.ts` built an effect from the patch data.

@@ -27,7 +27,7 @@ Mordekaiser gains a powerful damage aura and Move Speed after landing 3 attacks 
 
 ## Q - Obliterate
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: c49d82b9f45a72d3877b37d60ccb67d3a63b243eae3653e2c191c4d8da96f2f4
 
@@ -36,27 +36,17 @@ Description signature: c49d82b9f45a72d3877b37d60ccb67d3a63b243eae3653e2c191c4d8d
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Obliterate Primary Damage
+### Obliterate Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Obliterate Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Mordekaiser smashes the ground with Nightfall dealing magic damage, increased to if it hits only a single enemy.
+All damage parts come from the patch data.
 
 ## W - Indestructible
 

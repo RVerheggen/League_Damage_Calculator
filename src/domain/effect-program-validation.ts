@@ -42,6 +42,8 @@ function formulaErrors(node: FormulaNode, location: string): string[] {
       if (node.add !== undefined) finite(node.add, "add");
       if (node.multiply !== undefined) finite(node.multiply, "multiply");
     }
+  } else if (node.type === "between") {
+    errors.push(...formulaErrors(node.from, `${location}.from`), ...formulaErrors(node.to, `${location}.to`), ...formulaErrors(node.position, `${location}.position`));
   } else if (node.type === "conditional") {
     if (!node.condition) errors.push(`${location}.condition must not be empty.`);
     errors.push(...formulaErrors(node.whenTrue, `${location}.whenTrue`));

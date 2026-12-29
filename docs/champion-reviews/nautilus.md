@@ -83,7 +83,7 @@ Nautilus gains a Shield for seconds. While the Shield persists, Nautilus' Attack
 
 ## E - Riptide
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: e5bf39cbdb636e35434fbe86cc8607dc78a55ebbc528f33d94c37518afdd73cb
 
@@ -92,27 +92,17 @@ Description signature: e5bf39cbdb636e35434fbe86cc8607dc78a55ebbc528f33d94c37518a
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the scheduled-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Riptide Primary Damage
+### Riptide Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Riptide Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: scheduled-damage
-- Reason: The full patch description is retained and assigned to the scheduled-damage family, but a complete reviewed binding has not been compiled yet.
-
-Nautilus creates three exploding waves around himself, each dealing magic damage to enemies in the area and Slows them by % decaying over seconds.
+All damage parts come from the patch data.
 
 ## R - Depth Charge
 

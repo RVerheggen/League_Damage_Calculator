@@ -60,7 +60,7 @@ Nunu asks Willump to take a bite of an enemy, dealing true damage and restoring 
 
 ## W - Biggest Snowball Ever!
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: ed17c7a07dec025d346a753c2f075716cc6bd4d443dfa4b2cef13b2e49753d05
 
@@ -69,31 +69,21 @@ Description signature: ed17c7a07dec025d346a753c2f075716cc6bd4d443dfa4b2cef13b2e4
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Biggest Snowball Ever! Primary Damage
+### Biggest Snowball Ever! Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Biggest Snowball Ever! Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Nunu and Willump create a snowball that grows in size and speed as they roll it. They turn slower while rolling it, but can increase turning speed by holding the turn. The snowball does between and magic damage, and Knocks Up for between and seconds when it collides with a champion, large monster or wall. These values scale up with distance rolled. Nunu and Willump can Recast to let the snowball go early.
+All damage parts come from the patch data.
 
 ## E - Snowball Barrage
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 09a2c20e2382d3373a9855f13eea98bb02841fc654fb4d1a861d16199b039acf
 
@@ -102,27 +92,17 @@ Description signature: 09a2c20e2382d3373a9855f13eea98bb02841fc654fb4d1a861d16199
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the scheduled-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Snowball Barrage Primary Damage
+### Snowball Barrage Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Snowball Barrage Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: scheduled-damage
-- Reason: The full patch description is retained and assigned to the scheduled-damage family, but a complete reviewed binding has not been compiled yet.
-
-Nunu throws three snowballs, dealing magic damage per snowball and Slowing enemies hit by all three by % for second. Nunu can Recast this up to twice more. After seconds, Nunu Roots all nearby enemies that had been Slowed by the snowballs for seconds and deals an additional magic damage.
+All damage parts come from the patch data.
 
 ## R - Absolute Zero
 
@@ -135,24 +115,24 @@ Description signature: 51d8e27c114a71dada5a10f92ea37ae6bfd5e83da1bcf75bd2debddc5
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: Also open: the shield.
 
-### Absolute Zero Primary Damage
+### Absolute Zero Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Absolute Zero Remaining Combat Behavior
+### Absolute Zero Other Effects
 
 - Relevance: attacker
-- Disposition: template
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: stacking-proc
-- Reason: The full patch description is retained and assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:20:R:review-required
+- Reason: Not included yet: Also open: the shield.
 
-Nunu and Willump channel a powerful blizzard for up to seconds. Enemies inside are Slowed by %, increasing to % over the duration. Nunu and Willump also gain Shield for the duration before decaying over seconds afterwards. When the blizzard ends, it detonates, dealing up to magic damage based on channel time. Nunu and Willump can Recast to end the blizzard early.
+Also open: the shield.

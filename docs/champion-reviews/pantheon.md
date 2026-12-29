@@ -36,27 +36,27 @@ Description signature: ef03d00e958df42e0049182c7ae0b50c6f984cebb2ef3b7918f2b6414
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the cooldown-modifier family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: The empowered version is not included. Also open: cooldown changes.
 
-### Comet Spear Primary Damage
+### Comet Spear Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Comet Spear Remaining Combat Behavior
+### Comet Spear Other Effects
 
 - Relevance: attacker
-- Disposition: template
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: cooldown-modifier
-- Reason: The full patch description is retained and assigned to the cooldown-modifier family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:80:Q:review-required
+- Reason: Not included yet: The empowered version is not included. Also open: cooldown changes.
 
-Tap: Pantheon thrusts his spear, dealing physical damage to enemies hit. Refunds % of this Ability's Cooldown. Hold: Pantheon hurls his spear, dealing physical damage to the first enemy hit and % less to further targets. This Ability is enhanced against enemies below % Health to deal physical damage instead. Mortal Will Bonus: Deals an additional physical damage.
+The empowered version is not included. Also open: cooldown changes.
 
 ## W - Shield Vault
 
@@ -69,27 +69,27 @@ Description signature: dbcad7244abf6b74a357a21c222424607fa77fa1e1e3d9ed7cffd6c13
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: The empowered triple attack is not included. Also open: the exact moment of the empowered attack.
 
-### Shield Vault Primary Damage
+### Shield Vault Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Shield Vault Remaining Combat Behavior
+### Shield Vault Other Effects
 
 - Relevance: attacker
-- Disposition: template
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: timed-on-hit
-- Reason: The full patch description is retained and assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:80:W:review-required
+- Reason: Not included yet: The empowered triple attack is not included. Also open: the exact moment of the empowered attack.
 
-Pantheon leaps on his target, Stunning for second and dealing max Health physical damage. Mortal Will Bonus: Pantheon's next Attack strikes times, dealing a total of physical damage.
+The empowered triple attack is not included. Also open: the exact moment of the empowered attack.
 
 ## E - Aegis Assault
 
@@ -102,27 +102,27 @@ Description signature: 46ff1695fbb23200527dc64cab49e78472f8aae75320e0d5edd0b7b64
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: Also open: changes to armor or magic resist, the shield.
 
-### Aegis Assault Primary Damage
+### Aegis Assault Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Aegis Assault Remaining Combat Behavior
+### Aegis Assault Other Effects
 
 - Relevance: attacker
-- Disposition: template
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: shield-with-lockout
-- Reason: The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:80:E:review-required
+- Reason: Not included yet: Also open: changes to armor or magic resist, the shield.
 
-Pantheon braces his shield and engages enemies in a chosen direction for seconds, becoming immune to non-tower damage from that direction and dealing physical damage over the duration. After channeling Pantheon slams with his shield, dealing physical damage. Mortal Will Bonus: When Pantheon slams his shield he gains Armor and Magic Resist for seconds, and % Move Speed for seconds.
+Also open: changes to armor or magic resist, the shield.
 
 ## R - Grand Starfall
 
@@ -135,24 +135,24 @@ Description signature: 0e5e90ad516c81a65000058688f5c2b131409be1dbace233a00273d4a
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the resistance-modifier family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: Also open: its passive part, changes to armor or magic resist.
 
-### Grand Starfall Primary Damage
+### Grand Starfall Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Grand Starfall Remaining Combat Behavior
+### Grand Starfall Other Effects
 
 - Relevance: attacker
-- Disposition: template
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: resistance-modifier
-- Reason: The full patch description is retained and assigned to the resistance-modifier family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:80:R:review-required
+- Reason: Not included yet: Also open: its passive part, changes to armor or magic resist.
 
-Passive: Pantheon gains % Armor Penetration. Active: Pantheon gathers his strength to leap high into the air. He throws his spear from above which in a small area deals physical damage and Slows by % for seconds. Pantheon then crashes down as a meteor at the target area. Deals up to magic damage to enemies in a line (decreased by up to % at the edges of the area). This Ability instantly readies Mortal Will.
+Also open: its passive part, changes to armor or magic resist.

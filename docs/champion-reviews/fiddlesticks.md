@@ -36,27 +36,27 @@ Description signature: 94aac5e5ca3595a79e8fa88d1483974d2afc221b3036cdb0048b8a6a1
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: Also open: its passive part.
 
-### Terrify Primary Damage
+### Terrify Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Terrify Remaining Combat Behavior
+### Terrify Other Effects
 
 - Relevance: attacker
-- Disposition: template
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:9:Q:review-required
+- Reason: Not included yet: Also open: its passive part.
 
-Passive: While unseen and out of combat or impersonating an Effigy, damaging an enemy with an ability Fears them for second(s). Active: Fear an enemy for second(s) and deal current Health magic damage. If the target has recently been Feared by Fiddlesticks, instead deal current Health magic damage.
+Also open: its passive part.
 
 ## W - Bountiful Harvest
 
@@ -69,27 +69,27 @@ Description signature: f9150d313e33ffa3c1840b681317d51138fa331baa0936e350146999e
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the cooldown-modifier family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: Also open: cooldown changes.
 
-### Bountiful Harvest Primary Damage
+### Bountiful Harvest Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Bountiful Harvest Remaining Combat Behavior
+### Bountiful Harvest Other Effects
 
 - Relevance: attacker
-- Disposition: template
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: cooldown-modifier
-- Reason: The full patch description is retained and assigned to the cooldown-modifier family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:9:W:review-required
+- Reason: Not included yet: Also open: cooldown changes.
 
-Fiddlesticks channels and drains the souls of nearby enemies, dealing magic damage per second for 2 seconds, plus % missing Health magic damage at the end. Fiddlesticks restores % of damage as Health. If Fiddlesticks ends the channel without interruption, the remaining Cooldown is reduced by 60%.
+Also open: cooldown changes.
 
 ## E - Reap
 

@@ -27,7 +27,7 @@ Every spell Rumble casts gives him Heat. When he reaches 50% Heat he reaches Dan
 
 ## Q - Flamespitter
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 002af98a5f1a848e2bda158814b5269c980443dd06238c645a44048c0bfc4bec
 
@@ -36,27 +36,17 @@ Description signature: 002af98a5f1a848e2bda158814b5269c980443dd06238c645a44048c0
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Flamespitter Primary Damage
+### Flamespitter Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Flamespitter Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: conditional-amplifier
-- Reason: The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
-
-Rumble ignites his flamethrower, dealing plus % max Health magic damage over seconds, reduced to % against minions. Danger Zone: Damage is increased to plus max Health. Percent damage is limited to damage on Monsters.
+All damage parts come from the patch data.
 
 ## W - Scrap Shield
 
@@ -92,31 +82,31 @@ Description signature: 041154fe3fb6fc3e553b8e3052e05dc370b4d7f35bf2b6b778aff1a32
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the resistance-modifier family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: Also open: changes to armor or magic resist.
 
-### Electro Harpoon Primary Damage
+### Electro Harpoon Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Electro Harpoon Remaining Combat Behavior
+### Electro Harpoon Other Effects
 
 - Relevance: attacker
-- Disposition: template
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: resistance-modifier
-- Reason: The full patch description is retained and assigned to the resistance-modifier family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:68:E:review-required
+- Reason: Not included yet: Also open: changes to armor or magic resist.
 
-Rumble launches an electrified harpoon, dealing magic damage, Slowing by % for seconds, and reducing the enemy's Magic Resist by % for seconds. Hitting an enemy who's already Slowed by this Ability increases the Slow to % and reduces the enemy's Magic Resist by % Danger Zone: The harpoon deals magic damage instead and the Slow and reduced Magic Resist are increased by 50%.
+Also open: changes to armor or magic resist.
 
 ## R - The Equalizer
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 3d41ea7e37ee48004cdbbd9dc1e0b0eb41f35402205749d90b4612a03c56a01a
 
@@ -125,24 +115,14 @@ Description signature: 3d41ea7e37ee48004cdbbd9dc1e0b0eb41f35402205749d90b4612a03
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### The Equalizer Primary Damage
+### The Equalizer Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### The Equalizer Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Rumble launches a line of rockets, creating a burning trail that lasts seconds, Slowing by % and dealing magic damage per second. Rumble can control the direction of the trail by clicking and dragging while casting this Ability.
+All damage parts come from the patch data.

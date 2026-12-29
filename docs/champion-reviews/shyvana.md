@@ -92,27 +92,27 @@ Description signature: 15bfb9b89503c92ec1247313b34ce568fd2094e280c66e584577af7e1
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: The burning trail is not included.
 
-### Molten Burst Primary Damage
+### Molten Burst Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Molten Burst Remaining Combat Behavior
+### Molten Burst Other Effects
 
 - Relevance: attacker
-- Disposition: template
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:102:E:review-required
+- Reason: Not included yet: The burning trail is not included.
 
-Shyvana launches a fireball at the target location dealing + Max health magic damage and Slowing by for seconds. It explodes upon striking an enemy or reaching its terminus. Dragon Form: Shyvana's fireball is larger and pierces through enemies. Upon striking a champion, large monster, or reaching its terminus it triggers a pulse of fire that deals + Max Health magic damage and Slows by for seconds. The fireball leaves behind a trail for seconds that deals magic damage per second.
+The burning trail is not included.
 
 ## R - Dragon's Descent
 

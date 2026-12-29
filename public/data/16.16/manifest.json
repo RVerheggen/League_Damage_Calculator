@@ -2,15 +2,15 @@
   "schemaVersion": 3,
   "patch": "16.16",
   "gameVersion": "16.16.8049184+branch.releases-16-16.content.release",
-  "generatedAt": "2026-12-29T18:19:23.990Z",
+  "generatedAt": "2026-12-29T19:25:47.142Z",
   "locale": "en_US",
   "championCount": 173,
   "itemCount": 222,
   "runeCount": 69,
   "spellCoverage": {
-    "partial": 510,
+    "partial": 407,
     "unsupported": 89,
-    "modeled": 26,
+    "modeled": 129,
     "out-of-scope": 67
   },
   "unsupportedSpells": [
@@ -562,40 +562,290 @@
   },
   "championSourceCoverage": {
     "out-of-scope": 113,
-    "partial": 510,
+    "partial": 407,
     "unsupported": 214,
-    "modeled": 28
+    "modeled": 131
   },
   "reviewedChampionSourceCount": 865,
   "unreviewedChampionSourceCount": 0,
   "reviewDisposition": {
     "out-of-scope": 136,
-    "template": 1275,
-    "custom": 2
+    "template": 1062,
+    "custom": 112
   },
   "effectFamilies": {
-    "direct-damage": 766,
-    "cooldown-modifier": 49,
-    "shield-with-lockout": 63,
-    "timed-stat-modifier": 53,
-    "resistance-modifier": 38,
-    "timed-on-hit": 62,
-    "scheduled-damage": 56,
-    "conditional-amplifier": 73,
-    "attack-cycle": 9,
+    "direct-damage": 690,
+    "cooldown-modifier": 37,
+    "shield-with-lockout": 52,
+    "timed-stat-modifier": 49,
+    "resistance-modifier": 30,
+    "timed-on-hit": 47,
+    "conditional-amplifier": 40,
+    "attack-cycle": 8,
     "limited-attack-state": 19,
-    "stacking-proc": 70,
+    "scheduled-damage": 31,
+    "stacking-proc": 43,
     "arm-next-hit": 7,
-    "mark-and-consume": 3,
     "recurring-attack-state": 4,
+    "mark-and-consume": 2,
     "multi-hit-action": 2,
     "automatic-attack-sequence": 1
   },
   "unknownCalculationParts": {
     "{9e9e2e5c}": 4
   },
-  "needsReview": [],
-  "autoUpdated": [],
+  "needsReview": [
+    {
+      "id": "champion:1:R",
+      "name": "Annie R - Summon: Tibbers",
+      "reviewedPatch": "16.24",
+      "changes": [
+        "AuraDamage: 10 / 15 / 20 / 25 / 30 -> 8 / 12 / 16 / 20 / 24",
+        "TibbersAttackDamage: 30 / 50 / 70 / 90 / 110 -> 30 / 45 / 60 / 75 / 90",
+        "formula:TibbersTotalHP changed."
+      ]
+    },
+    {
+      "id": "champion:11:Q",
+      "name": "Master Yi Q - Alpha Strike",
+      "reviewedPatch": "16.24",
+      "changes": [
+        "AttackDamageRatio: 0.6 -> 0.7",
+        "BaseBasicAttackCDR was added: 1.",
+        "BasicAttackCDR was removed (was 1).",
+        "formula:BasicAttackCDR was added."
+      ]
+    },
+    {
+      "id": "champion:78:Q",
+      "name": "Poppy Q - Hammer Shock",
+      "reviewedPatch": "16.24",
+      "changes": [
+        "The ability description changed."
+      ]
+    },
+    {
+      "id": "champion:110:Q",
+      "name": "Varus Q - Piercing Arrow",
+      "reviewedPatch": "16.24",
+      "changes": [
+        "The ability description changed.",
+        "BaseDamageMax was added: 80 / 150 / 220 / 290 / 360.",
+        "BaseDamageMin was removed (was 50 / 100 / 150 / 200 / 250).",
+        "ChargeMultiplierInverse was added: 0.66667.",
+        "MaxChannelAmp was removed (was 0.7).",
+        "MaxChargeAmp was added: 0.5.",
+        "formula:TotalDamageMax changed.",
+        "formula:TotalDamageMinTooltip was added.",
+        "tADRatioMax was added: 1.2.",
+        "tADRatioMin was removed (was 0.8)."
+      ]
+    },
+    {
+      "id": "champion:136:E",
+      "name": "Aurelion Sol E - Singularity",
+      "reviewedPatch": "16.24",
+      "changes": [
+        "BaseDamagePerSecond: 10 / 16 / 22 / 28 / 34 -> 10 / 15 / 20 / 25 / 30",
+        "DamageAPRatioTT was removed (was 0.6 / 0.65 / 0.7 / 0.75 / 0.8).",
+        "DamageperSecondAPRatio: 0.12 / 0.13 / 0.14 / 0.15 / 0.16 -> 0.12"
+      ]
+    },
+    {
+      "id": "champion:166:R",
+      "name": "Akshan R - Comeuppance",
+      "reviewedPatch": "16.24",
+      "changes": [
+        "OnHitRatio was removed (was 0.3)."
+      ]
+    },
+    {
+      "id": "champion:800:Q",
+      "name": "Mel Q - Radiant Volley",
+      "reviewedPatch": "16.24",
+      "changes": [
+        "Values could not be read from the patch data: Count is not in the patch data"
+      ]
+    },
+    {
+      "id": "champion:800:E",
+      "name": "Mel E - Solar Snare",
+      "reviewedPatch": "16.24",
+      "changes": [
+        "The ability description changed.",
+        "AreaSlowAmount: 0.2 / 0.25 / 0.3 / 0.35 / 0.4 -> 0.3",
+        "RootDuration was added: 1.5.",
+        "RootDurationMax was removed (was 1.6 / 1.75 / 1.9 / 2.05 / 2.2).",
+        "RootDurationMin was removed (was 0.8 / 0.85 / 0.9 / 0.95 / 1)."
+      ]
+    }
+  ],
+  "autoUpdated": [
+    {
+      "id": "champion:3:W",
+      "name": "Galio W - Shield of Durand"
+    },
+    {
+      "id": "champion:7:Q",
+      "name": "LeBlanc Q - Sigil of Malice"
+    },
+    {
+      "id": "champion:7:R",
+      "name": "LeBlanc R - Mimic"
+    },
+    {
+      "id": "champion:14:R",
+      "name": "Sion R - Unstoppable Onslaught"
+    },
+    {
+      "id": "champion:20:R",
+      "name": "Nunu & Willump R - Absolute Zero"
+    },
+    {
+      "id": "champion:21:E",
+      "name": "Miss Fortune E - Make It Rain"
+    },
+    {
+      "id": "champion:21:R",
+      "name": "Miss Fortune R - Bullet Time"
+    },
+    {
+      "id": "champion:31:E",
+      "name": "Cho'Gath E - Vorpal Spikes"
+    },
+    {
+      "id": "champion:35:W",
+      "name": "Shaco W - Jack In The Box"
+    },
+    {
+      "id": "champion:38:R",
+      "name": "Kassadin R - Riftwalk"
+    },
+    {
+      "id": "champion:39:W",
+      "name": "Irelia W - Defiant Dance"
+    },
+    {
+      "id": "champion:39:R",
+      "name": "Irelia R - Vanguard's Edge"
+    },
+    {
+      "id": "champion:42:R",
+      "name": "Corki R - Missile Barrage"
+    },
+    {
+      "id": "champion:62:R",
+      "name": "Wukong R - Cyclone"
+    },
+    {
+      "id": "champion:67:Q",
+      "name": "Vayne Q - Tumble"
+    },
+    {
+      "id": "champion:67:W",
+      "name": "Vayne W - Silver Bolts"
+    },
+    {
+      "id": "champion:68:R",
+      "name": "Rumble R - The Equalizer"
+    },
+    {
+      "id": "champion:69:E",
+      "name": "Cassiopeia E - Twin Fang"
+    },
+    {
+      "id": "champion:82:Q",
+      "name": "Mordekaiser Q - Obliterate"
+    },
+    {
+      "id": "champion:104:Q",
+      "name": "Graves Q - End of the Line"
+    },
+    {
+      "id": "champion:110:W",
+      "name": "Varus W - Blighted Quiver"
+    },
+    {
+      "id": "champion:112:R",
+      "name": "Viktor R - Arcane Storm"
+    },
+    {
+      "id": "champion:122:Q",
+      "name": "Darius Q - Decimate"
+    },
+    {
+      "id": "champion:131:W",
+      "name": "Diana W - Pale Cascade"
+    },
+    {
+      "id": "champion:136:Q",
+      "name": "Aurelion Sol Q - Breath of Light"
+    },
+    {
+      "id": "champion:145:Q",
+      "name": "Kai'Sa Q - Icathian Rain"
+    },
+    {
+      "id": "champion:150:Q",
+      "name": "Gnar Q - Boomerang Throw / Boulder Toss"
+    },
+    {
+      "id": "champion:163:E",
+      "name": "Taliyah E - Unraveled Earth"
+    },
+    {
+      "id": "champion:221:W",
+      "name": "Zeri W - Ultrashock Laser"
+    },
+    {
+      "id": "champion:233:E",
+      "name": "Briar E - Chilling Scream"
+    },
+    {
+      "id": "champion:245:Q",
+      "name": "Ekko Q - Timewinder"
+    },
+    {
+      "id": "champion:246:Q",
+      "name": "Qiyana Q - Elemental Wrath / Edge of Ixtal"
+    },
+    {
+      "id": "champion:266:W",
+      "name": "Aatrox W - Infernal Chains"
+    },
+    {
+      "id": "champion:412:E",
+      "name": "Thresh E - Flay"
+    },
+    {
+      "id": "champion:800:R",
+      "name": "Mel R - Golden Eclipse"
+    },
+    {
+      "id": "champion:805:Q",
+      "name": "Locke Q - Ritual Nails"
+    },
+    {
+      "id": "champion:805:E",
+      "name": "Locke E - Ashen Pursuit"
+    },
+    {
+      "id": "champion:897:W",
+      "name": "K'Sante W - Path Maker"
+    },
+    {
+      "id": "champion:901:W",
+      "name": "Smolder W - Achooo!"
+    },
+    {
+      "id": "champion:901:R",
+      "name": "Smolder R - MMOOOMMMM!"
+    },
+    {
+      "id": "champion:950:Q",
+      "name": "Naafiri Q - Darkin Daggers"
+    }
+  ],
   "unknownCalculationExamples": {
     "{9e9e2e5c}": {
       "SourceObject": "Characters/Elise/Spells/EliseSpiderEAbility/EliseSpiderEInitial",

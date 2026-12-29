@@ -27,7 +27,7 @@ Aurora's spells and attacks exorcise spirits from the enemies she damages. Exorc
 
 ## Q - Twofold Hex
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 8023aa46cc77e0478e440f4ad8c398ebd4627f64e6bca1f2df6c1df900e1334c
 
@@ -36,27 +36,17 @@ Description signature: 8023aa46cc77e0478e440f4ad8c398ebd4627f64e6bca1f2df6c1df90
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Twofold Hex Primary Damage
+### Twofold Hex Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Twofold Hex Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Fire cursed energy in a direction, dealing magic damage to enemies and cursing them for seconds. Recast: End the curse, drawing back part of the enemy's spirit to Aurora, dealing up to magic damage to enemies passed through based on their missing Health. Damage beyond the first hit is reduced to 20%. If the duration runs out, Aurora will automatically Recast the Ability.
+All damage parts come from the patch data.
 
 ## W - Across the Veil
 

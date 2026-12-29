@@ -60,7 +60,7 @@ Karma fires a blast of energy, dealing magic damage to the first target hit and 
 
 ## W - Focused Resolve
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 0e6e6f6331c9c58253357c47ff6c850f753c76351acecc078f2d8657dc4a415c
 
@@ -69,27 +69,17 @@ Description signature: 0e6e6f6331c9c58253357c47ff6c850f753c76351acecc078f2d8657d
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Focused Resolve Primary Damage
+### Focused Resolve Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Focused Resolve Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: conditional-amplifier
-- Reason: The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
-
-Karma tethers herself to a champion or jungle monster, dealing magic damage and revealing them for s. If the tether remains unbroken, the target takes magic damage again and is Rooted for s.
+All damage parts come from the patch data.
 
 ## E - Inspire
 
@@ -125,24 +115,24 @@ Description signature: a26acd7bd0a7b8451fa56d8cd8dd2099a403cc4c663f8a22e12817b68
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: This is the bonus for an empowered Inner Flame; the other two versions are not included. Also open: the shield.
 
-### Mantra Primary Damage
+### Mantra Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Mantra Remaining Combat Behavior
+### Mantra Other Effects
 
 - Relevance: attacker
-- Disposition: template
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: shield-with-lockout
-- Reason: The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:43:R:review-required
+- Reason: Not included yet: This is the bonus for an empowered Inner Flame; the other two versions are not included. Also open: the shield.
 
-Karma empowers her next Ability used within 8 seconds. Inner Flame: Deals an additional magic damage and leaves behind a circle of flame, Slowing enemies and dealing an additional magic damage.Focused Resolve: Karma will restore missing Health at the beginning and end of the tether, and Root for s longer.Inspire: Karma shields her target for more Shield, and also shields allies near her target, granting them Shield and % Move Speed.
+This is the bonus for an empowered Inner Flame; the other two versions are not included. Also open: the shield.

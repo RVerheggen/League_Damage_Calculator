@@ -27,7 +27,7 @@ Renekton's attacks generate Fury, increased when he is low on life. This Fury ca
 
 ## Q - Cull the Meek
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 9dbf7223c576e77f38e25515f195ca206480d045d08547487f839f3f3d45626f
 
@@ -36,27 +36,17 @@ Description signature: 9dbf7223c576e77f38e25515f195ca206480d045d08547487f839f3f3
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Cull the Meek Primary Damage
+### Cull the Meek Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Cull the Meek Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Renekton swings his blade, dealing physical damage and restoring Health per non-champion and per champion hit. He also generates Fury per non-champion and Fury per champion. Fury Bonus: Damage is increased to physical damage and healing is increased to Health against non-champions and Health against champions. Does not generate any Fury.
+All damage parts come from the patch data.
 
 ## W - Ruthless Predator
 
@@ -69,27 +59,27 @@ Description signature: 024b297ebd82fe8742019659b25493679f92a77edca8c3cd2ceb27192
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: Also open: the exact moment of the empowered attack, the shield.
 
-### Ruthless Predator Primary Damage
+### Ruthless Predator Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Ruthless Predator Remaining Combat Behavior
+### Ruthless Predator Other Effects
 
 - Relevance: attacker
-- Disposition: template
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: timed-on-hit
-- Reason: The full patch description is retained and assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:58:W:review-required
+- Reason: Not included yet: Also open: the exact moment of the empowered attack, the shield.
 
-Renekton's next Attack strikes twice, Stunning for seconds and dealing a total of physical damage. Hitting a champion generates an additional Fury. Fury Bonus: Renekton Attacks 3 times instead, destroying Shields before dealing physical damage and Stunning for seconds. Does not generate any Fury.
+Also open: the exact moment of the empowered attack, the shield.
 
 ## E - Slice and Dice
 
@@ -102,31 +92,31 @@ Description signature: 8bfe33a97046c5bdbeb721f86f82345c9a4ff8f9377bad1b2a51278af
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the resistance-modifier family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: Also open: changes to armor or magic resist.
 
-### Slice and Dice Primary Damage
+### Slice and Dice Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Slice and Dice Remaining Combat Behavior
+### Slice and Dice Other Effects
 
 - Relevance: attacker
-- Disposition: template
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: resistance-modifier
-- Reason: The full patch description is retained and assigned to the resistance-modifier family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:58:E:review-required
+- Reason: Not included yet: Also open: changes to armor or magic resist.
 
-Renekton dashes, dealing physical damage. He generates Fury per non-champion and Fury per champion hit. Hitting at least one enemy allows Renekton to Recast this Ability once for seconds. Fury Bonus: The Recast dash deals physical damage instead and removes % Armor for seconds. Does not generate Fury.
+Also open: changes to armor or magic resist.
 
 ## R - Dominus
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 57145959087adfae8ae81b063a11081e799df283b1ea25e04091b970d313e648
 
@@ -135,24 +125,14 @@ Description signature: 57145959087adfae8ae81b063a11081e799df283b1ea25e04091b970d
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Dominus Primary Damage
+### Dominus Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Dominus Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Renekton surrounds himself with dark energies for seconds, gaining max Health and Fury. While active, he deals magic damage and gains Fury per second.
+All damage parts come from the patch data.

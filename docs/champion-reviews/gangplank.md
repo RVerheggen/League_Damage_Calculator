@@ -115,24 +115,24 @@ Description signature: 9fcd00393595550b166d7f8b041e3315f0e645342aeda35b1eba3e953
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the scheduled-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: The ability upgrades bought in the shop are not included.
 
-### Cannon Barrage Primary Damage
+### Cannon Barrage Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Cannon Barrage Remaining Combat Behavior
+### Cannon Barrage Other Effects
 
 - Relevance: attacker
-- Disposition: template
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: scheduled-damage
-- Reason: The full patch description is retained and assigned to the scheduled-damage family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:41:R:review-required
+- Reason: Not included yet: The ability upgrades bought in the shop are not included.
 
-Gangplank signals his ship to fire waves of cannonballs anywhere on the map over seconds. Each wave Slows by % for seconds and deals magic damage. Maximum damage: This Ability can be upgraded in the shop via Parrrley. Fire at Will: Fires 6 additional waves of cannonballs. Death's Daughter: Fires a Mega-Cannonball that deals true damage and Slows by % for second. Raise Morale: Allies inside Cannon Barrage gain % Move Speed for seconds.
+The ability upgrades bought in the shop are not included.

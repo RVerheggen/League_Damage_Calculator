@@ -9,7 +9,7 @@ import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Switch } from "@/components/ui/switch";
 import type { ActionDefinition, ActionParameterDefinition, ChampionDefinition, ComboAction } from "@/src/domain/model";
-import { getActionControls, getActionDefinition } from "./action-controls";
+import { getActionControls, getActionDefinition, isParameterRelevant } from "./action-controls";
 import { action as createAction } from "./defaults";
 
 function actionName(action: ComboAction, champion: ChampionDefinition | null) {
@@ -134,7 +134,7 @@ export function ComboBuilder({
                       <SelectContent><SelectItem value="normal">Normal</SelectItem><SelectItem value="crit">Crit</SelectItem><SelectItem value="miss">Miss</SelectItem></SelectContent>
                     </Select>
                   )}
-                  {parameterDefinitions.map((parameter) => {
+                  {parameterDefinitions.filter((parameter) => isParameterRelevant(parameter, entry.parameters, parameterDefinitions)).map((parameter) => {
                     const value = entry.parameters[parameter.id] ?? parameter.defaultValue;
                     if (parameter.type === "boolean") {
                       return <div key={parameter.id} className="flex items-center gap-1.5"><Switch size="sm" aria-label={parameter.label} checked={Boolean(value)} onCheckedChange={(checked) => update(entry.id, { parameters: { ...entry.parameters, [parameter.id]: checked } })} /> {parameter.label}</div>;
@@ -144,7 +144,7 @@ export function ComboBuilder({
                         <div key={parameter.id} className="flex items-center gap-1">
                           {parameter.label}
                           <Select value={String(value)} onValueChange={(selected) => update(entry.id, { parameters: { ...entry.parameters, [parameter.id]: selected ?? String(parameter.defaultValue) } })}>
-                            <SelectTrigger size="sm" className="h-6 w-24 text-[10px]"><SelectValue /></SelectTrigger>
+                            <SelectTrigger size="sm" className="h-6 max-w-44 text-[10px]" aria-label={parameter.label}><SelectValue>{(selected) => parameter.options?.find((option) => option.value === selected)?.label ?? String(selected)}</SelectValue></SelectTrigger>
                             <SelectContent>{parameter.options?.map((option) => <SelectItem key={option.value} value={option.value}>{option.label}</SelectItem>)}</SelectContent>
                           </Select>
                         </div>
@@ -159,8 +159,13 @@ export function ComboBuilder({
                           min={parameter.min}
                           max={parameter.max}
                           step={parameter.step}
-                          value={Number(value)}
+                          value={typeof value === "number" ? value : ""}
+                          placeholder={typeof parameter.defaultValue === "string" ? "All" : undefined}
                           onChange={(event) => {
+                            if (event.target.value === "" && typeof parameter.defaultValue === "string") {
+                              update(entry.id, { parameters: { ...entry.parameters, [parameter.id]: parameter.defaultValue } });
+                              return;
+                            }
                             const numeric = Number(event.target.value);
                             const minimum = parameter.min ?? Number.NEGATIVE_INFINITY;
                             const maximum = parameter.max ?? Number.POSITIVE_INFINITY;

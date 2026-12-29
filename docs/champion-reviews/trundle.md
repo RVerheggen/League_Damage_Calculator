@@ -115,24 +115,24 @@ Description signature: 16387f207c9eb87c6260bc3c63e4f7a11bb8a83fb41c36e115788b04e
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the resistance-modifier family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: Also open: changes to armor or magic resist.
 
-### Subjugate Primary Damage
+### Subjugate Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Subjugate Remaining Combat Behavior
+### Subjugate Other Effects
 
 - Relevance: attacker
-- Disposition: template
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: resistance-modifier
-- Reason: The full patch description is retained and assigned to the resistance-modifier family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:48:R:review-required
+- Reason: Not included yet: Also open: changes to armor or magic resist.
 
-Trundle drains the lifeforce of an enemy champion, dealing max Health magic damage and stealing % Armor and Magic Resist over seconds.
+Also open: changes to armor or magic resist.

@@ -69,27 +69,27 @@ Description signature: f7faba7ecbc4c6e86f84f6069698c36930b8393949c7977d10292908f
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the cooldown-modifier family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: Also open: cooldown changes.
 
-### Tormented Shadow Primary Damage
+### Tormented Shadow Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Tormented Shadow Remaining Combat Behavior
+### Tormented Shadow Other Effects
 
 - Relevance: attacker
-- Disposition: template
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: cooldown-modifier
-- Reason: The full patch description is retained and assigned to the cooldown-modifier family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:25:W:review-required
+- Reason: Not included yet: Also open: cooldown changes.
 
-Morgana ignites the ground for seconds, dealing magic damage per second, increased by up to based on the targets' missing Health. This Ability's Cooldown is reduced by % every time Morgana is healed by Soul Siphon.
+Also open: cooldown changes.
 
 ## E - Black Shield
 

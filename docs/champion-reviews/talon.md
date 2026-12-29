@@ -36,31 +36,31 @@ Description signature: 926f5ed485b08fdb3c31c8ef8239e66f4ddea467c580547660e19464d
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the cooldown-modifier family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: Also open: the kill threshold or kill bonus, cooldown changes.
 
-### Noxian Diplomacy Primary Damage
+### Noxian Diplomacy Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Noxian Diplomacy Remaining Combat Behavior
+### Noxian Diplomacy Other Effects
 
 - Relevance: attacker
-- Disposition: template
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: cooldown-modifier
-- Reason: The full patch description is retained and assigned to the cooldown-modifier family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:91:Q:review-required
+- Reason: Not included yet: Also open: the kill threshold or kill bonus, cooldown changes.
 
-Talon leaps to a target and deals physical damage. If used in melee range, this Ability instead critically strikes for physical damage. If this Ability kills the target, Talon restores Health and refunds % of its Cooldown.
+Also open: the kill threshold or kill bonus, cooldown changes.
 
 ## W - Rake
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: cb94defe4d7f0a585317b2c6e673fa7655f7fe56c260adf16d44d9723b02cbd4
 
@@ -69,27 +69,17 @@ Description signature: cb94defe4d7f0a585317b2c6e673fa7655f7fe56c260adf16d44d9723
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Rake Primary Damage
+### Rake Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Rake Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Talon tosses a volley of blades, dealing physical damage. The blades then return to him, dealing physical damage and Slowing by % for second.
+All damage parts come from the patch data.
 
 ## E - Assassin's Path
 
@@ -116,7 +106,7 @@ Talon vaults over the nearest terrain or structure. Talon cannot dash over the s
 
 ## R - Shadow Assault
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: cb1da13ef17c60dc7534626d65bc8bf14a0ebd8ae3ee0058950e55149d2d446d
 
@@ -125,24 +115,14 @@ Description signature: cb1da13ef17c60dc7534626d65bc8bf14a0ebd8ae3ee0058950e55149
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Shadow Assault Primary Damage
+### Shadow Assault Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Shadow Assault Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Talon disperses a ring of blades that deal physical damage, gains % Move Speed, and becomes Invisible for seconds. When the Invisibility ends, the blades return to Talon, dealing physical damage again. If Talon cancels the Invisibility with an Attack or with Noxian Diplomacy, the blades return to the target instead.
+All damage parts come from the patch data.

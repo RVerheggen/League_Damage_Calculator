@@ -27,7 +27,7 @@ Graves' shotgun has some unique properties. He must reload when he runs out of a
 
 ## Q - End of the Line
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 96c8e8fb507eabc37df788a88a6ea6ba512497363189455b9ed5d9afe5e8af54
 
@@ -36,27 +36,17 @@ Description signature: 96c8e8fb507eabc37df788a88a6ea6ba512497363189455b9ed5d9afe
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### End of the Line Primary Damage
+### End of the Line Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### End of the Line Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: stacking-proc
-- Reason: The full patch description is retained and assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
-
-Graves fires a powder round dealing physical damage. After 1 second or after colliding with terrain, it detonates, dealing physical damage along the travel path again and to enemies near the blast.
+All damage parts come from the patch data.
 
 ## W - Smoke Screen
 

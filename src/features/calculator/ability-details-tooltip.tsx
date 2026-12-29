@@ -117,7 +117,7 @@ export function AbilityDetailsTooltipContent({
           </section>
         ) : null}
 
-        <section className="border-t border-border/70 pt-3">
+        {spell.damage ? null : <section className="border-t border-border/70 pt-3">
           <h4 className="mb-2 font-mono text-[9px] uppercase tracking-[0.14em] text-muted-foreground">Scaling</h4>
           {scaling.length ? (
             <div className="flex flex-wrap gap-1.5">
@@ -126,7 +126,7 @@ export function AbilityDetailsTooltipContent({
           ) : (
             <p className="text-xs text-muted-foreground">No scaling ratio is available in the patch data.</p>
           )}
-        </section>
+        </section>}
 
         <p className="border-t border-border/70 pt-2 text-[10px] leading-4 text-muted-foreground">
           {coverageCopy[spell.classification]} {spell.coverageNote}

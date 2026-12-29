@@ -125,24 +125,24 @@ Description signature: 4fea4d49eb3ead8ad5cdad0f7079f455702d6a0f03e3669b980daae44
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: Also open: the shield.
 
-### Apotheosis Primary Damage
+### Apotheosis Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Apotheosis Remaining Combat Behavior
+### Apotheosis Other Effects
 
 - Relevance: attacker
-- Disposition: template
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: shield-with-lockout
-- Reason: The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:895:R:review-required
+- Reason: Not included yet: Also open: the shield.
 
-Nilah whirls her whip-blade, dealing physical damage over 1 second, then finishes with a burst of physical damage that also Pulls nearby enemies toward her. Apotheosis heals Nilah and her nearby allies for (+ Formless Blade) of the damage dealt to enemy champions, converting any overhealing into a Shield for seconds.
+Also open: the shield.

@@ -69,27 +69,27 @@ Description signature: 604b65fa1d6e38bc70c76de63f29857e9febe035d5f888e4a153f547c
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: The bonus true damage during All Out is not included. Also open: cooldown changes.
 
-### Path Maker Primary Damage
+### Path Maker Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Path Maker Remaining Combat Behavior
+### Path Maker Other Effects
 
 - Relevance: attacker
-- Disposition: template
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: conditional-amplifier
-- Reason: The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:897:W:review-required
+- Reason: Not included yet: The bonus true damage during All Out is not included. Also open: cooldown changes.
 
-K'Sante raises his weapons defensively for -s, becoming Unstoppable and reducing incoming damage by %. Then, he rams forward, dealing + max Health physical damage. Enemies hit are Knocked Back and Stunned for -s (based on charge time). All Out: Cooldown is refreshed. Deals an additional -% damage as true damage (based on charge time), damage reduction is increased to % and dash speed is increased, but no longer Knocks Back or Stuns.
+The bonus true damage during All Out is not included. Also open: cooldown changes.
 
 ## E - Footwork
 
@@ -125,24 +125,24 @@ Description signature: 2c7d8a33d8962fee77b6438ac9a1e7903bfbfb1e3b48f1819fd584e94
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the resistance-modifier family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: Also open: changes to armor or magic resist, attack speed or attack damage gained.
 
-### All Out Primary Damage
+### All Out Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### All Out Remaining Combat Behavior
+### All Out Other Effects
 
 - Relevance: attacker
-- Disposition: template
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: resistance-modifier
-- Reason: The full patch description is retained and assigned to the resistance-modifier family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:897:R:review-required
+- Reason: Not included yet: Also open: changes to armor or magic resist, attack speed or attack damage gained.
 
-K'Sante shatters his ntofos to Knock Back an enemy champion, dealing physical damage, then dashes behind them and goes All Out for s. If the enemy would hit a wall, they are Knocked Back through the wall and K'Sante strikes them again for physical damage. While All Out, K'Sante's Abilities are upgraded and he gains % Attack Speed, % Bonus Armor Penetration, and % Omnivamp, but loses % max Health, % Bonus Armor, and % Bonus Magic Resistance.
+Also open: changes to armor or magic resist, attack speed or attack damage gained.

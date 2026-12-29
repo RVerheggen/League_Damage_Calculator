@@ -19,12 +19,12 @@ Schema 3 contains review records for all 865 primary champion sources:
 - 692 Q, W, E, and R sources
 - 865 reviewed sources
 - 0 unreviewed sources
-- 28 Modeled sources
-- 509 Partially Modeled sources
-- 212 Unsupported sources
-- 116 Out Of Scope sources
+- 130 Modeled sources
+- 408 Partially Modeled sources
+- 214 Unsupported sources
+- 113 Out Of Scope sources
 
-Ability-only coverage is 26 Modeled, 509 Partially Modeled, 87 Unsupported, and 70 Out Of Scope.
+Ability-only coverage is 128 Modeled, 408 Partially Modeled, 89 Unsupported, and 67 Out Of Scope.
 
 Each generated record includes stable source IDs, attacker and defender relevance, template, custom, or out-of-scope disposition, exact retained behavior text, exclusions, a specific coverage reason, patch and source signatures, validation notes, and formula or value bindings where reviewed. A conservative record retains the full remaining behavior as Unsupported when it has not yet been split into executable components. Complete review coverage does not imply complete modeling coverage.
 
@@ -51,6 +51,14 @@ Implemented instruction families:
 - limited-attack-state
 
 The runtime supports counters, refresh, consumption, expiry, buffs, debuffs, shields, lockouts, dynamic stats, damage amplification, resistance changes, cooldown changes, delayed packets, refreshable multi-tick schedules, and nested state and damage results. Attacker and defender programs execute at supported event boundaries.
+
+## Ability damage options delivered
+
+214 abilities list every hit they can deal in `scripts/ability-damage-catalog.ts`: extra hits, repeated hits, charge, recasts, conditional versions, missing health, and mixed damage types. Damage names point to the patch data, so numbers follow each patch.
+
+- By default a cast is complete and lands every hit on one enemy at full charge. Bonuses that need earlier setup start off.
+- Damage over time is counted at the moment of the cast.
+- An ability is only Modeled when its text promises nothing else that matters. Shields, damage reduction, resistance changes, attack speed, kill thresholds, cooldown changes, and on-hit effects at reduced strength keep it Partially Modeled.
 
 ## Migrated reference behavior
 

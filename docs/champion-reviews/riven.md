@@ -27,7 +27,7 @@ Riven's abilities charge her blade, and her basic attacks expend charges to deal
 
 ## Q - Broken Wings
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 9748647d3ff86ff64699b28b71ea2c304d7d58a207dc8a7346ef7dc8978b91cc
 
@@ -36,27 +36,17 @@ Description signature: 9748647d3ff86ff64699b28b71ea2c304d7d58a207dc8a7346ef7dc89
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Broken Wings Primary Damage
+### Broken Wings Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Broken Wings Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Riven dashes forward, dealing physical damage. She can Recast this Ability twice. The first Recast is the same as the original, but the second has a different effect: Recast: Riven leaps forward and slams, dealing physical damage and Knocks Up nearby enemies for 0.75 seconds.
+All damage parts come from the patch data.
 
 ## W - Ki Burst
 
@@ -125,24 +115,24 @@ Description signature: d7468542ee3cb23d88e52e44eddb090adee6fe3527afd50fb7f8fd209
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the timed-stat-modifier family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: This is the wind slash; the bonus attack damage from the first cast is not included.
 
-### Blade of the Exile Primary Damage
+### Blade of the Exile Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Blade of the Exile Remaining Combat Behavior
+### Blade of the Exile Other Effects
 
 - Relevance: attacker
-- Disposition: template
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: timed-stat-modifier
-- Reason: The full patch description is retained and assigned to the timed-stat-modifier family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:92:R:review-required
+- Reason: Not included yet: This is the wind slash; the bonus attack damage from the first cast is not included.
 
-Riven's weapon surges with spiritual energy, granting her Attack Damage and increased range on damaging Abilities and Attacks for seconds. While active, she can Recast. Recast: Riven fires a wind slash that deals between and physical damage, based on their missing Health.
+This is the wind slash; the bonus attack damage from the first cast is not included.

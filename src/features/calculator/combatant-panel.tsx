@@ -1,11 +1,10 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { ChevronRight, Plus, RotateCcw, Sparkles, X } from "lucide-react";
+import { ArrowUturnLeftIcon, ChevronRightIcon, PlusIcon, XMarkIcon } from "@heroicons/react/16/solid";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Slider } from "@/components/ui/slider";
@@ -21,6 +20,7 @@ import type {
   StatOverrides,
 } from "@/src/domain/model";
 import type { ChampionSummary } from "./use-game-data";
+import { clientIcon } from "./client-icons";
 import { AbilityDetailsTooltipContent } from "./ability-details-tooltip";
 import { PassiveDetailsTooltipContent } from "./passive-details-tooltip";
 import { PickerDialog } from "./picker-dialog";
@@ -49,6 +49,7 @@ export function CombatantPanel({
   runes,
   runeStyles,
   stats,
+  patch,
   onChange,
 }: {
   side: "attacker" | "target";
@@ -59,6 +60,7 @@ export function CombatantPanel({
   runes: RuneDefinition[];
   runeStyles: RuneStyleDefinition[];
   stats: ResolvedStats | null;
+  patch: string;
   onChange: (next: CombatantConfig) => void;
 }) {
   const [picker, setPicker] = useState<"champion" | "item" | "rune" | null>(null);
@@ -106,27 +108,21 @@ export function CombatantPanel({
   };
 
   return (
-    <Card className="lab-card h-fit overflow-hidden border-border/80 bg-card/86 shadow-2xl shadow-black/20">
-      <CardHeader className="gap-4 border-b border-border/60 pb-4">
-        <div className="flex items-center justify-between">
-          <Badge variant="outline" className="lab-eyebrow">{side === "attacker" ? "Attacker" : "Target"}</Badge>
-          <span className="font-mono text-[10px] tracking-[0.16em] text-muted-foreground">LEVEL {config.level}</span>
-        </div>
-        <button className="group flex items-center gap-4 text-left" onClick={() => setPicker("champion")}>
-          <div className="champion-frame size-[4.4rem]">
+    <section className="panel" aria-label={side === "attacker" ? "Attacker" : "Target"}>
+      <div className="space-y-4 border-b border-border p-4">
+        <button className="group flex w-full items-center gap-3 rounded-md text-left outline-none focus-visible:ring-2 focus-visible:ring-ring" onClick={() => setPicker("champion")}>
+          <div className="champion-frame size-16">
             {champion && <img src={champion.icon} alt="" className="size-full object-cover" />}
           </div>
           <div className="min-w-0 flex-1">
-            <CardTitle className="truncate text-2xl tracking-tight">{champion?.name ?? "Loading Champion"}</CardTitle>
-            <p className="mt-1 truncate text-xs capitalize tracking-[0.12em] text-muted-foreground">
-              {champion?.roles.join(" / ") || "Snapshot Lookup"}
-            </p>
+            <h2 className="panel-title truncate">{champion?.name ?? "Loading"}</h2>
+            <p className="mt-0.5 truncate text-sm text-muted-foreground">{side === "attacker" ? "Attacker" : "Target"}{champion ? `, ${champion.roles.join(" and ")}` : ""}</p>
           </div>
-          <ChevronRight className="size-4 text-muted-foreground transition-transform group-hover:translate-x-0.5" />
+          <ChevronRightIcon className="size-4 text-muted-foreground transition-transform group-hover:translate-x-0.5" />
         </button>
         <div className="space-y-2">
           <div className="flex items-center justify-between text-xs">
-            <label htmlFor={`${side}-level`} className="font-mono text-muted-foreground">CHAMPION LEVEL</label>
+            <label htmlFor={`${side}-level`} className="text-muted-foreground">Level</label>
             <Input
               id={`${side}-level`}
               type="number"
@@ -134,22 +130,22 @@ export function CombatantPanel({
               max={18}
               value={config.level}
               onChange={(event) => onChange({ ...config, level: Math.max(1, Math.min(18, Number(event.target.value) || 1)) })}
-              className="h-7 w-16 font-mono"
+              className="h-7 w-16 "
             />
           </div>
           <Slider value={[config.level]} min={1} max={18} step={1} onValueChange={(value) => onChange({ ...config, level: Array.isArray(value) ? value[0] : value })} />
         </div>
-      </CardHeader>
-      <CardContent className="space-y-5 pt-5">
+      </div>
+      <div className="space-y-5 p-4">
         <div className="grid grid-cols-4 gap-2">
-          {[
-            ["HP", stats?.maxHealth],
-            ["AD", stats?.attackDamage],
-            ["ARM", stats?.armor],
-            ["MR", stats?.magicResist],
-          ].map(([label, value]) => (
-            <div className="stat-cell" key={label as string}>
-              <span>{label}</span>
+          {([
+            ["Health", stats?.maxHealth, "health"],
+            ["AD", stats?.attackDamage, "attackDamage"],
+            ["Armor", stats?.armor, "armor"],
+            ["MR", stats?.magicResist, "magicResist"],
+          ] as const).map(([label, value, icon]) => (
+            <div className="stat-cell" key={label}>
+              <span><img src={clientIcon(patch, icon)} alt="" />{label}</span>
               <strong>{typeof value === "number" ? Math.round(value).toLocaleString() : "..."}</strong>
             </div>
           ))}
@@ -157,14 +153,12 @@ export function CombatantPanel({
 
         {champion && (
           <div>
-            <div className="mb-2 flex items-center justify-between text-xs text-muted-foreground">
-              <span>ABILITY RANKS</span><span>Sandbox Editable</span>
-            </div>
+            <h3 className="mb-2 text-sm text-muted-foreground">Ability ranks</h3>
             {champion.passive && (
               <Tooltip>
-                <TooltipTrigger render={<button type="button" className="mb-2 flex w-full items-center gap-2 border border-border/70 bg-background/25 p-2 text-left text-xs hover:border-primary/40" aria-label={`View ${champion.passive.name} Details`} />}>
-                  <img src={champion.passive.icon} alt="" className="size-7" />
-                  <span className="min-w-0 flex-1"><strong className="block truncate text-foreground">P - {champion.passive.name}</strong><span className="text-muted-foreground">{champion.passive.classification}</span></span>
+                <TooltipTrigger render={<button type="button" className="mb-2 flex w-full items-center gap-2.5 rounded-md p-1 text-left text-sm hover:bg-muted" aria-label={`View ${champion.passive.name} Details`} />}>
+                  <img src={champion.passive.icon} alt="" className="size-9 rounded-md" />
+                  <span className="min-w-0 flex-1"><strong className="block truncate font-medium text-foreground">{champion.passive.name}</strong><span className="text-muted-foreground">Passive, {({ modeled: "included", partial: "partly included", unsupported: "not included yet", "out-of-scope": "does not affect damage" } as Record<string, string>)[champion.passive.classification]}</span></span>
                 </TooltipTrigger>
                 <PassiveDetailsTooltipContent passive={champion.passive} />
               </Tooltip>
@@ -189,7 +183,7 @@ export function CombatantPanel({
                     max={spell.key === "R" ? 3 : 5}
                     value={config.abilityRanks[spell.key] ?? 0}
                     onChange={(event) => onChange({ ...config, abilityRanks: { ...config.abilityRanks, [spell.key]: Number(event.target.value) } })}
-                    className="ability-rank-input h-8 px-0 text-center font-mono leading-none tabular-nums [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+                    className="ability-rank-input h-8 px-0 text-center leading-none tabular-nums [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
                   />
                 </div>
               ))}
@@ -198,7 +192,7 @@ export function CombatantPanel({
         )}
 
         <div>
-          <div className="mb-2 flex items-center justify-between text-xs text-muted-foreground"><span>BUILD</span><span>{selectedItems.length} / 6 ITEMS</span></div>
+          <div className="mb-2 flex items-center justify-between text-xs text-muted-foreground"><h3 className="text-sm">Items</h3><span className="text-sm">{selectedItems.length} of 6</span></div>
           <div className="grid grid-cols-6 gap-2">
             {Array.from({ length: 6 }).map((_, index) => {
               const item = itemSlots[index];
@@ -210,7 +204,7 @@ export function CombatantPanel({
                       onClick={() => { setItemSlot(index); setPicker("item"); }}
                       aria-label={item ? `Replace ${item.name}` : `Add Item ${index + 1}`}
                     >
-                      {item ? <img src={item.icon} alt="" className="size-full object-cover" /> : <Plus className="size-3.5" />}
+                      {item ? <img src={item.icon} alt="" className="size-full object-cover" /> : <PlusIcon className="size-4" />}
                     </TooltipTrigger>
                     {item ? <ItemDetailsTooltipContent item={item} /> : <TooltipContent>Add Item</TooltipContent>}
                   </Tooltip>
@@ -226,7 +220,7 @@ export function CombatantPanel({
                       }}
                       className="absolute -right-1.5 -top-1.5 z-10 grid size-5 place-items-center rounded-full border border-border bg-background text-muted-foreground shadow-md transition-colors hover:border-destructive/60 hover:bg-destructive hover:text-white focus-visible:border-destructive focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-destructive/35"
                     >
-                      <X className="size-3" />
+                      <XMarkIcon className="size-4" />
                     </button>
                   )}
                 </div>
@@ -234,10 +228,10 @@ export function CombatantPanel({
             })}
           </div>
           {selectedItems.length > 0 && (
-            <div className="mt-2 flex justify-end"><Button variant="ghost" size="xs" onClick={() => onChange({ ...config, itemIds: [] })}><RotateCcw /> Clear Build</Button></div>
+            <div className="mt-2 flex justify-end"><Button variant="ghost" size="xs" onClick={() => onChange({ ...config, itemIds: [] })}><ArrowUturnLeftIcon /> Clear Build</Button></div>
           )}
           {inputDefinitions.map((definition) => (
-            <div key={definition.id} className="mt-3 flex items-center justify-between gap-3 rounded-lg border border-primary/20 bg-primary/5 px-3 py-2 text-xs">
+            <div key={definition.id} className="mt-3 flex items-center justify-between gap-3 border-t border-border pt-3 text-sm">
               <span>
                 <strong className="block text-foreground">{definition.label}</strong>
                 <span className="text-muted-foreground">{definition.description}</span>
@@ -266,8 +260,8 @@ export function CombatantPanel({
         </div>
 
         <div>
-          <Button variant="outline" className="w-full justify-between border-border/70 bg-background/30" onClick={() => setPicker("rune")}>
-            <span className="flex items-center gap-2"><Sparkles className="size-4 text-primary" /> Runes And Shards</span>
+          <Button variant="outline" className="w-full justify-between " onClick={() => setPicker("rune")}>
+            <span className="flex items-center gap-2"><img src={clientIcon(patch, "runes")} alt="" className="size-5" /> Runes and shards</span>
             <Badge variant="secondary">{selectedRunes.length}</Badge>
           </Button>
           {selectedRunes.length > 0 && (
@@ -285,9 +279,9 @@ export function CombatantPanel({
                         onChange({ ...config, runeIds: treeRuneIds, shardIds });
                       }
                     }}
-                    className="flex items-center gap-1.5 rounded-md border border-border bg-background/30 px-2 py-1 text-[11px]"
+                    className="flex items-center gap-1.5 rounded-md border border-border bg-background/30 px-2 py-1 text-xs"
                   >
-                    <img src={rune.icon} alt="" className="size-4" />{rune.name}<X className="size-3 text-muted-foreground" />
+                    <img src={rune.icon} alt="" className="size-4" />{rune.name}<XMarkIcon className="size-4 text-muted-foreground" />
                   </button>
                 ))}
               </div>
@@ -296,13 +290,13 @@ export function CombatantPanel({
         </div>
 
         <Accordion>
-          <AccordionItem value="advanced" className="border-y border-border/60">
-            <AccordionTrigger className="text-xs uppercase tracking-[0.1em] text-muted-foreground">Advanced Stats And Overrides</AccordionTrigger>
+          <AccordionItem value="advanced" className="border-t border-border">
+            <AccordionTrigger className="text-sm text-muted-foreground">Advanced stats and overrides</AccordionTrigger>
             <AccordionContent className="space-y-4 pt-2">
               <div className="grid grid-cols-2 gap-2">
                 <div className="space-y-1 text-xs text-muted-foreground">
                   <label htmlFor={`${side}-current-health`}>Current Health</label>
-                  <Input id={`${side}-current-health`} type="number" min={0} value={config.currentHealth ?? ""} placeholder={stats ? Math.round(stats.maxHealth).toString() : "Derived"} onChange={(event) => onChange({ ...config, currentHealth: event.target.value === "" ? null : Number(event.target.value) })} />
+                  <Input id={`${side}-current-health`} type="number" min={0} value={config.currentHealth ?? ""} placeholder="Full" onChange={(event) => onChange({ ...config, currentHealth: event.target.value === "" ? null : Number(event.target.value) })} />
                 </div>
                 <div className="space-y-1 text-xs text-muted-foreground">
                   <label htmlFor={`${side}-starting-shield`}>Starting Shield</label>
@@ -313,15 +307,15 @@ export function CombatantPanel({
                 {overrideFields.map((field) => (
                   <label key={field.key} className="space-y-1 text-xs text-muted-foreground">
                     {field.label}
-                    <Input type="number" min={field.min} max={field.max} value={config.overrides[field.key] ?? ""} placeholder="Derived" onChange={(event) => setOverride(field.key, event.target.value)} />
+                    <Input type="number" min={field.min} max={field.max} value={config.overrides[field.key] ?? ""} placeholder="Auto" onChange={(event) => setOverride(field.key, event.target.value)} />
                   </label>
                 ))}
               </div>
-              <Button variant="ghost" size="sm" onClick={() => onChange({ ...config, overrides: {} })}><RotateCcw /> Reset Overrides</Button>
+              <Button variant="ghost" size="sm" onClick={() => onChange({ ...config, overrides: {} })}><ArrowUturnLeftIcon /> Reset Overrides</Button>
             </AccordionContent>
           </AccordionItem>
         </Accordion>
-      </CardContent>
+      </div>
 
       <PickerDialog
         open={picker === "champion" || picker === "item"}
@@ -332,6 +326,7 @@ export function CombatantPanel({
         onSelect={handlePick}
       />
       <RunePageDialog
+        icon={clientIcon(patch, "runes")}
         open={picker === "rune"}
         onOpenChange={(open) => { if (!open) setPicker(null); }}
         runes={runes}
@@ -341,6 +336,6 @@ export function CombatantPanel({
         onSelectedIdsChange={(runeIds) => onChange({ ...config, runeIds, shardIds: selectedShardIds })}
         onSelectedShardIdsChange={(shardIds) => onChange({ ...config, runeIds: treeRuneIds, shardIds })}
       />
-    </Card>
+    </section>
   );
 }

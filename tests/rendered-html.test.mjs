@@ -12,7 +12,7 @@ test("builds a static All In application shell", async () => {
   assert.match(html, /<title>All In - LoL Combo Damage Calculator<\/title>/i);
   assert.match(html, /<div id="root"><\/div>/);
   assert.match(html, new RegExp(`(?:src|href)="${expectedBase}assets/`));
-  assert.match(html, /https:\/\/rverheggen\.github\.io\/League_Damage_Calculator\/damage-lab-social\.png/);
+  assert.match(html, /https:\/\/rverheggen\.github\.io\/League_Damage_Calculator\/all-in-social\.png/);
   assert.doesNotMatch(html, /_vinext|codex-preview|react-loading-skeleton/i);
   await access(new URL("../dist/data/current.json", import.meta.url));
   await access(new URL("../dist/.nojekyll", import.meta.url));
@@ -39,7 +39,7 @@ test("uses the intended application typography and spacious rune editor", async 
     readFile(new URL("../app/globals.css", import.meta.url), "utf8"),
     readFile(new URL("../src/features/calculator/rune-page-dialog.tsx", import.meta.url), "utf8"),
   ]);
-  assert.match(styles, /Segoe UI Variable/);
+  assert.match(styles, /--font-ui: "Barlow"/);
   assert.doesNotMatch(styles, /font-geist|Times New Roman/);
   assert.match(runeDialog, /sm:max-w-\[88rem\]/);
   assert.doesNotMatch(runeDialog, /Branch \$|Choice \$/);
@@ -181,8 +181,8 @@ test("uses the site favicon and handle-only combo dragging", async () => {
     readFile(new URL("../src/features/calculator/combo-builder.tsx", import.meta.url), "utf8"),
     readFile(new URL("../src/features/calculator/action-controls.ts", import.meta.url), "utf8"),
   ]);
-  assert.match(favicon, /#42D2B9/i);
-  assert.match(favicon, /M37\.3 13v14\.2/);
+  assert.match(favicon, /#FF6B3D/i);
+  assert.match(favicon, /M18 18H27L16 46H7Z/);
   assert.equal((comboBuilder.match(/\bdraggable\b/g) ?? []).length, 1);
   assert.match(comboBuilder, /getActionControls\(champion, entry\)/);
   assert.match(actionControls, /definition\.parameters/);

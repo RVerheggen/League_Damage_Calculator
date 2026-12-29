@@ -1,14 +1,14 @@
 "use client";
 
-import { useState } from "react";
-import { Copy, GripVertical, Plus, Trash2, ArrowUp, ArrowDown, Clock3 } from "lucide-react";
+import { useMemo, useState, type ReactNode } from "react";
+import { ArrowDownIcon, ArrowUpIcon, ClockIcon, PlusIcon, Square2StackIcon, TrashIcon } from "@heroicons/react/16/solid";
 import { Badge } from "@/components/ui/badge";
+import { DragHandleIcon } from "./drag-handle-icon";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Switch } from "@/components/ui/switch";
-import type { ActionDefinition, ActionParameterDefinition, ChampionDefinition, ComboAction } from "@/src/domain/model";
+import type { ActionDefinition, ActionParameterDefinition, ChampionDefinition, ComboAction, SimulationResult } from "@/src/domain/model";
 import { getActionControls, getActionDefinition, isParameterRelevant } from "./action-controls";
 import { action as createAction } from "./defaults";
 
@@ -28,12 +28,17 @@ const fallbackParameterDefinitions: Record<string, ActionParameterDefinition> = 
 export function ComboBuilder({
   combo,
   champion,
+  result,
+  settings,
   onChange,
 }: {
   combo: ComboAction[];
   champion: ChampionDefinition | null;
+  result: SimulationResult | null;
+  settings: ReactNode;
   onChange: (combo: ComboAction[]) => void;
 }) {
+  const stepsById = useMemo(() => new Map(result?.steps.map((step) => [step.id, step])), [result]);
   const [draggedIndex, setDraggedIndex] = useState<number | null>(null);
   const update = (id: string, next: Partial<ComboAction>) => onChange(combo.map((entry) => entry.id === id ? { ...entry, ...next } : entry));
   const move = (index: number, direction: -1 | 1) => {
@@ -63,31 +68,25 @@ export function ComboBuilder({
   };
 
   return (
-    <Card className="lab-card overflow-hidden border-border/80 bg-card/86 shadow-2xl shadow-black/20">
-      <CardHeader className="border-b border-border/60">
-        <div className="flex flex-wrap items-start justify-between gap-3">
-          <div>
-            <Badge variant="outline" className="lab-eyebrow mb-3">COMBO TIMELINE</Badge>
-            <CardTitle className="text-xl">Stateful Combat Sequence</CardTitle>
-            <CardDescription className="mt-1">Drag actions or use the arrow controls. Delays advance buffs and cooldowns.</CardDescription>
-          </div>
-          <div className="flex flex-wrap gap-1.5">
+    <section className="panel">
+      <div className="space-y-4 border-b border-border p-4 sm:p-5">
+        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2"><h2 className="panel-title">Combo</h2>{settings}</div>
+          <div className="flex flex-wrap gap-1.5" role="group" aria-label="Add a step">
             {champion?.actions.map((definition) => (
-              <Button key={definition.id} size="sm" variant="outline" onClick={() => add(definition.kind, definition.key, definition)}><Plus /> {definition.key}</Button>
-            )) ?? <Button size="sm" variant="outline" onClick={() => add("attack", "AA")}><Plus /> AA</Button>}
-            <Button size="sm" onClick={() => add("wait", "WAIT")}><Clock3 /> Wait</Button>
+              <Button key={definition.id} size="sm" variant="outline" onClick={() => add(definition.kind, definition.key, definition)}><PlusIcon /> {definition.key}</Button>
+            )) ?? <Button size="sm" variant="outline" onClick={() => add("attack", "AA")}><PlusIcon /> AA</Button>}
+            <Button size="sm" variant="outline" onClick={() => add("wait", "WAIT")}><ClockIcon /> Wait</Button>
           </div>
-        </div>
-      </CardHeader>
-      <CardContent className="p-0">
-        <div className="divide-y divide-border/60">
-          {combo.length === 0 && <div className="p-10 text-center text-sm text-muted-foreground">Add an attack, ability, or wait action to begin the trace.</div>}
+      </div>
+        <div className="divide-y divide-border">
+          {combo.length === 0 && <div className="p-10 text-center text-sm text-muted-foreground">Add an attack, ability or wait to start the combo.</div>}
           {combo.map((entry, index) => {
             const controls = new Set(getActionControls(champion, entry));
             const declaredParameters = getActionDefinition(champion, entry)?.parameters;
             const parameterDefinitions = declaredParameters?.length
               ? declaredParameters.filter((parameter) => controls.has(parameter.id))
               : [...controls].map((control) => fallbackParameterDefinitions[control]).filter(Boolean);
+            const step = stepsById.get(entry.id);
             return (
             <div
               key={entry.id}
@@ -102,7 +101,7 @@ export function ComboBuilder({
                 drop(Number.isInteger(from) ? from : draggedIndex ?? -1, index);
                 setDraggedIndex(null);
               }}
-              className="group grid grid-cols-[auto_auto_minmax(9rem,1fr)_auto] items-center gap-2 bg-background/10 px-2 py-3 transition-colors hover:bg-background/28 sm:grid-cols-[auto_auto_minmax(9rem,1fr)_auto_auto_auto]"
+              className="grid grid-cols-[auto_auto_minmax(0,1fr)_auto] items-center gap-x-2.5 gap-y-1 px-2 py-3 hover:bg-muted/50 sm:grid-cols-[auto_auto_minmax(0,1fr)_auto_auto] sm:px-3"
             >
               <button
                 type="button"
@@ -114,23 +113,23 @@ export function ComboBuilder({
                   setDraggedIndex(index);
                 }}
                 onDragEnd={() => setDraggedIndex(null)}
-                className="cursor-grab touch-none p-1 text-muted-foreground active:cursor-grabbing"
+                className="row-span-2 cursor-grab touch-none p-1 sm:row-span-1 text-muted-foreground active:cursor-grabbing"
                 aria-label={`Drag Action ${index + 1}`}
                 title="Drag To Reorder"
-              ><GripVertical className="size-4" /></button>
-              <span className={`action-glyph ${entry.kind === "ability" ? "magic" : entry.kind === "wait" ? "utility" : "physical"}`}>{entry.key}</span>
-              <div className="min-w-0">
+              ><DragHandleIcon className="size-4" /></button>
+              <span className="action-glyph row-span-2 sm:row-span-1">{entry.kind === "wait" ? <ClockIcon className="size-4" aria-hidden="true" /> : entry.key}</span>
+              <div className={entry.enabled ? "min-w-0" : "min-w-0 opacity-60"}>
                 <div className="flex items-center gap-2">
-                  <p className="truncate text-sm font-medium">{actionName(entry, champion)}</p>
-                  {!entry.enabled && <Badge variant="secondary">OFF</Badge>}
+                  <p className="truncate text-base font-medium">{actionName(entry, champion)}</p>
+                  {!entry.enabled && <Badge variant="secondary">Off</Badge>}
                 </div>
-                <div className="mt-1 flex flex-wrap items-center gap-2 text-[10px] text-muted-foreground">
-                  <div className="flex items-center gap-1 font-mono">
-                    +<Input aria-label="Delay before action" type="number" min={0} step={0.05} value={entry.delay} onChange={(event) => update(entry.id, { delay: Math.max(0, Number(event.target.value)) })} className="h-6 w-16 px-1 font-mono text-[10px]" />s
+                <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
+                  <div className="flex items-center gap-1 ">
+                    +<Input aria-label="Delay before action" type="number" min={0} step={0.05} value={entry.delay} onChange={(event) => update(entry.id, { delay: Math.max(0, Number(event.target.value)) })} className="h-7 w-16 px-1 text-xs" />s
                   </div>
                   {entry.kind === "attack" && (
                     <Select value={entry.outcome} onValueChange={(value) => update(entry.id, { outcome: value as ComboAction["outcome"] })}>
-                      <SelectTrigger size="sm" className="h-6 w-20 text-[10px]"><SelectValue>{(value) => typeof value === "string" ? `${value.charAt(0).toUpperCase()}${value.slice(1)}` : "Normal"}</SelectValue></SelectTrigger>
+                      <SelectTrigger size="sm" className="h-7 w-20 text-xs"><SelectValue>{(value) => typeof value === "string" ? `${value.charAt(0).toUpperCase()}${value.slice(1)}` : "Normal"}</SelectValue></SelectTrigger>
                       <SelectContent><SelectItem value="normal">Normal</SelectItem><SelectItem value="crit">Crit</SelectItem><SelectItem value="miss">Miss</SelectItem></SelectContent>
                     </Select>
                   )}
@@ -144,7 +143,7 @@ export function ComboBuilder({
                         <div key={parameter.id} className="flex items-center gap-1">
                           {parameter.label}
                           <Select value={String(value)} onValueChange={(selected) => update(entry.id, { parameters: { ...entry.parameters, [parameter.id]: selected ?? String(parameter.defaultValue) } })}>
-                            <SelectTrigger size="sm" className="h-6 max-w-44 text-[10px]" aria-label={parameter.label}><SelectValue>{(selected) => parameter.options?.find((option) => option.value === selected)?.label ?? String(selected)}</SelectValue></SelectTrigger>
+                            <SelectTrigger size="sm" className="h-7 max-w-44 text-xs" aria-label={parameter.label}><SelectValue>{(selected) => parameter.options?.find((option) => option.value === selected)?.label ?? String(selected)}</SelectValue></SelectTrigger>
                             <SelectContent>{parameter.options?.map((option) => <SelectItem key={option.value} value={option.value}>{option.label}</SelectItem>)}</SelectContent>
                           </Select>
                         </div>
@@ -171,7 +170,7 @@ export function ComboBuilder({
                             const maximum = parameter.max ?? Number.POSITIVE_INFINITY;
                             update(entry.id, { parameters: { ...entry.parameters, [parameter.id]: Math.max(minimum, Math.min(maximum, Number.isFinite(numeric) ? numeric : Number(parameter.defaultValue))) } });
                           }}
-                          className="h-6 w-14 px-1 text-[10px]"
+                          className="h-7 w-14 px-1 text-xs"
                         />
                         {parameter.id === "chargePercent" ? "%" : null}
                       </div>
@@ -179,20 +178,24 @@ export function ComboBuilder({
                   })}
                 </div>
               </div>
-              <Switch checked={entry.enabled} onCheckedChange={(checked) => update(entry.id, { enabled: checked })} aria-label={`Enable action ${index + 1}`} />
-              <div className="hidden items-center sm:flex">
-                <Button variant="ghost" size="icon-xs" onClick={() => move(index, -1)} disabled={index === 0} aria-label="Move action up"><ArrowUp /></Button>
-                <Button variant="ghost" size="icon-xs" onClick={() => move(index, 1)} disabled={index === combo.length - 1} aria-label="Move action down"><ArrowDown /></Button>
+              <div className="min-w-16 text-right">
+                {step && entry.kind !== "wait" && <><strong className="block text-lg leading-tight font-semibold">{Math.round(step.healthDamage).toLocaleString()}</strong><span className="text-sm text-muted-foreground">{Math.round(step.targetHealth).toLocaleString()} left</span></>}
+              </div>
+              <div className="col-span-2 flex items-center justify-end gap-1 sm:col-span-1">
+              <Switch className="mr-2" checked={entry.enabled} onCheckedChange={(checked) => update(entry.id, { enabled: checked })} aria-label={`Enable action ${index + 1}`} />
+              <div className="flex items-center">
+                <Button variant="ghost" size="icon-sm" onClick={() => move(index, -1)} disabled={index === 0} aria-label="Move action up"><ArrowUpIcon /></Button>
+                <Button variant="ghost" size="icon-sm" onClick={() => move(index, 1)} disabled={index === combo.length - 1} aria-label="Move action down"><ArrowDownIcon /></Button>
               </div>
               <div className="flex items-center">
-                <Button variant="ghost" size="icon-xs" onClick={() => duplicate(entry, index)} aria-label="Duplicate action"><Copy /></Button>
-                <Button variant="ghost" size="icon-xs" onClick={() => onChange(combo.filter((candidate) => candidate.id !== entry.id))} aria-label="Remove action"><Trash2 /></Button>
+                <Button variant="ghost" size="icon-sm" onClick={() => duplicate(entry, index)} aria-label="Duplicate action"><Square2StackIcon /></Button>
+                <Button variant="ghost" size="icon-sm" onClick={() => onChange(combo.filter((candidate) => candidate.id !== entry.id))} aria-label="Remove action"><TrashIcon /></Button>
+              </div>
               </div>
             </div>
             );
           })}
         </div>
-      </CardContent>
-    </Card>
+    </section>
   );
 }

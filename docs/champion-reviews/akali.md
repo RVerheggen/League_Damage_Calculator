@@ -1,29 +1,29 @@
 # Akali combat review
 
-Patch: 16.16
+Patch: 16.24
 
 ## P - Assassin's Mark
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: 28acd9a48d33d2cf64d6e801cd74d3b92c7d4abdc492befda9319ddffca61c99
 
-- championDetail: 715e041c7cf3bc93612c3e79597e8f3d0e5709dc8cf0618acd7d74d310724695
-- championBin: d666ed2cf03fac3505d6985748205fb90c06dfd7c7a5d1b98057790131ca5d12
+- championDetail: 164e7a98029f64078336461d03f579fbdde8fc882b8d2611e60962b9705aecfd
+- championBin: b403405c23b417a94ef4556d7f9c6e35b3b4eb9955025671c611558f39701ef4
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet.
+Set "Crossed the ring" on a combo step. All values come from the patch data.
 
-### Assassin's Mark Remaining Combat Behavior
+### Assassin's Mark
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: timed-on-hit
-- Reason: The full patch description is retained and assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: on-hit
+- Reason: Set "Crossed the ring" on a combo step. All values come from the patch data.
 
-Dealing spell damage to a champion creates a ring of energy around them. Exiting that ring empowers Akali's next Attack with bonus range and damage.
+35 to 182 by level + 60% bonus AD + 55% AP
 
 ## Q - Five Point Strike
 
@@ -31,10 +31,10 @@ Coverage: partial
 
 Description signature: dfa034d04a4a96e453603927a5fd6c8c7a9375ba4b8ecdc4481b0c07afc84ea2
 
-- championDetail: 715e041c7cf3bc93612c3e79597e8f3d0e5709dc8cf0618acd7d74d310724695
-- championBin: d666ed2cf03fac3505d6985748205fb90c06dfd7c7a5d1b98057790131ca5d12
+- championDetail: 164e7a98029f64078336461d03f579fbdde8fc882b8d2611e60962b9705aecfd
+- championBin: b403405c23b417a94ef4556d7f9c6e35b3b4eb9955025671c611558f39701ef4
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
 
@@ -64,10 +64,10 @@ Coverage: out-of-scope
 
 Description signature: 322c53e1dbb329de6a902ed503fdb59d1c513b90ad3b9025f973d7c50bd1d867
 
-- championDetail: 715e041c7cf3bc93612c3e79597e8f3d0e5709dc8cf0618acd7d74d310724695
-- championBin: d666ed2cf03fac3505d6985748205fb90c06dfd7c7a5d1b98057790131ca5d12
+- championDetail: 164e7a98029f64078336461d03f579fbdde8fc882b8d2611e60962b9705aecfd
+- championBin: b403405c23b417a94ef4556d7f9c6e35b3b4eb9955025671c611558f39701ef4
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
 
@@ -83,36 +83,26 @@ Akali drops a smoke bomb, unleashing a spreading cover of smoke lasting seconds 
 
 ## E - Shuriken Flip
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: b3f945263f593b04b992829250a84d1dd04d0ff19c6f8591e7eed41141c2ae13
 
-- championDetail: 715e041c7cf3bc93612c3e79597e8f3d0e5709dc8cf0618acd7d74d310724695
-- championBin: d666ed2cf03fac3505d6985748205fb90c06dfd7c7a5d1b98057790131ca5d12
+- championDetail: 164e7a98029f64078336461d03f579fbdde8fc882b8d2611e60962b9705aecfd
+- championBin: b403405c23b417a94ef4556d7f9c6e35b3b4eb9955025671c611558f39701ef4
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Shuriken Flip Primary Damage
+### Shuriken Flip Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Shuriken Flip Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: stacking-proc
-- Reason: The full patch description is retained and assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
-
-Akali flips backwards as she throws a shuriken, dealing magic damage and marking the first enemy or smoke cloud hit. Akali can Recast this once to dash to the marked target, dealing magic damage.
+All damage parts come from the patch data.
 
 ## R - Perfect Execution
 
@@ -120,29 +110,29 @@ Coverage: partial
 
 Description signature: fc46ee8458b10fa7540643c7f66045d1d191045caf1e377ed3053c44c7b3d1d2
 
-- championDetail: 715e041c7cf3bc93612c3e79597e8f3d0e5709dc8cf0618acd7d74d310724695
-- championBin: d666ed2cf03fac3505d6985748205fb90c06dfd7c7a5d1b98057790131ca5d12
+- championDetail: 164e7a98029f64078336461d03f579fbdde8fc882b8d2611e60962b9705aecfd
+- championBin: b403405c23b417a94ef4556d7f9c6e35b3b4eb9955025671c611558f39701ef4
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the scheduled-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: Also open: the kill threshold or kill bonus.
 
-### Perfect Execution Primary Damage
+### Perfect Execution Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Perfect Execution Remaining Combat Behavior
+### Perfect Execution Other Effects
 
 - Relevance: attacker
-- Disposition: template
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: scheduled-damage
-- Reason: The full patch description is retained and assigned to the scheduled-damage family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:84:R:review-required
+- Reason: Not included yet: Also open: the kill threshold or kill bonus.
 
-Akali vaults over an enemy champion, dealing magic damage to all enemies in her path. Akali can Recast after seconds to execute a piercing thrust, dashing and dealing to magic damage based on missing Health.
+Also open: the kill threshold or kill bonus.

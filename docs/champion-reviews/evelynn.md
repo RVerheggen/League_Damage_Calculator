@@ -1,6 +1,6 @@
 # Evelynn combat review
 
-Patch: 16.16
+Patch: 16.24
 
 ## P - Demon Shade
 
@@ -8,12 +8,12 @@ Coverage: out-of-scope
 
 Description signature: 0ce4b0d9d5d34f4f85ebe3da2d54323fa2f1533cd0e1a8931cac2826a8eec020
 
-- championDetail: 1612f5962fc0e44d3a6e0ecef80fabc31f7d24fc517c67734a8ed4e1ffcaac82
-- championBin: 68ddb3e2b19dc02420628050f759c96907bca8f0040c90a17125aba551f49f1f
+- championDetail: 4cf3b517a627d3b9ef8ce4206c568870e32b3693212f8a4d696d137f3e4ad71e
+- championBin: 49b262f3dae145bbd00ce785e1e8cdafeb3fa3cee8f655750ae1dc2cff2aefb3
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+This does not change the damage of a combo.
 
 ### Demon Shade
 
@@ -21,9 +21,9 @@ The reviewed patch description contains no damage, mitigation, shield, offensive
 - Disposition: out-of-scope
 - Coverage: out-of-scope
 - Template or handler: none
-- Reason: The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+- Reason: This does not change the damage of a combo.
 
-When out of combat, Evelynn enters Demon Shade. Demon Shade heals Evelynn when she is low on health and grants Camouflage after level 6.
+It only restores health or mana.
 
 ## Q - Hate Spike
 
@@ -31,32 +31,32 @@ Coverage: partial
 
 Description signature: bc45b98eefda4fc69b38b846b8e151f0fbc0eca6dd399431b3b60d51f16e446c
 
-- championDetail: 1612f5962fc0e44d3a6e0ecef80fabc31f7d24fc517c67734a8ed4e1ffcaac82
-- championBin: 68ddb3e2b19dc02420628050f759c96907bca8f0040c90a17125aba551f49f1f
+- championDetail: 4cf3b517a627d3b9ef8ce4206c568870e32b3693212f8a4d696d137f3e4ad71e
+- championBin: 49b262f3dae145bbd00ce785e1e8cdafeb3fa3cee8f655750ae1dc2cff2aefb3
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The next three attacks or abilities consume a per-target Hate Spike mark. The source is assigned to the mark-and-consume family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: Also open: the exact moment of the empowered attack.
 
-### Hate Spike Primary Damage
+### Hate Spike Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Hate Spike Remaining Combat Behavior
+### Hate Spike Other Effects
 
 - Relevance: attacker
-- Disposition: template
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: mark-and-consume
-- Reason: The next three attacks or abilities consume a per-target Hate Spike mark. The source is assigned to the mark-and-consume family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:28:Q:review-required
+- Reason: Not included yet: Also open: the exact moment of the empowered attack.
 
-Evelynn strikes with her Lasher, dealing magic damage to the first enemy hit and causing Evelynn's next 3 Attacks or Abilities on that unit to deal an additional magic damage. Evelynn can Recast this Ability up to times. Recast: Evelynn fires spikes through the nearest enemy, dealing magic damage to all enemies hit.
+Also open: the exact moment of the empowered attack.
 
 ## W - Allure
 
@@ -64,10 +64,10 @@ Coverage: partial
 
 Description signature: 6369434463aa3fbb39670d6c134f01586b8cfa3f9eba4097da14d207c752794e
 
-- championDetail: 1612f5962fc0e44d3a6e0ecef80fabc31f7d24fc517c67734a8ed4e1ffcaac82
-- championBin: 68ddb3e2b19dc02420628050f759c96907bca8f0040c90a17125aba551f49f1f
+- championDetail: 4cf3b517a627d3b9ef8ce4206c568870e32b3693212f8a4d696d137f3e4ad71e
+- championBin: 49b262f3dae145bbd00ce785e1e8cdafeb3fa3cee8f655750ae1dc2cff2aefb3
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
 
@@ -97,32 +97,32 @@ Coverage: partial
 
 Description signature: 17130299e05067bf0b29ea19605c3eb3a65345e87421d4c6006fece6d64c759b
 
-- championDetail: 1612f5962fc0e44d3a6e0ecef80fabc31f7d24fc517c67734a8ed4e1ffcaac82
-- championBin: 68ddb3e2b19dc02420628050f759c96907bca8f0040c90a17125aba551f49f1f
+- championDetail: 4cf3b517a627d3b9ef8ce4206c568870e32b3693212f8a4d696d137f3e4ad71e
+- championBin: 49b262f3dae145bbd00ce785e1e8cdafeb3fa3cee8f655750ae1dc2cff2aefb3
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the cooldown-modifier family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: Also open: cooldown changes.
 
-### Whiplash Primary Damage
+### Whiplash Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Whiplash Remaining Combat Behavior
+### Whiplash Other Effects
 
 - Relevance: attacker
-- Disposition: template
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: cooldown-modifier
-- Reason: The full patch description is retained and assigned to the cooldown-modifier family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:28:E:review-required
+- Reason: Not included yet: Also open: cooldown changes.
 
-Evelynn whips an enemy, dealing plus max Health magic damage. Evelynn gains % Move Speed for seconds. Entering Demon Shade refreshes this Ability's cooldown and empowers it. When this Ability is empowered, Evelynn dashes to the target and deals plus max Health magic damage to her target and everyone she passes through instead.
+Also open: cooldown changes.
 
 ## R - Last Caress
 
@@ -130,29 +130,29 @@ Coverage: partial
 
 Description signature: 7536d4c66a2d907f11330060c3f8b73f2c2dfce5b5d5a8d9b9a734c2b7fb3cc0
 
-- championDetail: 1612f5962fc0e44d3a6e0ecef80fabc31f7d24fc517c67734a8ed4e1ffcaac82
-- championBin: 68ddb3e2b19dc02420628050f759c96907bca8f0040c90a17125aba551f49f1f
+- championDetail: 4cf3b517a627d3b9ef8ce4206c568870e32b3693212f8a4d696d137f3e4ad71e
+- championBin: 49b262f3dae145bbd00ce785e1e8cdafeb3fa3cee8f655750ae1dc2cff2aefb3
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the cooldown-modifier family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: Also open: cooldown changes.
 
-### Last Caress Primary Damage
+### Last Caress Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Last Caress Remaining Combat Behavior
+### Last Caress Other Effects
 
 - Relevance: attacker
-- Disposition: template
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: cooldown-modifier
-- Reason: The full patch description is retained and assigned to the cooldown-modifier family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:28:R:review-required
+- Reason: Not included yet: Also open: cooldown changes.
 
-Evelynn unleashes her demonic energy, dealing heavy damage, becoming Untargetable and teleporting backwards. She deals magic damage, increased to against enemies below 30% Health. Upon cast, set Demon Shade to a 1.25 second cooldown.
+Also open: cooldown changes.

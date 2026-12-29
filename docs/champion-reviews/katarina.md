@@ -1,29 +1,29 @@
 # Katarina combat review
 
-Patch: 16.16
+Patch: 16.24
 
 ## P - Voracity
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: b022d04406fde585bf47e710c2a36ec1e88d6062985affc8cd2d0e33c86c1fc3
 
-- championDetail: 35cb7d3a6b8639831ba7e434dcece699c78ddc69c2d4a86b6685d173e2a1cd19
-- championBin: fc91046865d402d91f6c79cf761c405cf6e28c73926c6d026988f29f8fd4ebd8
+- championDetail: ff9a6b299e65110f95149014cd01a13a8e002d2df2dfb17799749abf2b9b19d2
+- championBin: d7b3f80357f34a92a66e6d79542ee22588d7de731acb11b8b74a8a48e6f61502
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
+Set "Picks up a dagger" on a combo step. All values come from the patch data.
 
-### Voracity Remaining Combat Behavior
+### Voracity - Dagger
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: conditional-amplifier
-- Reason: The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: on-hit
+- Reason: Set "Picks up a dagger" on a combo step. All values come from the patch data.
 
-Whenever an enemy champion dies that Katarina has damaged recently, her remaining ability cooldowns are dramatically reduced. If Katarina picks up a Dagger, she uses it to slash through all nearby enemies, dealing magic damage.
+68.185 to 240.015 by level + 60% bonus AD + (0.7 to 1 by level) x 100% AP
 
 ## Q - Bouncing Blade
 
@@ -31,10 +31,10 @@ Coverage: partial
 
 Description signature: 2734e916ca2b25916eb74dfa61d1ad11da4ca869b7fd832ee75006173a2af601
 
-- championDetail: 35cb7d3a6b8639831ba7e434dcece699c78ddc69c2d4a86b6685d173e2a1cd19
-- championBin: fc91046865d402d91f6c79cf761c405cf6e28c73926c6d026988f29f8fd4ebd8
+- championDetail: ff9a6b299e65110f95149014cd01a13a8e002d2df2dfb17799749abf2b9b19d2
+- championBin: d7b3f80357f34a92a66e6d79542ee22588d7de731acb11b8b74a8a48e6f61502
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
 
@@ -64,10 +64,10 @@ Coverage: out-of-scope
 
 Description signature: c5669d3d277251234185c3dbf64c13fe6f9861b358ae6b7609d6be8c2ee50c4e
 
-- championDetail: 35cb7d3a6b8639831ba7e434dcece699c78ddc69c2d4a86b6685d173e2a1cd19
-- championBin: fc91046865d402d91f6c79cf761c405cf6e28c73926c6d026988f29f8fd4ebd8
+- championDetail: ff9a6b299e65110f95149014cd01a13a8e002d2df2dfb17799749abf2b9b19d2
+- championBin: d7b3f80357f34a92a66e6d79542ee22588d7de731acb11b8b74a8a48e6f61502
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
 
@@ -87,10 +87,10 @@ Coverage: partial
 
 Description signature: b934b28fe299e3fcf556f0ca114c73e3f6dadbb3ec5e525f0364071142c3318a
 
-- championDetail: 35cb7d3a6b8639831ba7e434dcece699c78ddc69c2d4a86b6685d173e2a1cd19
-- championBin: fc91046865d402d91f6c79cf761c405cf6e28c73926c6d026988f29f8fd4ebd8
+- championDetail: ff9a6b299e65110f95149014cd01a13a8e002d2df2dfb17799749abf2b9b19d2
+- championBin: d7b3f80357f34a92a66e6d79542ee22588d7de731acb11b8b74a8a48e6f61502
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the cooldown-modifier family, but a complete reviewed binding has not been compiled yet.
 
@@ -120,29 +120,29 @@ Coverage: partial
 
 Description signature: 0750df0ae0fb632b98c84818e121e59b876a91f4811cc0172ee5c80f588aaf7f
 
-- championDetail: 35cb7d3a6b8639831ba7e434dcece699c78ddc69c2d4a86b6685d173e2a1cd19
-- championBin: fc91046865d402d91f6c79cf761c405cf6e28c73926c6d026988f29f8fd4ebd8
+- championDetail: ff9a6b299e65110f95149014cd01a13a8e002d2df2dfb17799749abf2b9b19d2
+- championBin: d7b3f80357f34a92a66e6d79542ee22588d7de731acb11b8b74a8a48e6f61502
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the scheduled-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: Also open: on-hit effects at reduced strength.
 
-### Death Lotus Primary Damage
+### Death Lotus Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Death Lotus Remaining Combat Behavior
+### Death Lotus Other Effects
 
 - Relevance: attacker
-- Disposition: template
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: scheduled-damage
-- Reason: The full patch description is retained and assigned to the scheduled-damage family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:55:R:review-required
+- Reason: Not included yet: Also open: on-hit effects at reduced strength.
 
-Katarina becomes a flurry of blades, rapidly attacking the three nearest enemy champions with a flurry of knives. Each knife deals magic damage and physical damage, and applies % Grievous Wounds for seconds. Total over seconds to each enemy: magic damage and physical damage.
+Also open: on-hit effects at reduced strength.

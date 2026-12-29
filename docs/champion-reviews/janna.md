@@ -1,62 +1,52 @@
 # Janna combat review
 
-Patch: 16.16
+Patch: 16.24
 
 ## P - Tailwind
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: fa5ba94d14d433e0584becc7b1b9b8a814e46a1a9eb31df59dec773150e8ae6d
 
-- championDetail: e0ef0c879e6715f9a626d973cca0cf3ab8849739e23ad35146d259e6af926935
-- championBin: 7b09567c5f1d0644722d8c907f6ed67b84b72c60802bcd2287eed2de64c9b976
+- championDetail: 34ae348aede7ec30c057cabc1ba95188b77172b76e172bb74920168e0077bcb3
+- championBin: 9d2b40589b7996046297c52100800a30bc5de094676a9d7b8bbd66d777781870
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+All values come from the patch data.
 
-### Tailwind Remaining Combat Behavior
+### Tailwind
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: on-hit
+- Reason: All values come from the patch data.
 
-Janna's allies gain Move Speed moving towards her. Janna deals a portion of bonus Move Speed as bonus magic damage on hit and with Zephyr.
+30% bonus move speed
 
 ## Q - Howling Gale
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: a05ee3aa50930cc11e1a3861c2f196a2f1322afacc3e6b74d37f42174b73c8ee
 
-- championDetail: e0ef0c879e6715f9a626d973cca0cf3ab8849739e23ad35146d259e6af926935
-- championBin: 7b09567c5f1d0644722d8c907f6ed67b84b72c60802bcd2287eed2de64c9b976
+- championDetail: 34ae348aede7ec30c057cabc1ba95188b77172b76e172bb74920168e0077bcb3
+- championBin: 9d2b40589b7996046297c52100800a30bc5de094676a9d7b8bbd66d777781870
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the scheduled-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Howling Gale Primary Damage
+### Howling Gale Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Howling Gale Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: scheduled-damage
-- Reason: The full patch description is retained and assigned to the scheduled-damage family, but a complete reviewed binding has not been compiled yet.
-
-Janna summons a tornado that grows stronger over seconds then blows along its path. It deals - magic damage and Knocks Up for - seconds. The distance, damage, and Knock Up duration increase based on how much the tornado grew. Janna can Recast to send the tornado early.
+All damage parts come from the patch data.
 
 ## W - Zephyr
 
@@ -64,32 +54,32 @@ Coverage: partial
 
 Description signature: 783c6091f8caed899219e95a6ac0ff778ddd372279086f6a55272ed25be5e06a
 
-- championDetail: e0ef0c879e6715f9a626d973cca0cf3ab8849739e23ad35146d259e6af926935
-- championBin: 7b09567c5f1d0644722d8c907f6ed67b84b72c60802bcd2287eed2de64c9b976
+- championDetail: 34ae348aede7ec30c057cabc1ba95188b77172b76e172bb74920168e0077bcb3
+- championBin: 9d2b40589b7996046297c52100800a30bc5de094676a9d7b8bbd66d777781870
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: Also open: its passive part, scaling with a stat the calculator does not track.
 
-### Zephyr Primary Damage
+### Zephyr Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Zephyr Remaining Combat Behavior
+### Zephyr Other Effects
 
 - Relevance: attacker
-- Disposition: template
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:40:W:review-required
+- Reason: Not included yet: Also open: its passive part, scaling with a stat the calculator does not track.
 
-Passive: Janna gains Move Speed and is Ghosted. Active: Janna's elemental strikes an enemy, Slowing them by for seconds, and dealing + magic damage.
+Also open: its passive part, scaling with a stat the calculator does not track.
 
 ## E - Eye Of The Storm
 
@@ -97,10 +87,10 @@ Coverage: unsupported
 
 Description signature: 2ce60cf04623d781094959312d86f337ad2699eecac72abc281c546922ce1018
 
-- championDetail: e0ef0c879e6715f9a626d973cca0cf3ab8849739e23ad35146d259e6af926935
-- championBin: 7b09567c5f1d0644722d8c907f6ed67b84b72c60802bcd2287eed2de64c9b976
+- championDetail: 34ae348aede7ec30c057cabc1ba95188b77172b76e172bb74920168e0077bcb3
+- championBin: 9d2b40589b7996046297c52100800a30bc5de094676a9d7b8bbd66d777781870
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet.
 
@@ -120,10 +110,10 @@ Coverage: out-of-scope
 
 Description signature: 252a1e879a6e3d0dc598e08c1854abeb679b893648692a3f445f78bf4a76dc58
 
-- championDetail: e0ef0c879e6715f9a626d973cca0cf3ab8849739e23ad35146d259e6af926935
-- championBin: 7b09567c5f1d0644722d8c907f6ed67b84b72c60802bcd2287eed2de64c9b976
+- championDetail: 34ae348aede7ec30c057cabc1ba95188b77172b76e172bb74920168e0077bcb3
+- championBin: 9d2b40589b7996046297c52100800a30bc5de094676a9d7b8bbd66d777781870
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
 

@@ -1,29 +1,29 @@
 # Ambessa combat review
 
-Patch: 16.16
+Patch: 16.24
 
 ## P - Drakehound's Step
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: a85aafdb41616195c0a929fa7d8f5fc492fe5a072cc91a1f4a83fbe5bffbc105
 
-- championDetail: b46537678d49c162a5e397963f0907ab999145a8ad9ca7e0068439f16adb849a
-- championBin: 0b16994e9a44741c16371c3cd135e5acf7c62c3427ce79bfdfefc3e257038524
+- championDetail: 7864193f9f02e247178b958ba38e6e16a2e9325ef25d62feca37e2c93ca11bda
+- championBin: a23dd8998082b441a80620bb48e22b872ec994beafb69d0904db18dff17e43db
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet.
+All values come from the patch data.
 
-### Drakehound's Step Remaining Combat Behavior
+### Drakehound's Step
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: timed-on-hit
-- Reason: The full patch description is retained and assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: arm-next-hit
+- Reason: All values come from the patch data.
 
-Entering an attack or movement command while casting an ability will cause Ambessa to dash a short distance once the ability is cast, granting her next attack bonus range, damage, and attack speed, and refunding energy.
+5 to 25 by level + 20% bonus AD. Drakehound's Step attack speed: 50%
 
 ## Q - Cunning Sweep / Sundering Slam
 
@@ -31,32 +31,32 @@ Coverage: partial
 
 Description signature: 50354315a9ae155c9e8b676c8cd35b40e0b8cd55924bc4536b89a4c08b9f5522
 
-- championDetail: b46537678d49c162a5e397963f0907ab999145a8ad9ca7e0068439f16adb849a
-- championBin: 0b16994e9a44741c16371c3cd135e5acf7c62c3427ce79bfdfefc3e257038524
+- championDetail: 7864193f9f02e247178b958ba38e6e16a2e9325ef25d62feca37e2c93ca11bda
+- championBin: a23dd8998082b441a80620bb48e22b872ec994beafb69d0904db18dff17e43db
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: Weaker hits outside the best area are not included.
 
-### Cunning Sweep / Sundering Slam Primary Damage
+### Cunning Sweep / Sundering Slam Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Cunning Sweep / Sundering Slam Remaining Combat Behavior
+### Cunning Sweep / Sundering Slam Other Effects
 
 - Relevance: attacker
-- Disposition: template
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: conditional-amplifier
-- Reason: The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:799:Q:review-required
+- Reason: Not included yet: Weaker hits outside the best area are not included.
 
-Cunning Sweep: Ambessa sweeps her blades forward, dealing + max Health physical damage to enemies at the edge of the strike. All other enemies take damage. Striking an enemy readies a Sundering Slam. Sundering Slam: Ambessa slams her blades down, dealing + max Health physical damage against the first enemy hit. All other enemies take damage.
+Weaker hits outside the best area are not included.
 
 ## W - Repudiation
 
@@ -64,32 +64,32 @@ Coverage: partial
 
 Description signature: 566fdae5de846cf11645b30d9eb01c1972945b387544e1a8e7f9dc4d4478d3eb
 
-- championDetail: b46537678d49c162a5e397963f0907ab999145a8ad9ca7e0068439f16adb849a
-- championBin: 0b16994e9a44741c16371c3cd135e5acf7c62c3427ce79bfdfefc3e257038524
+- championDetail: 7864193f9f02e247178b958ba38e6e16a2e9325ef25d62feca37e2c93ca11bda
+- championBin: a23dd8998082b441a80620bb48e22b872ec994beafb69d0904db18dff17e43db
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: Also open: the shield.
 
-### Repudiation Primary Damage
+### Repudiation Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Repudiation Remaining Combat Behavior
+### Repudiation Other Effects
 
 - Relevance: attacker
-- Disposition: template
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: shield-with-lockout
-- Reason: The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:799:W:review-required
+- Reason: Not included yet: Also open: the shield.
 
-Ambessa gains Shield for seconds and braces herself for seconds. She then slams the ground, dealing physical damage to nearby enemies, which increases to physical damage if she braced herself from damage from an enemy champion, large monster, or structure.
+Also open: the shield.
 
 ## E - Lacerate
 
@@ -97,10 +97,10 @@ Coverage: partial
 
 Description signature: 5d33f5d67bbdc0f7cf25c4557950a4bb0c973f6a01bce1cc890c4171ec50a084
 
-- championDetail: b46537678d49c162a5e397963f0907ab999145a8ad9ca7e0068439f16adb849a
-- championBin: 0b16994e9a44741c16371c3cd135e5acf7c62c3427ce79bfdfefc3e257038524
+- championDetail: 7864193f9f02e247178b958ba38e6e16a2e9325ef25d62feca37e2c93ca11bda
+- championBin: a23dd8998082b441a80620bb48e22b872ec994beafb69d0904db18dff17e43db
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the scheduled-damage family, but a complete reviewed binding has not been compiled yet.
 
@@ -130,10 +130,10 @@ Coverage: partial
 
 Description signature: 5842dd487486868be560f3c1f10e467e45e204e7414eee6a4a8f4c4a83cbfd54
 
-- championDetail: b46537678d49c162a5e397963f0907ab999145a8ad9ca7e0068439f16adb849a
-- championBin: 0b16994e9a44741c16371c3cd135e5acf7c62c3427ce79bfdfefc3e257038524
+- championDetail: 7864193f9f02e247178b958ba38e6e16a2e9325ef25d62feca37e2c93ca11bda
+- championBin: a23dd8998082b441a80620bb48e22b872ec994beafb69d0904db18dff17e43db
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the resistance-modifier family, but a complete reviewed binding has not been compiled yet.
 

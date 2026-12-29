@@ -1,29 +1,29 @@
 # Urgot combat review
 
-Patch: 16.16
+Patch: 16.24
 
 ## P - Echoing Flames
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: ae92b4dd9fb9c093d7a0858a64f2791c3f3340c0588728858af7fa591b411bae
 
-- championDetail: 347b96f5a3019017d3e0fe38894800cb8bb7d2ab35f656b4ab8f3c028fd9d0e7
-- championBin: 7550c5aaa19beb1afaf086ef2f122ca9152ca5d3ee5629ad5b6781da46f13d46
+- championDetail: 7add8d11812111225458f0ee67b9c5932c3cba140541d74ee95ca67fe54caa68
+- championBin: c7ef9801355e407493133a85c32814a89b968173e67f6b061992471445b38773
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Set "Another leg is ready" on a combo step. All values come from the patch data.
 
-### Echoing Flames Remaining Combat Behavior
+### Echoing Flames
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: limited-attack-state
+- Reason: Set "Another leg is ready" on a combo step. All values come from the patch data.
 
-Urgot's basic attacks and Purge periodically trigger blasts of flame from his legs, dealing physical damage.
+(0.4 to 1 by level) x 100% total AD + (2% to 6% by level) target max health
 
 ## Q - Corrosive Charge
 
@@ -31,10 +31,10 @@ Coverage: partial
 
 Description signature: d830120b1150415994a66e9daf63ea87afb62b26b0fad67be435895df7fa751d
 
-- championDetail: 347b96f5a3019017d3e0fe38894800cb8bb7d2ab35f656b4ab8f3c028fd9d0e7
-- championBin: 7550c5aaa19beb1afaf086ef2f122ca9152ca5d3ee5629ad5b6781da46f13d46
+- championDetail: 7add8d11812111225458f0ee67b9c5932c3cba140541d74ee95ca67fe54caa68
+- championBin: c7ef9801355e407493133a85c32814a89b968173e67f6b061992471445b38773
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
 
@@ -64,32 +64,32 @@ Coverage: partial
 
 Description signature: 14152c4f38d9179d2826577ac235228ef6a8a134c18a9ab5170b2927f092bfee
 
-- championDetail: 347b96f5a3019017d3e0fe38894800cb8bb7d2ab35f656b4ab8f3c028fd9d0e7
-- championBin: 7550c5aaa19beb1afaf086ef2f122ca9152ca5d3ee5629ad5b6781da46f13d46
+- championDetail: 7add8d11812111225458f0ee67b9c5932c3cba140541d74ee95ca67fe54caa68
+- championBin: c7ef9801355e407493133a85c32814a89b968173e67f6b061992471445b38773
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: Also open: its passive part, on-hit effects at reduced strength.
 
-### Purge Primary Damage
+### Purge Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Purge Remaining Combat Behavior
+### Purge Other Effects
 
 - Relevance: attacker
-- Disposition: template
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: stacking-proc
-- Reason: The full patch description is retained and assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:6:W:review-required
+- Reason: Not included yet: Also open: its passive part, on-hit effects at reduced strength.
 
-Passive: Urgot's other Abilities mark the last champion hit for 5 seconds. Active: Urgot begins firing his chain gun at the closest enemy, prioritizing marked enemies. He Attacks them times a second dealing physical damage per shot. Urgot can move while firing and has % Slow resistance, but loses Move Speed. At max rank, this Ability lasts indefinitely and can be Toggled on and off.
+Also open: its passive part, on-hit effects at reduced strength.
 
 ## E - Disdain
 
@@ -97,10 +97,10 @@ Coverage: partial
 
 Description signature: 238fa7910e69fec245db037c8f6be80d62f9de43657b5511152669d002faadb6
 
-- championDetail: 347b96f5a3019017d3e0fe38894800cb8bb7d2ab35f656b4ab8f3c028fd9d0e7
-- championBin: 7550c5aaa19beb1afaf086ef2f122ca9152ca5d3ee5629ad5b6781da46f13d46
+- championDetail: 7add8d11812111225458f0ee67b9c5932c3cba140541d74ee95ca67fe54caa68
+- championBin: c7ef9801355e407493133a85c32814a89b968173e67f6b061992471445b38773
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet.
 
@@ -130,10 +130,10 @@ Coverage: partial
 
 Description signature: ee483a1667b72bae091205b87329484eaed19fd7067eaaa5a48ed97adb94e7ea
 
-- championDetail: 347b96f5a3019017d3e0fe38894800cb8bb7d2ab35f656b4ab8f3c028fd9d0e7
-- championBin: 7550c5aaa19beb1afaf086ef2f122ca9152ca5d3ee5629ad5b6781da46f13d46
+- championDetail: 7add8d11812111225458f0ee67b9c5932c3cba140541d74ee95ca67fe54caa68
+- championBin: c7ef9801355e407493133a85c32814a89b968173e67f6b061992471445b38773
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
 

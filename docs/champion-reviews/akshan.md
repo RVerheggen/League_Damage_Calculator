@@ -1,6 +1,6 @@
 # Akshan combat review
 
-Patch: 16.16
+Patch: 16.24
 
 ## P - Dirty Fighting
 
@@ -8,12 +8,12 @@ Coverage: modeled
 
 Description signature: 7d231739fa875d6d62fe1f131f28325c38e17a3109ae12a0c452dec526c2628a
 
-- championDetail: 6d93d5365da660a3b1f9769fcb70df3a975704f04ef651e1d645da6251c09d9c
-- championBin: b2529fe0e7160b178728db8b90997fe3491d7dab6fbf27b6a655327bae48f1b2
+- championDetail: cb762bf2ba839190fe9ced31177509bb1dde4612bacf25f78078f37eab09c9ae
+- championBin: 13787e7b0be4419a553bd3c6865e526aa8f6710e9a35852e5b70e2cae03b601e
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Dirty Fighting uses generic multi-hit, per-target stacking, threshold damage, and shield-lockout programs with patch 16.16 values.
+Dirty Fighting uses generic multi-hit, per-target stacking, threshold damage, and shield-lockout programs with values read from the patch data.
 
 ### Second Shot
 
@@ -35,7 +35,7 @@ Formula bindings: AkshanPassive.SecondAutoDamage
 - Template or handler: stacking-proc
 - Reason: Compiled by the generic stacking-proc template.
 
-Basic attacks and ability hits add per-target stacks for 4.5 seconds. Three stacks are consumed for level-scaled magic damage.
+Basic attacks and ability hits add expiring per-target stacks. Three stacks are consumed for level-scaled magic damage.
 
 Formula bindings: AkshanPassive.PassiveProcDamage
 
@@ -69,10 +69,10 @@ Coverage: modeled
 
 Description signature: b1476301db69d869c739d74732234c17d71f0ae5734ffc57c98a57a3a1a35523
 
-- championDetail: 6d93d5365da660a3b1f9769fcb70df3a975704f04ef651e1d645da6251c09d9c
-- championBin: b2529fe0e7160b178728db8b90997fe3491d7dab6fbf27b6a655327bae48f1b2
+- championDetail: cb762bf2ba839190fe9ced31177509bb1dde4612bacf25f78078f37eab09c9ae
+- championBin: 13787e7b0be4419a553bd3c6865e526aa8f6710e9a35852e5b70e2cae03b601e
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 Avengerang direct damage and its outbound and return hits use a typed hit-count action. Movement speed is out of scope.
 
@@ -100,12 +100,12 @@ Champion hits grant decaying movement speed.
 
 Coverage: out-of-scope
 
-Description signature: 9f50bdff3b0d6ff82ad48821cf465f55cc6008dd5c08d165bab0d8c22abbfc78
+Description signature: 7eff1ada9b74c0d472622a15ff9b241dc2fae35842d8b941624a04b262f89bbe
 
-- championDetail: 6d93d5365da660a3b1f9769fcb70df3a975704f04ef651e1d645da6251c09d9c
-- championBin: b2529fe0e7160b178728db8b90997fe3491d7dab6fbf27b6a655327bae48f1b2
+- championDetail: cb762bf2ba839190fe9ced31177509bb1dde4612bacf25f78078f37eab09c9ae
+- championBin: 13787e7b0be4419a553bd3c6865e526aa8f6710e9a35852e5b70e2cae03b601e
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
 
@@ -117,7 +117,7 @@ The reviewed patch description contains no damage, mitigation, shield, offensive
 - Template or handler: none
 - Reason: The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
 
-{{ Spell_AkshanW_Tooltip_ }}
+Passive: Enemy champions that kill Akshan's allies become Scoundrels for seconds. Takedowns on a Scoundrel within seconds of being damaged by Akshan grant him Gold, resurrects the slain allies, and removes all other Scoundrels. Active: Akshan becomes Camouflaged for seconds or indefinitely while he is near a wall or in brush. While Camouflaged in this way, Akshan also gains Move Speed and % missing Mana regen while moving towards Scoundrels.
 
 ## E - Heroic Swing
 
@@ -125,10 +125,10 @@ Coverage: partial
 
 Description signature: ab014a6cdf38436dacd58c1c0bef367d94a187fcc75c6f7961db3a99d1d75e7d
 
-- championDetail: 6d93d5365da660a3b1f9769fcb70df3a975704f04ef651e1d645da6251c09d9c
-- championBin: b2529fe0e7160b178728db8b90997fe3491d7dab6fbf27b6a655327bae48f1b2
+- championDetail: cb762bf2ba839190fe9ced31177509bb1dde4612bacf25f78078f37eab09c9ae
+- championBin: 13787e7b0be4419a553bd3c6865e526aa8f6710e9a35852e5b70e2cae03b601e
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the cooldown-modifier family, but a complete reviewed binding has not been compiled yet.
 
@@ -158,29 +158,29 @@ Coverage: partial
 
 Description signature: ef0b44a2269508a49751fadf4f3c02f6a98700759a003964def8cffa7826544b
 
-- championDetail: 6d93d5365da660a3b1f9769fcb70df3a975704f04ef651e1d645da6251c09d9c
-- championBin: b2529fe0e7160b178728db8b90997fe3491d7dab6fbf27b6a655327bae48f1b2
+- championDetail: cb762bf2ba839190fe9ced31177509bb1dde4612bacf25f78078f37eab09c9ae
+- championBin: 13787e7b0be4419a553bd3c6865e526aa8f6710e9a35852e5b70e2cae03b601e
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: Also open: on-hit effects at reduced strength.
 
-### Comeuppance Primary Damage
+### Comeuppance Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Comeuppance Remaining Combat Behavior
+### Comeuppance Other Effects
 
 - Relevance: attacker
-- Disposition: template
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:166:R:review-required
+- Reason: Not included yet: Also open: on-hit effects at reduced strength.
 
-Akshan locks onto a champion and begins overcharging his gun for up to seconds, storing up to bullets. Recast: Akshan unleashes the stored bullets, each dealing at least physical damage to the first enemy or structure hit, increased up to physical damage based on missing Health.
+Also open: on-hit effects at reduced strength.

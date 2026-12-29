@@ -1,29 +1,29 @@
 # Leona combat review
 
-Patch: 16.16
+Patch: 16.24
 
 ## P - Sunlight
 
-Coverage: unsupported
+Coverage: out-of-scope
 
 Description signature: bc4c2f00a9a94e6ff1564bbd7cdb47fdc2d4779a7b239462db687c3a09572a62
 
-- championDetail: f42f78e8c73ce77257165bd4d6e8a2a1fbd0c9e66715edc0c7d9fdf712d7618f
-- championBin: c4d0743630cdc8f8acc69f40b4ddae90f17ed357acf6f5b31894cf6a00c300b8
+- championDetail: 774d020fe122c403ab0031522ec37505e76256787c7df27ca8c911cb7c846967
+- championBin: a69c3d595f1c31aff39343ac264f6871cf2ea5aa5b65bf8530f32b3ba506493b
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+This does not change the damage of a combo.
 
-### Sunlight Remaining Combat Behavior
+### Sunlight
 
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+- Relevance: neither
+- Disposition: out-of-scope
+- Coverage: out-of-scope
+- Template or handler: none
+- Reason: This does not change the damage of a combo.
 
-Damaging spells afflict enemies with Sunlight for 1.5 seconds. When allied Champions deal damage to those targets, they consume the Sunlight to deal additional magic damage.
+The bonus damage needs an ally to attack.
 
 ## Q - Shield of Daybreak
 
@@ -31,10 +31,10 @@ Coverage: modeled
 
 Description signature: 28562a6a11a036039ed9a2e13f1c04f098747760281a88a1bcaba10f1812dcfa
 
-- championDetail: f42f78e8c73ce77257165bd4d6e8a2a1fbd0c9e66715edc0c7d9fdf712d7618f
-- championBin: c4d0743630cdc8f8acc69f40b4ddae90f17ed357acf6f5b31894cf6a00c300b8
+- championDetail: 774d020fe122c403ab0031522ec37505e76256787c7df27ca8c911cb7c846967
+- championBin: a69c3d595f1c31aff39343ac264f6871cf2ea5aa5b65bf8530f32b3ba506493b
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 Shield of Daybreak is compiled as a timed single-use empowered attack.
 
@@ -54,10 +54,10 @@ Coverage: partial
 
 Description signature: f8d43c3463bbabade1491f6803f07fc35b92ef2f0233828badfec8a8a5ff9c78
 
-- championDetail: f42f78e8c73ce77257165bd4d6e8a2a1fbd0c9e66715edc0c7d9fdf712d7618f
-- championBin: c4d0743630cdc8f8acc69f40b4ddae90f17ed357acf6f5b31894cf6a00c300b8
+- championDetail: 774d020fe122c403ab0031522ec37505e76256787c7df27ca8c911cb7c846967
+- championBin: a69c3d595f1c31aff39343ac264f6871cf2ea5aa5b65bf8530f32b3ba506493b
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
 
@@ -87,10 +87,10 @@ Coverage: partial
 
 Description signature: 1c8db3c388b27f2a98c9fce07a5bfc7d6c55c6b310a9f2ae7f5fb62978e88bbd
 
-- championDetail: f42f78e8c73ce77257165bd4d6e8a2a1fbd0c9e66715edc0c7d9fdf712d7618f
-- championBin: c4d0743630cdc8f8acc69f40b4ddae90f17ed357acf6f5b31894cf6a00c300b8
+- championDetail: 774d020fe122c403ab0031522ec37505e76256787c7df27ca8c911cb7c846967
+- championBin: a69c3d595f1c31aff39343ac264f6871cf2ea5aa5b65bf8530f32b3ba506493b
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
 
@@ -120,10 +120,10 @@ Coverage: partial
 
 Description signature: b7a4ebf78d8b2cb71eed7b33fb70c6f7767d3ae01f006cd2cc4e64bb9a9e9621
 
-- championDetail: f42f78e8c73ce77257165bd4d6e8a2a1fbd0c9e66715edc0c7d9fdf712d7618f
-- championBin: c4d0743630cdc8f8acc69f40b4ddae90f17ed357acf6f5b31894cf6a00c300b8
+- championDetail: 774d020fe122c403ab0031522ec37505e76256787c7df27ca8c911cb7c846967
+- championBin: a69c3d595f1c31aff39343ac264f6871cf2ea5aa5b65bf8530f32b3ba506493b
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
 

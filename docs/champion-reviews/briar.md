@@ -1,29 +1,29 @@
 # Briar combat review
 
-Patch: 16.16
+Patch: 16.24
 
 ## P - Crimson Curse
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: ce7d39aa68602f5cb37d170367b8abb419e513881d3e53fa9f7db4fd7c10e63e
 
-- championDetail: 7cf47b100d6648037274e40af3fc4e4a517d842dc0a9650a60bbced346bf2e4f
-- championBin: 016f8fcf998a6c456625579d30f867598e40109b5cd814b5d0449a5c6695d0a4
+- championDetail: 6062af897bf0201cb7f10777268f8aa10af2a7da88d456b4ae7ffc3de31278b8
+- championBin: cedaacb7aa5c4aa214a5b91f47d35849c1840344548b0b0c684c278cabebc009
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+All values come from the patch data.
 
-### Crimson Curse Remaining Combat Behavior
+### Crimson Curse
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: scheduled-damage
+- Reason: All values come from the patch data.
 
-Briar's attacks and abilities apply a stacking bleed that heals her for a portion of the damage it deals. Perpetually hungry, she gains increased healing based on her missing Health, but lacks innate Health Regeneration.
+10 to 50 by level + 50% bonus AD over 5 seconds, up to 5 stacks
 
 ## Q - Head Rush
 
@@ -31,10 +31,10 @@ Coverage: partial
 
 Description signature: ec46e993c817b516a85dab88ac16bc125c9b6b8532ace490a59377a1bfddcada
 
-- championDetail: 7cf47b100d6648037274e40af3fc4e4a517d842dc0a9650a60bbced346bf2e4f
-- championBin: 016f8fcf998a6c456625579d30f867598e40109b5cd814b5d0449a5c6695d0a4
+- championDetail: 6062af897bf0201cb7f10777268f8aa10af2a7da88d456b4ae7ffc3de31278b8
+- championBin: cedaacb7aa5c4aa214a5b91f47d35849c1840344548b0b0c684c278cabebc009
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the resistance-modifier family, but a complete reviewed binding has not been compiled yet.
 
@@ -64,10 +64,10 @@ Coverage: unsupported
 
 Description signature: 3ff20dd1c59690c72ebf62a476e8f5088c07a2b855b3bd83ef1bb65a6ff3c1e4
 
-- championDetail: 7cf47b100d6648037274e40af3fc4e4a517d842dc0a9650a60bbced346bf2e4f
-- championBin: 016f8fcf998a6c456625579d30f867598e40109b5cd814b5d0449a5c6695d0a4
+- championDetail: 6062af897bf0201cb7f10777268f8aa10af2a7da88d456b4ae7ffc3de31278b8
+- championBin: cedaacb7aa5c4aa214a5b91f47d35849c1840344548b0b0c684c278cabebc009
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 Blood Frenzy grants timed attack speed and repeated surrounding attack damage. The source is assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet.
 
@@ -87,32 +87,32 @@ Coverage: partial
 
 Description signature: d2e22166e14328fc48b76237eba62e18b0f41f433e42bc7076561b4c1260e03d
 
-- championDetail: 7cf47b100d6648037274e40af3fc4e4a517d842dc0a9650a60bbced346bf2e4f
-- championBin: 016f8fcf998a6c456625579d30f867598e40109b5cd814b5d0449a5c6695d0a4
+- championDetail: 6062af897bf0201cb7f10777268f8aa10af2a7da88d456b4ae7ffc3de31278b8
+- championBin: cedaacb7aa5c4aa214a5b91f47d35849c1840344548b0b0c684c278cabebc009
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: Only the fully charged scream is included.
 
-### Chilling Scream Primary Damage
+### Chilling Scream Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Chilling Scream Remaining Combat Behavior
+### Chilling Scream Other Effects
 
 - Relevance: attacker
-- Disposition: template
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: conditional-amplifier
-- Reason: The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:233:E:review-required
+- Reason: Not included yet: Only the fully charged scream is included.
 
-Begin Charging: Briar removes Blood Frenzy and gathers energy, gaining % damage reduction and restoring Health over 1 second. Release: Briar unleashes a scream that deals up to magic damage based on time charged, and Slows by % for seconds. When fully charged, the scream Knocks Back enemies, dealing magic damage to those who hit a wall and Stunning them for seconds.
+Only the fully charged scream is included.
 
 ## R - Certain Death
 
@@ -120,10 +120,10 @@ Coverage: partial
 
 Description signature: 81aff8d25ae8698e882b861590030a600d429350e45f701f6386147075aab94c
 
-- championDetail: 7cf47b100d6648037274e40af3fc4e4a517d842dc0a9650a60bbced346bf2e4f
-- championBin: 016f8fcf998a6c456625579d30f867598e40109b5cd814b5d0449a5c6695d0a4
+- championDetail: 6062af897bf0201cb7f10777268f8aa10af2a7da88d456b4ae7ffc3de31278b8
+- championBin: cedaacb7aa5c4aa214a5b91f47d35849c1840344548b0b0c684c278cabebc009
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
 

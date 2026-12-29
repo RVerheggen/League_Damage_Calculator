@@ -1,6 +1,6 @@
-# Damage Lab
+# All In
 
-Damage Lab is a live-patch League of Legends damage calculator for champion-versus-champion and champion-versus-dummy sandbox scenarios. It derives stats by level, applies item and rune choices, supports manual stat overrides, and resolves a stateful combo into transparent pre-mitigation and post-mitigation results.
+All In is a live-patch LoL combo damage calculator for champion-versus-champion and champion-versus-dummy sandbox scenarios. It derives stats by level, applies item and rune choices, supports manual stat overrides, and resolves a stateful combo into transparent pre-mitigation and post-mitigation results.
 
 The application is a free fan project. It is not endorsed by Riot Games. League of Legends and Riot Games are trademarks or registered trademarks of Riot Games, Inc.
 
@@ -30,9 +30,34 @@ The browser loads the champion index, item index, and rune index once. Full cham
 
 Standard spell calculations are preserved as formula trees with complete rank arrays, top-level calculation multipliers, and base, bonus, or total stat scope. The compiler resolves reviewed formula and value bindings from the pinned patch data and fails when a required binding changes structure. Raw BIN records and wiki content never ship to the browser.
 
-The champion catalog contains one review record for each of the 173 passives and 692 Q, W, E, and R sources in patch 16.16. Each record retains relevance, disposition, coverage, a specific reason, source signatures, and formula or value bindings. Generated review pages and the family index live under `docs/champion-reviews/`. Complete review coverage does not mean complete simulation coverage. The generated manifest remains the authority for Modeled, Partially Modeled, Unsupported, and Out Of Scope totals.
+The champion catalog contains one review record for each of the 173 passives and 692 Q, W, E, and R sources in the current patch. Each record retains relevance, disposition, coverage, a specific reason, source signatures, and formula or value bindings. Generated review pages and the family index live under `docs/champion-reviews/`. Complete review coverage does not mean complete simulation coverage. The generated manifest remains the authority for Modeled, Partially Modeled, Unsupported, and Out Of Scope totals.
 
-Reference programs include Vayne, Olaf, reusable empowered attacks, Akshan Dirty Fighting, Diana Moonsilver Blade, Varus Blighted Quiver, Kog'Maw Bio-Arcane Barrage, Gwen Skip 'n Slash, Fizz Seastone Trident, Master Yi Wuju Style, Cho'Gath Vorpal Spikes, Sett Knuckle Down, Shen Twilight Assault, and Malphite Thunderclap. Abyssal Mask, Conqueror, and Scorch use the same source-agnostic runtime as regression fixtures. Rare handlers for Poppy, Taric, Dr. Mundo, Garen, and Ornn return generic damage operations instead of mutating simulator state. The reviewed [repeated-attack taxonomy](./docs/repeated-attack-family-audit.md) records the remaining candidates.
+Reference programs include Vayne, Olaf, reusable empowered attacks, Akshan Dirty Fighting, Diana Moonsilver Blade, Varus Blighted Quiver, Kog'Maw Bio-Arcane Barrage, Gwen Skip 'n Slash, Fizz Seastone Trident, Master Yi Wuju Style, Cho'Gath Vorpal Spikes, Sett Knuckle Down, Shen Twilight Assault, and Malphite Thunderclap. Abyssal Mask, Conqueror, and Scorch use the same source-agnostic runtime as regression fixtures. Poppy, Taric, Dr. Mundo, Garen, and Ornn abilities with unusual damage are structured formulas in the same evaluator. The reviewed [repeated-attack taxonomy](./docs/repeated-attack-family-audit.md) records the remaining candidates.
+
+## Updating to a new patch
+
+```bash
+npm run data:sync -- --check   # preview the changes without writing files
+npm run data:sync              # update the bundled data and write docs/patch-reports/<patch>.md
+npm run data:review            # list hand-written modules that need a person
+npm run data:review -- champion:67:Q   # record a module as reviewed, then sync again
+```
+
+Balance changes to damage values flow through on their own because modules read them from the patch data. `review/ledger.json` stores the data each hand-written module was last reviewed against. A module needs review when its description or formula structure changes, a value disappears, or a value cannot be read. It keeps working in the meantime, and the app marks it as possibly out of date. A failed sync leaves the bundled data untouched.
+
+Use `--patch 16.16` to rebuild a specific patch. The two newest patches stay bundled. Links to an older patch open on the current one with a notice.
+
+The game files do not state a few facts: how long Jax W, Darius W, Blitzcrank E, Leona Q, and Spellblade stay ready, which abilities apply on-hit effects, and which abilities without damage put crowd control on the target. Those are kept with their source page from the [League of Legends Wiki](https://wiki.leagueoflegends.com) in `scripts/wiki-values.ts`. They are read by hand, because the wiki asks automated tools not to use its API.
+
+## Stack-and-proc effects
+
+`scripts/ability-damage-catalog.ts` describes which hits an ability deals and which options the combo builder offers, using the names from the patch data. `scripts/ability-damage.ts` compiles those lines during a sync. If a name disappears, the ability falls back to its single main calculation and is listed for review.
+
+`scripts/passive-catalog.ts` does the same for champion passives. Each line picks a shared block from `scripts/passive-effects.ts`, such as a bonus on attacks, every third hit, empowered attacks after a cast, a burn, or a stat gain, and names the patch values it uses.
+
+`stackThenProc` in `scripts/effect-templates.ts` is the one definition behind three-hit passives, marks that another ability detonates, and single charges that empower the next hit. A module states what builds stacks, what releases them, and what happens then. Vayne W, Akshan P, Diana P, Varus W, the Spellblade items, Electrocute, and Press the Attack use it.
+
+Items and runes are labelled as modeled only when their module in `scripts/global-effect-catalog.ts` built an effect from the patch data.
 
 ## Domain engine
 

@@ -1,29 +1,39 @@
 # Aurelion Sol combat review
 
-Patch: 16.16
+Patch: 16.24
 
 ## P - Cosmic Creator
 
-Coverage: out-of-scope
+Coverage: modeled
 
 Description signature: 78fedabc212d86feed86ba80d4d73cd03b148e044a089947bc5b75e4b24be63c
 
-- championDetail: d000a632d0181a7d6ab3822b41f9892a09552d5a79e33f06b389dbd145e0db61
-- championBin: 4fe20b48fdc8ae0257e4fea8d301f7b6461b718389dc2c5b4f5bb53fd703ea09
+- championDetail: 8abfc3f1273391a3ccb019986ee1d21fc3c729200419a584421fd4646e902a4d
+- championBin: b23256967c4aad88ef0869950c43cf00d322b1c688cfbba5c0f9df07cfd52f27
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+All values come from the patch data. Set "Reaches the center" on a combo step. All values come from the patch data.
 
-### Cosmic Creator
+### Cosmic Creator - Stardust
 
-- Relevance: neither
-- Disposition: out-of-scope
-- Coverage: out-of-scope
-- Template or handler: none
-- Reason: The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: on-hit
+- Reason: All values come from the patch data.
 
-Aurelion Sol's damaging Abilities break down enemies into stacks of Stardust, which permanently improves each of his abilities.
+(number of stacks) x (number of hits) x 100% target max health x 0.00031
+
+### Cosmic Creator - Singularity
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: on-hit
+- Reason: Set "Reaches the center" on a combo step. All values come from the patch data.
+
+kills below (5% + 0.026% per stack) target max health
 
 ## Q - Breath of Light
 
@@ -31,32 +41,32 @@ Coverage: partial
 
 Description signature: e21e4165a86cd58a0d5be46504954de24b74c1a578feee42310645bf1f171b02
 
-- championDetail: d000a632d0181a7d6ab3822b41f9892a09552d5a79e33f06b389dbd145e0db61
-- championBin: 4fe20b48fdc8ae0257e4fea8d301f7b6461b718389dc2c5b4f5bb53fd703ea09
+- championDetail: 8abfc3f1273391a3ccb019986ee1d21fc3c729200419a584421fd4646e902a4d
+- championBin: b23256967c4aad88ef0869950c43cf00d322b1c688cfbba5c0f9df07cfd52f27
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: Also open: scaling with stacks collected during the game.
 
-### Breath of Light Primary Damage
+### Breath of Light Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Breath of Light Remaining Combat Behavior
+### Breath of Light Other Effects
 
 - Relevance: attacker
-- Disposition: template
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:136:Q:review-required
+- Reason: Not included yet: Also open: scaling with stacks collected during the game.
 
-Aurelion Sol breathes starfire for up to seconds, dealing magic damage per second to the first enemy hit and % of the damage to surrounding enemies. Each full second of breath on the same enemy deals a burst of magic damage plus max Health magic damage and absorbs Stardust if they are a champion.
+Also open: scaling with stacks collected during the game.
 
 ## W - Astral Flight
 
@@ -64,10 +74,10 @@ Coverage: unsupported
 
 Description signature: 9ecdd31605ba0c7e9ba12bdf16a8c8580f8868cfc7bf3681b3a2a060ea2c8d7e
 
-- championDetail: d000a632d0181a7d6ab3822b41f9892a09552d5a79e33f06b389dbd145e0db61
-- championBin: 4fe20b48fdc8ae0257e4fea8d301f7b6461b718389dc2c5b4f5bb53fd703ea09
+- championDetail: 8abfc3f1273391a3ccb019986ee1d21fc3c729200419a584421fd4646e902a4d
+- championBin: b23256967c4aad88ef0869950c43cf00d322b1c688cfbba5c0f9df07cfd52f27
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The full patch description is retained and assigned to the cooldown-modifier family, but a complete reviewed binding has not been compiled yet.
 
@@ -83,36 +93,26 @@ Aurelion Sol flies in a direction. While flying, Breath of Light has no Cooldown
 
 ## E - Singularity
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 24fd4a0b7b73d69ee77e1ddf486a98dd84d28683840eeb4cd115d85a9f08a631
 
-- championDetail: d000a632d0181a7d6ab3822b41f9892a09552d5a79e33f06b389dbd145e0db61
-- championBin: 4fe20b48fdc8ae0257e4fea8d301f7b6461b718389dc2c5b4f5bb53fd703ea09
+- championDetail: 8abfc3f1273391a3ccb019986ee1d21fc3c729200419a584421fd4646e902a4d
+- championBin: b23256967c4aad88ef0869950c43cf00d322b1c688cfbba5c0f9df07cfd52f27
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the scheduled-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Singularity Primary Damage
+### Singularity Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Singularity Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: scheduled-damage
-- Reason: The full patch description is retained and assigned to the scheduled-damage family, but a complete reviewed binding has not been compiled yet.
-
-Aurelion Sol summons a black hole, dealing magic damage per second and Dragging enemies towards the center for seconds. Enemies in the center below % max Health die instantly. The black hole absorbs Stardust when enemies die within it and each second an enemy champion is inside.
+All damage parts come from the patch data.
 
 ## R - Falling Star / The Skies Descend
 
@@ -120,10 +120,10 @@ Coverage: partial
 
 Description signature: 960075eb623c26ce219d14284b40830ce63424cee5e64281b0ee4b52621af5b9
 
-- championDetail: d000a632d0181a7d6ab3822b41f9892a09552d5a79e33f06b389dbd145e0db61
-- championBin: 4fe20b48fdc8ae0257e4fea8d301f7b6461b718389dc2c5b4f5bb53fd703ea09
+- championDetail: 8abfc3f1273391a3ccb019986ee1d21fc3c729200419a584421fd4646e902a4d
+- championBin: b23256967c4aad88ef0869950c43cf00d322b1c688cfbba5c0f9df07cfd52f27
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
 

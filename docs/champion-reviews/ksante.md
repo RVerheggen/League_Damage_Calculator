@@ -1,29 +1,39 @@
 # K'Sante combat review
 
-Patch: 16.16
+Patch: 16.24
 
 ## P - Dauntless Instinct
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: 353c658ddc82af41185408d6a23a471b46611d028df5bd0eee04b125c421decf
 
-- championDetail: 7032c1404900737143005041f91ed3fe6e00f48a69146c52723e0bd349f3cf5c
-- championBin: bca67c5a431463c27cce67600c61c9145f67a5abe8a01e9b6e0e67295d668197
+- championDetail: 310c2897908204c0ca4095e80acc04f37d55bf0ea70de8d45663dae2fb190ab2
+- championBin: 2f32d1c6ae7237edfb51ea2a5afb87768fa7cf790fcd73ed665335ea71189012
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
+All values come from the patch data. Set "All Out" on a combo step. All values come from the patch data.
 
-### Dauntless Instinct Remaining Combat Behavior
+### Dauntless Instinct
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: stacking-proc
-- Reason: The full patch description is retained and assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: mark-and-consume
+- Reason: All values come from the patch data.
 
-K'Sante's Abilities mark targets to take more damage on his next Attack. When All Out, K'Sante deals more damage with all Attacks and Abilities.
+12 + (1% to 2% by level) target max health
+
+### Dauntless Instinct - All Out
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: on-hit
+- Reason: Set "All Out" on a combo step. All values come from the patch data.
+
+(1% + 1% per 100 bonus armor + 1% per 100 bonus magic resist) target max health
 
 ## Q - Ntofo Strikes
 
@@ -31,10 +41,10 @@ Coverage: partial
 
 Description signature: 4223fbf71d1794a8d7bb93a44b438ad74a95fc2cad3e8cbf08ff1d5750d0713d
 
-- championDetail: 7032c1404900737143005041f91ed3fe6e00f48a69146c52723e0bd349f3cf5c
-- championBin: bca67c5a431463c27cce67600c61c9145f67a5abe8a01e9b6e0e67295d668197
+- championDetail: 310c2897908204c0ca4095e80acc04f37d55bf0ea70de8d45663dae2fb190ab2
+- championBin: 2f32d1c6ae7237edfb51ea2a5afb87768fa7cf790fcd73ed665335ea71189012
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the cooldown-modifier family, but a complete reviewed binding has not been compiled yet.
 
@@ -64,32 +74,32 @@ Coverage: partial
 
 Description signature: 604b65fa1d6e38bc70c76de63f29857e9febe035d5f888e4a153f547c7e3908b
 
-- championDetail: 7032c1404900737143005041f91ed3fe6e00f48a69146c52723e0bd349f3cf5c
-- championBin: bca67c5a431463c27cce67600c61c9145f67a5abe8a01e9b6e0e67295d668197
+- championDetail: 310c2897908204c0ca4095e80acc04f37d55bf0ea70de8d45663dae2fb190ab2
+- championBin: 2f32d1c6ae7237edfb51ea2a5afb87768fa7cf790fcd73ed665335ea71189012
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: The bonus true damage during All Out is not included. Also open: cooldown changes.
 
-### Path Maker Primary Damage
+### Path Maker Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Path Maker Remaining Combat Behavior
+### Path Maker Other Effects
 
 - Relevance: attacker
-- Disposition: template
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: conditional-amplifier
-- Reason: The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:897:W:review-required
+- Reason: Not included yet: The bonus true damage during All Out is not included. Also open: cooldown changes.
 
-K'Sante raises his weapons defensively for -s, becoming Unstoppable and reducing incoming damage by %. Then, he rams forward, dealing + max Health physical damage. Enemies hit are Knocked Back and Stunned for -s (based on charge time). All Out: Cooldown is refreshed. Deals an additional -% damage as true damage (based on charge time), damage reduction is increased to % and dash speed is increased, but no longer Knocks Back or Stuns.
+The bonus true damage during All Out is not included. Also open: cooldown changes.
 
 ## E - Footwork
 
@@ -97,10 +107,10 @@ Coverage: unsupported
 
 Description signature: 6dd048439905c082a56690b2fcf124b1ccdbcb076c63f3857dbdb26d9702d285
 
-- championDetail: 7032c1404900737143005041f91ed3fe6e00f48a69146c52723e0bd349f3cf5c
-- championBin: bca67c5a431463c27cce67600c61c9145f67a5abe8a01e9b6e0e67295d668197
+- championDetail: 310c2897908204c0ca4095e80acc04f37d55bf0ea70de8d45663dae2fb190ab2
+- championBin: 2f32d1c6ae7237edfb51ea2a5afb87768fa7cf790fcd73ed665335ea71189012
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet.
 
@@ -120,29 +130,29 @@ Coverage: partial
 
 Description signature: 2c7d8a33d8962fee77b6438ac9a1e7903bfbfb1e3b48f1819fd584e94e6e4ecd
 
-- championDetail: 7032c1404900737143005041f91ed3fe6e00f48a69146c52723e0bd349f3cf5c
-- championBin: bca67c5a431463c27cce67600c61c9145f67a5abe8a01e9b6e0e67295d668197
+- championDetail: 310c2897908204c0ca4095e80acc04f37d55bf0ea70de8d45663dae2fb190ab2
+- championBin: 2f32d1c6ae7237edfb51ea2a5afb87768fa7cf790fcd73ed665335ea71189012
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the resistance-modifier family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: Also open: changes to armor or magic resist, attack speed or attack damage gained.
 
-### All Out Primary Damage
+### All Out Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### All Out Remaining Combat Behavior
+### All Out Other Effects
 
 - Relevance: attacker
-- Disposition: template
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: resistance-modifier
-- Reason: The full patch description is retained and assigned to the resistance-modifier family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:897:R:review-required
+- Reason: Not included yet: Also open: changes to armor or magic resist, attack speed or attack damage gained.
 
-K'Sante shatters his ntofos to Knock Back an enemy champion, dealing physical damage, then dashes behind them and goes All Out for s. If the enemy would hit a wall, they are Knocked Back through the wall and K'Sante strikes them again for physical damage. While All Out, K'Sante's Abilities are upgraded and he gains % Attack Speed, % Bonus Armor Penetration, and % Omnivamp, but loses % max Health, % Bonus Armor, and % Bonus Magic Resistance.
+Also open: changes to armor or magic resist, attack speed or attack damage gained.

@@ -1,29 +1,29 @@
 # Malzahar combat review
 
-Patch: 16.16
+Patch: 16.24
 
 ## P - Void Shift
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: ae698593e84a0dd8c9281b3088409302313a8f1c57477c9c919fec022d5273cd
 
-- championDetail: 30404c492b8f6ae9125564df46aa33a0266bc58179f3eb56aa659c3307c20dff
-- championBin: b100545429fc3084501dc7136753d6e8676150c5050ce9c29016ea12fa360280
+- championDetail: 41d73961d2211036e13d881506b1480791c984ea3a0592c4afe2d5fe9b85e805
+- championBin: 7389daeec5fc4d7c7e1f0636d2e3815ec2c9c183ecb040ed2c1c9f50c1bbf4cb
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
+Set "Void Shift ready" on the champion. All values come from the patch data.
 
-### Void Shift Remaining Combat Behavior
+### Void Shift
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
+- Coverage: modeled
 - Template or handler: conditional-amplifier
-- Reason: The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
+- Reason: Set "Void Shift ready" on the champion. All values come from the patch data.
 
-When he hasn't recently taken damage or been crowd controlled, Malzahar gains massive damage reduction and crowd control immunity, lingering for a short period after taking damage.
+90% less damage
 
 ## Q - Call of the Void
 
@@ -31,10 +31,10 @@ Coverage: partial
 
 Description signature: 91dfc970059c3231f2bbc3486e6137fc588796ec0d218afcf784da0411332550
 
-- championDetail: 30404c492b8f6ae9125564df46aa33a0266bc58179f3eb56aa659c3307c20dff
-- championBin: b100545429fc3084501dc7136753d6e8676150c5050ce9c29016ea12fa360280
+- championDetail: 41d73961d2211036e13d881506b1480791c984ea3a0592c4afe2d5fe9b85e805
+- championBin: 7389daeec5fc4d7c7e1f0636d2e3815ec2c9c183ecb040ed2c1c9f50c1bbf4cb
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
 
@@ -64,32 +64,32 @@ Coverage: partial
 
 Description signature: dad143e9a7bfb72a19db48d727a64e0617e17bcf8ecb5d871a88ecec75b464ae
 
-- championDetail: 30404c492b8f6ae9125564df46aa33a0266bc58179f3eb56aa659c3307c20dff
-- championBin: b100545429fc3084501dc7136753d6e8676150c5050ce9c29016ea12fa360280
+- championDetail: 41d73961d2211036e13d881506b1480791c984ea3a0592c4afe2d5fe9b85e805
+- championBin: 7389daeec5fc4d7c7e1f0636d2e3815ec2c9c183ecb040ed2c1c9f50c1bbf4cb
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: Also open: its passive part.
 
-### Void Swarm Primary Damage
+### Void Swarm Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Void Swarm Remaining Combat Behavior
+### Void Swarm Other Effects
 
 - Relevance: attacker
-- Disposition: template
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:90:W:review-required
+- Reason: Not included yet: Also open: its passive part.
 
-Passive: Malzahar's other Abilities give him a stack when cast (max ). Active: Malzahar summons a Voidling plus an additional Voidling per stack. Voidlings last seconds and deal magic damage each hit.
+Also open: its passive part.
 
 ## E - Malefic Visions
 
@@ -97,10 +97,10 @@ Coverage: partial
 
 Description signature: 49c3673b8d3fef88967515b39793ccf86cb82a297d0e8a4b1cb6abd09b4bf23d
 
-- championDetail: 30404c492b8f6ae9125564df46aa33a0266bc58179f3eb56aa659c3307c20dff
-- championBin: b100545429fc3084501dc7136753d6e8676150c5050ce9c29016ea12fa360280
+- championDetail: 41d73961d2211036e13d881506b1480791c984ea3a0592c4afe2d5fe9b85e805
+- championBin: 7389daeec5fc4d7c7e1f0636d2e3815ec2c9c183ecb040ed2c1c9f50c1bbf4cb
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the scheduled-damage family, but a complete reviewed binding has not been compiled yet.
 
@@ -126,33 +126,23 @@ Malzahar inflicts terrible visions, dealing magic damage over seconds. Applying 
 
 ## R - Nether Grasp
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 7dea945292d1cf0c9537c6434b3571ae04e7d21bef7d690a5a00dd0476c74f30
 
-- championDetail: 30404c492b8f6ae9125564df46aa33a0266bc58179f3eb56aa659c3307c20dff
-- championBin: b100545429fc3084501dc7136753d6e8676150c5050ce9c29016ea12fa360280
+- championDetail: 41d73961d2211036e13d881506b1480791c984ea3a0592c4afe2d5fe9b85e805
+- championBin: 7389daeec5fc4d7c7e1f0636d2e3815ec2c9c183ecb040ed2c1c9f50c1bbf4cb
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the scheduled-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Nether Grasp Primary Damage
+### Nether Grasp Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Nether Grasp Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: scheduled-damage
-- Reason: The full patch description is retained and assigned to the scheduled-damage family, but a complete reviewed binding has not been compiled yet.
-
-Malzahar Suppresses an enemy champion and deals magic damage over seconds. A zone of negative energy is created around his target dealing max Health magic damage over seconds.
+All damage parts come from the patch data.

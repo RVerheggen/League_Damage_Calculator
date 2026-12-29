@@ -1,52 +1,62 @@
 # Poppy combat review
 
-Patch: 16.16
+Patch: 16.24
 
 ## P - Iron Ambassador
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: 2d0c452671e0f6c4de9df24964ca340896cfafc62f0c0a0cf2b824dc96e2631a
 
-- championDetail: d701283f7c65cf1d8059e580c2d772fc9e01ca36fbde6998188dad8092de4ecc
-- championBin: 53fc501a59881229ecfe271f625dc25610302446507c6ac4a58c049cafb802dd
+- championDetail: 25a4afbaa14bc61a961b660dbb51fc84025b96013cb9d38cea462d4d3f4cb994
+- championBin: 4702b9b98904a8eda78de6c2e1070360612b9d771a40bcdf6c61a2dff8c7569b
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet.
+All values come from the patch data. Set "Picked up the buckler" on the champion. All values come from the patch data.
 
-### Iron Ambassador Remaining Combat Behavior
+### Iron Ambassador - Buckler
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: shield-with-lockout
-- Reason: The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: limited-attack-state
+- Reason: All values come from the patch data.
 
-Poppy throws her buckler that bounces off the target. Poppy can pick it up to gain a temporary shield.
+20 to 180 by level
+
+### Iron Ambassador Shield
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: shield-with-lockout
+- Reason: Set "Picked up the buckler" on the champion. All values come from the patch data.
+
+(0.11 to 0.2 by level) x 100% total health
 
 ## Q - Hammer Shock
 
 Coverage: modeled
 
-Description signature: 3a7c455519ee5d426a65079ba843c8a19ab818cde4d276121c96e1cc79a43661
+Description signature: ec31632d34ce2311d6286f3f2deb0d9e9ed26e89513a03d4ee1194b18a1e1894
 
-- championDetail: d701283f7c65cf1d8059e580c2d772fc9e01ca36fbde6998188dad8092de4ecc
-- championBin: 53fc501a59881229ecfe271f625dc25610302446507c6ac4a58c049cafb802dd
+- championDetail: 25a4afbaa14bc61a961b660dbb51fc84025b96013cb9d38cea462d4d3f4cb994
+- championBin: 4702b9b98904a8eda78de6c2e1070360612b9d771a40bcdf6c61a2dff8c7569b
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Poppy Hammer Shock is executed by a reviewed custom handler that returns generic damage operations.
+Hammer Shock is a direct damage formula built from the patch data. Each impact adds a share of the target's maximum health. The initial smash and the delayed eruption are separate hits.
 
-### Poppy Hammer Shock
+### Hammer Shock
 
 - Relevance: attacker
-- Disposition: custom
+- Disposition: template
 - Coverage: modeled
-- Template or handler: champion:78:Q
-- Reason: A dedicated reviewed handler is retained because the current template vocabulary cannot express the action semantics without distortion.
+- Template or handler: direct-damage
+- Reason: Compiled as one structured formula for the generic direct-damage evaluator.
 
-Two-stage maximum-health damage needs explicit initial and detonation action semantics.
+Each impact adds a share of the target's maximum health. The initial smash and the delayed eruption are separate hits.
 
 ## W - Steadfast Presence
 
@@ -54,10 +64,10 @@ Coverage: partial
 
 Description signature: 35a76b1151e4c7dae5d88506c1c91ad204715c127c799b9973fed416cae2031e
 
-- championDetail: d701283f7c65cf1d8059e580c2d772fc9e01ca36fbde6998188dad8092de4ecc
-- championBin: 53fc501a59881229ecfe271f625dc25610302446507c6ac4a58c049cafb802dd
+- championDetail: 25a4afbaa14bc61a961b660dbb51fc84025b96013cb9d38cea462d4d3f4cb994
+- championBin: 4702b9b98904a8eda78de6c2e1070360612b9d771a40bcdf6c61a2dff8c7569b
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the resistance-modifier family, but a complete reviewed binding has not been compiled yet.
 
@@ -87,22 +97,22 @@ Coverage: modeled
 
 Description signature: 01df1655c4f64e3409138d0d98b7157cdd42d34d39adc582ad393863d3660d43
 
-- championDetail: d701283f7c65cf1d8059e580c2d772fc9e01ca36fbde6998188dad8092de4ecc
-- championBin: 53fc501a59881229ecfe271f625dc25610302446507c6ac4a58c049cafb802dd
+- championDetail: 25a4afbaa14bc61a961b660dbb51fc84025b96013cb9d38cea462d4d3f4cb994
+- championBin: 4702b9b98904a8eda78de6c2e1070360612b9d771a40bcdf6c61a2dff8c7569b
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Poppy Heroic Charge is executed by a reviewed custom handler that returns generic damage operations.
+Heroic Charge is a direct damage formula built from the patch data. Terrain collision repeats the tackle damage.
 
-### Poppy Heroic Charge
+### Heroic Charge
 
 - Relevance: attacker
-- Disposition: custom
+- Disposition: template
 - Coverage: modeled
-- Template or handler: champion:78:E
-- Reason: A dedicated reviewed handler is retained because the current template vocabulary cannot express the action semantics without distortion.
+- Template or handler: direct-damage
+- Reason: Compiled as one structured formula for the generic direct-damage evaluator.
 
-Terrain collision changes both damage and the supported action outcome.
+Terrain collision repeats the tackle damage.
 
 ## R - Keeper's Verdict
 
@@ -110,19 +120,19 @@ Coverage: modeled
 
 Description signature: 8eb9c59d7d102f82f13457aa28831c9e2fd0b4da0c2db59d81b8bd4a711227f3
 
-- championDetail: d701283f7c65cf1d8059e580c2d772fc9e01ca36fbde6998188dad8092de4ecc
-- championBin: 53fc501a59881229ecfe271f625dc25610302446507c6ac4a58c049cafb802dd
+- championDetail: 25a4afbaa14bc61a961b660dbb51fc84025b96013cb9d38cea462d4d3f4cb994
+- championBin: 4702b9b98904a8eda78de6c2e1070360612b9d771a40bcdf6c61a2dff8c7569b
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Poppy Keeper's Verdict is executed by a reviewed custom handler that returns generic damage operations.
+Keeper's Verdict is a direct damage formula built from the patch data. Charge percentage scales the damage between the snap cast and a full charge.
 
-### Poppy Keeper's Verdict
+### Keeper's Verdict
 
 - Relevance: attacker
-- Disposition: custom
+- Disposition: template
 - Coverage: modeled
-- Template or handler: champion:78:R
-- Reason: A dedicated reviewed handler is retained because the current template vocabulary cannot express the action semantics without distortion.
+- Template or handler: direct-damage
+- Reason: Compiled as one structured formula for the generic direct-damage evaluator.
 
-Charge percentage continuously changes the damage multiplier.
+Charge percentage scales the damage between the snap cast and a full charge.

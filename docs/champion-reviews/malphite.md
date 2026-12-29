@@ -1,29 +1,29 @@
 # Malphite combat review
 
-Patch: 16.16
+Patch: 16.24
 
 ## P - Granite Shield
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: c277dbe21455cacd268757b7d341d8226bf8e2a4d268012f52ecadb6a6dd2066
 
-- championDetail: 35a032b532fa8dd8098253eb121deaff9edabb3910d71888c39a5e78116d8945
-- championBin: ddd24f5408a6e17e80ad8b0b62691f5be1c8e43bf3cf0118c065b0eadbf92bd6
+- championDetail: 5b59e6247e1f85b5574eb68a03f88a46577832a0d9784c73276d1507c2e798cf
+- championBin: 1bba857d44609dfbb0eb6c68f6419f5a0cb6178803fc17df7df1996d06b697e9
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet.
+Set "Granite Shield ready" on the champion. All values come from the patch data.
 
-### Granite Shield Remaining Combat Behavior
+### Granite Shield
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
+- Coverage: modeled
 - Template or handler: shield-with-lockout
-- Reason: The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet.
+- Reason: Set "Granite Shield ready" on the champion. All values come from the patch data.
 
-Malphite is shielded by a layer of rock which absorbs damage up to 10% of his maximum Health. If Malphite has not been hit for a few seconds, this effect recharges.
+10% total health
 
 ## Q - Seismic Shard
 
@@ -31,10 +31,10 @@ Coverage: partial
 
 Description signature: 77353cd964fa4d13c9bb94238542bfead20c746b5e650d3b1ff186db37734b8b
 
-- championDetail: 35a032b532fa8dd8098253eb121deaff9edabb3910d71888c39a5e78116d8945
-- championBin: ddd24f5408a6e17e80ad8b0b62691f5be1c8e43bf3cf0118c065b0eadbf92bd6
+- championDetail: 5b59e6247e1f85b5574eb68a03f88a46577832a0d9784c73276d1507c2e798cf
+- championBin: 1bba857d44609dfbb0eb6c68f6419f5a0cb6178803fc17df7df1996d06b697e9
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
 
@@ -64,10 +64,10 @@ Coverage: partial
 
 Description signature: 190deff158e9dbdc618ac89172f583bf7659722bc2441641a8e009cff68c8cda
 
-- championDetail: 35a032b532fa8dd8098253eb121deaff9edabb3910d71888c39a5e78116d8945
-- championBin: ddd24f5408a6e17e80ad8b0b62691f5be1c8e43bf3cf0118c065b0eadbf92bd6
+- championDetail: 5b59e6247e1f85b5574eb68a03f88a46577832a0d9784c73276d1507c2e798cf
+- championBin: 1bba857d44609dfbb0eb6c68f6419f5a0cb6178803fc17df7df1996d06b697e9
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 Thunderclap's base armor passive, six-second armed attack, first aftershock, and five-second repeated aftershocks are modeled. Granite Shield can triple the passive armor, but live shield loss is not yet linked to this modifier, so that interaction remains visibly incomplete.
 
@@ -133,10 +133,10 @@ Coverage: partial
 
 Description signature: f5faf9a99b0a944adc84e1657056ba2630efe9aff717b1a6fdfc890ce5c7b43e
 
-- championDetail: 35a032b532fa8dd8098253eb121deaff9edabb3910d71888c39a5e78116d8945
-- championBin: ddd24f5408a6e17e80ad8b0b62691f5be1c8e43bf3cf0118c065b0eadbf92bd6
+- championDetail: 5b59e6247e1f85b5574eb68a03f88a46577832a0d9784c73276d1507c2e798cf
+- championBin: 1bba857d44609dfbb0eb6c68f6419f5a0cb6178803fc17df7df1996d06b697e9
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the timed-stat-modifier family, but a complete reviewed binding has not been compiled yet.
 
@@ -166,10 +166,10 @@ Coverage: partial
 
 Description signature: 77eb4129359c2bbfff33c506b0b771343045377a64d3fa31dd36d97e463be9d9
 
-- championDetail: 35a032b532fa8dd8098253eb121deaff9edabb3910d71888c39a5e78116d8945
-- championBin: ddd24f5408a6e17e80ad8b0b62691f5be1c8e43bf3cf0118c065b0eadbf92bd6
+- championDetail: 5b59e6247e1f85b5574eb68a03f88a46577832a0d9784c73276d1507c2e798cf
+- championBin: 1bba857d44609dfbb0eb6c68f6419f5a0cb6178803fc17df7df1996d06b697e9
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
 

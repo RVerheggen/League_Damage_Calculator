@@ -1,29 +1,49 @@
 # Shaco combat review
 
-Patch: 16.16
+Patch: 16.24
 
 ## P - Backstab
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: 8b182f0da43613e8ed33a33f7148e873ab85dbebd6590aaea0882075b8e49a81
 
-- championDetail: f4615a56f1b1246850a360f4ff46892e86806646c2fd4031d5d70a4c7698edc0
-- championBin: 492194f377cc45fe49bb16dd1a5563b89864bd7cee31bc5360692862e73990bb
+- championDetail: 08140e088a7fb963fb4d960540f61e8b1bf805f8cabdcd70e4d16d240123bbe0
+- championBin: 4e695ef7321b280d55bdcbb78d16b3c43e8a0ebaa8a13c6672a103e54cfb2663
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Set "From behind" on a combo step. All values come from the patch data. Set "From behind" on a combo step. All values come from the patch data. Set "From behind" on a combo step. All values come from the patch data.
 
-### Backstab Remaining Combat Behavior
+### Backstab
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: on-hit
+- Reason: Set "From behind" on a combo step. All values come from the patch data.
 
-Shaco's basic attacks and Two-Shiv Poison deal additional damage when striking from behind.
+20 to 35 by level + 20% bonus AD
+
+### Backstab - Two-Shiv Poison
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: on-hit
+- Reason: Set "From behind" on a combo step. All values come from the patch data.
+
+15 to 30 by level + 10% bonus AD + 10% AP
+
+### Backstab - Two-Shiv Poison Low Health
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: on-hit
+- Reason: Set "From behind" on a combo step. All values come from the patch data.
+
+22.5 to 45 by level + 15% bonus AD + 15% AP
 
 ## Q - Deceive
 
@@ -31,10 +51,10 @@ Coverage: partial
 
 Description signature: 0f4b89a02872c2921c410db00b38487bebf22036e3d5f9b8b2ff23ee986cbb02
 
-- championDetail: f4615a56f1b1246850a360f4ff46892e86806646c2fd4031d5d70a4c7698edc0
-- championBin: 492194f377cc45fe49bb16dd1a5563b89864bd7cee31bc5360692862e73990bb
+- championDetail: 08140e088a7fb963fb4d960540f61e8b1bf805f8cabdcd70e4d16d240123bbe0
+- championBin: 4e695ef7321b280d55bdcbb78d16b3c43e8a0ebaa8a13c6672a103e54cfb2663
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet.
 
@@ -64,32 +84,32 @@ Coverage: partial
 
 Description signature: 51803c65c6ad18ef2b272837929779a52cd740d31410633ded48b3c981b2b083
 
-- championDetail: f4615a56f1b1246850a360f4ff46892e86806646c2fd4031d5d70a4c7698edc0
-- championBin: 492194f377cc45fe49bb16dd1a5563b89864bd7cee31bc5360692862e73990bb
+- championDetail: 08140e088a7fb963fb4d960540f61e8b1bf805f8cabdcd70e4d16d240123bbe0
+- championBin: 4e695ef7321b280d55bdcbb78d16b3c43e8a0ebaa8a13c6672a103e54cfb2663
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the scheduled-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: Also open: its passive part.
 
-### Jack In The Box Primary Damage
+### Jack In The Box Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Jack In The Box Remaining Combat Behavior
+### Jack In The Box Other Effects
 
 - Relevance: attacker
-- Disposition: template
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: scheduled-damage
-- Reason: The full patch description is retained and assigned to the scheduled-damage family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:35:W:review-required
+- Reason: Not included yet: Also open: its passive part.
 
-Shaco creates a trap that stealths itself after seconds and lasts for seconds. It activates when an enemy comes near or when revealed, Fearing nearby enemy Champions for seconds, or seconds for minions and jungle monsters. Once activated, the trap fires at all nearby enemies for 5 seconds, dealing magic damage, or damage if focused on a single target. Jack in the Box's attacks deal an additional damage to monsters.
+Also open: its passive part.
 
 ## E - Two-Shiv Poison
 
@@ -97,32 +117,32 @@ Coverage: partial
 
 Description signature: 20b171cafb5e856731ef9147cbb353c2203ae49912e73f32fdf6190fd44707ca
 
-- championDetail: f4615a56f1b1246850a360f4ff46892e86806646c2fd4031d5d70a4c7698edc0
-- championBin: 492194f377cc45fe49bb16dd1a5563b89864bd7cee31bc5360692862e73990bb
+- championDetail: 08140e088a7fb963fb4d960540f61e8b1bf805f8cabdcd70e4d16d240123bbe0
+- championBin: 4e695ef7321b280d55bdcbb78d16b3c43e8a0ebaa8a13c6672a103e54cfb2663
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the cooldown-modifier family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: Also open: its passive part, cooldown changes.
 
-### Two-Shiv Poison Primary Damage
+### Two-Shiv Poison Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Two-Shiv Poison Remaining Combat Behavior
+### Two-Shiv Poison Other Effects
 
 - Relevance: attacker
-- Disposition: template
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: cooldown-modifier
-- Reason: The full patch description is retained and assigned to the cooldown-modifier family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:35:E:review-required
+- Reason: Not included yet: Also open: its passive part, cooldown changes.
 
-Passive: While this Ability is off Cooldown, Shaco's Attacks Slow the target by % for seconds. Active: Shaco throws a shiv, dealing magic damage and Slowing by % for seconds. If the target has less than % Health, the shiv deals damage instead.
+Also open: its passive part, cooldown changes.
 
 ## R - Hallucinate
 
@@ -130,10 +150,10 @@ Coverage: partial
 
 Description signature: 4e61bc27256587c7bba102d21c4fbdd42842eeb0c5941341d1bda5bfe238c21e
 
-- championDetail: f4615a56f1b1246850a360f4ff46892e86806646c2fd4031d5d70a4c7698edc0
-- championBin: 492194f377cc45fe49bb16dd1a5563b89864bd7cee31bc5360692862e73990bb
+- championDetail: 08140e088a7fb963fb4d960540f61e8b1bf805f8cabdcd70e4d16d240123bbe0
+- championBin: 4e695ef7321b280d55bdcbb78d16b3c43e8a0ebaa8a13c6672a103e54cfb2663
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
 

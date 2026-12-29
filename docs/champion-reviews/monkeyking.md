@@ -1,29 +1,29 @@
 # Wukong combat review
 
-Patch: 16.16
+Patch: 16.24
 
 ## P - Stone Skin
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: d69bf04b6ad4af6f1871e465dd08b9ba9df63a7bdf037a9b94feb371c3c6a668
 
-- championDetail: 0b000c1365ce55a2e9eba65d235e1e234e3be8e59a62e58d4e9a3888f324dbce
-- championBin: f5b7dc5bd74c7e99c675ca58b420af97c0408404e330dea4b0ac705edef0d7ed
+- championDetail: c58e31e9f479be407586ef5304c1edf4d26470712d9ec2a6fd0457fe9ac494b0
+- championBin: 4421e36c4e72a45e4d15b9eab67eca11850615241f928bda57f2bee69e70479b
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the resistance-modifier family, but a complete reviewed binding has not been compiled yet.
+All values come from the patch data.
 
-### Stone Skin Remaining Combat Behavior
+### Stone Skin Armor
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: resistance-modifier
-- Reason: The full patch description is retained and assigned to the resistance-modifier family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: All values come from the patch data.
 
-Wukong gains stacking armor and max health regeneration while fighting champions and monsters.
+(4.5 to 10 by level) x (1 + number of stacks)
 
 ## Q - Crushing Blow
 
@@ -31,10 +31,10 @@ Coverage: partial
 
 Description signature: 386ebf216d8e3f4d2cee100d5dc535e2391e49bb9d1a9b7f52e3d0f5d09a4130
 
-- championDetail: 0b000c1365ce55a2e9eba65d235e1e234e3be8e59a62e58d4e9a3888f324dbce
-- championBin: f5b7dc5bd74c7e99c675ca58b420af97c0408404e330dea4b0ac705edef0d7ed
+- championDetail: c58e31e9f479be407586ef5304c1edf4d26470712d9ec2a6fd0457fe9ac494b0
+- championBin: 4421e36c4e72a45e4d15b9eab67eca11850615241f928bda57f2bee69e70479b
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet.
 
@@ -64,10 +64,10 @@ Coverage: out-of-scope
 
 Description signature: f464ce76fd8d80689f218c8544ab9f2dcf4475935f108b63786e9a3301ee236d
 
-- championDetail: 0b000c1365ce55a2e9eba65d235e1e234e3be8e59a62e58d4e9a3888f324dbce
-- championBin: f5b7dc5bd74c7e99c675ca58b420af97c0408404e330dea4b0ac705edef0d7ed
+- championDetail: c58e31e9f479be407586ef5304c1edf4d26470712d9ec2a6fd0457fe9ac494b0
+- championBin: 4421e36c4e72a45e4d15b9eab67eca11850615241f928bda57f2bee69e70479b
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
 
@@ -87,10 +87,10 @@ Coverage: partial
 
 Description signature: e1685f1046e532b80f877c9af039582344ac6bc3e433678c680ea0e141b6b36a
 
-- championDetail: 0b000c1365ce55a2e9eba65d235e1e234e3be8e59a62e58d4e9a3888f324dbce
-- championBin: f5b7dc5bd74c7e99c675ca58b420af97c0408404e330dea4b0ac705edef0d7ed
+- championDetail: c58e31e9f479be407586ef5304c1edf4d26470712d9ec2a6fd0457fe9ac494b0
+- championBin: 4421e36c4e72a45e4d15b9eab67eca11850615241f928bda57f2bee69e70479b
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
 
@@ -120,29 +120,29 @@ Coverage: partial
 
 Description signature: 6edeb38c640e05e0748abb0d0b342b60a574fa0e0fa3e6f4b1a2d94e8034f688
 
-- championDetail: 0b000c1365ce55a2e9eba65d235e1e234e3be8e59a62e58d4e9a3888f324dbce
-- championBin: f5b7dc5bd74c7e99c675ca58b420af97c0408404e330dea4b0ac705edef0d7ed
+- championDetail: c58e31e9f479be407586ef5304c1edf4d26470712d9ec2a6fd0457fe9ac494b0
+- championBin: 4421e36c4e72a45e4d15b9eab67eca11850615241f928bda57f2bee69e70479b
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: Also open: cooldown changes.
 
-### Cyclone Primary Damage
+### Cyclone Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Cyclone Remaining Combat Behavior
+### Cyclone Other Effects
 
 - Relevance: attacker
-- Disposition: template
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: conditional-amplifier
-- Reason: The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:62:R:review-required
+- Reason: Not included yet: Also open: cooldown changes.
 
-Wukong gains % Move Speed and spins his staff, Knocking Up nearby enemies for seconds and take plus max Health physical damage over seconds. This Ability can be cast a second time within seconds before going on cooldown.
+Also open: cooldown changes.

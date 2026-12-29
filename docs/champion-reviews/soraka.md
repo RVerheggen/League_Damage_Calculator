@@ -1,6 +1,6 @@
 # Soraka combat review
 
-Patch: 16.16
+Patch: 16.24
 
 ## P - Salvation
 
@@ -8,12 +8,12 @@ Coverage: out-of-scope
 
 Description signature: 538f40f2122cdcf8d36b3c489abef76c198d25ca6b6ad1775c238e175c42a660
 
-- championDetail: de9c31a33f3f75aa1e02d378140d57e1b724f8d50bcdd95d4ab28b26899a36d9
-- championBin: b2e146766625801b46e1d0d332ad007bad031793bff7fea658d239d30317a815
+- championDetail: 71d5df722de5b21c9b92709fa4e889f7ef449293542022b1bdf822c4c4197077
+- championBin: 7d331d2bf215e9836d74af174a306233aecee648003887b39358326c9f184760
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+This does not change the damage of a combo.
 
 ### Salvation
 
@@ -21,9 +21,9 @@ The reviewed patch description contains no damage, mitigation, shield, offensive
 - Disposition: out-of-scope
 - Coverage: out-of-scope
 - Template or handler: none
-- Reason: The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+- Reason: This does not change the damage of a combo.
 
-Soraka runs faster towards nearby low health allies.
+It only changes move speed or range.
 
 ## Q - Starcall
 
@@ -31,10 +31,10 @@ Coverage: partial
 
 Description signature: 493958760ec391a604f4a05f6db9e501cb1978a5eca1b06cd3550fc554403ce3
 
-- championDetail: de9c31a33f3f75aa1e02d378140d57e1b724f8d50bcdd95d4ab28b26899a36d9
-- championBin: b2e146766625801b46e1d0d332ad007bad031793bff7fea658d239d30317a815
+- championDetail: 71d5df722de5b21c9b92709fa4e889f7ef449293542022b1bdf822c4c4197077
+- championBin: 7d331d2bf215e9836d74af174a306233aecee648003887b39358326c9f184760
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the scheduled-damage family, but a complete reviewed binding has not been compiled yet.
 
@@ -64,10 +64,10 @@ Coverage: out-of-scope
 
 Description signature: eba99cfe0b28ca5f713e680d117aae4dfa988f5a218386fb8449880fe67f027e
 
-- championDetail: de9c31a33f3f75aa1e02d378140d57e1b724f8d50bcdd95d4ab28b26899a36d9
-- championBin: b2e146766625801b46e1d0d332ad007bad031793bff7fea658d239d30317a815
+- championDetail: 71d5df722de5b21c9b92709fa4e889f7ef449293542022b1bdf822c4c4197077
+- championBin: 7d331d2bf215e9836d74af174a306233aecee648003887b39358326c9f184760
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
 
@@ -87,10 +87,10 @@ Coverage: partial
 
 Description signature: 0932d572c1e7743f4730bab72542a7236ad13200e280ddd8ed3200fe3e195d4c
 
-- championDetail: de9c31a33f3f75aa1e02d378140d57e1b724f8d50bcdd95d4ab28b26899a36d9
-- championBin: b2e146766625801b46e1d0d332ad007bad031793bff7fea658d239d30317a815
+- championDetail: 71d5df722de5b21c9b92709fa4e889f7ef449293542022b1bdf822c4c4197077
+- championBin: 7d331d2bf215e9836d74af174a306233aecee648003887b39358326c9f184760
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
 
@@ -120,10 +120,10 @@ Coverage: out-of-scope
 
 Description signature: 5d299793d0a143b69cb39b537d47e5fb52e9a38b06be6f2072dc5a7e094bc6cf
 
-- championDetail: de9c31a33f3f75aa1e02d378140d57e1b724f8d50bcdd95d4ab28b26899a36d9
-- championBin: b2e146766625801b46e1d0d332ad007bad031793bff7fea658d239d30317a815
+- championDetail: 71d5df722de5b21c9b92709fa4e889f7ef449293542022b1bdf822c4c4197077
+- championBin: 7d331d2bf215e9836d74af174a306233aecee648003887b39358326c9f184760
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
 

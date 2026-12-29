@@ -1,29 +1,29 @@
 # Lissandra combat review
 
-Patch: 16.16
+Patch: 16.24
 
 ## P - Iceborn Subjugation
 
-Coverage: unsupported
+Coverage: out-of-scope
 
 Description signature: 9cda24f3244320ff064775cce3eace8bf872b0128e956d08fba0f86ec384d1f3
 
-- championDetail: f1e8bc60ad13172cab13586ff431cb06d7c33666a084ccc65bcdc43bfd288e17
-- championBin: c41515930562bfa71d95e22d2899a2277508c01158e46d036cb2ac81256d8c7a
+- championDetail: 85bf535dc50351d32ecf807584baa0621ee9ca0ab2f0a383d4e7dec977677ee7
+- championBin: 927d47a0df6b7d39328cedfd8db7534b905c9d3343b0fdfd1d83962c6587b472
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the scheduled-damage family, but a complete reviewed binding has not been compiled yet.
+This does not change the damage of a combo.
 
-### Iceborn Subjugation Remaining Combat Behavior
+### Iceborn Subjugation
 
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: scheduled-damage
-- Reason: The full patch description is retained and assigned to the scheduled-damage family, but a complete reviewed binding has not been compiled yet.
+- Relevance: neither
+- Disposition: out-of-scope
+- Coverage: out-of-scope
+- Template or handler: none
+- Reason: This does not change the damage of a combo.
 
-When an enemy champion dies near Lissandra they become a Frozen Thrall. Frozen Thralls slow nearby enemies and then, after a delay, shatter from the intense cold, dealing magic damage to nearby targets.
+It only works when someone dies.
 
 ## Q - Ice Shard
 
@@ -31,10 +31,10 @@ Coverage: partial
 
 Description signature: 48fa069dbec1ac8c7043654039f8c1ef56ca605f3b12c7f23ce11f226aaa51c9
 
-- championDetail: f1e8bc60ad13172cab13586ff431cb06d7c33666a084ccc65bcdc43bfd288e17
-- championBin: c41515930562bfa71d95e22d2899a2277508c01158e46d036cb2ac81256d8c7a
+- championDetail: 85bf535dc50351d32ecf807584baa0621ee9ca0ab2f0a383d4e7dec977677ee7
+- championBin: 927d47a0df6b7d39328cedfd8db7534b905c9d3343b0fdfd1d83962c6587b472
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
 
@@ -64,10 +64,10 @@ Coverage: partial
 
 Description signature: ffa026e56ad5851cd49df2bddfc8b84b16b77678e1e394e5b0f11646a26e0e8d
 
-- championDetail: f1e8bc60ad13172cab13586ff431cb06d7c33666a084ccc65bcdc43bfd288e17
-- championBin: c41515930562bfa71d95e22d2899a2277508c01158e46d036cb2ac81256d8c7a
+- championDetail: 85bf535dc50351d32ecf807584baa0621ee9ca0ab2f0a383d4e7dec977677ee7
+- championBin: 927d47a0df6b7d39328cedfd8db7534b905c9d3343b0fdfd1d83962c6587b472
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
 
@@ -97,10 +97,10 @@ Coverage: partial
 
 Description signature: 878882448d98da2ebe8023f35c334a2762d8a6ef998cdfe8afad0ac0ec22e510
 
-- championDetail: f1e8bc60ad13172cab13586ff431cb06d7c33666a084ccc65bcdc43bfd288e17
-- championBin: c41515930562bfa71d95e22d2899a2277508c01158e46d036cb2ac81256d8c7a
+- championDetail: 85bf535dc50351d32ecf807584baa0621ee9ca0ab2f0a383d4e7dec977677ee7
+- championBin: 927d47a0df6b7d39328cedfd8db7534b905c9d3343b0fdfd1d83962c6587b472
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
 
@@ -130,10 +130,10 @@ Coverage: partial
 
 Description signature: c20ecc5a4ec61db0dc6dbfb27f0564bdafedcc8588fe82ede34f48246bc0db37
 
-- championDetail: f1e8bc60ad13172cab13586ff431cb06d7c33666a084ccc65bcdc43bfd288e17
-- championBin: c41515930562bfa71d95e22d2899a2277508c01158e46d036cb2ac81256d8c7a
+- championDetail: 85bf535dc50351d32ecf807584baa0621ee9ca0ab2f0a383d4e7dec977677ee7
+- championBin: 927d47a0df6b7d39328cedfd8db7534b905c9d3343b0fdfd1d83962c6587b472
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
 

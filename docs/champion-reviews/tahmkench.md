@@ -1,29 +1,29 @@
 # Tahm Kench combat review
 
-Patch: 16.16
+Patch: 16.24
 
 ## P - An Acquired Taste
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: 872a593efe3c5c8d9c1e8f7a78a6b674ffd6cedc85f62c75398c2b0be0dc8235
 
-- championDetail: b4628d2b9e0ff0251c7796bff9add00818694556e26f741291b7fd0a71013a80
-- championBin: 9c405bfc3b72871dce142b11c3f7470a33f82d0479673d5f26cbcb607c454c2b
+- championDetail: 430461ccaaca13d3c154e76ca6e950e2860b5c4696f2274ce7e3daeca0582f73
+- championBin: e34a5750192aa6521d517e832d8b52ab3cbeb59a62185b63bf95f24761650770
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+All values come from the patch data.
 
-### An Acquired Taste Remaining Combat Behavior
+### An Acquired Taste
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: on-hit
+- Reason: All values come from the patch data.
 
-Tahm Kench puts the heft of his immense body behind his attacks, gaining extra damage based on his total health. Damaging enemy champions builds stacks of An Acquired Taste. At three stacks, he can use Devour on an enemy champion.
+5 to 60 by level + 4% bonus health + (100% bonus health) x 100% AP x 0.00012
 
 ## Q - Tongue Lash
 
@@ -31,10 +31,10 @@ Coverage: partial
 
 Description signature: eec5deeb0ee16081a764301f6490d51fdd4dd994ccc96bf7226757f0a961f881
 
-- championDetail: b4628d2b9e0ff0251c7796bff9add00818694556e26f741291b7fd0a71013a80
-- championBin: 9c405bfc3b72871dce142b11c3f7470a33f82d0479673d5f26cbcb607c454c2b
+- championDetail: 430461ccaaca13d3c154e76ca6e950e2860b5c4696f2274ce7e3daeca0582f73
+- championBin: e34a5750192aa6521d517e832d8b52ab3cbeb59a62185b63bf95f24761650770
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
 
@@ -64,10 +64,10 @@ Coverage: partial
 
 Description signature: 5bac76dc9ce0863002d1d2233141c3c002d6da94407a9eee9f30eebeca11f730
 
-- championDetail: b4628d2b9e0ff0251c7796bff9add00818694556e26f741291b7fd0a71013a80
-- championBin: 9c405bfc3b72871dce142b11c3f7470a33f82d0479673d5f26cbcb607c454c2b
+- championDetail: 430461ccaaca13d3c154e76ca6e950e2860b5c4696f2274ce7e3daeca0582f73
+- championBin: e34a5750192aa6521d517e832d8b52ab3cbeb59a62185b63bf95f24761650770
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the cooldown-modifier family, but a complete reviewed binding has not been compiled yet.
 
@@ -97,10 +97,10 @@ Coverage: unsupported
 
 Description signature: 160f1b8aa2a4ed61792a7ec87f49e6109cf1ea298e3fff7b20379ce46f98a81e
 
-- championDetail: b4628d2b9e0ff0251c7796bff9add00818694556e26f741291b7fd0a71013a80
-- championBin: 9c405bfc3b72871dce142b11c3f7470a33f82d0479673d5f26cbcb607c454c2b
+- championDetail: 430461ccaaca13d3c154e76ca6e950e2860b5c4696f2274ce7e3daeca0582f73
+- championBin: e34a5750192aa6521d517e832d8b52ab3cbeb59a62185b63bf95f24761650770
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet.
 
@@ -120,29 +120,29 @@ Coverage: partial
 
 Description signature: 5f63ce82183495f66893cef9695003fd1d30a7fb782e9a8e8ac44b056eeb9bda
 
-- championDetail: b4628d2b9e0ff0251c7796bff9add00818694556e26f741291b7fd0a71013a80
-- championBin: 9c405bfc3b72871dce142b11c3f7470a33f82d0479673d5f26cbcb607c454c2b
+- championDetail: 430461ccaaca13d3c154e76ca6e950e2860b5c4696f2274ce7e3daeca0582f73
+- championBin: e34a5750192aa6521d517e832d8b52ab3cbeb59a62185b63bf95f24761650770
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: Also open: the shield.
 
-### Devour Primary Damage
+### Devour Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Devour Remaining Combat Behavior
+### Devour Other Effects
 
 - Relevance: attacker
-- Disposition: template
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: shield-with-lockout
-- Reason: The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:223:R:review-required
+- Reason: Not included yet: Also open: the shield.
 
-Tahm Kench devours a champion for a few seconds. He can Recast to spit them out. Enemy Champions: Require 3 stacks of An Acquired Taste. Are devoured for up to seconds and take (+ of their Max Health) magic damage. Tahm Kench is Slowed by % and Grounded during this effect. Ally Champions: Are devoured for up to seconds and are granted Shield which decays gradually after being spit out. Allies can also choose to exit early. Tahm Kench is Grounded during this effect, but can cast Abyssal Dive and gains % Move Speed for seconds.
+Also open: the shield.

@@ -1,62 +1,52 @@
 # Qiyana combat review
 
-Patch: 16.16
+Patch: 16.24
 
 ## P - Royal Privilege
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: aa9b31a818836cc86d9d9a9de775e6ebca0ed835e21d621e2826288925751dd3
 
-- championDetail: 889f8f12790d36b6b295ee99e6027c6f8a294c3b39fee5f1b5f3bf10a819279c
-- championBin: 0cb360ebe6bd2f07793bd36574d6c132093a41b684339311bfc9196bedcf1f2c
+- championDetail: e0d621b3b3f28a784f0357ce0e6712d676334ac97128685d8f87716d92f7f5ef
+- championBin: 5b38920d0071b75bce95eee38969c713e1fc13b90e73661b036519a473cf377e
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Set "Took a new element since" on a combo step. All values come from the patch data.
 
-### Royal Privilege Remaining Combat Behavior
+### Royal Privilege
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: limited-attack-state
+- Reason: Set "Took a new element since" on a combo step. All values come from the patch data.
 
-Qiyana's first basic attack or ability against each enemy deals bonus damage.
+15 to 83 by level + 25% bonus AD + 30% AP
 
 ## Q - Elemental Wrath / Edge of Ixtal
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 349ad08823fe26321e6f6b6889ee171f1f418802ed663dc31170dae07cb1740b
 
-- championDetail: 889f8f12790d36b6b295ee99e6027c6f8a294c3b39fee5f1b5f3bf10a819279c
-- championBin: 0cb360ebe6bd2f07793bd36574d6c132093a41b684339311bfc9196bedcf1f2c
+- championDetail: e0d621b3b3f28a784f0357ce0e6712d676334ac97128685d8f87716d92f7f5ef
+- championBin: 5b38920d0071b75bce95eee38969c713e1fc13b90e73661b036519a473cf377e
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Elemental Wrath / Edge of Ixtal Primary Damage
+### Elemental Wrath / Edge of Ixtal Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Elemental Wrath / Edge of Ixtal Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-If Qiyana does not have an Enchantment, she slashes, dealing physical damage to enemies in a small area. If she does, this Ability gains extra range and an additional effect based on the type of Enchantment:Ice Enchantment: Briefly Roots, then Slows by % for second.Rock Enchantment: Deals an additional physical damage to units below % Health.Wild Enchantment: Leaves a trail that turns Qiyana Invisible and grants % Move Speed.
+All damage parts come from the patch data.
 
 ## W - Terrashape
 
@@ -64,10 +54,10 @@ Coverage: unsupported
 
 Description signature: 94600730a8ac2a6652c078e522fbb83fd2b5167c4b480fa28550b64592e880b9
 
-- championDetail: 889f8f12790d36b6b295ee99e6027c6f8a294c3b39fee5f1b5f3bf10a819279c
-- championBin: 0cb360ebe6bd2f07793bd36574d6c132093a41b684339311bfc9196bedcf1f2c
+- championDetail: e0d621b3b3f28a784f0357ce0e6712d676334ac97128685d8f87716d92f7f5ef
+- championBin: 5b38920d0071b75bce95eee38969c713e1fc13b90e73661b036519a473cf377e
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The selected weapon enchantment controls a repeated magic on-hit state. The source is assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet.
 
@@ -87,10 +77,10 @@ Coverage: partial
 
 Description signature: 6a2aba25cbd810d789b64cf528087b95a984b429220d48121dd1a57b3322ee0a
 
-- championDetail: 889f8f12790d36b6b295ee99e6027c6f8a294c3b39fee5f1b5f3bf10a819279c
-- championBin: 0cb360ebe6bd2f07793bd36574d6c132093a41b684339311bfc9196bedcf1f2c
+- championDetail: e0d621b3b3f28a784f0357ce0e6712d676334ac97128685d8f87716d92f7f5ef
+- championBin: 5b38920d0071b75bce95eee38969c713e1fc13b90e73661b036519a473cf377e
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
 
@@ -116,33 +106,23 @@ Qiyana dashes through an enemy and deals physical damage to them.
 
 ## R - Supreme Display of Talent
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: c3549355862eba59331ee81c0a73c4cffc31d528a8b60c1b50772965176893a1
 
-- championDetail: 889f8f12790d36b6b295ee99e6027c6f8a294c3b39fee5f1b5f3bf10a819279c
-- championBin: 0cb360ebe6bd2f07793bd36574d6c132093a41b684339311bfc9196bedcf1f2c
+- championDetail: e0d621b3b3f28a784f0357ce0e6712d676334ac97128685d8f87716d92f7f5ef
+- championBin: 5b38920d0071b75bce95eee38969c713e1fc13b90e73661b036519a473cf377e
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Supreme Display of Talent Primary Damage
+### Supreme Display of Talent Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Supreme Display of Talent Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: stacking-proc
-- Reason: The full patch description is retained and assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
-
-Qiyana launches a shockwave that Knocks Back enemies and detonates when it hits terrain. The explosion follows the entire edge of the terrain, Stunning for between 0.5 and seconds and dealing plus max Health physical damage. Stun duration scales down with distance the shockwave has travelled. Any river or brush the shockwave passes through also explode after a delay for the same damage and Stun.
+All damage parts come from the patch data.

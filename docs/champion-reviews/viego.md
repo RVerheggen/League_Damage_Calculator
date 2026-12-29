@@ -1,6 +1,6 @@
 # Viego combat review
 
-Patch: 16.16
+Patch: 16.24
 
 ## P - Sovereign's Domination
 
@@ -8,12 +8,12 @@ Coverage: out-of-scope
 
 Description signature: f5368e03838258bfa2227767d734aa90db8a7600f59096cb07756e8f98ca11ee
 
-- championDetail: f5f511c25a7abc4756c6c58391af481fbd30ae6be6900d6ded1fa8421038f770
-- championBin: 05f6ac606f4f8e154b06c7c84a1b9fa4d15194e4f4d362e12a8d8aca85d466a1
+- championDetail: d6b149b52d0e0cc3c24e3df483a10363c98111a7b734a4262cece9f8d413de16
+- championBin: 3cd727de06f5908830d4e46634317dc4e141b4617805eb044456fdd7d69aa997
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+This does not change the damage of a combo.
 
 ### Sovereign's Domination
 
@@ -21,9 +21,9 @@ The reviewed patch description contains no damage, mitigation, shield, offensive
 - Disposition: out-of-scope
 - Coverage: out-of-scope
 - Template or handler: none
-- Reason: The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+- Reason: This does not change the damage of a combo.
 
-Enemies who fall before Viego become wraiths. By attacking a wraith, Viego temporarily seizes control of the dead enemy's body, healing for a percentage of his target's max health and gaining access to their basic abilities and items. He replaces their Ultimate with a free cast of his own.
+It only works when someone dies.
 
 ## Q - Blade of the Ruined King
 
@@ -31,32 +31,32 @@ Coverage: partial
 
 Description signature: 355e100cf3a5d316881ac743d664a2a4f370ada2e91c6fd539020a0240a5c969
 
-- championDetail: f5f511c25a7abc4756c6c58391af481fbd30ae6be6900d6ded1fa8421038f770
-- championBin: 05f6ac606f4f8e154b06c7c84a1b9fa4d15194e4f4d362e12a8d8aca85d466a1
+- championDetail: d6b149b52d0e0cc3c24e3df483a10363c98111a7b734a4262cece9f8d413de16
+- championBin: 3cd727de06f5908830d4e46634317dc4e141b4617805eb044456fdd7d69aa997
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: The bonus damage on attacks is not included. Also open: its passive part.
 
-### Blade of the Ruined King Primary Damage
+### Blade of the Ruined King Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Blade of the Ruined King Remaining Combat Behavior
+### Blade of the Ruined King Other Effects
 
 - Relevance: attacker
-- Disposition: template
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:234:Q:review-required
+- Reason: Not included yet: The bonus damage on attacks is not included. Also open: its passive part.
 
-Passive: Viego's Attacks deal an additional current Health physical damage. His first Attack against an enemy he has recently damaged with an Ability hits a second time, dealing physical damage and restoring % of damage dealt as Health. These bonuses are kept during Possession. Active: Viego stabs forward, dealing physical damage.
+The bonus damage on attacks is not included. Also open: its passive part.
 
 ## W - Spectral Maw
 
@@ -64,10 +64,10 @@ Coverage: partial
 
 Description signature: 4903e855311afe18ffb6f32c42b5b4a6fa21601d8bc87e02a1a4458b0efb6b6d
 
-- championDetail: f5f511c25a7abc4756c6c58391af481fbd30ae6be6900d6ded1fa8421038f770
-- championBin: 05f6ac606f4f8e154b06c7c84a1b9fa4d15194e4f4d362e12a8d8aca85d466a1
+- championDetail: d6b149b52d0e0cc3c24e3df483a10363c98111a7b734a4262cece9f8d413de16
+- championBin: 3cd727de06f5908830d4e46634317dc4e141b4617805eb044456fdd7d69aa997
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
 
@@ -97,10 +97,10 @@ Coverage: out-of-scope
 
 Description signature: 049ce0a734f35395044b05bff0f11a2e58be4b980b857302a70b5a0023355cba
 
-- championDetail: f5f511c25a7abc4756c6c58391af481fbd30ae6be6900d6ded1fa8421038f770
-- championBin: 05f6ac606f4f8e154b06c7c84a1b9fa4d15194e4f4d362e12a8d8aca85d466a1
+- championDetail: d6b149b52d0e0cc3c24e3df483a10363c98111a7b734a4262cece9f8d413de16
+- championBin: 3cd727de06f5908830d4e46634317dc4e141b4617805eb044456fdd7d69aa997
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
 
@@ -116,33 +116,23 @@ Viego sends forth a spectre to haunt the first terrain hit, surrounding it with 
 
 ## R - Heartbreaker
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 56f801fabaf9634d70a98fba6f718d29552a215fe9351dba9b2d4b2e1426f5ed
 
-- championDetail: f5f511c25a7abc4756c6c58391af481fbd30ae6be6900d6ded1fa8421038f770
-- championBin: 05f6ac606f4f8e154b06c7c84a1b9fa4d15194e4f4d362e12a8d8aca85d466a1
+- championDetail: d6b149b52d0e0cc3c24e3df483a10363c98111a7b734a4262cece9f8d413de16
+- championBin: 3cd727de06f5908830d4e46634317dc4e141b4617805eb044456fdd7d69aa997
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Heartbreaker Primary Damage
+### Heartbreaker Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Heartbreaker Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: conditional-amplifier
-- Reason: The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
-
-Viego discards any souls he is currently Possessing and teleports. On arrival he Attacks the champion with the lowest percent Health, briefly Slowing them by % and dealing + % missing Health physical damage. Other nearby enemies are Knocked Back and take physical damage.
+All damage parts come from the patch data.

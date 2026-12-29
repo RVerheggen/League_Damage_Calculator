@@ -1,29 +1,29 @@
 # Locke combat review
 
-Patch: 16.16
+Patch: 16.24
 
 ## P - Silver Stake
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: fdb4f32ebe8619163570e3d69713a4253f9ed484d999066028a3387aff51d07d
 
-- championDetail: 1bcb198ff17955474944c061cdb06fef9816175ea4bfb8762828b427d4b538b3
-- championBin: b3727b3b633e94dd5c80a8a997726cdd24cae846cf32727cdaf766b08147131a
+- championDetail: a3b7d2b585deab4eb963d102fa5f4e554a9d9cad66bc810fe7e51529dbcc9b08
+- championBin: e71c00e2fcf18213703e7073581ddaaf77f19c124a6ce9e5d139b1116efbaffe
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet.
+All values come from the patch data.
 
-### Silver Stake Remaining Combat Behavior
+### Silver Stake
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: timed-on-hit
-- Reason: The full patch description is retained and assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: on-hit
+- Reason: All values come from the patch data.
 
-Locke's attacks deal additional magic damage On-Hit, increased based on enemy missing Health.
+5 to 40 by level + 10% AP to 10 to 80 by level + 20% AP by target missing health
 
 ## Q - Ritual Nails
 
@@ -31,32 +31,32 @@ Coverage: partial
 
 Description signature: 75e897b37aaa55110a033e37d38d2c787d73cb473053a24aa2df34f3d119d8af
 
-- championDetail: 1bcb198ff17955474944c061cdb06fef9816175ea4bfb8762828b427d4b538b3
-- championBin: b3727b3b633e94dd5c80a8a997726cdd24cae846cf32727cdaf766b08147131a
+- championDetail: a3b7d2b585deab4eb963d102fa5f4e554a9d9cad66bc810fe7e51529dbcc9b08
+- championBin: e71c00e2fcf18213703e7073581ddaaf77f19c124a6ce9e5d139b1116efbaffe
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: Consuming Soul Nails is not included.
 
-### Ritual Nails Primary Damage
+### Ritual Nails Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Ritual Nails Remaining Combat Behavior
+### Ritual Nails Other Effects
 
 - Relevance: attacker
-- Disposition: template
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: stacking-proc
-- Reason: The full patch description is retained and assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:805:Q:review-required
+- Reason: Not included yet: Consuming Soul Nails is not included.
 
-Locke readies a set of Soul Nails to throw, dealing magic damage and marking enemies hit. Nails apply a //% Slow for // seconds, stacking with the amount of nails hit. Attacking the enemy consumes the Soul Nails, dealing magic damage per stack, increased by % and % for two and three nails respectively.
+Consuming Soul Nails is not included.
 
 ## W - Soul Ignition
 
@@ -64,10 +64,10 @@ Coverage: partial
 
 Description signature: 5df35275e26c40b16b7981fde14173ec075fd0efcced382371d148840dd9fa4e
 
-- championDetail: 1bcb198ff17955474944c061cdb06fef9816175ea4bfb8762828b427d4b538b3
-- championBin: b3727b3b633e94dd5c80a8a997726cdd24cae846cf32727cdaf766b08147131a
+- championDetail: a3b7d2b585deab4eb963d102fa5f4e554a9d9cad66bc810fe7e51529dbcc9b08
+- championBin: e71c00e2fcf18213703e7073581ddaaf77f19c124a6ce9e5d139b1116efbaffe
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the timed-stat-modifier family, but a complete reviewed binding has not been compiled yet.
 
@@ -97,32 +97,32 @@ Coverage: partial
 
 Description signature: c713d7d6d24602d5a3c40f134b85579e1e9e02ed735ac3b7b61757de0d78c04f
 
-- championDetail: 1bcb198ff17955474944c061cdb06fef9816175ea4bfb8762828b427d4b538b3
-- championBin: b3727b3b633e94dd5c80a8a997726cdd24cae846cf32727cdaf766b08147131a
+- championDetail: a3b7d2b585deab4eb963d102fa5f4e554a9d9cad66bc810fe7e51529dbcc9b08
+- championBin: e71c00e2fcf18213703e7073581ddaaf77f19c124a6ce9e5d139b1116efbaffe
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: Consuming Soul Nails is not included. Also open: the exact moment of the empowered attack, cooldown changes.
 
-### Ashen Pursuit Primary Damage
+### Ashen Pursuit Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Ashen Pursuit Remaining Combat Behavior
+### Ashen Pursuit Other Effects
 
 - Relevance: attacker
-- Disposition: template
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: timed-on-hit
-- Reason: The full patch description is retained and assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:805:E:review-required
+- Reason: Not included yet: Consuming Soul Nails is not included. Also open: the exact moment of the empowered attack, cooldown changes.
 
-Locke teleports to a location, dealing magic damage to nearby enemies on arrival. On his next Attack, he dashes to his target, dealing magic damage to all enemies in his path. Each hit consumes Soul Nails. If Locke scores a takedown, the Cooldown of this Ability is reset.
+Consuming Soul Nails is not included. Also open: the exact moment of the empowered attack, cooldown changes.
 
 ## R - Purgatory
 
@@ -130,10 +130,10 @@ Coverage: partial
 
 Description signature: e6b4f7820ad00e00f5607487a75834cee67b5aa5fb3a1509c4d8dd9c632de688
 
-- championDetail: 1bcb198ff17955474944c061cdb06fef9816175ea4bfb8762828b427d4b538b3
-- championBin: b3727b3b633e94dd5c80a8a997726cdd24cae846cf32727cdaf766b08147131a
+- championDetail: a3b7d2b585deab4eb963d102fa5f4e554a9d9cad66bc810fe7e51529dbcc9b08
+- championBin: e71c00e2fcf18213703e7073581ddaaf77f19c124a6ce9e5d139b1116efbaffe
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
 

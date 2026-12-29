@@ -1,29 +1,29 @@
 # Lux combat review
 
-Patch: 16.16
+Patch: 16.24
 
 ## P - Illumination
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: 2a39d497159dce83991173489eac8471525b3a65bdc01970b06594b61bcb4305
 
-- championDetail: 5c219966f12d3eed1563d1c86aef2db03811caab465c3f4ca4be47d4c29624b4
-- championBin: 9f620d2c05abcd401dd5c2776187cb8b80e1b1389b89ed785f0ba0e7ae7e62d5
+- championDetail: a37857771f0d31bdc07c83990978dd7a196e028c35693f3182e7decf6ed2a4ca
+- championBin: 86a433dbe0ee32c909cc4e6e0e03122b9f4933acedf5260c121e866f8432e77f
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet.
+All values come from the patch data.
 
-### Illumination Remaining Combat Behavior
+### Illumination
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: timed-on-hit
-- Reason: The full patch description is retained and assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: mark-and-consume
+- Reason: All values come from the patch data.
 
-Lux's damaging spells charge the target with energy for a few seconds. Lux's next attack ignites the energy, dealing bonus magic damage (depending on Lux's level) to the target.
+30 to 200 by level + 35% AP
 
 ## Q - Light Binding
 
@@ -31,10 +31,10 @@ Coverage: partial
 
 Description signature: 79e20c792d753b24ecef028d05785aa93f874c985e4a738d7845b416db84f0a9
 
-- championDetail: 5c219966f12d3eed1563d1c86aef2db03811caab465c3f4ca4be47d4c29624b4
-- championBin: 9f620d2c05abcd401dd5c2776187cb8b80e1b1389b89ed785f0ba0e7ae7e62d5
+- championDetail: a37857771f0d31bdc07c83990978dd7a196e028c35693f3182e7decf6ed2a4ca
+- championBin: 86a433dbe0ee32c909cc4e6e0e03122b9f4933acedf5260c121e866f8432e77f
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
 
@@ -64,10 +64,10 @@ Coverage: unsupported
 
 Description signature: f824e2e14b98829487d1d37c6b35aca1a307426169698892a0533d42183776f7
 
-- championDetail: 5c219966f12d3eed1563d1c86aef2db03811caab465c3f4ca4be47d4c29624b4
-- championBin: 9f620d2c05abcd401dd5c2776187cb8b80e1b1389b89ed785f0ba0e7ae7e62d5
+- championDetail: a37857771f0d31bdc07c83990978dd7a196e028c35693f3182e7decf6ed2a4ca
+- championBin: 86a433dbe0ee32c909cc4e6e0e03122b9f4933acedf5260c121e866f8432e77f
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet.
 
@@ -87,10 +87,10 @@ Coverage: partial
 
 Description signature: 891d36c203d3e25c2d88c9bc01f7ac040b8b9b971206757c53f2c596fe1ab50e
 
-- championDetail: 5c219966f12d3eed1563d1c86aef2db03811caab465c3f4ca4be47d4c29624b4
-- championBin: 9f620d2c05abcd401dd5c2776187cb8b80e1b1389b89ed785f0ba0e7ae7e62d5
+- championDetail: a37857771f0d31bdc07c83990978dd7a196e028c35693f3182e7decf6ed2a4ca
+- championBin: 86a433dbe0ee32c909cc4e6e0e03122b9f4933acedf5260c121e866f8432e77f
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
 
@@ -120,10 +120,10 @@ Coverage: partial
 
 Description signature: 18aed3d39581896d323909ef7183ed4ff81b834cf1a1005a542eec753509f7a2
 
-- championDetail: 5c219966f12d3eed1563d1c86aef2db03811caab465c3f4ca4be47d4c29624b4
-- championBin: 9f620d2c05abcd401dd5c2776187cb8b80e1b1389b89ed785f0ba0e7ae7e62d5
+- championDetail: a37857771f0d31bdc07c83990978dd7a196e028c35693f3182e7decf6ed2a4ca
+- championBin: 86a433dbe0ee32c909cc4e6e0e03122b9f4933acedf5260c121e866f8432e77f
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
 

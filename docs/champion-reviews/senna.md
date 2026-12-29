@@ -1,29 +1,69 @@
 # Senna combat review
 
-Patch: 16.16
+Patch: 16.24
 
 ## P - Absolution
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: e7b644f983b9430e532e71952c528eb4960d54f0c7a7c71a7a7d2f2ef918462b
 
-- championDetail: 50d10d7bee2dff13a478472a93f84a30e481d7a2a65f69bc08dbcce218669fdc
-- championBin: f97450e21955b3eb802bd53084ce457be3ab452534c1152e5ca66ddc7fd5f43e
+- championDetail: de5d1d5010e87b6f2a0dadde416eacdd483d2548a4a14271e6b8aa95bc83683c
+- championBin: e1b41f038162a38a7441711ef683b7b94d6f823d4ffdff3a28996a83eb8c218f
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
+All values come from the patch data. All values come from the patch data. All values come from the patch data. All values come from the patch data. All values come from the patch data.
 
-### Absolution Remaining Combat Behavior
+### Absolution Attack damage
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: conditional-amplifier
-- Reason: The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: All values come from the patch data.
 
-When units die near Senna, their souls are periodically trapped by the Black Mist. Senna can attack these souls to free them, absorbing the Mist that held them in death. Mist fuels her Relic Cannon's power with increased Attack Damage, Attack Range, and Critical Strike Chance. Attacks from Senna's Relic Cannon take longer to fire, deal bonus damage, and briefly grant her a portion of her target's Move Speed.
+0.75 per stack
+
+### Absolution Critical strike chance
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: All values come from the patch data.
+
+whole steps of 0.5% per stack
+
+### Absolution Critical strike damage
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: All values come from the patch data.
+
+-20%
+
+### Absolution - Relic Cannon
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: on-hit
+- Reason: All values come from the patch data.
+
+20% total AD
+
+### Absolution - Mist
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: stacking-proc
+- Reason: All values come from the patch data.
+
+(1% to 10% by level) target current health
 
 ## Q - Piercing Darkness
 
@@ -31,10 +71,10 @@ Coverage: partial
 
 Description signature: beec3f5983cd294f5af20ed84c50cd63b99fe172293f219193b13f3989ff4d53
 
-- championDetail: 50d10d7bee2dff13a478472a93f84a30e481d7a2a65f69bc08dbcce218669fdc
-- championBin: f97450e21955b3eb802bd53084ce457be3ab452534c1152e5ca66ddc7fd5f43e
+- championDetail: de5d1d5010e87b6f2a0dadde416eacdd483d2548a4a14271e6b8aa95bc83683c
+- championBin: e1b41f038162a38a7441711ef683b7b94d6f823d4ffdff3a28996a83eb8c218f
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the cooldown-modifier family, but a complete reviewed binding has not been compiled yet.
 
@@ -64,10 +104,10 @@ Coverage: partial
 
 Description signature: 3c320b8dd0724cfe1d1e35d0795e4a1271bf4387a7addd7a22fe7de2bcb13980
 
-- championDetail: 50d10d7bee2dff13a478472a93f84a30e481d7a2a65f69bc08dbcce218669fdc
-- championBin: f97450e21955b3eb802bd53084ce457be3ab452534c1152e5ca66ddc7fd5f43e
+- championDetail: de5d1d5010e87b6f2a0dadde416eacdd483d2548a4a14271e6b8aa95bc83683c
+- championBin: e1b41f038162a38a7441711ef683b7b94d6f823d4ffdff3a28996a83eb8c218f
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the scheduled-damage family, but a complete reviewed binding has not been compiled yet.
 
@@ -97,10 +137,10 @@ Coverage: out-of-scope
 
 Description signature: 39a4e2c7fcb316c5240549f5922bfa2560a24f8781933a86cb184921c2aec5c5
 
-- championDetail: 50d10d7bee2dff13a478472a93f84a30e481d7a2a65f69bc08dbcce218669fdc
-- championBin: f97450e21955b3eb802bd53084ce457be3ab452534c1152e5ca66ddc7fd5f43e
+- championDetail: de5d1d5010e87b6f2a0dadde416eacdd483d2548a4a14271e6b8aa95bc83683c
+- championBin: e1b41f038162a38a7441711ef683b7b94d6f823d4ffdff3a28996a83eb8c218f
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
 
@@ -120,10 +160,10 @@ Coverage: partial
 
 Description signature: 36d67b4bcfce9139aa79a48519f0bdc9575385d76efae90c70e910911f534995
 
-- championDetail: 50d10d7bee2dff13a478472a93f84a30e481d7a2a65f69bc08dbcce218669fdc
-- championBin: f97450e21955b3eb802bd53084ce457be3ab452534c1152e5ca66ddc7fd5f43e
+- championDetail: de5d1d5010e87b6f2a0dadde416eacdd483d2548a4a14271e6b8aa95bc83683c
+- championBin: e1b41f038162a38a7441711ef683b7b94d6f823d4ffdff3a28996a83eb8c218f
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet.
 

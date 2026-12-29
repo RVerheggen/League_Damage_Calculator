@@ -1,6 +1,12 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
+import { abilityDamageCatalog } from "./ability-damage-catalog.ts";
+import type { PassiveModel } from "./passive-effects.ts";
+import { abilityStateCatalog, passiveCatalog } from "./passive-catalog.ts";
 import { createHash } from "node:crypto";
 import type { FormulaNode } from "../src/domain/formula";
+import { describeFormula } from "../src/domain/describe-formula.ts";
+import { stackThenProc } from "./effect-templates.ts";
+import { wikiDurations } from "./wiki-values.ts";
 import type {
   ActionDefinition,
   ActionParameterDefinition,
@@ -32,6 +38,10 @@ type ChampionLike = Pick<ChampionDefinition, "id" | "alias" | "name" | "title" |
   actions?: ActionDefinition[];
   inputs?: ScenarioInputDefinition[];
   effectPrograms?: EffectProgramDefinition[];
+  /** The passive as compiled from the passive catalog. */
+  passiveModel?: PassiveModel;
+  /** Abilities without a direct hit, compiled from the same blocks. */
+  spellModels?: Record<string, PassiveModel>;
 };
 
 type KnownSource = {
@@ -89,6 +99,11 @@ function program(
   triggers: EffectProgramDefinition["triggers"],
 ): EffectProgramDefinition {
   return { id, label, owner, sourceId: source, template, rankSource, triggers };
+}
+
+/** Its triggers are built entirely from patch data by the matching binding. */
+function boundProgram(id: string, label: string, source: string, template: EffectTemplateId, rankSource: string) {
+  return program(id, label, "champion", source, template, rankSource, []);
 }
 
 function armNextHit(
@@ -261,43 +276,29 @@ function knownSources(): Map<string, KnownSource> {
     coverageNote: "Silver Bolts uses a per-target expiring counter and threshold damage program.",
     effects: [{
       id: "vayne-w-silver-bolts", label: "Silver Bolts Third Hit", kind: "passive-proc", coverage: "modeled",
-      description: "Basic attacks and Condemn add a 3.5-second stack. The third stack consumes the counter and deals maximum-health true damage with a minimum.",
-      damageType: "true", formulaLabel: "max(6 / 7 / 8 / 9 / 10% target max health, 50 / 65 / 80 / 95 / 110)",
-      formula: { type: "max", nodes: [product(ranked([0.06, 0.07, 0.08, 0.09, 0.1]), { type: "target-stat", key: "maxHealth" }), ranked([50, 65, 80, 95, 110])] },
+      description: "Basic attacks and Condemn add a stack that expires. The third stack consumes the counter and deals maximum-health true damage with a minimum.",
+      damageType: "true",
     }],
-    components: [component("vayne-w-stacks", "Silver Bolts", "Basic attacks and Condemn add a per-target stack for 3.5 seconds. At three stacks, all stacks are consumed for true damage.", "modeled", "stacking-proc", "Compiled by the generic stacking-proc template.", { formulaBindings: ["VayneW.SilverBoltsDamage"], valueBindings: ["VayneW.StackDuration", "VayneW.MaxStacks"] })],
-    programs: [program("champion:67:W:silver-bolts", "Silver Bolts", "champion", sourceId(67, "W"), "stacking-proc", "W", [
-      { id: "vayne-w-attack-stack", event: "basic-attack-hit", priority: 10, conditions: [{ type: "hit", value: true }, { type: "rank-at-least", sourceId: "W", value: 1 }], operations: [{ type: "increment-state", key: "silver-bolts", amount: literal(1), maximum: literal(3), duration: literal(3.5), label: "Silver Bolts Stack" }] },
-      { id: "vayne-w-condemn-stack", event: "ability-hit", priority: 10, conditions: [{ type: "source-id", value: sourceId(67, "E") }, { type: "hit", value: true }, { type: "rank-at-least", sourceId: "W", value: 1 }], operations: [{ type: "increment-state", key: "silver-bolts", amount: literal(1), maximum: literal(3), duration: literal(3.5), label: "Silver Bolts Stack" }] },
-      { id: "vayne-w-proc-attack", event: "basic-attack-hit", priority: 20, conditions: [{ type: "state-value", key: "silver-bolts", operator: "gte", value: 3 }], operations: [{ type: "damage", label: "Silver Bolts - Third Hit", damageType: "true", formula: { type: "max", nodes: [product(ranked([0.06, 0.07, 0.08, 0.09, 0.1]), { type: "target-stat", key: "maxHealth" }), ranked([50, 65, 80, 95, 110])] }, formulaLabel: "Maximum-health true damage with a rank-based minimum" }, { type: "consume-state", key: "silver-bolts", label: "Silver Bolts Consumed" }] },
-      { id: "vayne-w-proc-condemn", event: "ability-hit", priority: 20, conditions: [{ type: "source-id", value: sourceId(67, "E") }, { type: "state-value", key: "silver-bolts", operator: "gte", value: 3 }], operations: [{ type: "damage", label: "Silver Bolts - Third Hit", damageType: "true", formula: { type: "max", nodes: [product(ranked([0.06, 0.07, 0.08, 0.09, 0.1]), { type: "target-stat", key: "maxHealth" }), ranked([50, 65, 80, 95, 110])] }, formulaLabel: "Maximum-health true damage with a rank-based minimum" }, { type: "consume-state", key: "silver-bolts", label: "Silver Bolts Consumed" }] },
-    ])],
+    components: [component("vayne-w-stacks", "Silver Bolts", "Basic attacks and Condemn add an expiring per-target stack. At three stacks, all stacks are consumed for true damage.", "modeled", "stacking-proc", "Compiled by the generic stacking-proc template.", { formulaBindings: ["VayneW.SilverBoltsDamage"], valueBindings: ["VayneW.StackDuration", "VayneW.MaxStacks"] })],
+    programs: [boundProgram("champion:67:W:silver-bolts", "Silver Bolts", sourceId(67, "W"), "stacking-proc", "W")],
     spellPatch: { baseDamage: five(), ratioAD: 0, ratioAP: 0, scalings: [] },
   });
   set(67, "E", {
     coverage: "modeled",
     coverageNote: "Condemn direct damage, terrain collision, and Silver Bolts application are modeled.",
     parameters: [{ id: "wallCollision", type: "boolean", label: "Hits Terrain", defaultValue: false }],
-    components: [component("vayne-e-damage", "Condemn", "Physical damage applies one Silver Bolts stack. Terrain collision adds a separate 150% bonus packet.", "modeled", "direct-damage", "The primary packet is generic and the terrain child packet is declarative.", { formulaBindings: ["VayneE.TotalDamage"] })],
+    components: [component("vayne-e-damage", "Condemn", "Physical damage applies one Silver Bolts stack. Terrain collision adds a separate bonus packet.", "modeled", "direct-damage", "The primary packet is generic and the terrain child packet is declarative.", { formulaBindings: ["VayneE.TotalDamage"] })],
     programs: [program("champion:67:E:terrain", "Condemn Terrain Collision", "champion", sourceId(67, "E"), "multi-hit-action", "E", [{
       id: "vayne-e-terrain", event: "ability-hit", priority: 5,
       conditions: [{ type: "source-id", value: sourceId(67, "E") }, { type: "parameter", key: "wallCollision", operator: "eq", value: true }],
       operations: [{ type: "damage", label: "Condemn - Terrain Collision", damageType: "physical", formula: product(literal(1.5), sum(ranked([50, 85, 120, 155, 190]), stat("bonusAttackDamage", 0.5))), formulaLabel: "150% bonus of 50 / 85 / 120 / 155 / 190 + 50% bonus AD" }],
     }])],
-    primaryCalculation: null,
-    spellPatch: {
-      damageType: "physical",
-      baseDamage: [50, 85, 120, 155, 190],
-      ratioAD: 0.5,
-      ratioAP: 0,
-      scalings: [{ stat: "attackDamage", scope: "bonus", values: five(0.5) }],
-    },
   });
   set(67, "R", {
     coverage: "modeled",
     coverageNote: "Final Hour uses timed stat state and a declarative Tumble cooldown modifier.",
     effects: [
-      { id: "vayne-r-final-hour", label: "Final Hour Attack Damage", kind: "stat-buff", coverage: "modeled", description: "Grants 35 / 50 / 65 attack damage for 8 / 10 / 12 seconds.", formulaLabel: "+35 / 50 / 65 attack damage" },
+      { id: "vayne-r-final-hour", label: "Final Hour Attack Damage", kind: "stat-buff", coverage: "modeled", description: "Grants rank-based attack damage for a rank-based duration.", formulaLabel: "+35 / 50 / 65 attack damage" },
       { id: "vayne-r-tumble-cooldown", label: "Tumble Cooldown", kind: "cooldown-modifier", coverage: "modeled", description: "Reduces Tumble cooldown while Final Hour is active.", formulaLabel: "30 / 40 / 50% cooldown reduction" },
       { id: "vayne-r-utility", label: "Movement And Invisibility", kind: "utility", coverage: "out-of-scope", description: "Movement speed and invisibility do not alter the supported damage result." },
     ],
@@ -317,11 +318,11 @@ function knownSources(): Map<string, KnownSource> {
   });
 
   const empowered: Array<[number, string, string, number, "physical" | "magic", FormulaNode, string, Parameters<typeof armNextHit>[7]?]> = [
-    [24, "W", "Empower", 10, "magic", sum(ranked([50, 85, 120, 155, 190]), stat("totalAbilityPower", 0.6)), "50 / 85 / 120 / 155 / 190 + 60% AP", { consumeOnSourceIds: [sourceId(24, "Q")] }],
-    [122, "W", "Crippling Strike", 4, "physical", product(ranked([0.4, 0.45, 0.5, 0.55, 0.6]), stat("totalAttackDamage")), "+40 / 45 / 50 / 55 / 60% total AD", { critical: "attack" }],
+    [24, "W", "Empower", wikiDurations["champion:24:W"].seconds, "magic", sum(ranked([50, 85, 120, 155, 190]), stat("totalAbilityPower", 0.6)), "50 / 85 / 120 / 155 / 190 + 60% AP", { consumeOnSourceIds: [sourceId(24, "Q")] }],
+    [122, "W", "Crippling Strike", wikiDurations["champion:122:W"].seconds, "physical", product(ranked([0.4, 0.45, 0.5, 0.55, 0.6]), stat("totalAttackDamage")), "+40 / 45 / 50 / 55 / 60% total AD", { critical: "attack" }],
     [86, "Q", "Decisive Strike", 4.5, "physical", sum(ranked([30, 60, 90, 120, 150]), stat("totalAttackDamage", 0.5)), "30 / 60 / 90 / 120 / 150 + 50% total AD", {}],
-    [53, "E", "Power Fist", 5, "physical", sum(stat("totalAttackDamage"), stat("totalAbilityPower", 0.25)), "+100% total AD + 25% AP", { cooldownOnConsume: [7, 6.5, 6, 5.5, 5] }],
-    [89, "Q", "Shield of Daybreak", 6, "magic", sum(ranked([10, 35, 60, 85, 110]), stat("totalAbilityPower", 0.3)), "10 / 35 / 60 / 85 / 110 + 30% AP", {}],
+    [53, "E", "Power Fist", wikiDurations["champion:53:E"].seconds, "physical", sum(stat("totalAttackDamage"), stat("totalAbilityPower", 0.25)), "+100% total AD + 25% AP", { cooldownOnConsume: [7, 6.5, 6, 5.5, 5] }],
+    [89, "Q", "Shield of Daybreak", wikiDurations["champion:89:Q"].seconds, "magic", sum(ranked([10, 35, 60, 85, 110]), stat("totalAbilityPower", 0.3)), "10 / 35 / 60 / 85 / 110 + 30% AP", {}],
   ];
   for (const [championId, key, label, duration, damageType, formula, formulaLabel, options] of empowered) {
     set(championId, key, {
@@ -363,8 +364,8 @@ function knownSources(): Map<string, KnownSource> {
     coverageNote: "Skip 'n Slash applies its four-second attack-speed and magic on-hit buffs, and the first successful attack refunds the patch-ranked share of E's total cooldown. Dash, range, and attack-timer reset behavior are outside manually timed damage.",
     effects: [
       { id: "gwen-e-on-hit", label: "Skip 'n Slash On-Hit", kind: "stat-buff", coverage: "modeled", description: "For four seconds, successful basic attacks add magic damage.", damageType: "magic", formulaLabel: "15 + 20% AP", formula: sum(literal(15), stat("totalAbilityPower", 0.2)) },
-      { id: "gwen-e-attack-speed", label: "Skip 'n Slash Attack Speed", kind: "stat-buff", coverage: "modeled", description: "Grants 30 / 42.5 / 55 / 67.5 / 80% attack speed for four seconds.", formulaLabel: "30 / 42.5 / 55 / 67.5 / 80% attack speed" },
-      { id: "gwen-e-cooldown", label: "Skip 'n Slash Cooldown Refund", kind: "cooldown-modifier", coverage: "modeled", description: "The first successful basic attack refunds 25 / 35 / 45 / 55 / 65% of E's total cooldown.", formulaLabel: "25 / 35 / 45 / 55 / 65% of total cooldown" },
+      { id: "gwen-e-attack-speed", label: "Skip 'n Slash Attack Speed", kind: "stat-buff", coverage: "modeled", description: "Grants rank-based attack speed for four seconds.", formulaLabel: "30 / 42.5 / 55 / 67.5 / 80% attack speed" },
+      { id: "gwen-e-cooldown", label: "Skip 'n Slash Cooldown Refund", kind: "cooldown-modifier", coverage: "modeled", description: "The first successful basic attack refunds a rank-based share of E's total cooldown.", formulaLabel: "25 / 35 / 45 / 55 / 65% of total cooldown" },
     ],
     components: [
       component("gwen-e-on-hit", "Skip 'n Slash On-Hit", "Successful basic attacks during the four-second buff add 15 plus 20% AP magic damage.", "modeled", "timed-on-hit", "Compiled by the reusable timed-on-hit template.", { formulaBindings: ["GwenE.OnHitDamage"], valueBindings: ["GwenE.BuffDuration"] }),
@@ -575,20 +576,7 @@ function knownSources(): Map<string, KnownSource> {
     components: [component("draven-q-axes", "Spinning Axe Recurrence", "Casting Q readies an axe, a successful attack consumes one held axe for bonus physical damage, and catching it readies another. Draven may hold two axes.", "unsupported", "recurring-attack-state", "The runtime needs a typed per-attack catch result and post-hit axe return timing before this can compile safely.", { formulaBindings: ["DravenQ.TotalDamage"], valueBindings: ["DravenQ.AxeDuration", "DravenQ.MaxAxes"] })],
   });
 
-  set(11, "P", {
-    coverage: "unsupported",
-    coverageNote: "Double Strike is damage-relevant and mapped to the attack-cycle family. It must count qualifying attacks and emit a second attack packet at its threshold.",
-    components: [component("masteryi-p-double-strike", "Double Strike Cycle", "Consecutive basic attacks advance a cycle whose threshold attack strikes twice.", "unsupported", "attack-cycle", "The runtime does not yet combine a persistent attack cycle with a second basic-attack packet and its trigger policy.")],
-  });
 
-  set(875, "P", {
-    coverage: "unsupported",
-    coverageNote: "Pit Grit is damage-relevant and mapped to the attack-cycle family. Left and right punches alternate, and the right punch has separate damage and timing.",
-    components: [
-      component("sett-p-punch-cycle", "Left And Right Punch Cycle", "Basic attacks alternate between left and right punches. The right punch is faster and deals additional damage.", "unsupported", "attack-cycle", "The runtime does not yet persist an alternating attack variant while preserving the selected attack outcome."),
-      component("sett-p-regeneration", "Missing-Health Regeneration", "Sett gains health regeneration based on missing health.", "out-of-scope", null, "Healing totals are outside scope because this one-way damage simulation does not use attacker regeneration to change outgoing damage."),
-    ],
-  });
 
   set(498, "W", {
     coverage: "unsupported",
@@ -600,20 +588,20 @@ function knownSources(): Map<string, KnownSource> {
     ],
   });
 
-  const customSources: Array<[number, string, string, string]> = [
-    [78, "Q", "Poppy Hammer Shock", "Two-stage maximum-health damage needs explicit initial and detonation action semantics."],
-    [78, "E", "Poppy Heroic Charge", "Terrain collision changes both damage and the supported action outcome."],
-    [78, "R", "Poppy Keeper's Verdict", "Charge percentage continuously changes the damage multiplier."],
-    [44, "E", "Taric Dazzle", "The reviewed formula combines AP and armor in a handler-backed direct packet."],
-    [36, "Q", "Dr. Mundo Infected Bonesaw", "Champion damage uses current health with a rank-based minimum."],
-    [86, "R", "Garen Demacian Justice", "The true-damage formula depends on target missing health."],
-    [516, "W", "Ornn Bellows Breath", "The selected full-breath result aggregates all ticks into maximum-health damage."],
+  const formulaSources: Array<[number, string, string, string]> = [
+    [78, "Q", "Hammer Shock", "Each impact adds a share of the target's maximum health. The initial smash and the delayed eruption are separate hits."],
+    [78, "E", "Heroic Charge", "Terrain collision repeats the tackle damage."],
+    [78, "R", "Keeper's Verdict", "Charge percentage scales the damage between the snap cast and a full charge."],
+    [44, "E", "Dazzle", "The structured formula combines AP and bonus armor."],
+    [36, "Q", "Infected Bonesaw", "Damage uses the target's current health with a rank-based minimum."],
+    [86, "R", "Demacian Justice", "True damage grows with the target's missing health."],
+    [516, "W", "Bellows Breath", "The full breath deals a share of the target's maximum health."],
   ];
-  for (const [championId, key, label, description] of customSources) {
+  for (const [championId, key, label, description] of formulaSources) {
     set(championId, key, {
       coverage: "modeled",
-      coverageNote: `${label} is executed by a reviewed custom handler that returns generic damage operations.`,
-      components: [component(`${sourceId(championId, key)}:custom`, label, description, "modeled", null, "A dedicated reviewed handler is retained because the current template vocabulary cannot express the action semantics without distortion.", { disposition: "custom", customHandlerId: sourceId(championId, key) })],
+      coverageNote: `${label} is a direct damage formula built from the patch data. ${description}`,
+      components: [component(`${sourceId(championId, key)}:formula`, label, description, "modeled", "direct-damage", "Compiled as one structured formula for the generic direct-damage evaluator.")],
     });
   }
   const poppyQ = sources.get(sourceId(78, "Q"));
@@ -624,7 +612,7 @@ function knownSources(): Map<string, KnownSource> {
   const poppyE = sources.get(sourceId(78, "E"));
   if (poppyE) poppyE.parameters = [{ id: "wallCollision", type: "boolean", label: "Hits Terrain", defaultValue: false }];
   const poppyR = sources.get(sourceId(78, "R"));
-  if (poppyR) poppyR.parameters = [{ id: "chargePercent", type: "number", label: "Charge", defaultValue: 0, min: 0, max: 100, step: 5 }];
+  if (poppyR) poppyR.parameters = [{ id: "chargePercent", type: "number", label: "Charge", defaultValue: 100, min: 0, max: 100, step: 5 }];
 
   set(2, "R", {
     coverage: "modeled",
@@ -656,41 +644,15 @@ function knownSources(): Map<string, KnownSource> {
 
   set(166, "P", {
     coverage: "modeled",
-    coverageNote: "Dirty Fighting uses generic multi-hit, per-target stacking, threshold damage, and shield-lockout programs with patch 16.16 values.",
+    coverageNote: "Dirty Fighting uses generic multi-hit, per-target stacking, threshold damage, and shield-lockout programs with values read from the patch data.",
     parameters: [{ id: "secondShot", type: "boolean", label: "Fire Second Shot", defaultValue: true }],
     components: [
       component("akshan-p-second-shot", "Second Shot", "A basic attack fires a second physical attack for 50% total AD unless canceled.", "modeled", "multi-hit-action", "The basic-attack action exposes a typed second-shot control.", { formulaBindings: ["AkshanPassive.SecondAutoDamage"] }),
-      component("akshan-p-dirty-fighting", "Dirty Fighting", "Basic attacks and ability hits add per-target stacks for 4.5 seconds. Three stacks are consumed for level-scaled magic damage.", "modeled", "stacking-proc", "Compiled by the generic stacking-proc template.", { formulaBindings: ["AkshanPassive.PassiveProcDamage"], valueBindings: ["AkshanPassive.MaxStacks", "AkshanPassive.DebuffDuration"] }),
+      component("akshan-p-dirty-fighting", "Dirty Fighting", "Basic attacks and ability hits add expiring per-target stacks. Three stacks are consumed for level-scaled magic damage.", "modeled", "stacking-proc", "Compiled by the generic stacking-proc template.", { formulaBindings: ["AkshanPassive.PassiveProcDamage"], valueBindings: ["AkshanPassive.MaxStacks", "AkshanPassive.DebuffDuration"] }),
       component("akshan-p-shield", "Dirty Fighting Shield", "A champion-target proc grants a level-scaled shield with a level-scaled lockout.", "modeled", "shield-with-lockout", "Compiled as a shield operation guarded by participant proc state.", { formulaBindings: ["AkshanPassive.TotalShieldAmount", "AkshanPassive.PassiveCooldown"] }),
       component("akshan-p-movement", "Canceled Shot Movement", "Canceling the second attack grants movement speed.", "out-of-scope", null, "Movement speed does not change a manually timed damage result."),
     ],
-    programs: [program("champion:166:P:dirty-fighting", "Dirty Fighting", "champion", sourceId(166, "P"), "stacking-proc", "P", [
-      { id: "akshan-p-second-shot", event: "basic-attack-hit", priority: 5, conditions: [{ type: "parameter", key: "secondShot", operator: "eq", value: true }], operations: [{ type: "damage", label: "Dirty Fighting - Second Shot", damageType: "physical", formula: stat("totalAttackDamage", 0.5), formulaLabel: "50% total AD", critical: "attack" }] },
-      { id: "akshan-p-attack-stack", event: "basic-attack-hit", priority: 10, conditions: [{ type: "hit", value: true }], operations: [{ type: "increment-state", key: "dirty-fighting", amount: literal(1), maximum: literal(3), duration: literal(4.5), label: "Dirty Fighting Stack" }] },
-      { id: "akshan-p-ability-stack", event: "ability-hit", priority: 10, conditions: [{ type: "hit", value: true }], operations: [{ type: "increment-state", key: "dirty-fighting", amount: literal(1), maximum: literal(3), duration: literal(4.5), label: "Dirty Fighting Stack" }] },
-      { id: "akshan-p-attack-proc", event: "basic-attack-hit", priority: 20, conditions: [{ type: "state-value", key: "dirty-fighting", operator: "gte", value: 3 }], operations: [
-        { type: "damage", label: "Dirty Fighting - Third Hit", damageType: "magic", formula: sum({ type: "breakpoints", values: [{ level: 1, value: 15 }, { level: 6, value: 40 }, { level: 11, value: 80 }, { level: 16, value: 150 }] }, stat("totalAbilityPower", 0.6)), formulaLabel: "15 / 40 / 80 / 150 by level + 60% AP" },
-        { type: "shield", label: "Dirty Fighting Shield", formula: sum({ type: "level-interpolation", start: 40, end: 280 }, stat("bonusAttackDamage", 0.35)), duration: literal(2), lockoutKey: "dirty-fighting-shield-lockout", lockoutDuration: { type: "breakpoints", values: [{ level: 1, value: 16 }, { level: 6, value: 12 }, { level: 11, value: 8 }, { level: 16, value: 4 }] } },
-        { type: "consume-state", key: "dirty-fighting", label: "Dirty Fighting Consumed" },
-      ] },
-      { id: "akshan-p-ability-proc", event: "ability-hit", priority: 20, conditions: [{ type: "state-value", key: "dirty-fighting", operator: "gte", value: 3 }], operations: [
-        { type: "damage", label: "Dirty Fighting - Third Hit", damageType: "magic", formula: sum({ type: "breakpoints", values: [{ level: 1, value: 15 }, { level: 6, value: 40 }, { level: 11, value: 80 }, { level: 16, value: 150 }] }, stat("totalAbilityPower", 0.6)), formulaLabel: "15 / 40 / 80 / 150 by level + 60% AP" },
-        { type: "shield", label: "Dirty Fighting Shield", formula: sum({ type: "level-interpolation", start: 40, end: 280 }, stat("bonusAttackDamage", 0.35)), duration: literal(2), lockoutKey: "dirty-fighting-shield-lockout", lockoutDuration: { type: "breakpoints", values: [{ level: 1, value: 16 }, { level: 6, value: 12 }, { level: 11, value: 8 }, { level: 16, value: 4 }] } },
-        { type: "consume-state", key: "dirty-fighting", label: "Dirty Fighting Consumed" },
-      ] },
-      { id: "akshan-p-second-shot-stack", event: "basic-attack-hit", priority: 30, conditions: [{ type: "hit", value: true }, { type: "parameter", key: "secondShot", operator: "eq", value: true }], operations: [{ type: "increment-state", key: "dirty-fighting", amount: literal(1), maximum: literal(3), duration: literal(4.5), label: "Dirty Fighting Second-Shot Stack" }] },
-      { id: "akshan-p-second-shot-proc", event: "basic-attack-hit", priority: 40, conditions: [{ type: "parameter", key: "secondShot", operator: "eq", value: true }, { type: "state-value", key: "dirty-fighting", operator: "gte", value: 3 }], operations: [
-        { type: "damage", label: "Dirty Fighting - Third Hit", damageType: "magic", formula: sum({ type: "breakpoints", values: [{ level: 1, value: 15 }, { level: 6, value: 40 }, { level: 11, value: 80 }, { level: 16, value: 150 }] }, stat("totalAbilityPower", 0.6)), formulaLabel: "15 / 40 / 80 / 150 by level + 60% AP" },
-        { type: "shield", label: "Dirty Fighting Shield", formula: sum({ type: "level-interpolation", start: 40, end: 280 }, stat("bonusAttackDamage", 0.35)), duration: literal(2), lockoutKey: "dirty-fighting-shield-lockout", lockoutDuration: { type: "breakpoints", values: [{ level: 1, value: 16 }, { level: 6, value: 12 }, { level: 11, value: 8 }, { level: 16, value: 4 }] } },
-        { type: "consume-state", key: "dirty-fighting", label: "Dirty Fighting Consumed" },
-      ] },
-      { id: "akshan-p-second-ability-stack", event: "ability-hit", priority: 30, conditions: [{ type: "hit", value: true }, { type: "parameter", key: "hitCount", operator: "gte", value: 2 }], operations: [{ type: "increment-state", key: "dirty-fighting", amount: literal(1), maximum: literal(3), duration: literal(4.5), label: "Dirty Fighting Second-Hit Stack" }] },
-      { id: "akshan-p-second-ability-proc", event: "ability-hit", priority: 40, conditions: [{ type: "parameter", key: "hitCount", operator: "gte", value: 2 }, { type: "state-value", key: "dirty-fighting", operator: "gte", value: 3 }], operations: [
-        { type: "damage", label: "Dirty Fighting - Third Hit", damageType: "magic", formula: sum({ type: "breakpoints", values: [{ level: 1, value: 15 }, { level: 6, value: 40 }, { level: 11, value: 80 }, { level: 16, value: 150 }] }, stat("totalAbilityPower", 0.6)), formulaLabel: "15 / 40 / 80 / 150 by level + 60% AP" },
-        { type: "shield", label: "Dirty Fighting Shield", formula: sum({ type: "level-interpolation", start: 40, end: 280 }, stat("bonusAttackDamage", 0.35)), duration: literal(2), lockoutKey: "dirty-fighting-shield-lockout", lockoutDuration: { type: "breakpoints", values: [{ level: 1, value: 16 }, { level: 6, value: 12 }, { level: 11, value: 8 }, { level: 16, value: 4 }] } },
-        { type: "consume-state", key: "dirty-fighting", label: "Dirty Fighting Consumed" },
-      ] },
-    ])],
+    programs: [boundProgram("champion:166:P:dirty-fighting", "Dirty Fighting", sourceId(166, "P"), "stacking-proc", "P")],
   });
 
   set(166, "Q", {
@@ -707,19 +669,11 @@ function knownSources(): Map<string, KnownSource> {
     coverage: "modeled",
     coverageNote: "Moonsilver Blade uses generic timed attack stacks, threshold damage, and after-cast attack-speed state.",
     components: [
-      component("diana-p-cleave", "Moonsilver Blade Cleave", "Every third successful basic attack consumes the five-second counter and adds level-scaled magic damage.", "modeled", "stacking-proc", "Compiled by the generic stacking-proc template.", { formulaBindings: ["DianaPassive.CleaveDamage"] }),
+      component("diana-p-cleave", "Moonsilver Blade Cleave", "Every third successful basic attack consumes the expiring counter and adds level-scaled magic damage.", "modeled", "stacking-proc", "Compiled by the generic stacking-proc template.", { formulaBindings: ["DianaPassive.CleaveDamage"] }),
       component("diana-p-attack-speed", "Moonsilver Blade Attack Speed", "Diana has level-scaled bonus attack speed. Casting an ability triples it for five seconds.", "modeled", "timed-stat-modifier", "Compiled as permanent and timed additive attack-speed modifiers.", { formulaBindings: ["DianaPassive.BonusAS", "DianaPassive.EmpoweredAS"] }),
       component("diana-p-monster", "Monster Multiplier", "The cleave deals increased damage to monsters.", "out-of-scope", null, "The supported target is a champion."),
     ],
-    programs: [program("champion:131:P:moonsilver-blade", "Moonsilver Blade", "champion", sourceId(131, "P"), "stacking-proc", "P", [
-      { id: "diana-p-base-as", event: "scenario-start", priority: 10, conditions: [], operations: [{ type: "stat-modifier", key: "moonsilver-base-as", stat: "attackSpeed", mode: "percent", formula: { type: "level-interpolation", start: 0.15, end: 0.35 }, label: "Moonsilver Blade Attack Speed" }] },
-      { id: "diana-p-cast-as", event: "cast", priority: 10, conditions: [], operations: [{ type: "stat-modifier", key: "moonsilver-cast-as", stat: "attackSpeed", mode: "percent", formula: product(literal(2), { type: "level-interpolation", start: 0.15, end: 0.35 }), duration: literal(5), label: "Moonsilver Blade Empowered Attack Speed" }] },
-      { id: "diana-p-stack", event: "basic-attack-hit", priority: 10, conditions: [{ type: "hit", value: true }], operations: [{ type: "increment-state", key: "moonsilver", amount: literal(1), maximum: literal(3), duration: literal(5), label: "Moonsilver Blade Stack" }] },
-      { id: "diana-p-proc", event: "basic-attack-hit", priority: 20, conditions: [{ type: "state-value", key: "moonsilver", operator: "gte", value: 3 }], operations: [
-        { type: "damage", label: "Moonsilver Blade - Third Attack", damageType: "magic", formula: sum({ type: "level-breakpoints", base: 20, initialPerLevel: 5, breakpoints: [{ level: 7, perLevel: 10 }, { level: 12, perLevel: 15 }, { level: 17, perLevel: 25 }] }, stat("totalAbilityPower", 0.5)), formulaLabel: "20 to 220 by level + 50% AP" },
-        { type: "consume-state", key: "moonsilver", label: "Moonsilver Blade Consumed" },
-      ] },
-    ])],
+    programs: [boundProgram("champion:131:P:moonsilver-blade", "Moonsilver Blade", sourceId(131, "P"), "stacking-proc", "P")],
   });
 
   set(110, "W", {
@@ -727,50 +681,29 @@ function knownSources(): Map<string, KnownSource> {
     coverageNote: "Blighted Quiver on-hit damage, Blight stacks, ability detonation, Q charge amplification, expiry, and cooldown reduction are modeled. The active missing-health Q empowerment and Chain of Corruption's delayed stack application remain unsupported.",
     components: [
       component("varus-w-on-hit", "Blighted Quiver On-Hit", "Basic attacks add patch-ranked magic damage and a Blight stack.", "modeled", "timed-on-hit", "Compiled by the generic timed-on-hit template.", { formulaBindings: ["VarusW.OnHitDamage"] }),
-      component("varus-w-blight", "Blight Detonation", "Q, E, and R consume up to three six-second marks for per-stack maximum-health magic damage. Q charge increases the detonation by up to 50%.", "modeled", "mark-and-consume", "Compiled by the generic mark-and-consume template.", { formulaBindings: ["VarusW.PercentHPPerStack"], valueBindings: ["VarusW.MaxStacks", "VarusW.DebuffDuration", "VarusW.CDRPerBlightStack"] }),
-      component("varus-w-cooldowns", "Blight Cooldown Reduction", "Each consumed stack reduces the remaining Q, W, and E cooldowns by 13% of their total cooldown, with Q charge scaling.", "modeled", "cooldown-modifier", "Emitted as generic remaining-cooldown operations."),
+      component("varus-w-blight", "Blight Detonation", "Q, E, and R consume up to three expiring marks for per-stack maximum-health magic damage. Q charge increases the detonation.", "modeled", "mark-and-consume", "Compiled by the generic mark-and-consume template.", { formulaBindings: ["VarusW.PercentHPPerStack"], valueBindings: ["VarusW.MaxStacks", "VarusW.DebuffDuration", "VarusW.CDRPerBlightStack"] }),
+      component("varus-w-cooldowns", "Blight Cooldown Reduction", "Each consumed stack reduces the remaining Q, W, and E cooldowns by a share of their total cooldown, with Q charge scaling.", "modeled", "cooldown-modifier", "Emitted as generic remaining-cooldown operations."),
       component("varus-w-active", "Blighted Quiver Active", "The active empowers the next Piercing Arrow with missing-health magic damage.", "unsupported", "mark-and-consume", "A reviewed state binding for the active missing-health packet is still required."),
       component("varus-w-r-stacks", "Chain Of Corruption Stack Application", "Chain of Corruption applies three Blight stacks over time after its initial hit.", "unsupported", "scheduled-damage", "The runtime does not yet schedule non-damage state operations."),
       component("varus-w-monster-cap", "Monster Damage Cap", "Blight damage is capped against monsters.", "out-of-scope", null, "The supported target is a champion."),
     ],
-    programs: [program("champion:110:W:blighted-quiver", "Blighted Quiver", "champion", sourceId(110, "W"), "mark-and-consume", "W", [
-      { id: "varus-w-on-hit", event: "basic-attack-hit", priority: 5, conditions: [{ type: "rank-at-least", sourceId: "W", value: 1 }, { type: "hit", value: true }], operations: [{ type: "damage", label: "Blighted Quiver On-Hit", damageType: "magic", formula: sum(ranked([4, 13, 22, 31, 40]), stat("totalAbilityPower", 0.25), stat("totalAttackDamage", 0.15)), formulaLabel: "4 / 13 / 22 / 31 / 40 + 25% AP + 15% total AD" }] },
-      { id: "varus-w-mark", event: "basic-attack-hit", priority: 10, conditions: [{ type: "rank-at-least", sourceId: "W", value: 1 }, { type: "hit", value: true }], operations: [{ type: "increment-state", key: "blight", amount: literal(1), maximum: literal(3), duration: literal(6), label: "Blight Stack" }] },
-      { id: "varus-w-q-detonate", event: "ability-hit", priority: 20, conditions: [{ type: "source-id", value: sourceId(110, "Q") }, { type: "state-value", key: "blight", operator: "gte", value: 1 }], operations: [
-        { type: "damage", label: "Blight Detonation", damageType: "magic", formula: product(state("blight"), { type: "target-stat", key: "maxHealth" }, sum(ranked([0.03, 0.035, 0.04, 0.045, 0.05]), stat("totalAbilityPower", 0.00013)), sum(literal(1), input("chargePercent", 0.005, 0))), formulaLabel: "Stacks x target max health x (3 / 3.5 / 4 / 4.5 / 5% + 1.3% per 100 AP), increased by up to 50% from Q charge" },
-        { type: "cooldown-modifier", sourceId: sourceId(110, "Q"), mode: "remaining-flat", formula: product(state("blight"), literal(0.13), event("cooldown:Q"), sum(literal(1), input("chargePercent", 0.005, 0))), label: "Blight Q Cooldown Reduction" },
-        { type: "cooldown-modifier", sourceId: sourceId(110, "W"), mode: "remaining-flat", formula: product(state("blight"), literal(0.13), event("cooldown:W"), sum(literal(1), input("chargePercent", 0.005, 0))), label: "Blight W Cooldown Reduction" },
-        { type: "cooldown-modifier", sourceId: sourceId(110, "E"), mode: "remaining-flat", formula: product(state("blight"), literal(0.13), event("cooldown:E"), sum(literal(1), input("chargePercent", 0.005, 0))), label: "Blight E Cooldown Reduction" },
-        { type: "consume-state", key: "blight", label: "Blight Consumed" },
-      ] },
-      ...["E", "R"].map((key) => ({
-        id: `varus-w-${key.toLowerCase()}-detonate`, event: "ability-hit" as const, priority: 20,
-        conditions: [{ type: "source-id" as const, value: sourceId(110, key) }, { type: "state-value" as const, key: "blight", operator: "gte" as const, value: 1 }],
-        operations: [
-          { type: "damage" as const, label: "Blight Detonation", damageType: "magic" as const, formula: product(state("blight"), { type: "target-stat", key: "maxHealth" }, sum(ranked([0.03, 0.035, 0.04, 0.045, 0.05]), stat("totalAbilityPower", 0.00013))), formulaLabel: "Stacks x target max health x (3 / 3.5 / 4 / 4.5 / 5% + 1.3% per 100 AP)" },
-          { type: "cooldown-modifier" as const, sourceId: sourceId(110, "Q"), mode: "remaining-flat" as const, formula: product(state("blight"), literal(0.13), event("cooldown:Q")), label: "Blight Q Cooldown Reduction" },
-          { type: "cooldown-modifier" as const, sourceId: sourceId(110, "W"), mode: "remaining-flat" as const, formula: product(state("blight"), literal(0.13), event("cooldown:W")), label: "Blight W Cooldown Reduction" },
-          { type: "cooldown-modifier" as const, sourceId: sourceId(110, "E"), mode: "remaining-flat" as const, formula: product(state("blight"), literal(0.13), event("cooldown:E")), label: "Blight E Cooldown Reduction" },
-          { type: "consume-state" as const, key: "blight", label: "Blight Consumed" },
-        ],
-      })),
-    ])],
+    programs: [boundProgram("champion:110:W:blighted-quiver", "Blighted Quiver", sourceId(110, "W"), "mark-and-consume", "W")],
     parameters: [],
   });
 
   set(110, "Q", {
     coverage: "modeled",
-    coverageNote: "Piercing Arrow uses its structured minimum-charge packet plus a typed 0 to 100 charge parameter for up to 50% additional physical damage and Blight amplification.",
-    parameters: [{ id: "chargePercent", type: "number", label: "Charge", defaultValue: 0, min: 0, max: 100, step: 5 }],
+    coverageNote: "Piercing Arrow uses its structured minimum-charge packet plus a typed 0 to 100 charge parameter for additional physical damage and Blight amplification.",
+    parameters: [{ id: "chargePercent", type: "number", label: "Charge", defaultValue: 100, min: 0, max: 100, step: 5 }],
     components: [
-      component("varus-q-damage", "Piercing Arrow Damage", "Deals minimum-charge physical damage and gains up to 50% additional damage with charge time.", "modeled", "direct-damage", "The structured minimum formula and declarative charge packet preserve the full rank array.", { formulaBindings: ["VarusQ.TotalDamageMinTooltip", "VarusQ.TotalDamageMax"] }),
+      component("varus-q-damage", "Piercing Arrow Damage", "Deals minimum-charge physical damage and gains additional damage with charge time.", "modeled", "direct-damage", "The structured minimum formula and declarative charge packet preserve the full rank array.", { formulaBindings: ["VarusQ.TotalDamageMinTooltip", "VarusQ.TotalDamageMax"] }),
       component("varus-q-pierce", "Piercing Reduction", "Damage falls after passing through earlier enemies.", "out-of-scope", null, "A one-on-one calculation targets the first champion hit."),
       component("varus-q-movement", "Charge Movement", "Charging slows Varus.", "out-of-scope", null, "Movement is outside the supported damage result."),
     ],
     programs: [program("champion:110:Q:charge", "Piercing Arrow Charge", "champion", sourceId(110, "Q"), "direct-damage", "Q", [{
       id: "varus-q-charge-damage", event: "ability-hit", priority: 5,
       conditions: [{ type: "source-id", value: sourceId(110, "Q") }, { type: "parameter", key: "chargePercent", operator: "gte", value: 1 }],
-      operations: [{ type: "damage", label: "Piercing Arrow Charge Damage", damageType: "physical", formula: product(sum(ranked([53.3336, 100.0005, 146.6674, 193.3343, 240.0012]), stat("totalAttackDamage", 0.8)), input("chargePercent", 0.005, 0)), formulaLabel: "Minimum-charge damage x up to 50% additional damage" }],
+      operations: [{ type: "damage", label: "Piercing Arrow Charge Damage", damageType: "physical", formula: product(sum(ranked([53.3336, 100.0005, 146.6674, 193.3343, 240.0012]), stat("totalAttackDamage", 0.8)), input("chargePercent", 0.005, 0)), formulaLabel: "Additional damage from the selected charge" }],
     }])],
   });
 
@@ -821,7 +754,6 @@ const reviewedFamilyOverrides = new Map<string, { template: EffectTemplateId; re
   [sourceId(203, "E"), { template: "stacking-proc", reason: "The target mark counts attacks and procs on the third attack within its duration." }],
   [sourceId(518, "W"), { template: "attack-cycle", reason: "Basic attacks advance a third-attack bonus-damage cycle." }],
   [sourceId(4, "E"), { template: "attack-cycle", reason: "Basic attacks advance a fourth-attack bonus-damage cycle." }],
-  [sourceId(5, "P"), { template: "attack-cycle", reason: "Basic attacks advance a third-attack damage and healing cycle." }],
 ]);
 
 function inferredTemplate(description: string): EffectTemplateId | null {
@@ -863,6 +795,15 @@ function genericComponents(key: string, name: string, description: string, cover
   return components;
 }
 
+/** Coverage for abilities whose hits are all listed in the ability damage catalog. */
+function damageComponents(key: string, name: string, remaining: string[]): ReviewedEffectComponent[] {
+  const reason = remaining.length ? "Every hit of this ability can be chosen." : "Every hit of this ability can be chosen, and nothing else in its text changes the damage.";
+  return [
+    component(`${key}:primary`, `${name} Damage`, "All damage parts come from the patch data.", "modeled", "direct-damage", reason),
+    ...(remaining.length ? [component(`${key}:remaining`, `${name} Other Effects`, remaining.join(" "), "unsupported", null, `Not included yet: ${remaining.join(" ")}`, { customHandlerId: `${key}:review-required` })] : []),
+  ];
+}
+
 function aggregateCoverage(components: ReviewedEffectComponent[]): Coverage {
   const relevant = components.filter((entry) => entry.coverage !== "out-of-scope");
   if (!relevant.length) return "out-of-scope";
@@ -894,12 +835,12 @@ function dataValue(spell: any, name: string) {
   const values = spell?.DataValues?.find((entry: any) => entry.name === name)?.values;
   const value = Array.isArray(values) ? values[1] ?? values[0] : undefined;
   if (!Number.isFinite(value)) throw new Error(`CommunityDragon data binding ${name} is missing or non-numeric.`);
-  return Number(value);
+  return Number(Number(value).toPrecision(6));
 }
 
 function rankedDataValues(spell: any, name: string, count = 5) {
   const values = spell?.DataValues?.find((entry: any) => entry.name === name)?.values;
-  const ranks = Array.isArray(values) ? values.slice(1, count + 1).map(Number) : [];
+  const ranks = Array.isArray(values) ? values.slice(1, count + 1).map((value) => Number(Number(value).toPrecision(6))) : [];
   if (ranks.length !== count || ranks.some((value) => !Number.isFinite(value))) throw new Error(`CommunityDragon ranked data binding ${name} is missing or changed structure.`);
   return ranks;
 }
@@ -920,11 +861,53 @@ function cumulativeBreakpoints(part: any): FormulaNode {
   return { type: "breakpoints", values };
 }
 
-function bindCompiledProgramData(champion: ChampionLike, binObject: Record<string, any>) {
+function bindCompiledProgramData(champion: ChampionLike, binObject: Record<string, any>, bindingErrors: Map<string, string>) {
+  /** A failed binding keeps the last reviewed values and is reported instead of blocking the whole patch. */
+  const bind = (championId: number, key: string, apply: () => void) => {
+    if (champion.id !== championId) return;
+    const source = sourceId(championId, key);
+    const affected = (champion.effectPrograms ?? []).filter((program) => program.sourceId === source);
+    const reviewed = affected.map((program) => structuredClone(program.triggers));
+    try {
+      apply();
+    } catch (error) {
+      affected.forEach((program, index) => program.triggers.splice(0, program.triggers.length, ...reviewed[index]));
+      bindingErrors.set(source, error instanceof Error ? error.message : String(error));
+      if (!affected.length || affected.some((program) => program.triggers.length)) return;
+      const definition = key === "P" ? champion.passive : champion.spells.find((spell) => spell.key === key);
+      if (definition) Object.assign(definition, { classification: "unsupported", coverageNote: "The reviewed module could not read this patch's values, so its effect is not applied." });
+    }
+  };
   const programs = champion.effectPrograms ?? [];
   const operations = programs.flatMap((program) => program.triggers.flatMap((trigger) => trigger.operations));
 
-  if (champion.id === 166) {
+  const labelEffect = (key: string, effectId: string, formulaLabel: string) => {
+    const effect = champion.spells.find((spell) => spell.key === key)?.effects?.find((entry) => entry.id === effectId);
+    if (effect) effect.formulaLabel = formulaLabel;
+  };
+  const text = (values: number[], scale = 1) => values.map((value) => Number((value * scale).toFixed(2))).join(" / ");
+  /** Replaces a spell's direct damage with a reviewed formula built from patch values. */
+  const setPrimary = (key: string, formula: FormulaNode) => {
+    const spell = champion.spells.find((entry) => entry.key === key);
+    if (!spell) throw new Error(`Ability ${key} is missing.`);
+    spell.calculations = { ...spell.calculations, Reviewed: { formula, displayAsPercent: false, unresolvedParts: [] } };
+    spell.primaryCalculation = "Reviewed";
+  };
+  /** Fills a program that has no typed fallback. */
+  const build = (championId: number, key: string, triggers: EffectProgramDefinition["triggers"]) => {
+    const target = programs.find((entry) => entry.sourceId === sourceId(championId, key));
+    if (!target) throw new Error(`Program ${sourceId(championId, key)} is missing.`);
+    target.triggers.push(...triggers);
+  };
+  const hits = (label: string, damageType: "physical" | "magic" | "true", formula: FormulaNode, formulaLabel = describeFormula(formula)) => ({ type: "damage" as const, label, damageType, formula, formulaLabel });
+  const targetHealth = (key: "maxHealth" | "currentHealth" | "missingHealth"): FormulaNode => ({ type: "target-stat", key });
+  const spellWith = (label: string, ...names: string[]) => {
+    const spell = findBinSpell(binObject, names);
+    if (!spell) throw new Error(`${label} no longer has the values ${names.join(", ")}.`);
+    return spell;
+  };
+
+  bind(166, "P", () => {
     const passive = findBinSpell(binObject, ["MaxStacks", "DebuffDuration", "SecondAutoADRatio", "ShieldBADRatio", "ShieldDuration", "APRatio"]);
     if (!passive) throw new Error("Akshan passive CommunityDragon binding record is missing.");
     const calculations = passive.mSpellCalculations ?? {};
@@ -937,23 +920,27 @@ function bindCompiledProgramData(champion: ChampionLike, binObject: Record<strin
     const damage = sum(cumulativeBreakpoints(damagePart), stat("totalAbilityPower", dataValue(passive, "APRatio")));
     const shield = sum({ type: "level-interpolation", start: Number(shieldPart.mStartValue), end: Number(shieldPart.mEndValue) }, stat("bonusAttackDamage", dataValue(passive, "ShieldBADRatio")));
     const lockout = cumulativeBreakpoints(cooldownPart);
-    for (const operation of operations) {
-      if (operation.type === "increment-state" && operation.key === "dirty-fighting") {
-        operation.maximum = literal(maximum);
-        operation.duration = literal(duration);
-      } else if (operation.type === "damage" && operation.label === "Dirty Fighting - Second Shot") {
-        operation.formula = stat("totalAttackDamage", dataValue(passive, "SecondAutoADRatio"));
-      } else if (operation.type === "damage" && operation.label === "Dirty Fighting - Third Hit") {
-        operation.formula = structuredClone(damage);
-      } else if (operation.type === "shield" && operation.label === "Dirty Fighting Shield") {
-        operation.formula = structuredClone(shield);
-        operation.duration = literal(dataValue(passive, "ShieldDuration"));
-        operation.lockoutDuration = structuredClone(lockout);
-      }
-    }
-  }
+    const secondShot = { type: "parameter" as const, key: "secondShot", operator: "eq" as const, value: true };
+    const secondHit = { type: "parameter" as const, key: "hitCount", operator: "gte" as const, value: 2 };
+    build(166, "P", [
+      { id: "akshan-p-second-shot", event: "basic-attack-hit", priority: 5, conditions: [secondShot], operations: [{ ...hits("Dirty Fighting - Second Shot", "physical", stat("totalAttackDamage", dataValue(passive, "SecondAutoADRatio"))), critical: "attack" }] },
+      ...stackThenProc({
+        id: "akshan-p", key: "dirty-fighting", label: "Dirty Fighting", required: maximum, duration,
+        buildOn: [
+          { event: "basic-attack-hit" },
+          { event: "ability-hit" },
+          { event: "basic-attack-hit", order: 20, conditions: [secondShot], label: "Dirty Fighting Second-Shot Stack" },
+          { event: "ability-hit", order: 20, conditions: [secondHit], label: "Dirty Fighting Second-Hit Stack" },
+        ],
+        operations: [
+          hits("Dirty Fighting - Third Hit", "magic", damage),
+          { type: "shield", label: "Dirty Fighting Shield", formula: shield, duration: literal(dataValue(passive, "ShieldDuration")), lockoutKey: "dirty-fighting-shield-lockout", lockoutDuration: lockout },
+        ],
+      }),
+    ]);
+  });
 
-  if (champion.id === 131) {
+  bind(131, "P", () => {
     const passive = findBinSpell(binObject, ["APRatio", "BuffDuration", "AttackCount"]);
     if (!passive) throw new Error("Diana passive CommunityDragon binding record is missing.");
     const calculations = passive.mSpellCalculations ?? {};
@@ -970,19 +957,18 @@ function bindCompiledProgramData(champion: ChampionLike, binObject: Record<strin
       initialPerLevel: Number(cleavePart.mInitialBonusPerLevel),
       breakpoints: (cleavePart.mBreakpoints ?? []).map((entry: any) => ({ level: Number(entry.mLevel), perLevel: Number(entry.mBonusPerLevelAtAndAfter) })),
     }, stat("totalAbilityPower", dataValue(passive, "APRatio")));
-    for (const operation of operations) {
-      if (operation.type === "stat-modifier" && operation.key === "moonsilver-base-as") operation.formula = structuredClone(attackSpeed);
-      else if (operation.type === "stat-modifier" && operation.key === "moonsilver-cast-as") {
-        operation.formula = product(literal(multiplier - 1), structuredClone(attackSpeed));
-        operation.duration = literal(duration);
-      } else if (operation.type === "increment-state" && operation.key === "moonsilver") {
-        operation.maximum = literal(attackCount);
-        operation.duration = literal(duration);
-      } else if (operation.type === "damage" && operation.label === "Moonsilver Blade - Third Attack") operation.formula = structuredClone(cleave);
-    }
-  }
+    build(131, "P", [
+      { id: "diana-p-base-as", event: "scenario-start", priority: 10, conditions: [], operations: [{ type: "stat-modifier", key: "moonsilver-base-as", stat: "attackSpeed", mode: "percent", formula: attackSpeed, label: "Moonsilver Blade Attack Speed" }] },
+      { id: "diana-p-cast-as", event: "cast", priority: 10, conditions: [], operations: [{ type: "stat-modifier", key: "moonsilver-cast-as", stat: "attackSpeed", mode: "percent", formula: product(literal(multiplier - 1), structuredClone(attackSpeed)), duration: literal(duration), label: "Moonsilver Blade Empowered Attack Speed" }] },
+      ...stackThenProc({
+        id: "diana-p", key: "moonsilver", label: "Moonsilver Blade", required: attackCount, duration,
+        buildOn: [{ event: "basic-attack-hit" }],
+        operations: [hits("Moonsilver Blade - Third Attack", "magic", cleave)],
+      }),
+    ]);
+  });
 
-  if (champion.id === 110) {
+  bind(110, "W", () => {
     const w = findBinSpell(binObject, ["VarusWDebuffDuration", "VarusWMaxStacks", "CDRPerBlightStack", "VarusWMaxChargeHPDamage"]);
     if (!w) throw new Error("Varus Blighted Quiver CommunityDragon binding record is missing.");
     const duration = dataValue(w, "VarusWDebuffDuration");
@@ -991,30 +977,41 @@ function bindCompiledProgramData(champion: ChampionLike, binObject: Record<strin
     const chargeCoefficient = (dataValue(w, "VarusWMaxChargeHPDamage") - 1) / 100;
     const onHit = calculationFormula(champion, "W", "OnHitDamage");
     const percentPerStack = calculationFormula(champion, "W", "PercentHPPerStack");
-    const qMinimum = calculationFormula(champion, "Q", "TotalDamageMinTooltip");
-    for (const program of programs) {
-      for (const trigger of program.triggers) {
-        const charged = trigger.id === "varus-w-q-detonate";
-        const chargeFactor = charged ? sum(literal(1), input("chargePercent", chargeCoefficient, 0)) : literal(1);
-        for (const operation of trigger.operations) {
-          if (operation.type === "damage" && operation.label === "Blighted Quiver On-Hit") operation.formula = structuredClone(onHit);
-          else if (operation.type === "increment-state" && operation.key === "blight") {
-            operation.maximum = literal(maximum);
-            operation.duration = literal(duration);
-          } else if (operation.type === "damage" && operation.label === "Blight Detonation") {
-            operation.formula = product(state("blight"), { type: "target-stat", key: "maxHealth" }, structuredClone(percentPerStack), chargeFactor);
-          } else if (operation.type === "cooldown-modifier" && operation.label.startsWith("Blight ")) {
-            const cooldownKey = operation.sourceId.split(":").at(-1) ?? "Q";
-            operation.formula = product(state("blight"), literal(cooldownRatio), event(`cooldown:${cooldownKey}`), chargeFactor);
-          } else if (operation.type === "damage" && operation.label === "Piercing Arrow Charge Damage") {
-            operation.formula = product(structuredClone(qMinimum), input("chargePercent", chargeCoefficient, 0));
-          }
-        }
-      }
-    }
-  }
+    const learned = { type: "rank-at-least" as const, sourceId: "W", value: 1 };
+    const detonate = (key: string, charge?: FormulaNode) => {
+      const scale = (...nodes: FormulaNode[]) => product(...nodes, ...(charge ? [structuredClone(charge)] : []));
+      const perStack = { type: "product" as const, nodes: [targetHealth("maxHealth"), structuredClone(percentPerStack)] };
+      return {
+        event: "ability-hit" as const,
+        conditions: [{ type: "source-id" as const, value: sourceId(110, key) }],
+        operations: [
+          hits("Blight Detonation", "magic", scale(state("blight"), ...perStack.nodes), `${describeFormula(perStack)} per stack${charge ? `, up to ${text([chargeCoefficient], 10000)}% more from Q charge` : ""}`),
+          ...["Q", "W", "E"].map((slot) => ({ type: "cooldown-modifier" as const, sourceId: sourceId(110, slot), mode: "remaining-flat" as const, formula: scale(state("blight"), literal(cooldownRatio), event(`cooldown:${slot}`)), label: `Blight ${slot} Cooldown Reduction` })),
+        ],
+      };
+    };
+    build(110, "W", [
+      { id: "varus-w-on-hit", event: "basic-attack-hit", priority: 5, conditions: [learned, { type: "hit", value: true }], operations: [hits("Blighted Quiver On-Hit", "magic", onHit)] },
+      ...stackThenProc({
+        id: "varus-w", key: "blight", label: "Blight", required: 1, maximum, duration,
+        buildOn: [{ event: "basic-attack-hit", conditions: [learned] }],
+        releaseOn: [detonate("Q", sum(literal(1), input("chargePercent", chargeCoefficient, 0))), detonate("E"), detonate("R")],
+      }),
+    ]);
+  });
 
-  if (champion.id === 96) {
+  bind(110, "Q", () => {
+    // The data states the full-charge damage and its amplifier, so the uncharged hit is derived from both.
+    const amplifier = ["MaxChannelAmp", "MaxChargeAmp"].map((name) => findBinSpell(binObject, [name, "FalloffPercent"]) && dataValue(findBinSpell(binObject, [name, "FalloffPercent"]), name)).find((value) => typeof value === "number");
+    if (!amplifier) throw new Error("Piercing Arrow no longer states its charge amplifier.");
+    const minimum = product(calculationFormula(champion, "Q", "TotalDamageMax"), literal(1 / (1 + amplifier)));
+    setPrimary("Q", minimum);
+    for (const operation of operations) {
+      if (operation.type === "damage" && operation.label === "Piercing Arrow Charge Damage") operation.formula = product(structuredClone(minimum), input("chargePercent", amplifier / 100, 0));
+    }
+  });
+
+  bind(96, "W", () => {
     const w = findBinSpell(binObject, ["MaxHealthDamage", "APRatio", "Duration"]);
     if (!w) throw new Error("Kog'Maw Bio-Arcane Barrage CommunityDragon binding record is missing.");
     const onHit = product({ type: "target-stat", key: "maxHealth" }, calculationFormula(champion, "W", "TotalHealthDamage"));
@@ -1022,24 +1019,26 @@ function bindCompiledProgramData(champion: ChampionLike, binObject: Record<strin
       if (operation.type === "set-state" && operation.key === `${sourceId(96, "W")}:active`) operation.duration = literal(dataValue(w, "Duration"));
       else if (operation.type === "damage" && operation.label === "Bio-Arcane Barrage On-Hit") operation.formula = structuredClone(onHit);
     }
-  }
+  });
 
-  if (champion.id === 887) {
+  bind(887, "E", () => {
     const e = findBinSpell(binObject, ["BuffDuration", "BaseAttackSpeed", "CDRefund", "BonusAttackRange"]);
     if (!e) throw new Error("Gwen Skip 'n Slash CommunityDragon binding record is missing.");
     const duration = dataValue(e, "BuffDuration");
     const onHit = calculationFormula(champion, "E", "OnHitDamage");
     const attackSpeed = calculationFormula(champion, "E", "BonusAttackSpeed");
     const refund = ranked(rankedDataValues(e, "CDRefund"));
+    labelEffect("E", "gwen-e-attack-speed", `${describeFormula(attackSpeed, true)} attack speed`);
+    labelEffect("E", "gwen-e-cooldown", `${text(rankedDataValues(e, "CDRefund"), 100)}% of total cooldown`);
     for (const operation of operations) {
       if (operation.type === "set-state" && (operation.key === "skip-n-slash" || operation.key === "skip-n-slash-refund")) operation.duration = literal(duration);
       else if (operation.type === "damage" && operation.label === "Skip 'n Slash On-Hit") operation.formula = structuredClone(onHit);
       else if (operation.type === "stat-modifier" && operation.key === "skip-n-slash-as") operation.formula = structuredClone(attackSpeed);
       else if (operation.type === "cooldown-modifier" && operation.label === "Skip 'n Slash Cooldown Refund") operation.formula = product(event("cooldown:E"), structuredClone(refund));
     }
-  }
+  });
 
-  if (champion.id === 105) {
+  bind(105, "W", () => {
     const w = findBinSpell(binObject, ["BleedDuration", "DoTTicksPerSecond", "ActiveDuration", "OnHitBuffDuration", "OnKillNewCooldown"]);
     if (!w) throw new Error("Fizz Seastone Trident CommunityDragon binding record is missing.");
     const bleedDuration = dataValue(w, "BleedDuration");
@@ -1060,9 +1059,9 @@ function bindCompiledProgramData(champion: ChampionLike, binObject: Record<strin
       else if (operation.type === "damage" && operation.label === "Seastone Trident Active Attack") operation.formula = structuredClone(active);
       else if (operation.type === "damage" && operation.label === "Seastone Trident Follow-Up On-Hit") operation.formula = structuredClone(followUp);
     }
-  }
+  });
 
-  if (champion.id === 11) {
+  bind(11, "E", () => {
     const e = findBinSpell(binObject, ["BaseDamage", "ADRatio", "Duration"]);
     if (!e) throw new Error("Master Yi Wuju Style CommunityDragon binding record is missing.");
     const damage = calculationFormula(champion, "E", "TotalDamage");
@@ -1071,9 +1070,9 @@ function bindCompiledProgramData(champion: ChampionLike, binObject: Record<strin
       if (operation.type === "set-state" && operation.key === `${sourceId(11, "E")}:active`) operation.duration = structuredClone(duration);
       else if (operation.type === "damage" && operation.label === "Wuju Style On-Hit") operation.formula = structuredClone(damage);
     }
-  }
+  });
 
-  if (champion.id === 31) {
+  bind(31, "E", () => {
     const e = findBinSpell(binObject, ["BaseDamage", "APRatio", "PercentHealthDamage", "FeastStackMultiplier", "MaximumAttacks", "BuffDuration"]);
     if (!e) throw new Error("Cho'Gath Vorpal Spikes CommunityDragon binding record is missing.");
     const formula = sum(
@@ -1090,9 +1089,9 @@ function bindCompiledProgramData(champion: ChampionLike, binObject: Record<strin
         operation.duration = ranked(rankedDataValues(e, "BuffDuration"));
       } else if (operation.type === "damage" && operation.label === "Vorpal Spikes On-Hit") operation.formula = structuredClone(formula);
     }
-  }
+  });
 
-  if (champion.id === 875) {
+  bind(875, "Q", () => {
     const q = findBinSpell(binObject, ["Duration", "BaseDamage", "EnemyMaxHealthDamage", "MaxHealthTADRatio"]);
     if (!q) throw new Error("Sett Knuckle Down CommunityDragon binding record is missing.");
     findBinRecord(binObject, "/SettQAttack");
@@ -1107,9 +1106,9 @@ function bindCompiledProgramData(champion: ChampionLike, binObject: Record<strin
         operation.duration = ranked(rankedDataValues(q, "Duration"));
       } else if (operation.type === "damage" && operation.label === "Knuckle Down On-Hit") operation.formula = structuredClone(formula);
     }
-  }
+  });
 
-  if (champion.id === 98) {
+  bind(98, "Q", () => {
     const q = findBinSpell(binObject, ["NumEnhancedAttacks", "AttackBuffDuration", "SteroidAS", "BasePercentDamage", "EnhancedPercentDamage"]);
     if (!q) throw new Error("Shen Twilight Assault CommunityDragon binding record is missing.");
     const count = ranked(rankedDataValues(q, "NumEnhancedAttacks"));
@@ -1118,6 +1117,8 @@ function bindCompiledProgramData(champion: ChampionLike, binObject: Record<strin
     const normal = sum(structuredClone(base), product({ type: "target-stat", key: "maxHealth" }, calculationFormula(champion, "Q", "BasePercentHealth")));
     const strong = sum(structuredClone(base), product({ type: "target-stat", key: "maxHealth" }, calculationFormula(champion, "Q", "EmpPercentHealth")));
     const attackSpeed = product(ranked(rankedDataValues(q, "SteroidAS")), literal(0.01));
+    labelEffect("Q", "shen-q-normal", describeFormula(normal));
+    labelEffect("Q", "shen-q-strong", describeFormula(strong));
     for (const operation of operations) {
       if (operation.type === "set-state" && (operation.key === "shen-q-normal" || operation.key === "shen-q-strong")) {
         operation.value = structuredClone(count);
@@ -1128,9 +1129,9 @@ function bindCompiledProgramData(champion: ChampionLike, binObject: Record<strin
       } else if (operation.type === "damage" && operation.label === "Twilight Assault On-Hit") operation.formula = structuredClone(normal);
       else if (operation.type === "damage" && operation.label === "Empowered Twilight Assault On-Hit") operation.formula = structuredClone(strong);
     }
-  }
+  });
 
-  if (champion.id === 54) {
+  bind(54, "W", () => {
     const w = findBinSpell(binObject, ["ThunderclapBuffDuration", "BonusArmorPassive", "ThunderclapSplashDamage"]);
     if (!w) throw new Error("Malphite Thunderclap CommunityDragon binding record is missing.");
     const cleave = findBinRecord(binObject, "/ObduracyAbility/MalphiteCleave");
@@ -1145,7 +1146,124 @@ function bindCompiledProgramData(champion: ChampionLike, binObject: Record<strin
       else if (operation.type === "damage" && operation.label === "Thunderclap First Attack") operation.formula = structuredClone(first);
       else if (operation.type === "damage" && (operation.label === "Thunderclap First Aftershock" || operation.label === "Thunderclap Aftershock")) operation.formula = structuredClone(splash);
     }
-  }
+  });
+
+  bind(67, "Q", () => {
+    const q = spellWith("Tumble", "TotalADRatio", "APRatio", "Duration");
+    const duration = dataValue(q, "Duration");
+    const attackDamage = rankedDataValues(q, "TotalADRatio");
+    const abilityPower = rankedDataValues(q, "APRatio");
+    const spell = champion.spells.find((entry) => entry.key === "Q");
+    if (spell) {
+      spell.scalings = [{ stat: "attackDamage", scope: "total", values: attackDamage }, { stat: "abilityPower", scope: "total", values: abilityPower }];
+      spell.ratioAD = attackDamage[0];
+      spell.ratioAP = abilityPower[0];
+    }
+    for (const operation of operations) {
+      if (operation.type === "set-state" && operation.key === `${sourceId(67, "Q")}:armed`) operation.duration = literal(duration);
+    }
+  });
+
+  bind(67, "W", () => {
+    const w = spellWith("Silver Bolts", "MaxHealthRatio", "DamageFloor", "DebuffDuration");
+    const formula: FormulaNode = { type: "max", nodes: [product(ranked(rankedDataValues(w, "MaxHealthRatio")), targetHealth("maxHealth")), ranked(rankedDataValues(w, "DamageFloor"))] };
+    const learned = { type: "rank-at-least" as const, sourceId: "W", value: 1 };
+    build(67, "W", stackThenProc({
+      // The game data has no named value for the three hits, so the description is the reviewed source.
+      id: "vayne-w", key: "silver-bolts", label: "Silver Bolts", required: 3, duration: dataValue(w, "DebuffDuration"),
+      buildOn: [{ event: "basic-attack-hit", conditions: [learned] }, { event: "ability-hit", conditions: [{ type: "source-id", value: sourceId(67, "E") }, learned] }],
+      operations: [hits("Silver Bolts - Third Hit", "true", formula)],
+    }));
+    const effect = champion.spells.find((spell) => spell.key === "W")?.effects?.find((entry) => entry.id === "vayne-w-silver-bolts");
+    if (effect) Object.assign(effect, { formula: structuredClone(formula), formulaLabel: describeFormula(formula) });
+  });
+
+  bind(67, "E", () => {
+    const multiplier = dataValue(spellWith("Condemn", "Damage", "StunDamage"), "StunDamage");
+    const damage = calculationFormula(champion, "E", "TotalDamage");
+    for (const operation of operations) {
+      if (operation.type !== "damage" || operation.label !== "Condemn - Terrain Collision") continue;
+      operation.formula = product(literal(multiplier), structuredClone(damage));
+      operation.formulaLabel = describeFormula(operation.formula);
+    }
+  });
+
+  bind(67, "R", () => {
+    const r = spellWith("Final Hour", "BonusAttackDamage", "BaseDuration", "TumbleCDReduction");
+    const attackDamage = rankedDataValues(r, "BonusAttackDamage", 3);
+    const duration = rankedDataValues(r, "BaseDuration", 3);
+    const reduction = rankedDataValues(r, "TumbleCDReduction", 3);
+    for (const operation of operations) {
+      if (operation.type === "set-state" && operation.key === "final-hour") operation.duration = ranked(duration);
+      else if (operation.type === "stat-modifier" && operation.key === "final-hour-ad") operation.formula = ranked(attackDamage);
+      else if (operation.type === "cooldown-modifier" && operation.label === "Final Hour Tumble Cooldown") operation.formula = ranked(reduction.map((value) => value / 100));
+    }
+    labelEffect("R", "vayne-r-final-hour", `+${text(attackDamage)} attack damage for ${text(duration)} seconds`);
+    labelEffect("R", "vayne-r-tumble-cooldown", `${text(reduction)}% cooldown reduction`);
+  });
+
+  bind(2, "R", () => {
+    const r = spellWith("Ragnarok", "Resists", "Duration", "DurationExtension", "FlatAD", "PercentTotalADAmp");
+    const resists = rankedDataValues(r, "Resists", 3);
+    const duration = dataValue(r, "Duration");
+    const extension = dataValue(r, "DurationExtension");
+    for (const operation of operations) {
+      if (operation.type === "stat-modifier" && (operation.key === "ragnarok-armor" || operation.key === "ragnarok-mr")) operation.formula = ranked(resists);
+      else if (operation.type === "set-state" && operation.key === "ragnarok-active") operation.duration = literal(duration);
+      else if (operation.type === "extend-state" && operation.key === "ragnarok-active") operation.duration = literal(extension);
+    }
+    labelEffect("R", "olaf-r-passive", `+${text(resists)} armor and magic resistance`);
+    labelEffect("R", "olaf-r-active", `+${text(rankedDataValues(r, "FlatAD", 3))} + ${text([dataValue(r, "PercentTotalADAmp")], 100)}% total AD`);
+  });
+
+  bind(86, "Q", () => {
+    const duration = dataValue(spellWith("Decisive Strike", "AttackWindow"), "AttackWindow");
+    for (const operation of operations) {
+      if (operation.type === "set-state" && operation.key === `${sourceId(86, "Q")}:armed`) operation.duration = literal(duration);
+    }
+  });
+
+  bind(53, "E", () => {
+    const cooldown = champion.spells.find((spell) => spell.key === "E")?.cooldown ?? [];
+    if (cooldown.length < 5 || cooldown.some((value) => !Number.isFinite(value))) throw new Error("Power Fist cooldown ranks are missing.");
+    for (const operation of operations) {
+      if (operation.type !== "cooldown-modifier" || operation.sourceId !== sourceId(53, "E")) continue;
+      operation.formula = operation.formula.type === "sum" ? sum(operation.formula.nodes[0], ranked(cooldown)) : ranked(cooldown);
+    }
+  });
+
+  bind(78, "Q", () => {
+    const q = spellWith("Hammer Shock", "HealthDamagePercent", "BaseDamageValue");
+    setPrimary("Q", sum(calculationFormula(champion, "Q", "BaseDamage"), product(targetHealth("maxHealth"), ranked(rankedDataValues(q, "HealthDamagePercent").map((value) => value / 100)))));
+  });
+
+  bind(78, "E", () => {
+    const tackle = calculationFormula(champion, "E", "TackleDamage");
+    setPrimary("E", { type: "conditional", condition: "wallCollision", whenTrue: product(literal(2), structuredClone(tackle)), whenFalse: tackle });
+  });
+
+  bind(78, "R", () => {
+    const snap = dataValue(spellWith("Keeper's Verdict", "SnapCastDamageRatio", "DurationUntilFullyCharged"), "SnapCastDamageRatio");
+    setPrimary("R", product(calculationFormula(champion, "R", "Damage"), sum(literal(snap), input("chargePercent", (1 - snap) / 100, 0))));
+  });
+
+  bind(44, "E", () => setPrimary("E", calculationFormula(champion, "E", "TotalDamage")));
+
+  bind(36, "Q", () => {
+    const q = spellWith("Infected Bonesaw", "CurrentHealthDamage", "MinimumDamage");
+    setPrimary("Q", { type: "max", nodes: [ranked(rankedDataValues(q, "MinimumDamage")), product(targetHealth("currentHealth"), ranked(rankedDataValues(q, "CurrentHealthDamage")))] });
+  });
+
+  bind(86, "R", () => {
+    const r = spellWith("Demacian Justice", "BaseDamage", "ExecuteDamage");
+    setPrimary("R", sum(ranked(rankedDataValues(r, "BaseDamage", 3)), product(targetHealth("missingHealth"), ranked(rankedDataValues(r, "ExecuteDamage", 3)))));
+  });
+
+  bind(516, "W", () => {
+    const w = spellWith("Bellows Breath", "PercentHPPerTick", "NumberOfTicks");
+    const ticks = dataValue(w, "NumberOfTicks");
+    setPrimary("W", product(targetHealth("maxHealth"), ranked(rankedDataValues(w, "PercentHPPerTick").map((value) => value * ticks))));
+  });
 
   const calculationBindings: Record<string, [string, string, boolean]> = {
     [sourceId(67, "Q")]: ["Q", "ADRatioBonus", false],
@@ -1159,10 +1277,38 @@ function bindCompiledProgramData(champion: ChampionLike, binObject: Record<strin
   for (const program of programs) {
     const binding = calculationBindings[program.sourceId];
     if (!binding) continue;
-    const bound = calculationFormula(champion, binding[0], binding[1]);
-    const formula = binding[2] ? sum(bound, stat("totalAttackDamage", -1)) : bound;
-    for (const operation of program.triggers.flatMap((trigger) => trigger.operations)) {
-      if (operation.type === "damage" || (operation.type === "stat-modifier" && operation.key === "ragnarok-ad")) operation.formula = structuredClone(formula);
+    bind(champion.id, binding[0], () => {
+      const bound = calculationFormula(champion, binding[0], binding[1]);
+      const formula = binding[2] ? sum(bound, stat("totalAttackDamage", -1)) : bound;
+      for (const operation of program.triggers.flatMap((trigger) => trigger.operations)) {
+        if (operation.type === "damage" || (operation.type === "stat-modifier" && operation.key === "ragnarok-ad")) operation.formula = structuredClone(formula);
+      }
+    });
+  }
+}
+
+const packets = (champion: ChampionLike) => (champion.effectPrograms ?? []).flatMap((program) => program.triggers.flatMap((trigger) => trigger.operations
+  .flatMap((operation, index) => (operation.type === "damage" || operation.type === "schedule-damage" ? [{ sourceId: program.sourceId, position: `${program.id}|${trigger.id}|${index}`, operation }] : []))));
+
+/** Rewrites authored number labels when the bound patch values no longer match them. */
+function bindAndRelabel(champion: ChampionLike, binObject: Record<string, any>, bindingErrors: Map<string, string>) {
+  const authored = new Map(packets(champion).map(({ position, operation }) => [position, structuredClone(operation.formula)]));
+  const key = (formula: FormulaNode) => JSON.stringify(formula);
+  const updated = new Map<string, FormulaNode>();
+  bindCompiledProgramData(champion, binObject, bindingErrors);
+  packets(champion).forEach(({ sourceId: source, position, operation }) => {
+    const previous = authored.get(position);
+    const label = describeFormula(operation.formula);
+    if (!previous || label === describeFormula(previous)) return;
+    updated.set(`${source}|${key(previous)}`, operation.formula);
+    if (/\d/.test(operation.formulaLabel)) operation.formulaLabel = label;
+  });
+  for (const spell of champion.spells) {
+    for (const effect of spell.effects ?? []) {
+      const formula = effect.formula && updated.get(`${sourceId(champion.id, spell.key)}|${key(effect.formula)}`);
+      if (!formula) continue;
+      effect.formula = structuredClone(formula);
+      effect.formulaLabel = describeFormula(formula);
     }
   }
 }
@@ -1184,7 +1330,7 @@ function review(
   };
 }
 
-export function applyChampionCatalog(champion: ChampionLike, patch: string, sourceHashes: Record<string, string> = {}, binObject: Record<string, any> = {}) {
+export function applyChampionCatalog(champion: ChampionLike, patch: string, sourceHashes: Record<string, string> = {}, binObject: Record<string, any> = {}, bindingErrors = new Map<string, string>()) {
   const programs: EffectProgramDefinition[] = [];
   const inputs: ScenarioInputDefinition[] = [];
   const actions: ActionDefinition[] = [{
@@ -1192,7 +1338,11 @@ export function applyChampionCatalog(champion: ChampionLike, patch: string, sour
   }];
 
   const passiveSource = sourceId(champion.id, "P");
-  const knownPassive = known.get(passiveSource);
+  const { parameters: passiveOptions = [], ...compiledPassive } = champion.passiveModel ?? { components: undefined };
+  const knownPassive: KnownSource | undefined = known.get(passiveSource) ?? (compiledPassive.components ? compiledPassive : undefined);
+  const spellModels = champion.spellModels ?? {};
+  delete champion.passiveModel;
+  delete champion.spellModels;
   if (champion.passive) {
     const description = champion.passive.description;
     const components = knownPassive?.components ?? genericComponents(passiveSource, champion.passive.name, description, inferredTemplate(description) ? "unsupported" : "out-of-scope", false);
@@ -1206,15 +1356,20 @@ export function applyChampionCatalog(champion: ChampionLike, patch: string, sour
       effects: knownPassive?.effects ?? components.map((entry) => ({ id: entry.id, label: entry.label, kind: entry.template === "shield-with-lockout" ? "shield" : entry.template === "timed-stat-modifier" ? "stat-buff" : entry.coverage === "out-of-scope" ? "utility" : "passive-proc", coverage: entry.coverage, description: entry.description })),
       review: review(passiveSource, description, patch, components, sourceHashes),
     };
-    programs.push(...(knownPassive?.programs ?? []));
+    programs.push(...structuredClone(knownPassive?.programs ?? []));
     if (knownPassive?.parameters?.length) actions[0].parameters.push(...knownPassive.parameters);
     if (knownPassive?.inputs?.length) inputs.push(...knownPassive.inputs);
   }
 
   for (const spell of champion.spells) {
     const source = sourceId(champion.id, spell.key);
-    const knownSpell = known.get(source);
-    if (knownSpell?.effects) spell.effects = knownSpell.effects;
+    const compiled = spellModels[spell.key];
+    const knownSpell: KnownSource | undefined = known.get(source) ?? (compiled && {
+      components: compiled.components, programs: compiled.programs, inputs: compiled.inputs, primaryCalculation: null,
+      coverage: aggregateCoverage(compiled.components), coverageNote: compiled.components.map((entry) => entry.reason).join(" "),
+      spellPatch: { damageType: null, baseDamage: five(), ratioAD: 0, ratioAP: 0, scalings: [] },
+    });
+    if (knownSpell?.effects) spell.effects = structuredClone(knownSpell.effects);
     if (knownSpell?.coverage) spell.classification = knownSpell.coverage;
     if (knownSpell?.coverageNote) spell.coverageNote = knownSpell.coverageNote;
     if (knownSpell?.castable !== undefined) spell.castable = knownSpell.castable;
@@ -1232,7 +1387,8 @@ export function applyChampionCatalog(champion: ChampionLike, patch: string, sour
       spell.ratioMagicResist = 0;
       spell.scalings = [];
     }
-    const components = knownSpell?.components ?? genericComponents(source, spell.name, spell.description, spell.classification, Boolean(spell.primaryCalculation));
+    const components = knownSpell?.components ?? (spell.damage ? damageComponents(source, spell.name, (spell as { remainingBehavior?: string[] }).remainingBehavior ?? []) : genericComponents(source, spell.name, spell.description, spell.classification, Boolean(spell.primaryCalculation)));
+    delete (spell as { remainingBehavior?: string[] }).remainingBehavior;
     spell.review = review(source, spell.description, patch, components, sourceHashes);
     if (!knownSpell) {
       spell.classification = aggregateCoverage(components);
@@ -1249,14 +1405,19 @@ export function applyChampionCatalog(champion: ChampionLike, patch: string, sour
     } else {
       spell.actions = [];
     }
-    programs.push(...(knownSpell?.programs ?? []));
+    programs.push(...structuredClone(knownSpell?.programs ?? []));
     if (knownSpell?.inputs?.length) inputs.push(...knownSpell.inputs);
   }
 
+  for (const { on, definition } of passiveOptions) {
+    // An option only shows on abilities that can hit with damage.
+    const damaging = (action: ActionDefinition) => action.kind === "attack" || Boolean(champion.spells.find((spell) => spell.key === action.key)?.damageType);
+    for (const action of actions) if (on.includes(action.key) && damaging(action)) action.parameters = [...action.parameters, structuredClone(definition)];
+  }
   champion.actions = actions;
   champion.inputs = inputs;
   champion.effectPrograms = programs;
-  bindCompiledProgramData(champion, binObject);
+  bindAndRelabel(champion, binObject, bindingErrors);
   return champion as ChampionDefinition;
 }
 
@@ -1266,6 +1427,18 @@ export function championReviewCatalog() {
 
 export const stableChampionSourceId = sourceId;
 
-export const reviewedRosterSignatureByPatch: Record<string, string> = {
-  "16.16": "6bc71ee8af2dc043bfdb7af47951218a8d88a5da7bf6a192780f521bbdd4d2e8",
-};
+/**
+ * Modules whose damage numbers all come from patch data, so balance changes need no code change.
+ * A new module is treated as hand-typed until it is listed here.
+ */
+const boundSourceIds = new Set([
+  sourceId(2, "R"), sourceId(11, "E"), sourceId(24, "W"), sourceId(31, "E"), sourceId(36, "Q"), sourceId(44, "E"), sourceId(53, "E"), sourceId(54, "W"),
+  sourceId(67, "Q"), sourceId(67, "W"), sourceId(67, "E"), sourceId(67, "R"), sourceId(78, "Q"), sourceId(78, "E"), sourceId(78, "R"),
+  sourceId(86, "Q"), sourceId(86, "R"), sourceId(89, "Q"), sourceId(96, "W"), sourceId(98, "Q"), sourceId(105, "W"), sourceId(110, "Q"), sourceId(110, "W"),
+  sourceId(122, "W"), sourceId(131, "P"), sourceId(166, "P"), sourceId(166, "Q"), sourceId(516, "W"), sourceId(875, "Q"), sourceId(887, "E"),
+]);
+
+/** Every hand-written module that produces results and must be checked against new patches. */
+export const reviewedModules: ReadonlyMap<string, "bound" | "hand-typed"> = new Map([...[...Object.keys(abilityDamageCatalog), ...Object.keys(abilityStateCatalog), ...Object.keys(passiveCatalog).map((id) => `${id}:P`)].map((key) => [`champion:${key}`, "bound"] as [string, "bound" | "hand-typed"]), ...[...known]
+  .filter(([, value]) => value.coverage === "modeled" || value.coverage === "partial")
+  .map(([id]) => [id, boundSourceIds.has(id) ? "bound" as const : "hand-typed" as const] as [string, "bound" | "hand-typed"])]);

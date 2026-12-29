@@ -1,32 +1,33 @@
 # Champion combat reviews
 
-Generated from the machine-readable patch 16.16 review catalog. The catalog contains 173 champions and 865 primary passive and ability sources.
+Generated from the machine-readable patch 16.24 review catalog. The catalog contains 173 champions and 865 primary passive and ability sources.
 
 ## Coverage
 
-- modeled: 28
-- out-of-scope: 116
-- partial: 509
-- unsupported: 212
+- modeled: 253
+- out-of-scope: 120
+- partial: 404
+- unsupported: 88
 
 ## Effect families
 
-- direct-damage: 757
-- conditional-amplifier: 73
-- stacking-proc: 70
-- shield-with-lockout: 63
-- timed-on-hit: 62
-- scheduled-damage: 56
-- timed-stat-modifier: 53
-- cooldown-modifier: 49
-- resistance-modifier: 38
-- limited-attack-state: 19
-- attack-cycle: 9
-- arm-next-hit: 7
-- recurring-attack-state: 4
-- mark-and-consume: 3
+- direct-damage: 656
+- timed-stat-modifier: 97
+- shield-with-lockout: 49
+- on-hit: 48
+- stacking-proc: 47
+- scheduled-damage: 38
+- conditional-amplifier: 35
+- cooldown-modifier: 33
+- timed-on-hit: 29
+- resistance-modifier: 24
+- limited-attack-state: 22
+- arm-next-hit: 18
+- attack-cycle: 12
+- mark-and-consume: 7
+- automatic-attack-sequence: 4
+- recurring-attack-state: 3
 - multi-hit-action: 2
-- automatic-attack-sequence: 1
 
 ## Champions
 

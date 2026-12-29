@@ -1,62 +1,62 @@
 # Mordekaiser combat review
 
-Patch: 16.16
+Patch: 16.24
 
 ## P - Darkness Rise
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: cce256c9baf09688b4a8031441f153af4dba51854d9108a68783ccaa202189f3
 
-- championDetail: 89a86f723511664c2c9874a812effc96815bbde469b6854e919f94897dd7ed16
-- championBin: a71a2f221ae9deb635a155b9450a371057532d22ca7bdf15e3d31add6082d0f7
+- championDetail: 87684effc010f24900c1dad354dc13222dfbc99b5851a9bae17938b8bd4899fa
+- championBin: 66a4195f4b05494ecba7255ef2a9482a879b6e2347913a87c7899dbd7c14118b
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+All values come from the patch data. All values come from the patch data.
 
-### Darkness Rise Remaining Combat Behavior
+### Darkness Rise
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: on-hit
+- Reason: All values come from the patch data.
 
-Mordekaiser gains a powerful damage aura and Move Speed after landing 3 attacks or spells against champions or monsters.
+40% AP
+
+### Darkness Rise
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: scheduled-damage
+- Reason: All values come from the patch data.
+
+5 + 30% AP + (1% to 5% by level) target max health per second over 4 seconds
 
 ## Q - Obliterate
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: c49d82b9f45a72d3877b37d60ccb67d3a63b243eae3653e2c191c4d8da96f2f4
 
-- championDetail: 89a86f723511664c2c9874a812effc96815bbde469b6854e919f94897dd7ed16
-- championBin: a71a2f221ae9deb635a155b9450a371057532d22ca7bdf15e3d31add6082d0f7
+- championDetail: 87684effc010f24900c1dad354dc13222dfbc99b5851a9bae17938b8bd4899fa
+- championBin: 66a4195f4b05494ecba7255ef2a9482a879b6e2347913a87c7899dbd7c14118b
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Obliterate Primary Damage
+### Obliterate Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Obliterate Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Mordekaiser smashes the ground with Nightfall dealing magic damage, increased to if it hits only a single enemy.
+All damage parts come from the patch data.
 
 ## W - Indestructible
 
@@ -64,10 +64,10 @@ Coverage: unsupported
 
 Description signature: 54fa0a292fffe09672729b5694ed0263e9036ba73ff428e47ce9515ae207a5ba
 
-- championDetail: 89a86f723511664c2c9874a812effc96815bbde469b6854e919f94897dd7ed16
-- championBin: a71a2f221ae9deb635a155b9450a371057532d22ca7bdf15e3d31add6082d0f7
+- championDetail: 87684effc010f24900c1dad354dc13222dfbc99b5851a9bae17938b8bd4899fa
+- championBin: 66a4195f4b05494ecba7255ef2a9482a879b6e2347913a87c7899dbd7c14118b
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet.
 
@@ -87,10 +87,10 @@ Coverage: partial
 
 Description signature: e6dffe77114571cd4b6bf7098c08acefb4d700521b272f94382d318701eb3f93
 
-- championDetail: 89a86f723511664c2c9874a812effc96815bbde469b6854e919f94897dd7ed16
-- championBin: a71a2f221ae9deb635a155b9450a371057532d22ca7bdf15e3d31add6082d0f7
+- championDetail: 87684effc010f24900c1dad354dc13222dfbc99b5851a9bae17938b8bd4899fa
+- championBin: 66a4195f4b05494ecba7255ef2a9482a879b6e2347913a87c7899dbd7c14118b
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
 
@@ -120,10 +120,10 @@ Coverage: out-of-scope
 
 Description signature: 7d9a5aa792fab69eeda510b6d5eb4c3a8a71da3fb290db56b7508d36cf72aee5
 
-- championDetail: 89a86f723511664c2c9874a812effc96815bbde469b6854e919f94897dd7ed16
-- championBin: a71a2f221ae9deb635a155b9450a371057532d22ca7bdf15e3d31add6082d0f7
+- championDetail: 87684effc010f24900c1dad354dc13222dfbc99b5851a9bae17938b8bd4899fa
+- championBin: 66a4195f4b05494ecba7255ef2a9482a879b6e2347913a87c7899dbd7c14118b
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
 

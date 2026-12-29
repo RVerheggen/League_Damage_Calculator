@@ -1,6 +1,6 @@
 # Twisted Fate combat review
 
-Patch: 16.16
+Patch: 16.24
 
 ## P - Loaded Dice
 
@@ -8,12 +8,12 @@ Coverage: out-of-scope
 
 Description signature: 77775e3498c1b1b189ec517cc4d63daec13de2ea667ba6cc80faa8c7f2fb1522
 
-- championDetail: ea4dc5ab5a676baebdad48f5e2154d1d72e4ecb9cc873dd713fc16922d4326a7
-- championBin: 142efd4a6c4b4356e9568758f51ce331f3fe5a80a5e4d73f12f5dd22465a2d2f
+- championDetail: 789b7dab12bf88b0a8e6ca62ce2b672d2808da6df5c3362d1e1e8da4ed0d53bf
+- championBin: 7cb69fd5056151f61d76460ba3dbcca658490aee4fb9d4446f45db313f43b4ad
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+This does not change the damage of a combo.
 
 ### Loaded Dice
 
@@ -21,9 +21,9 @@ The reviewed patch description contains no damage, mitigation, shield, offensive
 - Disposition: out-of-scope
 - Coverage: out-of-scope
 - Template or handler: none
-- Reason: The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+- Reason: This does not change the damage of a combo.
 
-Upon killing a unit, Twisted Fate rolls his 'lucky' dice receiving 1 to 6 bonus gold.
+It only gives gold, experience or vision.
 
 ## Q - Wild Cards
 
@@ -31,10 +31,10 @@ Coverage: partial
 
 Description signature: e7a16e4a2a737f09093ac576bb542ab1b482a0536c6a8fb05c941cda55b2a273
 
-- championDetail: ea4dc5ab5a676baebdad48f5e2154d1d72e4ecb9cc873dd713fc16922d4326a7
-- championBin: 142efd4a6c4b4356e9568758f51ce331f3fe5a80a5e4d73f12f5dd22465a2d2f
+- championDetail: 789b7dab12bf88b0a8e6ca62ce2b672d2808da6df5c3362d1e1e8da4ed0d53bf
+- championBin: 7cb69fd5056151f61d76460ba3dbcca658490aee4fb9d4446f45db313f43b4ad
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
 
@@ -64,32 +64,32 @@ Coverage: partial
 
 Description signature: f779bd24c07b049ca36af33c1ad032c6869519b4ef94e9a7ac04bf322e0bfcf0
 
-- championDetail: ea4dc5ab5a676baebdad48f5e2154d1d72e4ecb9cc873dd713fc16922d4326a7
-- championBin: 142efd4a6c4b4356e9568758f51ce331f3fe5a80a5e4d73f12f5dd22465a2d2f
+- championDetail: 789b7dab12bf88b0a8e6ca62ce2b672d2808da6df5c3362d1e1e8da4ed0d53bf
+- championBin: 7cb69fd5056151f61d76460ba3dbcca658490aee4fb9d4446f45db313f43b4ad
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: Also open: the exact moment of the empowered attack.
 
-### Pick a Card Primary Damage
+### Pick a Card Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Pick a Card Remaining Combat Behavior
+### Pick a Card Other Effects
 
 - Relevance: attacker
-- Disposition: template
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: timed-on-hit
-- Reason: The full patch description is retained and assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:4:W:review-required
+- Reason: Not included yet: Also open: the exact moment of the empowered attack.
 
-Twisted Fate begins shuffling his deck, allowing him to Recast to lock in one of three cards and enhance his next Attack. The Blue Card deals magic damage and restores Mana.The Red Card deals to nearby enemies and Slows by % for 2.5 seconds.The Gold Card deals and Stuns for seconds.
+Also open: the exact moment of the empowered attack.
 
 ## E - Stacked Deck
 
@@ -97,10 +97,10 @@ Coverage: unsupported
 
 Description signature: f223aae7a2bbb21f62b108c4280b9bcf5432159d5f56e7bf70cbb3dd0122b17d
 
-- championDetail: ea4dc5ab5a676baebdad48f5e2154d1d72e4ecb9cc873dd713fc16922d4326a7
-- championBin: 142efd4a6c4b4356e9568758f51ce331f3fe5a80a5e4d73f12f5dd22465a2d2f
+- championDetail: 789b7dab12bf88b0a8e6ca62ce2b672d2808da6df5c3362d1e1e8da4ed0d53bf
+- championBin: 7cb69fd5056151f61d76460ba3dbcca658490aee4fb9d4446f45db313f43b4ad
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 Basic attacks advance a fourth-attack bonus-damage cycle. The source is assigned to the attack-cycle family, but a complete reviewed binding has not been compiled yet.
 
@@ -120,10 +120,10 @@ Coverage: out-of-scope
 
 Description signature: 849272679993110ae193a9b996d09aac31cba2716644e3ae05e0f8db9ee91ef7
 
-- championDetail: ea4dc5ab5a676baebdad48f5e2154d1d72e4ecb9cc873dd713fc16922d4326a7
-- championBin: 142efd4a6c4b4356e9568758f51ce331f3fe5a80a5e4d73f12f5dd22465a2d2f
+- championDetail: 789b7dab12bf88b0a8e6ca62ce2b672d2808da6df5c3362d1e1e8da4ed0d53bf
+- championBin: 7cb69fd5056151f61d76460ba3dbcca658490aee4fb9d4446f45db313f43b4ad
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
 

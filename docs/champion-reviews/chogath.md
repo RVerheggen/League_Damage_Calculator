@@ -1,6 +1,6 @@
 # Cho'Gath combat review
 
-Patch: 16.16
+Patch: 16.24
 
 ## P - Carnivore
 
@@ -8,12 +8,12 @@ Coverage: out-of-scope
 
 Description signature: 840f4dd4f3b7f99372b3e6cf7ea0987ede0f9b10cf01f81c2f7ebf1d06775836
 
-- championDetail: 35ee141ffca546c460eb7259b3945f769b6aa45b9a99e29820e970bcf5e46ad2
-- championBin: 179a31b32f3a860b1f619b26ea660167e77335d9da2bc0809f0924706727a110
+- championDetail: 0a2dbdbe6b92305563944cf05e1bfd0640f4a5dc965b44d1fe225ec58197dbde
+- championBin: ec62fb70ae933f2664f70cbb2c653bf641d1e6a0f8673b8e31a40c3be4a38852
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+This does not change the damage of a combo.
 
 ### Carnivore
 
@@ -21,9 +21,9 @@ The reviewed patch description contains no damage, mitigation, shield, offensive
 - Disposition: out-of-scope
 - Coverage: out-of-scope
 - Template or handler: none
-- Reason: The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+- Reason: This does not change the damage of a combo.
 
-Whenever Cho'Gath kills a unit, he recovers Health and Mana. The values restored increase with Cho'Gath's level.
+It only restores health or mana.
 
 ## Q - Rupture
 
@@ -31,10 +31,10 @@ Coverage: partial
 
 Description signature: e30f3fde38c2ed78d31fa2cd3f5501ef9adcf53f2e1c5014c50e3cc6850e2e3b
 
-- championDetail: 35ee141ffca546c460eb7259b3945f769b6aa45b9a99e29820e970bcf5e46ad2
-- championBin: 179a31b32f3a860b1f619b26ea660167e77335d9da2bc0809f0924706727a110
+- championDetail: 0a2dbdbe6b92305563944cf05e1bfd0640f4a5dc965b44d1fe225ec58197dbde
+- championBin: ec62fb70ae933f2664f70cbb2c653bf641d1e6a0f8673b8e31a40c3be4a38852
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
 
@@ -64,10 +64,10 @@ Coverage: partial
 
 Description signature: cdfd5f817e10b950bf0ba2c02520e5259344ce055a403f10a8ee60dfbe2e1ed1
 
-- championDetail: 35ee141ffca546c460eb7259b3945f769b6aa45b9a99e29820e970bcf5e46ad2
-- championBin: 179a31b32f3a860b1f619b26ea660167e77335d9da2bc0809f0924706727a110
+- championDetail: 0a2dbdbe6b92305563944cf05e1bfd0640f4a5dc965b44d1fe225ec58197dbde
+- championBin: ec62fb70ae933f2664f70cbb2c653bf641d1e6a0f8673b8e31a40c3be4a38852
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
 
@@ -97,10 +97,10 @@ Coverage: modeled
 
 Description signature: 478d4ac06d8efd4316ef3e902e858f0c891c7b808df0e08b435895c29e0290ca
 
-- championDetail: 35ee141ffca546c460eb7259b3945f769b6aa45b9a99e29820e970bcf5e46ad2
-- championBin: 179a31b32f3a860b1f619b26ea660167e77335d9da2bc0809f0924706727a110
+- championDetail: 0a2dbdbe6b92305563944cf05e1bfd0640f4a5dc965b44d1fe225ec58197dbde
+- championBin: ec62fb70ae933f2664f70cbb2c653bf641d1e6a0f8673b8e31a40c3be4a38852
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 Vorpal Spikes empowers the next three successful basic attacks for six seconds. Each hit uses the selected Feast stack input in its patch-ranked maximum-health magic damage. Slow, range, and monster-only behavior do not change champion-target damage.
 
@@ -154,10 +154,10 @@ Coverage: partial
 
 Description signature: 6a3d38a63c97b47cd6708636ac54bfa4d6b21be4009c7f08e1164c698ce1456f
 
-- championDetail: 35ee141ffca546c460eb7259b3945f769b6aa45b9a99e29820e970bcf5e46ad2
-- championBin: 179a31b32f3a860b1f619b26ea660167e77335d9da2bc0809f0924706727a110
+- championDetail: 0a2dbdbe6b92305563944cf05e1bfd0640f4a5dc965b44d1fe225ec58197dbde
+- championBin: ec62fb70ae933f2664f70cbb2c653bf641d1e6a0f8673b8e31a40c3be4a38852
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
 

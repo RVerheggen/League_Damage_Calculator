@@ -1,6 +1,6 @@
 # Sivir combat review
 
-Patch: 16.16
+Patch: 16.24
 
 ## P - Fleet of Foot
 
@@ -8,12 +8,12 @@ Coverage: out-of-scope
 
 Description signature: 079bbf2eeb098be9eb89dcedf26fd385da1c5a5b57357626b5e1a7cef2acdf35
 
-- championDetail: 185d5e9d14f59b9249fabd676e1dd077b2505010277dc06c44b4f3cc1166f9e7
-- championBin: f11b79bb72b3c50a5e2f76f9398062be88e9c58324f8800b294e15be9c9a6d29
+- championDetail: 958b584c6b11d2e9611982faf356b04494545258a79ce9537cbece93c2c29de1
+- championBin: 28ebe130c5c22299fbb7a4a2bb2ff5fde1bc680c8cd9c0c21220be7c1ed8dab5
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+This does not change the damage of a combo.
 
 ### Fleet of Foot
 
@@ -21,42 +21,32 @@ The reviewed patch description contains no damage, mitigation, shield, offensive
 - Disposition: out-of-scope
 - Coverage: out-of-scope
 - Template or handler: none
-- Reason: The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+- Reason: This does not change the damage of a combo.
 
-Sivir gains a short burst of Move Speed when she attacks an enemy champion.
+It only changes move speed or range.
 
 ## Q - Boomerang Blade
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: dd1c1c18681dba3970e19e4ec196d0b6e9e03dca1604c51d4f0f702b522ac5a0
 
-- championDetail: 185d5e9d14f59b9249fabd676e1dd077b2505010277dc06c44b4f3cc1166f9e7
-- championBin: f11b79bb72b3c50a5e2f76f9398062be88e9c58324f8800b294e15be9c9a6d29
+- championDetail: 958b584c6b11d2e9611982faf356b04494545258a79ce9537cbece93c2c29de1
+- championBin: 28ebe130c5c22299fbb7a4a2bb2ff5fde1bc680c8cd9c0c21220be7c1ed8dab5
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Boomerang Blade Primary Damage
+### Boomerang Blade Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Boomerang Blade Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: conditional-amplifier
-- Reason: The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
-
-Sivir hurls her crossblade like a boomerang, dealing to all enemies it cuts through. Hitting non-champions reduces the damage to subsequent targets, down to a minimum of %.
+All damage parts come from the patch data.
 
 ## W - Ricochet
 
@@ -64,10 +54,10 @@ Coverage: unsupported
 
 Description signature: a2b6e289365de9e44ee1125e89d02e19df5121a233fe62644843072a26c246af
 
-- championDetail: 185d5e9d14f59b9249fabd676e1dd077b2505010277dc06c44b4f3cc1166f9e7
-- championBin: f11b79bb72b3c50a5e2f76f9398062be88e9c58324f8800b294e15be9c9a6d29
+- championDetail: 958b584c6b11d2e9611982faf356b04494545258a79ce9537cbece93c2c29de1
+- championBin: 28ebe130c5c22299fbb7a4a2bb2ff5fde1bc680c8cd9c0c21220be7c1ed8dab5
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The timed state grants attack speed and adds secondary bounce packets to attacks. The source is assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet.
 
@@ -87,10 +77,10 @@ Coverage: out-of-scope
 
 Description signature: fdd4221362955c129698036edb8c8f2c64962a6c821dfbb60023ac299000daed
 
-- championDetail: 185d5e9d14f59b9249fabd676e1dd077b2505010277dc06c44b4f3cc1166f9e7
-- championBin: f11b79bb72b3c50a5e2f76f9398062be88e9c58324f8800b294e15be9c9a6d29
+- championDetail: 958b584c6b11d2e9611982faf356b04494545258a79ce9537cbece93c2c29de1
+- championBin: 28ebe130c5c22299fbb7a4a2bb2ff5fde1bc680c8cd9c0c21220be7c1ed8dab5
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
 
@@ -110,10 +100,10 @@ Coverage: unsupported
 
 Description signature: 8f5f73be31fd8d68f3f2edbac92658f53acc0d1a0ab40b020ac77845e0e81dda
 
-- championDetail: 185d5e9d14f59b9249fabd676e1dd077b2505010277dc06c44b4f3cc1166f9e7
-- championBin: f11b79bb72b3c50a5e2f76f9398062be88e9c58324f8800b294e15be9c9a6d29
+- championDetail: 958b584c6b11d2e9611982faf356b04494545258a79ce9537cbece93c2c29de1
+- championBin: 28ebe130c5c22299fbb7a4a2bb2ff5fde1bc680c8cd9c0c21220be7c1ed8dab5
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
 

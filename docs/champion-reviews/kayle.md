@@ -1,29 +1,49 @@
 # Kayle combat review
 
-Patch: 16.16
+Patch: 16.24
 
 ## P - Divine Ascent
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: 1ff2fae3b94d123b9968ee2aa181b85199848629891d26115aaf82e70450a7c0
 
-- championDetail: 340bef63de8d30b084be2a9653584dcd4a4bfd82091afe8d25e10b7d52a10f17
-- championBin: 63f06c6966e17bceb8e88f416b3e05356778c333fcc9dce57999856769bc745e
+- championDetail: 60c773f97b209c2c38806dc276b83ad496c5d7970bdd35fc08a07fbaa13b4530
+- championBin: ecfc2d5add856f4e5f1596c81625518d3e54e389e0c2b28b8cbea46e463c6953
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the timed-stat-modifier family, but a complete reviewed binding has not been compiled yet.
+All values come from the patch data. All values come from the patch data. All values come from the patch data.
 
-### Divine Ascent Remaining Combat Behavior
+### Divine Ascent - Fire Wave
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: timed-stat-modifier
-- Reason: The full patch description is retained and assigned to the timed-stat-modifier family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: on-hit
+- Reason: All values come from the patch data.
 
-Kayle's attacks are empowered by the heavens as she levels up and spends skill points. Her wings are lit aflame as she progressively gains Attack Speed, Move Speed, Attack Range, and waves of fire on her attacks.
+20 to 41 by level + 25% AP + 10% bonus AD
+
+### Divine Ascent - Transcendent Fire Wave
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: on-hit
+- Reason: All values come from the patch data.
+
+20 to 41 by level + 25% AP + 10% bonus AD
+
+### Divine Ascent Attack speed
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: All values come from the patch data.
+
+6% per stack, up to 5
 
 ## Q - Radiant Blast
 
@@ -31,10 +51,10 @@ Coverage: partial
 
 Description signature: 3f0ff1bb5da05c8d0a6cc8fd36c63f7c73179e1e14c8cd61ba0b2422db5ef364
 
-- championDetail: 340bef63de8d30b084be2a9653584dcd4a4bfd82091afe8d25e10b7d52a10f17
-- championBin: 63f06c6966e17bceb8e88f416b3e05356778c333fcc9dce57999856769bc745e
+- championDetail: 60c773f97b209c2c38806dc276b83ad496c5d7970bdd35fc08a07fbaa13b4530
+- championBin: ecfc2d5add856f4e5f1596c81625518d3e54e389e0c2b28b8cbea46e463c6953
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the resistance-modifier family, but a complete reviewed binding has not been compiled yet.
 
@@ -64,10 +84,10 @@ Coverage: out-of-scope
 
 Description signature: e600da107816128fa02fc73848ceb1307d86f46e6fcf8d66cfb449ba92bcff06
 
-- championDetail: 340bef63de8d30b084be2a9653584dcd4a4bfd82091afe8d25e10b7d52a10f17
-- championBin: 63f06c6966e17bceb8e88f416b3e05356778c333fcc9dce57999856769bc745e
+- championDetail: 60c773f97b209c2c38806dc276b83ad496c5d7970bdd35fc08a07fbaa13b4530
+- championBin: ecfc2d5add856f4e5f1596c81625518d3e54e389e0c2b28b8cbea46e463c6953
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
 
@@ -87,32 +107,32 @@ Coverage: partial
 
 Description signature: ff7163baf9e5aec7467ba5600675cc510a0f19f57d7b56e092a7d4fde87a42eb
 
-- championDetail: 340bef63de8d30b084be2a9653584dcd4a4bfd82091afe8d25e10b7d52a10f17
-- championBin: 63f06c6966e17bceb8e88f416b3e05356778c333fcc9dce57999856769bc745e
+- championDetail: 60c773f97b209c2c38806dc276b83ad496c5d7970bdd35fc08a07fbaa13b4530
+- championBin: ecfc2d5add856f4e5f1596c81625518d3e54e389e0c2b28b8cbea46e463c6953
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: The bonus damage on every attack is not included, and the empowered attack is counted when the ability is used. Also open: its passive part, the exact moment of the empowered attack.
 
-### Starfire Spellblade Primary Damage
+### Starfire Spellblade Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Starfire Spellblade Remaining Combat Behavior
+### Starfire Spellblade Other Effects
 
 - Relevance: attacker
-- Disposition: template
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: timed-on-hit
-- Reason: The full patch description is retained and assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:10:E:review-required
+- Reason: Not included yet: The bonus damage on every attack is not included, and the empowered attack is counted when the ability is used. Also open: its passive part, the exact moment of the empowered attack.
 
-Passive: Attacks deal an additional magic damage. Active: Kayle's next attack becomes ranged and deals an additional missing Health magic damage. This attack upgrades when Kayle reaches Level , causing it to explode when it hits the target, dealing damage to nearby enemies.
+The bonus damage on every attack is not included, and the empowered attack is counted when the ability is used. Also open: its passive part, the exact moment of the empowered attack.
 
 ## R - Divine Judgment
 
@@ -120,10 +140,10 @@ Coverage: partial
 
 Description signature: 6c83652342cdd13e97ae257395c2065fa8b6fec4af3b087e4cfd710004a19cb5
 
-- championDetail: 340bef63de8d30b084be2a9653584dcd4a4bfd82091afe8d25e10b7d52a10f17
-- championBin: 63f06c6966e17bceb8e88f416b3e05356778c333fcc9dce57999856769bc745e
+- championDetail: 60c773f97b209c2c38806dc276b83ad496c5d7970bdd35fc08a07fbaa13b4530
+- championBin: ecfc2d5add856f4e5f1596c81625518d3e54e389e0c2b28b8cbea46e463c6953
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
 

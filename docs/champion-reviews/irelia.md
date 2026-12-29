@@ -1,29 +1,49 @@
 # Irelia combat review
 
-Patch: 16.16
+Patch: 16.24
 
 ## P - Ionian Fervor
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: d8e25d779f4a4492a9ece74aa1466254b2ebc6ad1fe916b73a0b891e2ff4dbf6
 
-- championDetail: 796c71460c075e19aa247cb071aefbdfa134aba6873ee901ccb154275c9a5f0e
-- championBin: 903dbc7f4abb485a7e184c00e2d148fe30d3ba76cfddac9dd57c2c9d1739e74a
+- championDetail: b5f4325bf1b51fb705c51f4539c2ab357b679f3ddd804df949e8548356108b04
+- championBin: b42543abbd52667c00a3ca7647db7c40c23658bca05275914988d2e906585b7d
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the timed-stat-modifier family, but a complete reviewed binding has not been compiled yet.
+All values come from the patch data. All values come from the patch data. All values come from the patch data.
 
-### Ionian Fervor Remaining Combat Behavior
+### Ionian Fervor Attack speed
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
+- Coverage: modeled
 - Template or handler: timed-stat-modifier
-- Reason: The full patch description is retained and assigned to the timed-stat-modifier family, but a complete reviewed binding has not been compiled yet.
+- Reason: All values come from the patch data.
 
-When Irelia strikes enemies with spells she gains stacking bonus Attack Speed. At maximum stacks she also gains bonus damage on hit.
+10% to 25% by level per stack, up to 4
+
+### Ionian Fervor
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: on-hit
+- Reason: All values come from the patch data.
+
+10 to 61 by level + 20% bonus AD
+
+### Ionian Fervor Refresh
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: All values come from the patch data.
+
+attacks keep the stacks active
 
 ## Q - Bladesurge
 
@@ -31,10 +51,10 @@ Coverage: partial
 
 Description signature: 991e342c41017ec01501860f4d42fc9207af42588cabdfcebb5e6185d68378cf
 
-- championDetail: 796c71460c075e19aa247cb071aefbdfa134aba6873ee901ccb154275c9a5f0e
-- championBin: 903dbc7f4abb485a7e184c00e2d148fe30d3ba76cfddac9dd57c2c9d1739e74a
+- championDetail: b5f4325bf1b51fb705c51f4539c2ab357b679f3ddd804df949e8548356108b04
+- championBin: b42543abbd52667c00a3ca7647db7c40c23658bca05275914988d2e906585b7d
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the cooldown-modifier family, but a complete reviewed binding has not been compiled yet.
 
@@ -64,32 +84,32 @@ Coverage: partial
 
 Description signature: a342481c65ec7a8a1d4e210df9ad6b5e097f8b7fe7504a976cb4d558e0f911f2
 
-- championDetail: 796c71460c075e19aa247cb071aefbdfa134aba6873ee901ccb154275c9a5f0e
-- championBin: 903dbc7f4abb485a7e184c00e2d148fe30d3ba76cfddac9dd57c2c9d1739e74a
+- championDetail: b5f4325bf1b51fb705c51f4539c2ab357b679f3ddd804df949e8548356108b04
+- championBin: b42543abbd52667c00a3ca7647db7c40c23658bca05275914988d2e906585b7d
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: Also open: damage reduced or avoided by the caster.
 
-### Defiant Dance Primary Damage
+### Defiant Dance Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Defiant Dance Remaining Combat Behavior
+### Defiant Dance Other Effects
 
 - Relevance: attacker
-- Disposition: template
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:39:W:review-required
+- Reason: Not included yet: Also open: damage reduced or avoided by the caster.
 
-Begin Charging: Irelia enters a defensive stance for up to seconds, becoming unable to act but reducing physical damage taken by % and magic damage taken by %. Release: Irelia lashes out with her blades, dealing physical damage increased up to based on charge time.
+Also open: damage reduced or avoided by the caster.
 
 ## E - Flawless Duet
 
@@ -97,10 +117,10 @@ Coverage: partial
 
 Description signature: 828e9f3c5e28824db4ceb313cd6fdcec6200a7a3bad719aed064bfee92bf9315
 
-- championDetail: 796c71460c075e19aa247cb071aefbdfa134aba6873ee901ccb154275c9a5f0e
-- championBin: 903dbc7f4abb485a7e184c00e2d148fe30d3ba76cfddac9dd57c2c9d1739e74a
+- championDetail: b5f4325bf1b51fb705c51f4539c2ab357b679f3ddd804df949e8548356108b04
+- championBin: b42543abbd52667c00a3ca7647db7c40c23658bca05275914988d2e906585b7d
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
 
@@ -126,33 +146,23 @@ Irelia throws a blade into the ground and can Recast for up to seconds. Recast: 
 
 ## R - Vanguard's Edge
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: a1a937bc72365d4168cfe28cc6ea669879d1fc24ae82ecf8ebf270acf3f5599d
 
-- championDetail: 796c71460c075e19aa247cb071aefbdfa134aba6873ee901ccb154275c9a5f0e
-- championBin: 903dbc7f4abb485a7e184c00e2d148fe30d3ba76cfddac9dd57c2c9d1739e74a
+- championDetail: b5f4325bf1b51fb705c51f4539c2ab357b679f3ddd804df949e8548356108b04
+- championBin: b42543abbd52667c00a3ca7647db7c40c23658bca05275914988d2e906585b7d
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Vanguard's Edge Primary Damage
+### Vanguard's Edge Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Vanguard's Edge Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Irelia launches a barrage of blades, dealing magic damage and making champions and large jungle monsters Unsteady for seconds. The barrage explodes into a cage around the first champion hit for seconds. The cage deals magic damage and Slows by % for seconds.
+All damage parts come from the patch data.

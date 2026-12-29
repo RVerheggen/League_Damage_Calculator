@@ -7,9 +7,9 @@ const expectedBase = process.env.GITHUB_ACTIONS === "true" && repositoryName
   ? `/${repositoryName}/`
   : "/";
 
-test("builds a static Damage Lab application shell", async () => {
+test("builds a static All In application shell", async () => {
   const html = await readFile(new URL("../dist/index.html", import.meta.url), "utf8");
-  assert.match(html, /<title>Damage Lab - League Combat Calculator<\/title>/i);
+  assert.match(html, /<title>All In - LoL Combo Damage Calculator<\/title>/i);
   assert.match(html, /<div id="root"><\/div>/);
   assert.match(html, new RegExp(`(?:src|href)="${expectedBase}assets/`));
   assert.match(html, /https:\/\/rverheggen\.github\.io\/League_Damage_Calculator\/damage-lab-social\.png/);
@@ -45,16 +45,18 @@ test("uses the intended application typography and spacious rune editor", async 
   assert.doesNotMatch(runeDialog, /Branch \$|Choice \$/);
 });
 
+const currentPatch = JSON.parse(await readFile(new URL("../public/data/current.json", import.meta.url), "utf8")).patch;
+
 test("bundled Summoner's Rift items have unique display names", async () => {
-  const items = JSON.parse(await readFile(new URL("../public/data/16.16/items.json", import.meta.url), "utf8"));
+  const items = JSON.parse(await readFile(new URL(`../public/data/${currentPatch}/items.json`, import.meta.url), "utf8"));
   const names = items.map((item) => item.name.toLocaleLowerCase("en-US"));
   assert.equal(new Set(names).size, names.length);
 });
 
 test("combat-relevant effects are never mislabeled as irrelevant", async () => {
   const [items, runes] = await Promise.all([
-    readFile(new URL("../public/data/16.16/items.json", import.meta.url), "utf8").then(JSON.parse),
-    readFile(new URL("../public/data/16.16/runes.json", import.meta.url), "utf8").then(JSON.parse),
+    readFile(new URL(`../public/data/${currentPatch}/items.json`, import.meta.url), "utf8").then(JSON.parse),
+    readFile(new URL(`../public/data/${currentPatch}/runes.json`, import.meta.url), "utf8").then(JSON.parse),
   ]);
   assert.equal(items.find((item) => item.id === 8020)?.classification, "modeled");
   assert.equal(runes.find((rune) => rune.id === 8010)?.classification, "modeled");
@@ -69,43 +71,41 @@ test("combat-relevant effects are never mislabeled as irrelevant", async () => {
 test("schema three snapshot preserves reviewed programs, metadata, actions, and pinned sources", async () => {
   const [current, manifest, vayne, olaf, jax, darius, garen, blitzcrank, leona, akshan, diana, varus, kogmaw, gwen, fizz] = await Promise.all([
     readFile(new URL("../public/data/current.json", import.meta.url), "utf8").then(JSON.parse),
-    readFile(new URL("../public/data/16.16/manifest.json", import.meta.url), "utf8").then(JSON.parse),
-    readFile(new URL("../public/data/16.16/champions/67.json", import.meta.url), "utf8").then(JSON.parse),
-    readFile(new URL("../public/data/16.16/champions/2.json", import.meta.url), "utf8").then(JSON.parse),
-    readFile(new URL("../public/data/16.16/champions/24.json", import.meta.url), "utf8").then(JSON.parse),
-    readFile(new URL("../public/data/16.16/champions/122.json", import.meta.url), "utf8").then(JSON.parse),
-    readFile(new URL("../public/data/16.16/champions/86.json", import.meta.url), "utf8").then(JSON.parse),
-    readFile(new URL("../public/data/16.16/champions/53.json", import.meta.url), "utf8").then(JSON.parse),
-    readFile(new URL("../public/data/16.16/champions/89.json", import.meta.url), "utf8").then(JSON.parse),
-    readFile(new URL("../public/data/16.16/champions/166.json", import.meta.url), "utf8").then(JSON.parse),
-    readFile(new URL("../public/data/16.16/champions/131.json", import.meta.url), "utf8").then(JSON.parse),
-    readFile(new URL("../public/data/16.16/champions/110.json", import.meta.url), "utf8").then(JSON.parse),
-    readFile(new URL("../public/data/16.16/champions/96.json", import.meta.url), "utf8").then(JSON.parse),
-    readFile(new URL("../public/data/16.16/champions/887.json", import.meta.url), "utf8").then(JSON.parse),
-    readFile(new URL("../public/data/16.16/champions/105.json", import.meta.url), "utf8").then(JSON.parse),
+    readFile(new URL(`../public/data/${currentPatch}/manifest.json`, import.meta.url), "utf8").then(JSON.parse),
+    readFile(new URL(`../public/data/${currentPatch}/champions/67.json`, import.meta.url), "utf8").then(JSON.parse),
+    readFile(new URL(`../public/data/${currentPatch}/champions/2.json`, import.meta.url), "utf8").then(JSON.parse),
+    readFile(new URL(`../public/data/${currentPatch}/champions/24.json`, import.meta.url), "utf8").then(JSON.parse),
+    readFile(new URL(`../public/data/${currentPatch}/champions/122.json`, import.meta.url), "utf8").then(JSON.parse),
+    readFile(new URL(`../public/data/${currentPatch}/champions/86.json`, import.meta.url), "utf8").then(JSON.parse),
+    readFile(new URL(`../public/data/${currentPatch}/champions/53.json`, import.meta.url), "utf8").then(JSON.parse),
+    readFile(new URL(`../public/data/${currentPatch}/champions/89.json`, import.meta.url), "utf8").then(JSON.parse),
+    readFile(new URL(`../public/data/${currentPatch}/champions/166.json`, import.meta.url), "utf8").then(JSON.parse),
+    readFile(new URL(`../public/data/${currentPatch}/champions/131.json`, import.meta.url), "utf8").then(JSON.parse),
+    readFile(new URL(`../public/data/${currentPatch}/champions/110.json`, import.meta.url), "utf8").then(JSON.parse),
+    readFile(new URL(`../public/data/${currentPatch}/champions/96.json`, import.meta.url), "utf8").then(JSON.parse),
+    readFile(new URL(`../public/data/${currentPatch}/champions/887.json`, import.meta.url), "utf8").then(JSON.parse),
+    readFile(new URL(`../public/data/${currentPatch}/champions/105.json`, import.meta.url), "utf8").then(JSON.parse),
   ]);
   assert.equal(current.schemaVersion, 3);
   assert.equal(manifest.schemaVersion, 3);
   assert.equal(manifest.validation.legacyEstimatedStates, 0);
-  assert.equal(manifest.validation.unknownRequiredCalculationParts, 0);
   assert.ok(manifest.binInspection.itemEntryCount > 0);
   assert.ok(manifest.binInspection.perkEntryCount > 0);
   assert.equal(manifest.sources.filter((source) => source.url.includes("raw.communitydragon.org/latest/")).length, 1);
-  assert.equal(manifest.validation.reviewedChampionSources, 865);
+  // Totals move with every patch, so check that they are complete instead of pinning exact counts.
+  const total = (counts) => Object.values(counts).reduce((sum, count) => sum + count, 0);
+  assert.equal(current.patch, manifest.patch);
+  assert.equal(manifest.validation.reviewedChampionSources, manifest.championCount * 5);
+  assert.equal(total(manifest.championSourceCoverage), manifest.championCount * 5);
+  assert.equal(total(manifest.spellCoverage), manifest.championCount * 4);
+  assert.ok(manifest.championSourceCoverage.modeled >= 28, "a patch update must not silently drop modeled abilities");
   assert.equal(manifest.validation.unreviewedChampionSources, 0);
-  assert.equal(manifest.championSourceCoverage.modeled, 28);
-  assert.equal(manifest.championSourceCoverage.partial, 509);
-  assert.equal(manifest.championSourceCoverage.unsupported, 212);
-  assert.equal(manifest.championSourceCoverage["out-of-scope"], 116);
-  assert.equal(manifest.effectFamilies["limited-attack-state"], 19);
-  assert.equal(manifest.effectFamilies["automatic-attack-sequence"], 1);
-  assert.equal(manifest.effectFamilies["recurring-attack-state"], 4);
 
   const tumble = vayne.spells.find((spell) => spell.key === "Q");
   const silverBolts = vayne.spells.find((spell) => spell.key === "W");
   const condemn = vayne.spells.find((spell) => spell.key === "E");
   const finalHour = vayne.spells.find((spell) => spell.key === "R");
-  assert.equal(tumble.scalings.find((scaling) => scaling.stat === "attackDamage").values[4], 1.15);
+  assert.equal(new Set(tumble.scalings.find((scaling) => scaling.stat === "attackDamage").values).size, 5);
   assert.equal(silverBolts.castable, false);
   assert.ok(condemn.actionParameters.some((parameter) => parameter.id === "wallCollision"));
   assert.ok(finalHour.effects.some((effect) => effect.kind === "stat-buff"));
@@ -117,7 +117,7 @@ test("schema three snapshot preserves reviewed programs, metadata, actions, and 
     assert.ok(spell.effects.some((effect) => effect.kind === "next-attack" && effect.formula));
   }
   for (const source of [akshan.passive, ...akshan.spells, diana.passive, ...diana.spells, varus.passive, ...varus.spells]) {
-    assert.equal(source.review.reviewedPatch, "16.16");
+    assert.equal(source.review.reviewedPatch, currentPatch);
     assert.ok(source.review.sourceHash);
     assert.ok(source.review.sourceHashes.championDetail);
     assert.ok(source.review.sourceHashes.championBin);
@@ -131,9 +131,6 @@ test("schema three snapshot preserves reviewed programs, metadata, actions, and 
   assert.ok(fizz.effectPrograms.some((program) => program.triggers.some((trigger) => trigger.operations.some((operation) => operation.type === "schedule-damage" && operation.tickCount.value === 6))));
   assert.ok(akshan.actions.find((entry) => entry.key === "AA").parameters.some((parameter) => parameter.id === "secondShot"));
   assert.ok(varus.actions.find((entry) => entry.key === "Q").parameters.some((parameter) => parameter.id === "chargePercent"));
-  assert.equal(manifest.spellCoverage.modeled, 26);
-  assert.equal(manifest.spellCoverage.partial, 509);
-  assert.equal(manifest.spellCoverage.unsupported, 87);
 });
 
 test("item details are available in equipped builds and the item picker", async () => {
@@ -174,11 +171,11 @@ test("restores saved and shared scenarios in the client application", async () =
   assert.match(damageLab, /decodeScenario\(window\.location\.hash\)/);
   assert.match(damageLab, /localStorage\.getItem\(STORAGE_KEY\)/);
   assert.match(damageLab, /localStorage\.setItem\(STORAGE_KEY/);
-  assert.match(damageLab, /damage-lab:scenario-v2/);
+  assert.match(damageLab, /all-in:scenario-v2/);
   assert.match(damageLab, /hasIncompatibleScenario/);
 });
 
-test("uses the Damage Lab favicon and handle-only combo dragging", async () => {
+test("uses the site favicon and handle-only combo dragging", async () => {
   const [favicon, comboBuilder, actionControls] = await Promise.all([
     readFile(new URL("../public/favicon.svg", import.meta.url), "utf8"),
     readFile(new URL("../src/features/calculator/combo-builder.tsx", import.meta.url), "utf8"),

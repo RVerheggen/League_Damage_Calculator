@@ -1,29 +1,39 @@
 # Braum combat review
 
-Patch: 16.16
+Patch: 16.24
 
 ## P - Concussive Blows
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: f43c4ed09deea029c31c3ba5e6e30a2831c6b3d8c80d21cdcad49e1ed06ebabf
 
-- championDetail: 01c3719124a3d08072eba3dec0dd6c06ef4bf2e20c0c62ffffbc3e71aa681209
-- championBin: c870b57c3c7f2adf19639bfd6d29626e099e6e1031e836ee050f52065bf8494f
+- championDetail: 6f389b690660350f300681681bc182bbe043ae09c9c67d3de31469ff1b83ae49
+- championBin: 6a5e88dc4bd55a556b16b5235bf0c16cc681088385bbcf2fc2367a8ef522dc9d
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
+All values come from the patch data. All values come from the patch data.
 
-### Concussive Blows Remaining Combat Behavior
+### Concussive Blows - Stunned Target
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: conditional-amplifier
-- Reason: The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: on-hit
+- Reason: All values come from the patch data.
 
-Braum's basic attacks apply Concussive Blows. Once the first stack is applied, ally basic attacks also stack Concussive Blows. Upon reaching 4 stacks, the target is stunned and takes magic damage. For the next few seconds they cannot receive new stacks, but take bonus magic damage from Braum's attacks.
+10.4 to 78.4 by level
+
+### Concussive Blows
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: stacking-proc
+- Reason: All values come from the patch data.
+
+26 to 196 by level
 
 ## Q - Winter's Bite
 
@@ -31,10 +41,10 @@ Coverage: partial
 
 Description signature: ca6b0274ecc81b3b7a161ab2ef2ebb9116ba149bb3ca96e7342432a029beb91b
 
-- championDetail: 01c3719124a3d08072eba3dec0dd6c06ef4bf2e20c0c62ffffbc3e71aa681209
-- championBin: c870b57c3c7f2adf19639bfd6d29626e099e6e1031e836ee050f52065bf8494f
+- championDetail: 6f389b690660350f300681681bc182bbe043ae09c9c67d3de31469ff1b83ae49
+- championBin: 6a5e88dc4bd55a556b16b5235bf0c16cc681088385bbcf2fc2367a8ef522dc9d
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet.
 
@@ -64,10 +74,10 @@ Coverage: unsupported
 
 Description signature: ee41362d22a81b21fa1395012a88004c9bcdab6bc03f5789925c65856b8e3e20
 
-- championDetail: 01c3719124a3d08072eba3dec0dd6c06ef4bf2e20c0c62ffffbc3e71aa681209
-- championBin: c870b57c3c7f2adf19639bfd6d29626e099e6e1031e836ee050f52065bf8494f
+- championDetail: 6f389b690660350f300681681bc182bbe043ae09c9c67d3de31469ff1b83ae49
+- championBin: 6a5e88dc4bd55a556b16b5235bf0c16cc681088385bbcf2fc2367a8ef522dc9d
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The full patch description is retained and assigned to the resistance-modifier family, but a complete reviewed binding has not been compiled yet.
 
@@ -87,10 +97,10 @@ Coverage: unsupported
 
 Description signature: b10bc98ec082c649172a13b4b124f54a78fb8fa438912ae06cbafb0985353490
 
-- championDetail: 01c3719124a3d08072eba3dec0dd6c06ef4bf2e20c0c62ffffbc3e71aa681209
-- championBin: c870b57c3c7f2adf19639bfd6d29626e099e6e1031e836ee050f52065bf8494f
+- championDetail: 6f389b690660350f300681681bc182bbe043ae09c9c67d3de31469ff1b83ae49
+- championBin: 6a5e88dc4bd55a556b16b5235bf0c16cc681088385bbcf2fc2367a8ef522dc9d
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet.
 
@@ -110,10 +120,10 @@ Coverage: partial
 
 Description signature: d55ee381b20b1d8328fb9603781439cec139faaad9c5df4c37ee84d6f3826c9f
 
-- championDetail: 01c3719124a3d08072eba3dec0dd6c06ef4bf2e20c0c62ffffbc3e71aa681209
-- championBin: c870b57c3c7f2adf19639bfd6d29626e099e6e1031e836ee050f52065bf8494f
+- championDetail: 6f389b690660350f300681681bc182bbe043ae09c9c67d3de31469ff1b83ae49
+- championBin: 6a5e88dc4bd55a556b16b5235bf0c16cc681088385bbcf2fc2367a8ef522dc9d
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
 

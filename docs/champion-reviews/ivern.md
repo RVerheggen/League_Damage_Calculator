@@ -1,6 +1,6 @@
 # Ivern combat review
 
-Patch: 16.16
+Patch: 16.24
 
 ## P - Friend of the Forest
 
@@ -8,12 +8,12 @@ Coverage: out-of-scope
 
 Description signature: d42d17ba05497831c77f87d86ea3d3bfd2cdb49fd6aa7900b90beab7f811fd1a
 
-- championDetail: 9ef0513700450c6e471fa89eece047ef443969a4746167da28dc4e425214e7a0
-- championBin: 372dc98948951ffd93e262fc7b030719d4d19e5a3fbdf5eebd08070c64d1e57e
+- championDetail: eef8e2064f8f12ba23c4838169351e0c0cd645bc4e91e288ff862b0110365d4d
+- championBin: 6806a0bb20cc581fd7314e4de0dda0450b77f251f274bd4fe6801ae0cad136aa
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+This does not change the damage of a combo.
 
 ### Friend of the Forest
 
@@ -21,9 +21,9 @@ The reviewed patch description contains no damage, mitigation, shield, offensive
 - Disposition: out-of-scope
 - Coverage: out-of-scope
 - Template or handler: none
-- Reason: The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+- Reason: This does not change the damage of a combo.
 
-Ivern cannot attack or be attacked by non-epic monsters. Ivern can create magical groves on jungle camps which grow over time. When the grove is fully grown, Ivern may free the monsters to receive gold and experience.
+It only gives gold, experience or vision.
 
 ## Q - Rootcaller
 
@@ -31,10 +31,10 @@ Coverage: partial
 
 Description signature: 5166e6614e564f4c24c869ce49d30c2901f8fe68c24e3a4e8f0e4974c256cc66
 
-- championDetail: 9ef0513700450c6e471fa89eece047ef443969a4746167da28dc4e425214e7a0
-- championBin: 372dc98948951ffd93e262fc7b030719d4d19e5a3fbdf5eebd08070c64d1e57e
+- championDetail: eef8e2064f8f12ba23c4838169351e0c0cd645bc4e91e288ff862b0110365d4d
+- championBin: 6806a0bb20cc581fd7314e4de0dda0450b77f251f274bd4fe6801ae0cad136aa
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the cooldown-modifier family, but a complete reviewed binding has not been compiled yet.
 
@@ -64,10 +64,10 @@ Coverage: unsupported
 
 Description signature: 2932bdf96ac17f7ac667f538cdfc63e6e099d8e442cfd0434cb16d9efd5e3ade
 
-- championDetail: 9ef0513700450c6e471fa89eece047ef443969a4746167da28dc4e425214e7a0
-- championBin: 372dc98948951ffd93e262fc7b030719d4d19e5a3fbdf5eebd08070c64d1e57e
+- championDetail: eef8e2064f8f12ba23c4838169351e0c0cd645bc4e91e288ff862b0110365d4d
+- championBin: 6806a0bb20cc581fd7314e4de0dda0450b77f251f274bd4fe6801ae0cad136aa
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 Brush presence controls a repeated magic on-hit state. The source is assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet.
 
@@ -87,10 +87,10 @@ Coverage: partial
 
 Description signature: ef9ea8cf99cee962cf39290fb2ba6d64306c07080c9bcae928b132c605e1bfd9
 
-- championDetail: 9ef0513700450c6e471fa89eece047ef443969a4746167da28dc4e425214e7a0
-- championBin: 372dc98948951ffd93e262fc7b030719d4d19e5a3fbdf5eebd08070c64d1e57e
+- championDetail: eef8e2064f8f12ba23c4838169351e0c0cd645bc4e91e288ff862b0110365d4d
+- championBin: 6806a0bb20cc581fd7314e4de0dda0450b77f251f274bd4fe6801ae0cad136aa
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
 
@@ -120,10 +120,10 @@ Coverage: partial
 
 Description signature: bb00d9f8dd55a404631788434a9663feb762e7e682d19de3ebb46c34c48a92d7
 
-- championDetail: 9ef0513700450c6e471fa89eece047ef443969a4746167da28dc4e425214e7a0
-- championBin: 372dc98948951ffd93e262fc7b030719d4d19e5a3fbdf5eebd08070c64d1e57e
+- championDetail: eef8e2064f8f12ba23c4838169351e0c0cd645bc4e91e288ff862b0110365d4d
+- championBin: 6806a0bb20cc581fd7314e4de0dda0450b77f251f274bd4fe6801ae0cad136aa
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
 

@@ -27,13 +27,18 @@ export type FormulaNode =
   | { type: "level-interpolation"; start: number; end: number }
   | { type: "ranked-level-interpolation"; starts: number[]; ends: number[] }
   | { type: "level-table"; values: number[] }
-  | { type: "level-breakpoints"; base: number; initialPerLevel: number; breakpoints: Array<{ level: number; perLevel: number }> }
+  /** Growth per level that changes at set levels. A bonus is added once, on reaching that level. */
+  | { type: "level-breakpoints"; base: number; initialPerLevel: number; breakpoints: Array<{ level: number; perLevel: number; bonus?: number }> }
   | { type: "breakpoints"; values: Array<{ level: number; value: number }> }
   | { type: "sum"; nodes: FormulaNode[] }
   | { type: "product"; nodes: FormulaNode[] }
   | { type: "clamp"; node: FormulaNode; min: number; max: number }
   | { type: "min"; nodes: FormulaNode[] }
   | { type: "max"; nodes: FormulaNode[] }
+  /** A value that grows from one formula to another. A position of 0 gives the first, 1 or more gives the second. */
+  | { type: "between"; from: FormulaNode; to: FormulaNode; position: FormulaNode; scale: string }
+  /** Counts whole steps only, such as one bonus per 20 stacks. */
+  | { type: "floor"; node: FormulaNode }
   | { type: "modifier"; node: FormulaNode; add?: number; multiply?: number }
   | { type: "conditional"; condition: string; whenTrue: FormulaNode; whenFalse: FormulaNode };
 
@@ -84,12 +89,13 @@ export function evaluateFormula(node: FormulaNode, context: FormulaContext): num
     }
     case "level-breakpoints": {
       const level = Math.max(1, context.championLevel);
-      const changes = new Map(node.breakpoints.map((entry) => [entry.level, entry.perLevel]));
+      const changes = new Map(node.breakpoints.map((entry) => [entry.level, entry]));
       let value = node.base;
       let perLevel = node.initialPerLevel;
       for (let current = 2; current <= level; current += 1) {
-        perLevel = changes.get(current) ?? perLevel;
-        value += perLevel;
+        const change = changes.get(current);
+        perLevel = change?.perLevel ?? perLevel;
+        value += perLevel + (change?.bonus ?? 0);
       }
       return value;
     }
@@ -103,6 +109,12 @@ export function evaluateFormula(node: FormulaNode, context: FormulaContext): num
     case "clamp": return Math.max(node.min, Math.min(node.max, evaluateFormula(node.node, context)));
     case "min": return Math.min(...node.nodes.map((child) => evaluateFormula(child, context)));
     case "max": return Math.max(...node.nodes.map((child) => evaluateFormula(child, context)));
+    case "between": {
+      const from = evaluateFormula(node.from, context);
+      const position = Math.max(0, Math.min(1, evaluateFormula(node.position, context)));
+      return from + (evaluateFormula(node.to, context) - from) * position;
+    }
+    case "floor": return Math.floor(evaluateFormula(node.node, context) + 1e-6);
     case "modifier": return (evaluateFormula(node.node, context) + (node.add ?? 0)) * (node.multiply ?? 1);
     case "conditional": return evaluateFormula(context.conditions[node.condition] ? node.whenTrue : node.whenFalse, context);
   }

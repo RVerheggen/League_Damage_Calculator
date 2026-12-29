@@ -1,62 +1,52 @@
 # Kha'Zix combat review
 
-Patch: 16.16
+Patch: 16.24
 
 ## P - Unseen Threat
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: c966784ec30b58b1631e3e56bd8f0e46dc2aecf0f000ab74afafc4d3c141a0da
 
-- championDetail: aef2cb6d961933731b3ad24c37a786e2f243884914124496c42be597661ae727
-- championBin: 98e8cc28910d20190af6653ff4472d3127eb045ab5105701cd238ed461b52d9e
+- championDetail: 6a8c9df30a28f07952158440bae03b14a2cc86c062af0c660234ce105155c3b7
+- championBin: 8543221cf753ce773dcbf32248f84565c39e079172308e32ffdbf5480d9ba51f
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
+Set "Unseen by the target" on a combo step. All values come from the patch data.
 
-### Unseen Threat Remaining Combat Behavior
+### Unseen Threat
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: stacking-proc
-- Reason: The full patch description is retained and assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: on-hit
+- Reason: Set "Unseen by the target" on a combo step. All values come from the patch data.
 
-Nearby enemies that are Isolated from their allies are marked. Kha'Zix's abilities have interactions with Isolated targets. When Kha'Zix is not visible to the enemy team, he gains Unseen Threat, causing his next basic attack against an enemy champion to deal bonus magic damage and slow them for a few seconds.
+22 to 141 by level + 50% bonus AD
 
 ## Q - Taste Their Fear
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: c785eceb39329ad4740a68cec9bdfe4fe48b33d8aab14a5df732ceafd6eca784
 
-- championDetail: aef2cb6d961933731b3ad24c37a786e2f243884914124496c42be597661ae727
-- championBin: 98e8cc28910d20190af6653ff4472d3127eb045ab5105701cd238ed461b52d9e
+- championDetail: 6a8c9df30a28f07952158440bae03b14a2cc86c062af0c660234ce105155c3b7
+- championBin: 8543221cf753ce773dcbf32248f84565c39e079172308e32ffdbf5480d9ba51f
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Taste Their Fear Primary Damage
+### Taste Their Fear Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Taste Their Fear Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Kha'Zix slashes a nearby enemy, dealing physical damage. This deals damage instead to enemies Isolated from their allies.
+All damage parts come from the patch data.
 
 ## W - Void Spike
 
@@ -64,10 +54,10 @@ Coverage: partial
 
 Description signature: 5b4685e7e3dfd258cef55eeb3ed03f100909125a2ae7b4e03bdd7a69426e5921
 
-- championDetail: aef2cb6d961933731b3ad24c37a786e2f243884914124496c42be597661ae727
-- championBin: 98e8cc28910d20190af6653ff4472d3127eb045ab5105701cd238ed461b52d9e
+- championDetail: 6a8c9df30a28f07952158440bae03b14a2cc86c062af0c660234ce105155c3b7
+- championBin: 8543221cf753ce773dcbf32248f84565c39e079172308e32ffdbf5480d9ba51f
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
 
@@ -97,10 +87,10 @@ Coverage: partial
 
 Description signature: 935eef7a055ff60e19ee351324cfe6ab0fc37e7633de0d60630c14684fd9a90b
 
-- championDetail: aef2cb6d961933731b3ad24c37a786e2f243884914124496c42be597661ae727
-- championBin: 98e8cc28910d20190af6653ff4472d3127eb045ab5105701cd238ed461b52d9e
+- championDetail: 6a8c9df30a28f07952158440bae03b14a2cc86c062af0c660234ce105155c3b7
+- championBin: 8543221cf753ce773dcbf32248f84565c39e079172308e32ffdbf5480d9ba51f
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
 
@@ -130,10 +120,10 @@ Coverage: unsupported
 
 Description signature: 39b155125b75c458bec73c96e8345bb9c690217ffe912c3494ecebe399e4416e
 
-- championDetail: aef2cb6d961933731b3ad24c37a786e2f243884914124496c42be597661ae727
-- championBin: 98e8cc28910d20190af6653ff4472d3127eb045ab5105701cd238ed461b52d9e
+- championDetail: 6a8c9df30a28f07952158440bae03b14a2cc86c062af0c660234ce105155c3b7
+- championBin: 8543221cf753ce773dcbf32248f84565c39e079172308e32ffdbf5480d9ba51f
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The full patch description is retained and assigned to the cooldown-modifier family, but a complete reviewed binding has not been compiled yet.
 

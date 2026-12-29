@@ -2,16 +2,16 @@
   "schemaVersion": 3,
   "patch": "16.16",
   "gameVersion": "16.16.8049184+branch.releases-16-16.content.release",
-  "generatedAt": "2026-08-22T16:04:25.526Z",
+  "generatedAt": "2026-12-29T22:25:38.461Z",
   "locale": "en_US",
   "championCount": 173,
   "itemCount": 222,
   "runeCount": 69,
   "spellCoverage": {
-    "partial": 509,
-    "unsupported": 87,
-    "modeled": 26,
-    "out-of-scope": 70
+    "partial": 403,
+    "unsupported": 88,
+    "modeled": 134,
+    "out-of-scope": 67
   },
   "unsupportedSpells": [
     {
@@ -369,12 +369,6 @@
       "note": "The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet."
     },
     {
-      "champion": "Kindred",
-      "key": "E",
-      "name": "Mounting Dread",
-      "note": "The target mark counts attacks and procs on the third attack within its duration. The source is assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet."
-    },
-    {
       "champion": "Zeri",
       "key": "E",
       "name": "Spark Surge",
@@ -483,6 +477,18 @@
       "note": "Basic attacks advance a third-attack bonus-damage cycle. The source is assigned to the attack-cycle family, but a complete reviewed binding has not been compiled yet."
     },
     {
+      "champion": "Aphelios",
+      "key": "Q",
+      "name": "Weapon Abilites",
+      "note": "The full patch description is retained, but this behavior needs champion-specific review before it can be expressed safely."
+    },
+    {
+      "champion": "Aphelios",
+      "key": "E",
+      "name": "Weapon Queue System",
+      "note": "The full patch description is retained, but this behavior needs champion-specific review before it can be expressed safely."
+    },
+    {
       "champion": "Yunara",
       "key": "Q",
       "name": "Cultivation of Spirit",
@@ -538,9 +544,9 @@
     }
   ],
   "itemCoverage": {
-    "modeled": 7,
-    "unsupported": 107,
-    "stat-only": 108
+    "modeled": 8,
+    "unsupported": 132,
+    "stat-only": 82
   },
   "runeCoverage": {
     "unsupported": 35,
@@ -549,40 +555,51 @@
     "modeled": 5
   },
   "championSourceCoverage": {
-    "out-of-scope": 116,
-    "partial": 509,
-    "unsupported": 212,
-    "modeled": 28
+    "out-of-scope": 120,
+    "partial": 403,
+    "modeled": 254,
+    "unsupported": 88
   },
   "reviewedChampionSourceCount": 865,
   "unreviewedChampionSourceCount": 0,
   "reviewDisposition": {
-    "out-of-scope": 139,
-    "template": 1266,
-    "custom": 7
+    "out-of-scope": 149,
+    "template": 1125,
+    "custom": 108
   },
   "effectFamilies": {
-    "direct-damage": 757,
-    "cooldown-modifier": 49,
-    "shield-with-lockout": 63,
-    "timed-stat-modifier": 53,
-    "resistance-modifier": 38,
-    "timed-on-hit": 62,
-    "scheduled-damage": 56,
-    "conditional-amplifier": 73,
-    "attack-cycle": 9,
-    "limited-attack-state": 19,
-    "stacking-proc": 70,
-    "arm-next-hit": 7,
-    "mark-and-consume": 3,
-    "recurring-attack-state": 4,
-    "multi-hit-action": 2,
-    "automatic-attack-sequence": 1
+    "direct-damage": 658,
+    "cooldown-modifier": 33,
+    "shield-with-lockout": 49,
+    "timed-stat-modifier": 97,
+    "resistance-modifier": 24,
+    "attack-cycle": 12,
+    "conditional-amplifier": 34,
+    "stacking-proc": 47,
+    "limited-attack-state": 22,
+    "scheduled-damage": 38,
+    "on-hit": 48,
+    "timed-on-hit": 29,
+    "arm-next-hit": 18,
+    "automatic-attack-sequence": 4,
+    "mark-and-consume": 7,
+    "recurring-attack-state": 3,
+    "multi-hit-action": 2
   },
   "unknownCalculationParts": {
     "{9e9e2e5c}": 4
   },
-  "unknownPrimaryCalculationParts": {},
+  "needsReview": [
+    {
+      "id": "champion:800:Q",
+      "name": "Mel Q - Radiant Volley",
+      "reviewedPatch": "16.24",
+      "changes": [
+        "Values could not be read from the patch data: Count is not in the patch data"
+      ]
+    }
+  ],
+  "autoUpdated": [],
   "unknownCalculationExamples": {
     "{9e9e2e5c}": {
       "SourceObject": "Characters/Elise/Spells/EliseSpiderEAbility/EliseSpiderEInitial",
@@ -601,17 +618,16 @@
     "legacyEstimatedStates": 0,
     "reviewedCoverageReasons": true,
     "reviewedChampionSources": 865,
-    "unreviewedChampionSources": 0,
-    "unknownRequiredCalculationParts": 0
+    "unreviewedChampionSources": 0
   },
   "sources": [
     {
-      "url": "https://raw.communitydragon.org/latest/compat-version-metadata.json",
+      "url": "https://raw.communitydragon.org/16.16/compat-version-metadata.json",
       "sha256": "362c0c748f7afe0ddba7c2e4847b99f90bab7b8daa9551d8f8c2e5372fe751fb"
     },
     {
       "url": "https://ddragon.leagueoflegends.com/api/versions.json",
-      "sha256": "c2eede780ca5a85ab58877fcadcd6af3b43bafaddc4f6169840c18142e5ac382"
+      "sha256": "fe8d5a851924f3f2f23a4d06917a646a9b8ad4d949fbc3d8b5c60837691d87dc"
     },
     {
       "url": "https://raw.communitydragon.org/16.16/plugins/rcp-be-lol-game-data/global/default/v1/champion-summary.json",
@@ -1638,6 +1654,10 @@
       "sha256": "d6d5d6f384fc04690109fc1d12d6a63ae7481dc01b3e1fb462fb27ae2188eaa9"
     },
     {
+      "url": "https://raw.communitydragon.org/16.16/game/data/characters/yorickghoulmelee/yorickghoulmelee.bin.json",
+      "sha256": "f7b1e33a04fb161df26b2c7f4315d834ab4a013ae04b75c322f635363aaab781"
+    },
+    {
       "url": "https://raw.communitydragon.org/16.16/game/data/characters/akali/akali.bin.json",
       "sha256": "d666ed2cf03fac3505d6985748205fb90c06dfd7c7a5d1b98057790131ca5d12"
     },
@@ -1784,6 +1804,10 @@
     {
       "url": "https://raw.communitydragon.org/16.16/game/data/characters/zyra/zyra.bin.json",
       "sha256": "65712399ec3c8e58da13a3910bccee61faea128c433e1b64a03bf0cffb3808ee"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.16/game/data/characters/zyrathornplant/zyrathornplant.bin.json",
+      "sha256": "fb770c857f1dee0f61cc2740ad06dd125524157d0bcb12896a8231d7324a0893"
     },
     {
       "url": "https://raw.communitydragon.org/16.16/game/data/characters/kaisa/kaisa.bin.json",

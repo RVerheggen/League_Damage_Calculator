@@ -1,6 +1,6 @@
 # Kalista combat review
 
-Patch: 16.16
+Patch: 16.24
 
 ## P - Martial Poise
 
@@ -8,12 +8,12 @@ Coverage: out-of-scope
 
 Description signature: 32442c154bb3bfac998bef2c1431fe8e77c1f2507cc7037363050c7ce6c2b3dc
 
-- championDetail: 9f520bfb6c900b6fc84268724ecdfc142a5bd874ddefee86bda1fb2892b7ad86
-- championBin: 882c8b5b9f07a8cb0323a813e612fb5f489fda0b7f5dbe8a571b6c64daf22c4c
+- championDetail: c11b74039365f76f600dc39323c7bba2c7a1a6414ab0356cf90bf1f26cfaaf30
+- championBin: ac863eb84c20acc4e7bc776eae6d07c588003c5746778f3c7c5d5f5000e37ee2
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+This does not change the damage of a combo.
 
 ### Martial Poise
 
@@ -21,9 +21,9 @@ The reviewed patch description contains no damage, mitigation, shield, offensive
 - Disposition: out-of-scope
 - Coverage: out-of-scope
 - Template or handler: none
-- Reason: The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+- Reason: This does not change the damage of a combo.
 
-Enter a movement command while winding up Kalista's basic attack or Pierce to lunge a short distance when she launches her attack.
+It only changes move speed or range.
 
 ## Q - Pierce
 
@@ -31,10 +31,10 @@ Coverage: partial
 
 Description signature: cd93196be62a426593cab9dfa564e21abbb157cb5e367d7457fbd8f1a07c8baf
 
-- championDetail: 9f520bfb6c900b6fc84268724ecdfc142a5bd874ddefee86bda1fb2892b7ad86
-- championBin: 882c8b5b9f07a8cb0323a813e612fb5f489fda0b7f5dbe8a571b6c64daf22c4c
+- championDetail: c11b74039365f76f600dc39323c7bba2c7a1a6414ab0356cf90bf1f26cfaaf30
+- championBin: ac863eb84c20acc4e7bc776eae6d07c588003c5746778f3c7c5d5f5000e37ee2
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
 
@@ -64,10 +64,10 @@ Coverage: unsupported
 
 Description signature: 2c32641407534d7a6e3a2691714c23160a29838855a08a040ffc854f5c286ffe
 
-- championDetail: 9f520bfb6c900b6fc84268724ecdfc142a5bd874ddefee86bda1fb2892b7ad86
-- championBin: 882c8b5b9f07a8cb0323a813e612fb5f489fda0b7f5dbe8a571b6c64daf22c4c
+- championDetail: c11b74039365f76f600dc39323c7bba2c7a1a6414ab0356cf90bf1f26cfaaf30
+- championBin: ac863eb84c20acc4e7bc776eae6d07c588003c5746778f3c7c5d5f5000e37ee2
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The full patch description is retained and assigned to the cooldown-modifier family, but a complete reviewed binding has not been compiled yet.
 
@@ -87,32 +87,32 @@ Coverage: partial
 
 Description signature: 7c7d5afd8d052200fac6bc903615dc3636862e6e48e0ab43dcf154b1c6937084
 
-- championDetail: 9f520bfb6c900b6fc84268724ecdfc142a5bd874ddefee86bda1fb2892b7ad86
-- championBin: 882c8b5b9f07a8cb0323a813e612fb5f489fda0b7f5dbe8a571b6c64daf22c4c
+- championDetail: c11b74039365f76f600dc39323c7bba2c7a1a6414ab0356cf90bf1f26cfaaf30
+- championBin: ac863eb84c20acc4e7bc776eae6d07c588003c5746778f3c7c5d5f5000e37ee2
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the cooldown-modifier family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: Also open: its passive part, cooldown changes.
 
-### Rend Primary Damage
+### Rend Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Rend Remaining Combat Behavior
+### Rend Other Effects
 
 - Relevance: attacker
-- Disposition: template
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: cooldown-modifier
-- Reason: The full patch description is retained and assigned to the cooldown-modifier family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:429:E:review-required
+- Reason: Not included yet: Also open: its passive part, cooldown changes.
 
-Passive: Kalista's spears linger in their target for 4 seconds, stacking any number of times. Active: Kalista rips the spears from nearby enemies, dealing plus physical damage per spear beyond the first. Slows enemies hit by for seconds. If this Ability kills at least one target, its Cooldown is refreshed and it refunds Mana.
+Also open: its passive part, cooldown changes.
 
 ## R - Fate's Call
 
@@ -120,10 +120,10 @@ Coverage: out-of-scope
 
 Description signature: 55d51c8abc769451edeae5f0abda188fe0543632db255af571d3494633c1ebe1
 
-- championDetail: 9f520bfb6c900b6fc84268724ecdfc142a5bd874ddefee86bda1fb2892b7ad86
-- championBin: 882c8b5b9f07a8cb0323a813e612fb5f489fda0b7f5dbe8a571b6c64daf22c4c
+- championDetail: c11b74039365f76f600dc39323c7bba2c7a1a6414ab0356cf90bf1f26cfaaf30
+- championBin: ac863eb84c20acc4e7bc776eae6d07c588003c5746778f3c7c5d5f5000e37ee2
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
 

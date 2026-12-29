@@ -1,29 +1,39 @@
 # Bel'Veth combat review
 
-Patch: 16.16
+Patch: 16.24
 
 ## P - Death in Lavender 
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: 29ea239bd179a198944dba25cd9bf1e80fcda8f4d33e70734132524cb673d862
 
-- championDetail: ec1a7a55e87c6ee6981030165c9228d4905a2d1ecd2c8d7eee7f90d2221fdbe3
-- championBin: 6a5e63ae4d8448c4dabdc86bf5b029dd41c6406636883c242a8841e9da0966ed
+- championDetail: 7ebf3bfbac8e9f850d0b48f34b44a629a524bc219a294605e3fe3a8be8c887e6
+- championBin: 6fd0c238e727f9cc8435c599f4b8d567f969379d00fc508eabfb6e2b10fb8490
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the timed-stat-modifier family, but a complete reviewed binding has not been compiled yet.
+All values come from the patch data. All values come from the patch data.
 
-### Death in Lavender  Remaining Combat Behavior
+### Death in Lavender  Attack speed
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
+- Coverage: modeled
 - Template or handler: timed-stat-modifier
-- Reason: The full patch description is retained and assigned to the timed-stat-modifier family, but a complete reviewed binding has not been compiled yet.
+- Reason: All values come from the patch data.
 
-Bel'Veth gains permanent attack speed stacks after taking down large minions and monsters and champions. She also gains temporary bonus attack speed after using an ability.
+(0.1 to 2 by level) x (number of stacks) x 1%
+
+### Death in Lavender  attack speed
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: arm-next-hit
+- Reason: All values come from the patch data.
+
+20% to 20% by level
 
 ## Q - Void Surge
 
@@ -31,10 +41,10 @@ Coverage: partial
 
 Description signature: 0552469c361dbaa08e2baf6c64fa93142a5fec720460a60855e3a2c3e358fb4d
 
-- championDetail: ec1a7a55e87c6ee6981030165c9228d4905a2d1ecd2c8d7eee7f90d2221fdbe3
-- championBin: 6a5e63ae4d8448c4dabdc86bf5b029dd41c6406636883c242a8841e9da0966ed
+- championDetail: 7ebf3bfbac8e9f850d0b48f34b44a629a524bc219a294605e3fe3a8be8c887e6
+- championBin: 6fd0c238e727f9cc8435c599f4b8d567f969379d00fc508eabfb6e2b10fb8490
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the timed-stat-modifier family, but a complete reviewed binding has not been compiled yet.
 
@@ -64,10 +74,10 @@ Coverage: partial
 
 Description signature: 5345d8fd1df311425907bbccec11e1ca5f250dfbd49e14a2f4b6a92355041af9
 
-- championDetail: ec1a7a55e87c6ee6981030165c9228d4905a2d1ecd2c8d7eee7f90d2221fdbe3
-- championBin: 6a5e63ae4d8448c4dabdc86bf5b029dd41c6406636883c242a8841e9da0966ed
+- championDetail: 7ebf3bfbac8e9f850d0b48f34b44a629a524bc219a294605e3fe3a8be8c887e6
+- championBin: 6fd0c238e727f9cc8435c599f4b8d567f969379d00fc508eabfb6e2b10fb8490
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the cooldown-modifier family, but a complete reviewed binding has not been compiled yet.
 
@@ -97,32 +107,32 @@ Coverage: partial
 
 Description signature: b8d6429a16e252fbfa3ed51f96e6776297d7a2862fb11cbefc494c8876d66431
 
-- championDetail: ec1a7a55e87c6ee6981030165c9228d4905a2d1ecd2c8d7eee7f90d2221fdbe3
-- championBin: 6a5e63ae4d8448c4dabdc86bf5b029dd41c6406636883c242a8841e9da0966ed
+- championDetail: 7ebf3bfbac8e9f850d0b48f34b44a629a524bc219a294605e3fe3a8be8c887e6
+- championBin: 6fd0c238e727f9cc8435c599f4b8d567f969379d00fc508eabfb6e2b10fb8490
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: Also open: attack speed or attack damage gained, on-hit effects at reduced strength.
 
-### Royal Maelstrom Primary Damage
+### Royal Maelstrom Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Royal Maelstrom Remaining Combat Behavior
+### Royal Maelstrom Other Effects
 
 - Relevance: attacker
-- Disposition: template
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: conditional-amplifier
-- Reason: The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:200:E:review-required
+- Reason: Not included yet: Also open: attack speed or attack damage gained, on-hit effects at reduced strength.
 
-Bel'Veth channels and slashes around herself, gaining % Damage Reduction, Life Steal, and Attacking times over seconds with the number of Attacks increasing based on her Attack Speed. Each Attack strikes the lowest-health enemy, dealing to physical damage based on the target's missing Health. Using another Ability or Recasting ends this Ability early.
+Also open: attack speed or attack damage gained, on-hit effects at reduced strength.
 
 ## R - Endless Banquet
 
@@ -130,29 +140,29 @@ Coverage: partial
 
 Description signature: 641c51b04eb5a908d6cbd9bc83681f9484a13c16b98a92e1302766d2f4188ffe
 
-- championDetail: ec1a7a55e87c6ee6981030165c9228d4905a2d1ecd2c8d7eee7f90d2221fdbe3
-- championBin: 6a5e63ae4d8448c4dabdc86bf5b029dd41c6406636883c242a8841e9da0966ed
+- championDetail: 7ebf3bfbac8e9f850d0b48f34b44a629a524bc219a294605e3fe3a8be8c887e6
+- championBin: 6fd0c238e727f9cc8435c599f4b8d567f969379d00fc508eabfb6e2b10fb8490
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: The true damage on every attack is not included. Also open: its passive part, attack speed or attack damage gained.
 
-### Endless Banquet Primary Damage
+### Endless Banquet Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Endless Banquet Remaining Combat Behavior
+### Endless Banquet Other Effects
 
 - Relevance: attacker
-- Disposition: template
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: stacking-proc
-- Reason: The full patch description is retained and assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:200:R:review-required
+- Reason: Not included yet: The true damage on every attack is not included. Also open: its passive part, attack speed or attack damage gained.
 
-Passive: Attacks deal an additional true damage, stacking infinitely. Takedowns against champions and epic monsters leave behind a piece of Void Coral. Active: Bel'Veth consumes a Void Coral, gaining Lavender stack and activating her true form. Void Coral from void epic monsters causes minions that die nearby to become Void Remora. While casting, Bel'Veth Slows nearby enemies before exploding, dealing + % missing-Health true damage. In her true form, Bel'Veth gains max Health, Attack range, % Total Attack Speed, and Void Surge can pass through walls. True form lasts seconds, increased to seconds at Lavender stacks. At Lavender stacks, true form lasts until death.
+The true damage on every attack is not included. Also open: its passive part, attack speed or attack damage gained.

@@ -1,29 +1,29 @@
 # Rammus combat review
 
-Patch: 16.16
+Patch: 16.24
 
 ## P - Spiked Shell
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: 0b9b9b4b17ca9df2ef6e7718855c891d2dfba623b4017fda4f157ccbe236e5e3
 
-- championDetail: a593c7042fb57f29211002b6ac79e225b98d811b581f58955e5998a126ab0950
-- championBin: 9c5d94a3fb3e36a8a21506c5206b9f69774b097b0ae9002799b37ede43352ebd
+- championDetail: d8762edde686705602d4ac053a8b76f2ddfca80d886749cccda30ba5709e988f
+- championBin: 14eff5968219b58a71c71725349cb2c817364d0ca0411955386c5086dbd6c7c7
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the resistance-modifier family, but a complete reviewed binding has not been compiled yet.
+All values come from the patch data.
 
-### Spiked Shell Remaining Combat Behavior
+### Spiked Shell Attack damage
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: resistance-modifier
-- Reason: The full patch description is retained and assigned to the resistance-modifier family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: All values come from the patch data.
 
-Rammus gains bonus Attack Damage scaling with his Armor and Magic Resistance.
+15% total armor + 15% total magic resist
 
 ## Q - Powerball
 
@@ -31,10 +31,10 @@ Coverage: partial
 
 Description signature: ed6747222029cbf632e08fc11db21162cf4d4c18afd18f547067b62f288ce99d
 
-- championDetail: a593c7042fb57f29211002b6ac79e225b98d811b581f58955e5998a126ab0950
-- championBin: 9c5d94a3fb3e36a8a21506c5206b9f69774b097b0ae9002799b37ede43352ebd
+- championDetail: d8762edde686705602d4ac053a8b76f2ddfca80d886749cccda30ba5709e988f
+- championBin: 14eff5968219b58a71c71725349cb2c817364d0ca0411955386c5086dbd6c7c7
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the scheduled-damage family, but a complete reviewed binding has not been compiled yet.
 
@@ -64,10 +64,10 @@ Coverage: partial
 
 Description signature: 7dd60898e67d07c62ca341b8add8e564f2fe71cc60efca1f10fc2f02fe98c635
 
-- championDetail: a593c7042fb57f29211002b6ac79e225b98d811b581f58955e5998a126ab0950
-- championBin: 9c5d94a3fb3e36a8a21506c5206b9f69774b097b0ae9002799b37ede43352ebd
+- championDetail: d8762edde686705602d4ac053a8b76f2ddfca80d886749cccda30ba5709e988f
+- championBin: 14eff5968219b58a71c71725349cb2c817364d0ca0411955386c5086dbd6c7c7
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the resistance-modifier family, but a complete reviewed binding has not been compiled yet.
 
@@ -97,10 +97,10 @@ Coverage: partial
 
 Description signature: 17eb7129a8693416768fb80d9d8a497807e1da9a2423264f192122c72017f065
 
-- championDetail: a593c7042fb57f29211002b6ac79e225b98d811b581f58955e5998a126ab0950
-- championBin: 9c5d94a3fb3e36a8a21506c5206b9f69774b097b0ae9002799b37ede43352ebd
+- championDetail: d8762edde686705602d4ac053a8b76f2ddfca80d886749cccda30ba5709e988f
+- championBin: 14eff5968219b58a71c71725349cb2c817364d0ca0411955386c5086dbd6c7c7
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
 
@@ -126,33 +126,23 @@ Rammus Taunts an enemy champion or monster for seconds. Monsters are dealt magic
 
 ## R - Soaring Slam
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 22034548cffe17f60e800afeffbe3dacf549f2b438b39c4df2d87aef496a7dc8
 
-- championDetail: a593c7042fb57f29211002b6ac79e225b98d811b581f58955e5998a126ab0950
-- championBin: 9c5d94a3fb3e36a8a21506c5206b9f69774b097b0ae9002799b37ede43352ebd
+- championDetail: d8762edde686705602d4ac053a8b76f2ddfca80d886749cccda30ba5709e988f
+- championBin: 14eff5968219b58a71c71725349cb2c817364d0ca0411955386c5086dbd6c7c7
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Soaring Slam Primary Damage
+### Soaring Slam Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Soaring Slam Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: conditional-amplifier
-- Reason: The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
-
-Rammus hops into the air and slams down in an area, dealing magic damage and Slowing by % for seconds. If used during Powerball, enemies in the center take an additional magic damage and are Knocked Up for seconds. Rammus then creates aftershocks in the area over seconds, repeating the Slow. The range of this Ability is increased by Rammus's Move Speed.
+All damage parts come from the patch data.

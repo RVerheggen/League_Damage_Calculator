@@ -1,52 +1,62 @@
 # Gangplank combat review
 
-Patch: 16.16
+Patch: 16.24
 
 ## P - Trial by Fire
 
-Coverage: out-of-scope
+Coverage: modeled
 
 Description signature: 384555e46ef58dfeda5a8664793ed2241e3e87e47eaf22940ae0619245ed5476
 
-- championDetail: f2a70233905adc3b35644629ac7df87c804c10728bbacea1e2375819071e7063
-- championBin: 8ee8f5ac4c3d564478f819df659670a2c6049eb0331da5b5917d02ba97abccb4
+- championDetail: 91625988c43a881ca80b81eb1c9031f2df8e0bf38d23e7e501bfc93094110ac0
+- championBin: 315d82c75f96975edc7bddf9f4afeabb3a4d03656b18972f710a69a4c7ba5189
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+Set "Powder keg destroyed since" on a combo step. All values come from the patch data.
 
 ### Trial by Fire
 
-- Relevance: neither
-- Disposition: out-of-scope
-- Coverage: out-of-scope
-- Template or handler: none
-- Reason: The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: scheduled-damage
+- Reason: Set "Powder keg destroyed since" on a combo step. All values come from the patch data.
 
-Every few seconds, Gangplank's melee strike will set his opponent on fire.
+50 to 250 by level + 100% bonus AD over 2.5 seconds
 
 ## Q - Parrrley
 
-Coverage: out-of-scope
+Coverage: partial
 
-Description signature: 28f91e4fdb34e3a4a3b45ca9b24ce2cdcb5c4b93665a76e522385438491b48ba
+Description signature: b7cd32ddc583ed4bdbb037241554f263f89f8999349b4a17c2d5f71a6b04d50c
 
-- championDetail: f2a70233905adc3b35644629ac7df87c804c10728bbacea1e2375819071e7063
-- championBin: 8ee8f5ac4c3d564478f819df659670a2c6049eb0331da5b5917d02ba97abccb4
+- championDetail: 91625988c43a881ca80b81eb1c9031f2df8e0bf38d23e7e501bfc93094110ac0
+- championBin: 315d82c75f96975edc7bddf9f4afeabb3a4d03656b18972f710a69a4c7ba5189
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
 
-### Parrrley
+### Parrrley Primary Damage
 
-- Relevance: neither
-- Disposition: out-of-scope
-- Coverage: out-of-scope
-- Template or handler: none
-- Reason: The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+- Relevance: attacker
+- Disposition: template
+- Coverage: modeled
+- Template or handler: direct-damage
+- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
 
-{{Spell_GangplankQWrapper_Tooltip_}}
+The structured primary CommunityDragon calculation is executable.
+
+### Parrrley Remaining Combat Behavior
+
+- Relevance: attacker
+- Disposition: template
+- Coverage: unsupported
+- Template or handler: direct-damage
+- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+
+Gangplank fires a bullet dealing physical damage. If this kills the target, Gangplank gains an additional Gold and Silver Serpents. Gangplank can spend Silver Serpents in the shop to upgrade Cannon Barrage.
 
 ## W - Remove Scurvy
 
@@ -54,10 +64,10 @@ Coverage: out-of-scope
 
 Description signature: 8e834337a4297422c31453bef60764511ef938b2fbadf63588d226c5207bd151
 
-- championDetail: f2a70233905adc3b35644629ac7df87c804c10728bbacea1e2375819071e7063
-- championBin: 8ee8f5ac4c3d564478f819df659670a2c6049eb0331da5b5917d02ba97abccb4
+- championDetail: 91625988c43a881ca80b81eb1c9031f2df8e0bf38d23e7e501bfc93094110ac0
+- championBin: 315d82c75f96975edc7bddf9f4afeabb3a4d03656b18972f710a69a4c7ba5189
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
 
@@ -77,10 +87,10 @@ Coverage: unsupported
 
 Description signature: 75b0c1436bc5a023ccb1a3fde88a4ba2f2ef27c64965dd0bf73e1841a74cb4b7
 
-- championDetail: f2a70233905adc3b35644629ac7df87c804c10728bbacea1e2375819071e7063
-- championBin: 8ee8f5ac4c3d564478f819df659670a2c6049eb0331da5b5917d02ba97abccb4
+- championDetail: 91625988c43a881ca80b81eb1c9031f2df8e0bf38d23e7e501bfc93094110ac0
+- championBin: 315d82c75f96975edc7bddf9f4afeabb3a4d03656b18972f710a69a4c7ba5189
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The full patch description is retained and assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
 
@@ -100,29 +110,29 @@ Coverage: partial
 
 Description signature: 9fcd00393595550b166d7f8b041e3315f0e645342aeda35b1eba3e95389d71df
 
-- championDetail: f2a70233905adc3b35644629ac7df87c804c10728bbacea1e2375819071e7063
-- championBin: 8ee8f5ac4c3d564478f819df659670a2c6049eb0331da5b5917d02ba97abccb4
+- championDetail: 91625988c43a881ca80b81eb1c9031f2df8e0bf38d23e7e501bfc93094110ac0
+- championBin: 315d82c75f96975edc7bddf9f4afeabb3a4d03656b18972f710a69a4c7ba5189
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the scheduled-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: The ability upgrades bought in the shop are not included.
 
-### Cannon Barrage Primary Damage
+### Cannon Barrage Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Cannon Barrage Remaining Combat Behavior
+### Cannon Barrage Other Effects
 
 - Relevance: attacker
-- Disposition: template
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: scheduled-damage
-- Reason: The full patch description is retained and assigned to the scheduled-damage family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:41:R:review-required
+- Reason: Not included yet: The ability upgrades bought in the shop are not included.
 
-Gangplank signals his ship to fire waves of cannonballs anywhere on the map over seconds. Each wave Slows by % for seconds and deals magic damage. Maximum damage: This Ability can be upgraded in the shop via Parrrley. Fire at Will: Fires 6 additional waves of cannonballs. Death's Daughter: Fires a Mega-Cannonball that deals true damage and Slows by % for second. Raise Morale: Allies inside Cannon Barrage gain % Move Speed for seconds.
+The ability upgrades bought in the shop are not included.

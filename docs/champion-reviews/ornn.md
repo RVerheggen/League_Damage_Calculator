@@ -1,29 +1,49 @@
 # Ornn combat review
 
-Patch: 16.16
+Patch: 16.24
 
 ## P - Living Forge
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: 385d9edb0659beb0e19b6d412dc93b1174aa2db6fd570870c1ffe42eca980055
 
-- championDetail: 5902978f959f561c285dcb1c20adc62294eab30e882b09b9da5a1d04be87a87b
-- championBin: 562dab30a0c2949411c6f248cebfd2b532fda730ec5d10c41804e14cd3a87643
+- championDetail: 3fec332ac7cea1caa7ecf7340444979ad871d2c9673170e8b5b61e59876ac207
+- championBin: 3de59fd502d18c2f16ebac97abf1ac053fb4e351d512617785fbea83ff58526e
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the resistance-modifier family, but a complete reviewed binding has not been compiled yet.
+All values come from the patch data. All values come from the patch data. All values come from the patch data.
 
-### Living Forge Remaining Combat Behavior
+### Living Forge Max health
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: resistance-modifier
-- Reason: The full patch description is retained and assigned to the resistance-modifier family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: All values come from the patch data.
 
-Ornn gains an additional bonus Armor and Magic Resist from all sources. Ornn can spend gold to forge non-consumable items anywhere. Additionally, he can create masterwork items for himself and for his allies.
+(0.1 + 0.04 per stack) x 100% bonus health
+
+### Living Forge Armor
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: All values come from the patch data.
+
+(0.1 + 0.04 per stack) x 100% bonus armor
+
+### Living Forge Magic resist
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: All values come from the patch data.
+
+(0.1 + 0.04 per stack) x 100% bonus magic resist
 
 ## Q - Volcanic Rupture
 
@@ -31,10 +51,10 @@ Coverage: partial
 
 Description signature: 4f04bf7393db4f3a97291c879419a6aacd67135d40010f6fb8c2c90f516b1d5e
 
-- championDetail: 5902978f959f561c285dcb1c20adc62294eab30e882b09b9da5a1d04be87a87b
-- championBin: 562dab30a0c2949411c6f248cebfd2b532fda730ec5d10c41804e14cd3a87643
+- championDetail: 3fec332ac7cea1caa7ecf7340444979ad871d2c9673170e8b5b61e59876ac207
+- championBin: 3de59fd502d18c2f16ebac97abf1ac053fb4e351d512617785fbea83ff58526e
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
 
@@ -64,22 +84,22 @@ Coverage: modeled
 
 Description signature: e360cdf9583274ce8a9f24059de4ffa14ad8be9c205b28fbc780e05192925ab0
 
-- championDetail: 5902978f959f561c285dcb1c20adc62294eab30e882b09b9da5a1d04be87a87b
-- championBin: 562dab30a0c2949411c6f248cebfd2b532fda730ec5d10c41804e14cd3a87643
+- championDetail: 3fec332ac7cea1caa7ecf7340444979ad871d2c9673170e8b5b61e59876ac207
+- championBin: 3de59fd502d18c2f16ebac97abf1ac053fb4e351d512617785fbea83ff58526e
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Ornn Bellows Breath is executed by a reviewed custom handler that returns generic damage operations.
+Bellows Breath is a direct damage formula built from the patch data. The full breath deals a share of the target's maximum health.
 
-### Ornn Bellows Breath
+### Bellows Breath
 
 - Relevance: attacker
-- Disposition: custom
+- Disposition: template
 - Coverage: modeled
-- Template or handler: champion:516:W
-- Reason: A dedicated reviewed handler is retained because the current template vocabulary cannot express the action semantics without distortion.
+- Template or handler: direct-damage
+- Reason: Compiled as one structured formula for the generic direct-damage evaluator.
 
-The selected full-breath result aggregates all ticks into maximum-health damage.
+The full breath deals a share of the target's maximum health.
 
 ## E - Searing Charge
 
@@ -87,10 +107,10 @@ Coverage: partial
 
 Description signature: fb49f2c1c260ed0639feff52ffb50533bdefcf82b098d1b3f99b07fb112f7609
 
-- championDetail: 5902978f959f561c285dcb1c20adc62294eab30e882b09b9da5a1d04be87a87b
-- championBin: 562dab30a0c2949411c6f248cebfd2b532fda730ec5d10c41804e14cd3a87643
+- championDetail: 3fec332ac7cea1caa7ecf7340444979ad871d2c9673170e8b5b61e59876ac207
+- championBin: 3de59fd502d18c2f16ebac97abf1ac053fb4e351d512617785fbea83ff58526e
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
 
@@ -116,33 +136,23 @@ Ornn charges, dealing physical damage. If Ornn rams into terrain, he creates a s
 
 ## R - Call of the Forge God
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 904dac494ff419957b853a93bbdeb201ba953dd4e2c2be191c04ef8605883fae
 
-- championDetail: 5902978f959f561c285dcb1c20adc62294eab30e882b09b9da5a1d04be87a87b
-- championBin: 562dab30a0c2949411c6f248cebfd2b532fda730ec5d10c41804e14cd3a87643
+- championDetail: 3fec332ac7cea1caa7ecf7340444979ad871d2c9673170e8b5b61e59876ac207
+- championBin: 3de59fd502d18c2f16ebac97abf1ac053fb4e351d512617785fbea83ff58526e
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Call of the Forge God Primary Damage
+### Call of the Forge God Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Call of the Forge God Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Ornn summons a massive lava elemental, which stampedes towards him, dealing magic damage, applying Brittle to, and Slowing enemies hit by % for seconds. Ornn can Recast to dash with a headbutt. If he dashes into the elemental, he redirects and empowers it, causing it to Knock Up the first champion for second and subsequent champions for seconds. The elemental also deals magic damage and reapplies Brittle.
+All damage parts come from the patch data.

@@ -1,29 +1,29 @@
 # Morgana combat review
 
-Patch: 16.16
+Patch: 16.24
 
 ## P - Soul Siphon
 
-Coverage: unsupported
+Coverage: out-of-scope
 
 Description signature: 04a1cafc1df43e9678afae1c24da3edee5d89bf8bf81c72247630a489edb3c6e
 
-- championDetail: 210bb3c3944eab52dbf43910f9239e3d84b718f6ab8ae0b029140c3c2f7bc6ae
-- championBin: 852fc06fd59fcf4ff6b8d8dd71c077511fc05a090fa3d28e7e5ad840cca30f9b
+- championDetail: 02fc532347817355c7052ee658f0437e6b24d780af93fcfd7272630eaf7e2b11
+- championBin: bce24c1500a45f69b9ea823d50af74a686c8614c740a5bb8bb7d8469ce79917b
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+This does not change the damage of a combo.
 
-### Soul Siphon Remaining Combat Behavior
+### Soul Siphon
 
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+- Relevance: neither
+- Disposition: out-of-scope
+- Coverage: out-of-scope
+- Template or handler: none
+- Reason: This does not change the damage of a combo.
 
-Morgana drains spirit from her enemies, healing as she deals damage to champions, large minions, and medium and larger jungler monsters.
+It only restores health or mana.
 
 ## Q - Dark Binding
 
@@ -31,10 +31,10 @@ Coverage: partial
 
 Description signature: 8721e113c883f21fdcf505627202a556f5d2d7e63637b2c68f57b67b8451ec57
 
-- championDetail: 210bb3c3944eab52dbf43910f9239e3d84b718f6ab8ae0b029140c3c2f7bc6ae
-- championBin: 852fc06fd59fcf4ff6b8d8dd71c077511fc05a090fa3d28e7e5ad840cca30f9b
+- championDetail: 02fc532347817355c7052ee658f0437e6b24d780af93fcfd7272630eaf7e2b11
+- championBin: bce24c1500a45f69b9ea823d50af74a686c8614c740a5bb8bb7d8469ce79917b
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
 
@@ -64,32 +64,32 @@ Coverage: partial
 
 Description signature: f7faba7ecbc4c6e86f84f6069698c36930b8393949c7977d10292908fc121aa7
 
-- championDetail: 210bb3c3944eab52dbf43910f9239e3d84b718f6ab8ae0b029140c3c2f7bc6ae
-- championBin: 852fc06fd59fcf4ff6b8d8dd71c077511fc05a090fa3d28e7e5ad840cca30f9b
+- championDetail: 02fc532347817355c7052ee658f0437e6b24d780af93fcfd7272630eaf7e2b11
+- championBin: bce24c1500a45f69b9ea823d50af74a686c8614c740a5bb8bb7d8469ce79917b
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the cooldown-modifier family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: Also open: cooldown changes.
 
-### Tormented Shadow Primary Damage
+### Tormented Shadow Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Tormented Shadow Remaining Combat Behavior
+### Tormented Shadow Other Effects
 
 - Relevance: attacker
-- Disposition: template
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: cooldown-modifier
-- Reason: The full patch description is retained and assigned to the cooldown-modifier family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:25:W:review-required
+- Reason: Not included yet: Also open: cooldown changes.
 
-Morgana ignites the ground for seconds, dealing magic damage per second, increased by up to based on the targets' missing Health. This Ability's Cooldown is reduced by % every time Morgana is healed by Soul Siphon.
+Also open: cooldown changes.
 
 ## E - Black Shield
 
@@ -97,10 +97,10 @@ Coverage: unsupported
 
 Description signature: 1fabe84016aa06ca088a59cf37038a6aeb7945be0e85b71e8412598125967a7c
 
-- championDetail: 210bb3c3944eab52dbf43910f9239e3d84b718f6ab8ae0b029140c3c2f7bc6ae
-- championBin: 852fc06fd59fcf4ff6b8d8dd71c077511fc05a090fa3d28e7e5ad840cca30f9b
+- championDetail: 02fc532347817355c7052ee658f0437e6b24d780af93fcfd7272630eaf7e2b11
+- championBin: bce24c1500a45f69b9ea823d50af74a686c8614c740a5bb8bb7d8469ce79917b
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet.
 
@@ -120,10 +120,10 @@ Coverage: partial
 
 Description signature: f292d5681663a8c7181c9942f804b552d1ee085471e01c7cdae68a9642b7b0fa
 
-- championDetail: 210bb3c3944eab52dbf43910f9239e3d84b718f6ab8ae0b029140c3c2f7bc6ae
-- championBin: 852fc06fd59fcf4ff6b8d8dd71c077511fc05a090fa3d28e7e5ad840cca30f9b
+- championDetail: 02fc532347817355c7052ee658f0437e6b24d780af93fcfd7272630eaf7e2b11
+- championBin: bce24c1500a45f69b9ea823d50af74a686c8614c740a5bb8bb7d8469ce79917b
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
 

@@ -1,29 +1,29 @@
 # Garen combat review
 
-Patch: 16.16
+Patch: 16.24
 
 ## P - Perseverance
 
-Coverage: unsupported
+Coverage: out-of-scope
 
 Description signature: b65352c4cf6a0037a8fe35ac00a6c94b8ae76d702f52c8603ce8913fed19f227
 
-- championDetail: f28f5c9a12310f888404015f21e6615b8ecf688d41ff248b7a0e6166b36b4110
-- championBin: e90de14339ee0d31017cd0134f4f1f13d8dd01b7427412f0e080d50ff4a9cf18
+- championDetail: 52537a6f9fb00faf5806b0b5d180ec41ca6e238429feb48c30fdfd7afabb63d9
+- championBin: 6a6b44e2773d3e9cccebefbdae925367e3240793b0fb8302a228fe0ab6d328b0
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the scheduled-damage family, but a complete reviewed binding has not been compiled yet.
+This does not change the damage of a combo.
 
-### Perseverance Remaining Combat Behavior
+### Perseverance
 
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: scheduled-damage
-- Reason: The full patch description is retained and assigned to the scheduled-damage family, but a complete reviewed binding has not been compiled yet.
+- Relevance: neither
+- Disposition: out-of-scope
+- Coverage: out-of-scope
+- Template or handler: none
+- Reason: This does not change the damage of a combo.
 
-If Garen has not recently been struck by damage or enemy abilities, he regenerates a percentage of his total health each second.
+It only restores health or mana.
 
 ## Q - Decisive Strike
 
@@ -31,10 +31,10 @@ Coverage: modeled
 
 Description signature: 9c2088bcd3c4d0667d9345454cfd8853b7ddcaaad572c365eec7340ff62d359d
 
-- championDetail: f28f5c9a12310f888404015f21e6615b8ecf688d41ff248b7a0e6166b36b4110
-- championBin: e90de14339ee0d31017cd0134f4f1f13d8dd01b7427412f0e080d50ff4a9cf18
+- championDetail: 52537a6f9fb00faf5806b0b5d180ec41ca6e238429feb48c30fdfd7afabb63d9
+- championBin: 6a6b44e2773d3e9cccebefbdae925367e3240793b0fb8302a228fe0ab6d328b0
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 Decisive Strike is compiled as a timed single-use empowered attack.
 
@@ -54,10 +54,10 @@ Coverage: unsupported
 
 Description signature: dd8320f4cf093418b2d8ef5fbf015f258ac0f46d5a0fdee4ee302922d53e61d2
 
-- championDetail: f28f5c9a12310f888404015f21e6615b8ecf688d41ff248b7a0e6166b36b4110
-- championBin: e90de14339ee0d31017cd0134f4f1f13d8dd01b7427412f0e080d50ff4a9cf18
+- championDetail: 52537a6f9fb00faf5806b0b5d180ec41ca6e238429feb48c30fdfd7afabb63d9
+- championBin: 6a6b44e2773d3e9cccebefbdae925367e3240793b0fb8302a228fe0ab6d328b0
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet.
 
@@ -77,32 +77,32 @@ Coverage: partial
 
 Description signature: e7dd87a4eeb373c7e80cab93c49442af2960a588448e7ba3c451521cc6e1561d
 
-- championDetail: f28f5c9a12310f888404015f21e6615b8ecf688d41ff248b7a0e6166b36b4110
-- championBin: e90de14339ee0d31017cd0134f4f1f13d8dd01b7427412f0e080d50ff4a9cf18
+- championDetail: 52537a6f9fb00faf5806b0b5d180ec41ca6e238429feb48c30fdfd7afabb63d9
+- championBin: 6a6b44e2773d3e9cccebefbdae925367e3240793b0fb8302a228fe0ab6d328b0
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the resistance-modifier family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: Extra spins from attack speed and critical strikes are not included. Also open: changes to armor or magic resist.
 
-### Judgment Primary Damage
+### Judgment Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Judgment Remaining Combat Behavior
+### Judgment Other Effects
 
 - Relevance: attacker
-- Disposition: template
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: resistance-modifier
-- Reason: The full patch description is retained and assigned to the resistance-modifier family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:86:E:review-required
+- Reason: Not included yet: Extra spins from attack speed and critical strikes are not included. Also open: changes to armor or magic resist.
 
-Garen rapidly spins his sword for seconds, dealing physical damage times over the duration. The nearest enemy takes % increased damage. Champions hit by strikes lose % Armor for seconds. Recast: Garen ends this Ability early.
+Extra spins from attack speed and critical strikes are not included. Also open: changes to armor or magic resist.
 
 ## R - Demacian Justice
 
@@ -110,19 +110,19 @@ Coverage: modeled
 
 Description signature: c3f6d646ff8739c4338d5c09a6e1a65bf0f3836d17cce5cb1c747dc65bc228c0
 
-- championDetail: f28f5c9a12310f888404015f21e6615b8ecf688d41ff248b7a0e6166b36b4110
-- championBin: e90de14339ee0d31017cd0134f4f1f13d8dd01b7427412f0e080d50ff4a9cf18
+- championDetail: 52537a6f9fb00faf5806b0b5d180ec41ca6e238429feb48c30fdfd7afabb63d9
+- championBin: 6a6b44e2773d3e9cccebefbdae925367e3240793b0fb8302a228fe0ab6d328b0
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Garen Demacian Justice is executed by a reviewed custom handler that returns generic damage operations.
+Demacian Justice is a direct damage formula built from the patch data. True damage grows with the target's missing health.
 
-### Garen Demacian Justice
+### Demacian Justice
 
 - Relevance: attacker
-- Disposition: custom
+- Disposition: template
 - Coverage: modeled
-- Template or handler: champion:86:R
-- Reason: A dedicated reviewed handler is retained because the current template vocabulary cannot express the action semantics without distortion.
+- Template or handler: direct-damage
+- Reason: Compiled as one structured formula for the generic direct-damage evaluator.
 
-The true-damage formula depends on target missing health.
+True damage grows with the target's missing health.

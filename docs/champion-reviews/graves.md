@@ -1,62 +1,52 @@
 # Graves combat review
 
-Patch: 16.16
+Patch: 16.24
 
 ## P - New Destiny
 
-Coverage: out-of-scope
+Coverage: modeled
 
 Description signature: 2a76d2137dac3c3e822afac3e70db5d3bdffb915f771bb4a4cec22beba97432a
 
-- championDetail: 007dd5ab18c1e0476a009d60f74b2783a268ce185fb5ba46a4167bb2a43ab5c7
-- championBin: 6969a9ff94ecea0e24b0f7239e697dd5c2d2485920648998e913a10c774ef98b
+- championDetail: 13405bf1220fb48cdb0df0113bd8e965a81bd8b65439d96e9a47a7a63b88db58
+- championBin: e1b014d3364aaa191eefc9fb5ea240ff7cb07dfadaea4734ee9178a80b9f27c2
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+Set "Bullets that hit" on a combo step. All values come from the patch data.
 
-### New Destiny
+### New Destiny replaces the attack
 
-- Relevance: neither
-- Disposition: out-of-scope
-- Coverage: out-of-scope
-- Template or handler: none
-- Reason: The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: attack-cycle
+- Reason: Set "Bullets that hit" on a combo step. All values come from the patch data.
 
-Graves' shotgun has some unique properties. He must reload when he runs out of ammo. Attacks fire 4 bullets, which cannot pass through units. Non-champions struck by multiple bullets are knocked back.
+bullets that hit, where each extra bullet deals a third, and critical strikes fire more bullets
 
 ## Q - End of the Line
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 96c8e8fb507eabc37df788a88a6ea6ba512497363189455b9ed5d9afe5e8af54
 
-- championDetail: 007dd5ab18c1e0476a009d60f74b2783a268ce185fb5ba46a4167bb2a43ab5c7
-- championBin: 6969a9ff94ecea0e24b0f7239e697dd5c2d2485920648998e913a10c774ef98b
+- championDetail: 13405bf1220fb48cdb0df0113bd8e965a81bd8b65439d96e9a47a7a63b88db58
+- championBin: e1b014d3364aaa191eefc9fb5ea240ff7cb07dfadaea4734ee9178a80b9f27c2
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### End of the Line Primary Damage
+### End of the Line Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### End of the Line Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: stacking-proc
-- Reason: The full patch description is retained and assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
-
-Graves fires a powder round dealing physical damage. After 1 second or after colliding with terrain, it detonates, dealing physical damage along the travel path again and to enemies near the blast.
+All damage parts come from the patch data.
 
 ## W - Smoke Screen
 
@@ -64,10 +54,10 @@ Coverage: partial
 
 Description signature: 129d64d0da01d5b0c1cbcdaf1b507a61f612e19be6f54dd3931ec2a7279d08a5
 
-- championDetail: 007dd5ab18c1e0476a009d60f74b2783a268ce185fb5ba46a4167bb2a43ab5c7
-- championBin: 6969a9ff94ecea0e24b0f7239e697dd5c2d2485920648998e913a10c774ef98b
+- championDetail: 13405bf1220fb48cdb0df0113bd8e965a81bd8b65439d96e9a47a7a63b88db58
+- championBin: e1b014d3364aaa191eefc9fb5ea240ff7cb07dfadaea4734ee9178a80b9f27c2
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
 
@@ -97,10 +87,10 @@ Coverage: unsupported
 
 Description signature: 4cf45a09672e02c19f9abe85a7a1b10eba01ae94ba85aa77dafe4a3d2a86acac
 
-- championDetail: 007dd5ab18c1e0476a009d60f74b2783a268ce185fb5ba46a4167bb2a43ab5c7
-- championBin: 6969a9ff94ecea0e24b0f7239e697dd5c2d2485920648998e913a10c774ef98b
+- championDetail: 13405bf1220fb48cdb0df0113bd8e965a81bd8b65439d96e9a47a7a63b88db58
+- championBin: e1b014d3364aaa191eefc9fb5ea240ff7cb07dfadaea4734ee9178a80b9f27c2
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The full patch description is retained and assigned to the resistance-modifier family, but a complete reviewed binding has not been compiled yet.
 
@@ -120,10 +110,10 @@ Coverage: partial
 
 Description signature: 17035425147add43d5600431f78f5c9b7a7aeb3720f25b17a6f42334f256012c
 
-- championDetail: 007dd5ab18c1e0476a009d60f74b2783a268ce185fb5ba46a4167bb2a43ab5c7
-- championBin: 6969a9ff94ecea0e24b0f7239e697dd5c2d2485920648998e913a10c774ef98b
+- championDetail: 13405bf1220fb48cdb0df0113bd8e965a81bd8b65439d96e9a47a7a63b88db58
+- championBin: e1b014d3364aaa191eefc9fb5ea240ff7cb07dfadaea4734ee9178a80b9f27c2
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
 

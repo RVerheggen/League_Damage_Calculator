@@ -6,7 +6,7 @@ import "@/app/globals.css";
 
 const root = document.getElementById("root");
 
-if (!root) throw new Error("Damage Lab could not find its application root.");
+if (!root) throw new Error("All In could not find its application root.");
 
 createRoot(root).render(
   <StrictMode>

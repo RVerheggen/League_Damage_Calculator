@@ -1,6 +1,6 @@
 # Tristana combat review
 
-Patch: 16.16
+Patch: 16.24
 
 ## P - Draw a Bead
 
@@ -8,12 +8,12 @@ Coverage: out-of-scope
 
 Description signature: b07f1d8ff76fa384b2dd462cfcc9f929180a5e4916afa9f633e7e3adca21e44e
 
-- championDetail: 324e1959122a84989c2c076187643ebbc905827d940893dcef6e8656d5af56c3
-- championBin: c6b079ac0796d840d07e42328b64bd57c84eeb724c90201b74619adad5fb534c
+- championDetail: 3282bcab95e705cf22ab26a404055abbb4ef3cfcdb411930d3c33940bdbe57fb
+- championBin: b6a8f48c0fd96d3ddc57acff08672b67b08d3e34e0c0d7f2447b0fd90a2dbf21
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+This does not change the damage of a combo.
 
 ### Draw a Bead
 
@@ -21,9 +21,9 @@ The reviewed patch description contains no damage, mitigation, shield, offensive
 - Disposition: out-of-scope
 - Coverage: out-of-scope
 - Template or handler: none
-- Reason: The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+- Reason: This does not change the damage of a combo.
 
-Increases Tristana's Attack Range as she levels.
+It only changes move speed or range.
 
 ## Q - Rapid Fire
 
@@ -31,10 +31,10 @@ Coverage: out-of-scope
 
 Description signature: 1502baffd4d20367c91e79bc6e5aa14370e1111442c8c0caa0537b1efe8c4a6f
 
-- championDetail: 324e1959122a84989c2c076187643ebbc905827d940893dcef6e8656d5af56c3
-- championBin: c6b079ac0796d840d07e42328b64bd57c84eeb724c90201b74619adad5fb534c
+- championDetail: 3282bcab95e705cf22ab26a404055abbb4ef3cfcdb411930d3c33940bdbe57fb
+- championBin: b6a8f48c0fd96d3ddc57acff08672b67b08d3e34e0c0d7f2447b0fd90a2dbf21
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
 
@@ -54,10 +54,10 @@ Coverage: partial
 
 Description signature: b3bf68a8cdeee1908ee630b7a2d7c7b86cf430b7124530abf55b3443689e7bf0
 
-- championDetail: 324e1959122a84989c2c076187643ebbc905827d940893dcef6e8656d5af56c3
-- championBin: c6b079ac0796d840d07e42328b64bd57c84eeb724c90201b74619adad5fb534c
+- championDetail: 3282bcab95e705cf22ab26a404055abbb4ef3cfcdb411930d3c33940bdbe57fb
+- championBin: b6a8f48c0fd96d3ddc57acff08672b67b08d3e34e0c0d7f2447b0fd90a2dbf21
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
 
@@ -87,32 +87,32 @@ Coverage: partial
 
 Description signature: 40119df30a83aca74370f817982a3d21214df1f0bc2674687ea6911d653998a7
 
-- championDetail: 324e1959122a84989c2c076187643ebbc905827d940893dcef6e8656d5af56c3
-- championBin: c6b079ac0796d840d07e42328b64bd57c84eeb724c90201b74619adad5fb534c
+- championDetail: 3282bcab95e705cf22ab26a404055abbb4ef3cfcdb411930d3c33940bdbe57fb
+- championBin: b6a8f48c0fd96d3ddc57acff08672b67b08d3e34e0c0d7f2447b0fd90a2dbf21
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the scheduled-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: Also open: its passive part.
 
-### Explosive Charge Primary Damage
+### Explosive Charge Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Explosive Charge Remaining Combat Behavior
+### Explosive Charge Other Effects
 
 - Relevance: attacker
-- Disposition: template
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: scheduled-damage
-- Reason: The full patch description is retained and assigned to the scheduled-damage family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:18:E:review-required
+- Reason: Not included yet: Also open: its passive part.
 
-Passive: Tristana's Attacks that kill enemies deal magic damage to surrounding enemies. Active: Tristana attaches a bomb to an enemy or turret that deals physical damage to surrounding enemies after seconds. The damage is increased by % each time Tristana hits an Attack or Ability (max 4 stacks). At stacks, the bomb explodes immediately (max physical damage).
+Also open: its passive part.
 
 ## R - Buster Shot
 
@@ -120,10 +120,10 @@ Coverage: partial
 
 Description signature: 9b7087f91da975425957a9700775aa34d4c7935eb9d94f53a09075a84cd6a7ca
 
-- championDetail: 324e1959122a84989c2c076187643ebbc905827d940893dcef6e8656d5af56c3
-- championBin: c6b079ac0796d840d07e42328b64bd57c84eeb724c90201b74619adad5fb534c
+- championDetail: 3282bcab95e705cf22ab26a404055abbb4ef3cfcdb411930d3c33940bdbe57fb
+- championBin: b6a8f48c0fd96d3ddc57acff08672b67b08d3e34e0c0d7f2447b0fd90a2dbf21
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
 

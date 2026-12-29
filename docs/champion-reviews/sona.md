@@ -1,29 +1,29 @@
 # Sona combat review
 
-Patch: 16.16
+Patch: 16.24
 
 ## P - Power Chord
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: a8a7ae96a9a0166615527f3bf76058a3eaf180429deee64386733e5728fbf18a
 
-- championDetail: df2f616043010abb16b67335cdf9992b2b08d57f0b0319f7fe13e6eb32deb2ac
-- championBin: d78164a26cb89504c00d9e79521c8136c9111cacd68961f853a759d082a2010c
+- championDetail: aa55022bf8fe5473a5c99c59d3f3b40e48c8d946b39ed75dd3805ecfa6d60c38
+- championBin: 7dd1b34568ede18099fa9899a59d96bd5a858acff1c61f78f3f5e3bb07313af0
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet.
+All values come from the patch data.
 
-### Power Chord Remaining Combat Behavior
+### Power Chord
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: timed-on-hit
-- Reason: The full patch description is retained and assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: stacking-proc
+- Reason: All values come from the patch data.
 
-Accelerando: Sona gains non-Ultimate ability haste permanently for her basic abilities as she uses her abilities well, up to a cap. Beyond that cap, further successful uses reduce her ultimate's remaining cooldown instead. Power Chord: Every few spell casts, Sona's next attack will deal bonus magic damage in addition to an additional effect based on what basic Ability Sona last activated.
+more damage on the attack after three basic abilities, and more again when Hymn of Valor was last
 
 ## Q - Hymn of Valor
 
@@ -31,10 +31,10 @@ Coverage: partial
 
 Description signature: d3c1a10a97d21ac3398eb04a284a897236a9d128514ae0ed84b40950c981f46f
 
-- championDetail: df2f616043010abb16b67335cdf9992b2b08d57f0b0319f7fe13e6eb32deb2ac
-- championBin: d78164a26cb89504c00d9e79521c8136c9111cacd68961f853a759d082a2010c
+- championDetail: aa55022bf8fe5473a5c99c59d3f3b40e48c8d946b39ed75dd3805ecfa6d60c38
+- championBin: 7dd1b34568ede18099fa9899a59d96bd5a858acff1c61f78f3f5e3bb07313af0
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet.
 
@@ -64,10 +64,10 @@ Coverage: unsupported
 
 Description signature: 24c144b1cacdf510e9abb1a7dfa2ac90a1f5bb146344d851a29d67f7b58141f3
 
-- championDetail: df2f616043010abb16b67335cdf9992b2b08d57f0b0319f7fe13e6eb32deb2ac
-- championBin: d78164a26cb89504c00d9e79521c8136c9111cacd68961f853a759d082a2010c
+- championDetail: aa55022bf8fe5473a5c99c59d3f3b40e48c8d946b39ed75dd3805ecfa6d60c38
+- championBin: 7dd1b34568ede18099fa9899a59d96bd5a858acff1c61f78f3f5e3bb07313af0
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet.
 
@@ -87,10 +87,10 @@ Coverage: unsupported
 
 Description signature: 11bec0c5c6abeda57dcb6ab27ad821022b3c40b0b96c14d4a1686d0b40117c09
 
-- championDetail: df2f616043010abb16b67335cdf9992b2b08d57f0b0319f7fe13e6eb32deb2ac
-- championBin: d78164a26cb89504c00d9e79521c8136c9111cacd68961f853a759d082a2010c
+- championDetail: aa55022bf8fe5473a5c99c59d3f3b40e48c8d946b39ed75dd3805ecfa6d60c38
+- championBin: 7dd1b34568ede18099fa9899a59d96bd5a858acff1c61f78f3f5e3bb07313af0
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
 
@@ -110,10 +110,10 @@ Coverage: partial
 
 Description signature: f2d1f320bac5fac61dbc9ac03de9c4cce3631661d9afc4e2ba4649fd693aec4b
 
-- championDetail: df2f616043010abb16b67335cdf9992b2b08d57f0b0319f7fe13e6eb32deb2ac
-- championBin: d78164a26cb89504c00d9e79521c8136c9111cacd68961f853a759d082a2010c
+- championDetail: aa55022bf8fe5473a5c99c59d3f3b40e48c8d946b39ed75dd3805ecfa6d60c38
+- championBin: 7dd1b34568ede18099fa9899a59d96bd5a858acff1c61f78f3f5e3bb07313af0
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
 

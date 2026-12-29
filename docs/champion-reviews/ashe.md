@@ -1,29 +1,29 @@
 # Ashe combat review
 
-Patch: 16.16
+Patch: 16.24
 
 ## P - Frost Shot
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: 3714ec5208c4a87aaa4f289ac56bc2cbb598d48220dd4dc3813aa98166e1928b
 
-- championDetail: 5301c33ad038fd0046abed4b9f5153b2d6e5995b601e06114ef41f04b5a54b11
-- championBin: 102b9437b9534fdc64dfa77c0428fb46efac81670e68b914f561e2155cf3754d
+- championDetail: 966efdda7d54ab0da21f180622e5f8779a1296bcb8d5cd0e20f624752c02c613
+- championBin: fc24fdf67d42bb0697f729ce57963b718a2368cb950595c069a230afdf3983f3
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
+All values come from the patch data.
 
-### Frost Shot Remaining Combat Behavior
+### Frost Shot replaces the attack
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: conditional-amplifier
-- Reason: The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: attack-cycle
+- Reason: All values come from the patch data.
 
-Ashe's attacks slow their target, causing her to deal increased damage to these targets. Ashe's critical strikes deal no bonus damage but apply an empowered slow to the target.
+(1 + (1 + 100% bonus critical damage) x 100% total critical chance) x 100% total AD physical
 
 ## Q - Ranger's Focus
 
@@ -31,10 +31,10 @@ Coverage: unsupported
 
 Description signature: beb9dec6e95c8bbe6b2b8d9eca527aec63a0d5fc15473b5b4724f44b168ed2cd
 
-- championDetail: 5301c33ad038fd0046abed4b9f5153b2d6e5995b601e06114ef41f04b5a54b11
-- championBin: 102b9437b9534fdc64dfa77c0428fb46efac81670e68b914f561e2155cf3754d
+- championDetail: 966efdda7d54ab0da21f180622e5f8779a1296bcb8d5cd0e20f624752c02c613
+- championBin: fc24fdf67d42bb0697f729ce57963b718a2368cb950595c069a230afdf3983f3
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The active duration changes attack speed and each attack's ordered hit structure. The source is assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet.
 
@@ -54,10 +54,10 @@ Coverage: partial
 
 Description signature: 7d374a33661f6cfacebb35f7b335e971c7c4037c4138d72666b00eebb6b8d504
 
-- championDetail: 5301c33ad038fd0046abed4b9f5153b2d6e5995b601e06114ef41f04b5a54b11
-- championBin: 102b9437b9534fdc64dfa77c0428fb46efac81670e68b914f561e2155cf3754d
+- championDetail: 966efdda7d54ab0da21f180622e5f8779a1296bcb8d5cd0e20f624752c02c613
+- championBin: fc24fdf67d42bb0697f729ce57963b718a2368cb950595c069a230afdf3983f3
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
 
@@ -87,10 +87,10 @@ Coverage: out-of-scope
 
 Description signature: 69e24e5617a25cf572e0b2b8eba6ae4f492335ff4cdfd22faed948f7a7f61488
 
-- championDetail: 5301c33ad038fd0046abed4b9f5153b2d6e5995b601e06114ef41f04b5a54b11
-- championBin: 102b9437b9534fdc64dfa77c0428fb46efac81670e68b914f561e2155cf3754d
+- championDetail: 966efdda7d54ab0da21f180622e5f8779a1296bcb8d5cd0e20f624752c02c613
+- championBin: fc24fdf67d42bb0697f729ce57963b718a2368cb950595c069a230afdf3983f3
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
 
@@ -110,10 +110,10 @@ Coverage: partial
 
 Description signature: 41ad9bb73f8fd9b0254759d04f7ca19584c3393b7d6b8d344b80cda751dca9b2
 
-- championDetail: 5301c33ad038fd0046abed4b9f5153b2d6e5995b601e06114ef41f04b5a54b11
-- championBin: 102b9437b9534fdc64dfa77c0428fb46efac81670e68b914f561e2155cf3754d
+- championDetail: 966efdda7d54ab0da21f180622e5f8779a1296bcb8d5cd0e20f624752c02c613
+- championBin: fc24fdf67d42bb0697f729ce57963b718a2368cb950595c069a230afdf3983f3
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
 

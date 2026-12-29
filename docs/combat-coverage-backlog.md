@@ -1,6 +1,6 @@
 # Combat coverage backlog
 
-The machine-readable champion review catalog is the source of truth for champion combat coverage. This file summarizes the generated patch 16.16 report and records the next reusable effect families. An effect must never be labeled Out Of Scope merely because it has not been implemented.
+The machine-readable champion review catalog is the source of truth for champion combat coverage. This file summarizes the generated patch 16.24 report and records the next reusable effect families. An effect must never be labeled Out Of Scope merely because it has not been implemented.
 
 ## Classification contract
 
@@ -11,7 +11,7 @@ The machine-readable champion review catalog is the source of truth for champion
 
 Estimated and Non-Damaging are not valid generated coverage states. Every incomplete state requires a visible, specific reason. Static item and rune stats may still use their separate stat-only presentation because they do not represent champion review coverage.
 
-## Patch 16.16 review audit
+## Patch 16.24 review audit
 
 Schema 3 contains review records for all 865 primary champion sources:
 
@@ -19,12 +19,12 @@ Schema 3 contains review records for all 865 primary champion sources:
 - 692 Q, W, E, and R sources
 - 865 reviewed sources
 - 0 unreviewed sources
-- 28 Modeled sources
-- 509 Partially Modeled sources
-- 212 Unsupported sources
-- 116 Out Of Scope sources
+- 253 Modeled sources
+- 404 Partially Modeled sources
+- 88 Unsupported sources
+- 120 Out Of Scope sources
 
-Ability-only coverage is 26 Modeled, 509 Partially Modeled, 87 Unsupported, and 70 Out Of Scope.
+Ability-only coverage is 133 Modeled, 404 Partially Modeled, 88 Unsupported, and 67 Out Of Scope. Passive coverage is 120 Modeled, 0 Partially Modeled, 0 Unsupported, and 53 Out Of Scope.
 
 Each generated record includes stable source IDs, attacker and defender relevance, template, custom, or out-of-scope disposition, exact retained behavior text, exclusions, a specific coverage reason, patch and source signatures, validation notes, and formula or value bindings where reviewed. A conservative record retains the full remaining behavior as Unsupported when it has not yet been split into executable components. Complete review coverage does not imply complete modeling coverage.
 
@@ -52,6 +52,28 @@ Implemented instruction families:
 
 The runtime supports counters, refresh, consumption, expiry, buffs, debuffs, shields, lockouts, dynamic stats, damage amplification, resistance changes, cooldown changes, delayed packets, refreshable multi-tick schedules, and nested state and damage results. Attacker and defender programs execute at supported event boundaries.
 
+## Ability damage options delivered
+
+214 abilities list every hit they can deal in `scripts/ability-damage-catalog.ts`: extra hits, repeated hits, charge, recasts, conditional versions, missing health, and mixed damage types. Damage names point to the patch data, so numbers follow each patch.
+
+- By default a cast is complete and lands every hit on one enemy at full charge. Bonuses that need earlier setup start off.
+- Damage over time is counted at the moment of the cast.
+- An ability is only Modeled when its text promises nothing else that matters. Shields, damage reduction, resistance changes, attack speed, kill thresholds, cooldown changes, and on-hit effects at reduced strength keep it Partially Modeled.
+
+## Champion passives delivered
+
+118 passives are described in `scripts/passive-catalog.ts` with the shared blocks from `scripts/passive-effects.ts`. Diana and Akshan keep their earlier modules. Passives that cannot change a result are listed there with the reason.
+
+- Bonuses that need a position, a mark, or another enemy are options on the combo step and start off. Stacks collected during a game, takedowns, and forms are settings on the champion.
+- Shields and damage reduction that are normally ready at the start of a fight are settings on the target and start on.
+- Every passive that can change a result is modeled. These engine patterns were added for the last ones: kill thresholds, abilities that land twice, fixed damage reduction per hit, a second health bar, and pets that attack on their own.
+- Checked against the wiki and confirmed on patch 16.24:
+  - Rengar's trophies follow the square of their number (1% to 36% bonus attack damage). The game files leave the numbers out, so they come from the table on the wiki.
+  - Mel's Overwhelm is reduced by magic resist before it is compared with health and shields.
+  - The cast that uses up Pantheon's stacks does not give a new one.
+  - Each returning chakram of Aphelios adds less than the one before, from 16% down to 5%.
+  - Pets start with the first hit of the combo and land their first attack one attack time later. Zyra's plants use the attack speed from their own record.
+
 ## Migrated reference behavior
 
 - Vayne Tumble, Silver Bolts, Condemn, and Final Hour
@@ -64,9 +86,9 @@ The runtime supports counters, refresh, consumption, expiry, buffs, debuffs, shi
 - Abyssal Mask Unmake
 - Conqueror
 - Scorch
-- Existing reviewed custom handlers for Poppy, Taric, Dr. Mundo, Garen, and Ornn
+- Structured direct-damage formulas for Poppy, Taric, Dr. Mundo, Garen, and Ornn
 
-Custom handlers are keyed by stable source IDs and return generic damage operations. They do not mutate runtime state.
+No champion module needs a custom handler.
 
 ## New representative stacking families
 
@@ -94,7 +116,7 @@ Kog'Maw's bonus range and monster cap, Gwen's dash, range, and attack reset, and
 - Shen Twilight Assault: three attacks, typed Spirit Blade champion collision, normal and empowered damage, eight-second expiry, and conditional attack speed.
 - Malphite Thunderclap: base passive armor, six-second armed attack, first aftershock, and five-second repeated aftershocks.
 
-Malphite W remains Partially Modeled because live Granite Shield loss is not yet linked to the passive armor multiplier. Kled W is now correctly non-castable and assigned to automatic-attack-sequence. Draven Q is assigned to recurring-attack-state. Master Yi P and Sett P are assigned to attack-cycle rather than Out Of Scope. Xayah W is also no longer incorrectly Out Of Scope.
+Malphite W remains Partially Modeled because live Granite Shield loss is not yet linked to the passive armor multiplier. Kled W is now correctly non-castable and assigned to automatic-attack-sequence. Draven Q is assigned to recurring-attack-state. Master Yi P and Sett P are modeled in the passive catalog. Xayah W is also no longer incorrectly Out Of Scope.
 
 The full patch 16.16 candidate audit and the boundary between these shapes is in [repeated-attack-family-audit.md](./repeated-attack-family-audit.md).
 
@@ -102,8 +124,8 @@ The full patch 16.16 candidate audit and the boundary between these shapes is in
 
 The catalog currently assigns reviewed components to these reusable families:
 
-- direct-damage: 757
-- conditional-amplifier: 73
+- direct-damage: 762
+- conditional-amplifier: 75
 - stacking-proc: 70
 - shield-with-lockout: 63
 - timed-on-hit: 62
@@ -118,7 +140,6 @@ The catalog currently assigns reviewed components to these reusable families:
 - mark-and-consume: 3
 - multi-hit-action: 2
 - automatic-attack-sequence: 1
-- custom handlers: 7
 
 These are component assignments, not counts of fully modeled sources.
 
@@ -155,8 +176,7 @@ These are component assignments, not counts of fully modeled sources.
 
 ### P1: on-hit items and spell-triggered procs
 
-- Replace conservative item text classification with reviewed stable-ID item catalog entries.
-- Add generic on-hit item packet ordering, source lockouts, and trigger-policy tags.
+- Add trigger-policy tags and reduced-strength on-hit effects.
 - Add Dark Harvest, Arcane Comet, Summon Aery, Cheap Shot, Sudden Impact, Shield Bash, and Grasp of the Undying.
 
 ### P1: delayed and defensive effects
@@ -170,12 +190,13 @@ These are component assignments, not counts of fully modeled sources.
 - Only patch resolution may request CommunityDragon latest. Every stored source URL is pinned to the numbered patch.
 - Runtime formulas and values are compiled from named CommunityDragon calculation and data bindings. Required bindings fail when missing, non-numeric, or structurally changed.
 - Structured formula import preserves top-level CommunityDragon calculation multipliers. Percentage bindings must not apply a second manual conversion.
-- The patch 16.16 roster review signature covers all 865 retained source descriptions. A changed signature requires renewed catalog review.
+- `review/ledger.json` holds the data each hand-written module was reviewed against. Changed behavior is flagged per module instead of blocking the patch.
+- A BIN stat with `mStatFormula` 2 is a bonus stat, 1 is base, and an omitted value is total.
 - Every champion source must have review metadata, source hashes, validation notes, and at least one component.
 - Every Modeled template component must compile.
 - Duplicate action, program, trigger, and action-parameter IDs fail validation.
 - Unknown source references, empty rank arrays, non-finite formula values, malformed interpolation arrays, and incomplete or invalid multi-tick schedules fail validation.
-- Raw BIN data and wiki content never ship to browser assets.
+- Raw BIN data and wiki text never ship to browser assets. Single facts read from the wiki are listed in `scripts/wiki-values.ts`.
 
 ## Release checks
 
@@ -184,3 +205,12 @@ These are component assignments, not counts of fully modeled sources.
 - Scan changed application code and documentation for the em dash character.
 - Inspect generated Modeled, Partially Modeled, Unsupported, and Out Of Scope totals after every sync.
 - Do not promote a component to Modeled until its application, ordering, stacking, consumption, expiry, mitigation, timing, and relevant edge cases have golden tests.
+
+## Items and runes
+
+- Modeled items: Abyssal Mask, Blade of the Ruined King, Iceborn Gauntlet, Lich Bane, Nashor's Tooth, Rabadon's Deathcap, Sheen, and Trinity Force
+- Flat and percent penetration and critical strike damage from items apply; a stat line that is not applied marks its item as unsupported
+- Abilities that deal two damage types at once, such as Fizz Q, only count the first
+- Modeled runes: Conqueror, Coup de Grace, Electrocute, Press the Attack, and Scorch
+- Good next candidates for the same patterns: Kraken Slayer, Wit's End, Recurve Bow, Terminus, Guinsoo's Rageblade, Essence Reaver, and Dusk and Dawn
+- Abilities that apply on-hit effects at reduced strength do not trigger on-hit items

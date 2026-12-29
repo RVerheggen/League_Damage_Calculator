@@ -1,6 +1,6 @@
 # Trundle combat review
 
-Patch: 16.16
+Patch: 16.24
 
 ## P - King's Tribute
 
@@ -8,12 +8,12 @@ Coverage: out-of-scope
 
 Description signature: 5586cee7df692ae9a91a5d0f1dc389edc3fe33c3847f6be73a6ab87f117d9174
 
-- championDetail: 63be80d3e7e926b7d97fd2a9fd36c77da1bc50afa85244f41a470cba7f155839
-- championBin: 645b9144251ebe2caef206c433124b5d1da5bb1d346bb8db7b94c94052c7cd01
+- championDetail: 268be3e771c670a1e755ca697d49f1ce0d42dafdbc7b41ad581321becf7db8c4
+- championBin: bb0fcf3e8bbcb37b56816b1b1b04686d471eb02547fd663dcefa179823271e0c
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+This does not change the damage of a combo.
 
 ### King's Tribute
 
@@ -21,9 +21,9 @@ The reviewed patch description contains no damage, mitigation, shield, offensive
 - Disposition: out-of-scope
 - Coverage: out-of-scope
 - Template or handler: none
-- Reason: The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+- Reason: This does not change the damage of a combo.
 
-When an enemy unit dies near Trundle, he heals for a percent of its maximum Health.
+It only restores health or mana.
 
 ## Q - Chomp
 
@@ -31,10 +31,10 @@ Coverage: partial
 
 Description signature: ec173ce797aaacae3ddb2810e65013f9e4ddaaafffef0c2bd050003c5f3b2cf4
 
-- championDetail: 63be80d3e7e926b7d97fd2a9fd36c77da1bc50afa85244f41a470cba7f155839
-- championBin: 645b9144251ebe2caef206c433124b5d1da5bb1d346bb8db7b94c94052c7cd01
+- championDetail: 268be3e771c670a1e755ca697d49f1ce0d42dafdbc7b41ad581321becf7db8c4
+- championBin: bb0fcf3e8bbcb37b56816b1b1b04686d471eb02547fd663dcefa179823271e0c
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet.
 
@@ -64,10 +64,10 @@ Coverage: out-of-scope
 
 Description signature: 332ae68fb9774764e6678053385135be5489862e69691242eb1382156c49b80a
 
-- championDetail: 63be80d3e7e926b7d97fd2a9fd36c77da1bc50afa85244f41a470cba7f155839
-- championBin: 645b9144251ebe2caef206c433124b5d1da5bb1d346bb8db7b94c94052c7cd01
+- championDetail: 268be3e771c670a1e755ca697d49f1ce0d42dafdbc7b41ad581321becf7db8c4
+- championBin: bb0fcf3e8bbcb37b56816b1b1b04686d471eb02547fd663dcefa179823271e0c
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
 
@@ -87,10 +87,10 @@ Coverage: out-of-scope
 
 Description signature: 5249d6694cded407b40a4f16a94813641538eecb8dc8a85811c263340fac36b9
 
-- championDetail: 63be80d3e7e926b7d97fd2a9fd36c77da1bc50afa85244f41a470cba7f155839
-- championBin: 645b9144251ebe2caef206c433124b5d1da5bb1d346bb8db7b94c94052c7cd01
+- championDetail: 268be3e771c670a1e755ca697d49f1ce0d42dafdbc7b41ad581321becf7db8c4
+- championBin: bb0fcf3e8bbcb37b56816b1b1b04686d471eb02547fd663dcefa179823271e0c
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
 
@@ -110,29 +110,29 @@ Coverage: partial
 
 Description signature: 16387f207c9eb87c6260bc3c63e4f7a11bb8a83fb41c36e115788b04efd2304d
 
-- championDetail: 63be80d3e7e926b7d97fd2a9fd36c77da1bc50afa85244f41a470cba7f155839
-- championBin: 645b9144251ebe2caef206c433124b5d1da5bb1d346bb8db7b94c94052c7cd01
+- championDetail: 268be3e771c670a1e755ca697d49f1ce0d42dafdbc7b41ad581321becf7db8c4
+- championBin: bb0fcf3e8bbcb37b56816b1b1b04686d471eb02547fd663dcefa179823271e0c
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the resistance-modifier family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: Also open: changes to armor or magic resist.
 
-### Subjugate Primary Damage
+### Subjugate Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Subjugate Remaining Combat Behavior
+### Subjugate Other Effects
 
 - Relevance: attacker
-- Disposition: template
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: resistance-modifier
-- Reason: The full patch description is retained and assigned to the resistance-modifier family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:48:R:review-required
+- Reason: Not included yet: Also open: changes to armor or magic resist.
 
-Trundle drains the lifeforce of an enemy champion, dealing max Health magic damage and stealing % Armor and Magic Resist over seconds.
+Also open: changes to armor or magic resist.

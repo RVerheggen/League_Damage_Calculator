@@ -1,29 +1,39 @@
 # Syndra combat review
 
-Patch: 16.16
+Patch: 16.24
 
 ## P - Transcendent
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: 8905a3bf1ca6258be322fd3a444b684cf4ef02285d836cb45d5822e85993a066
 
-- championDetail: 1fcfda11fe8a5a3ed886b0820dde67c97052f13e2850f6ccf077cc0e2638c6f9
-- championBin: 67d718217f727d023311d533db7786e905dff1e34121cb4f99023ccd1272c269
+- championDetail: 3ad5b901db244bea2cd2a951371b1e15363edb7300928e8765dc7af9516838cc
+- championBin: c64ec636d613c50bb9beb727e8dc2814c6c565bd43c01ebcc6fdc6e39b688a33
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Set "All Splinters collected" on the champion. All values come from the patch data. This does not change the damage of a combo.
 
-### Transcendent Remaining Combat Behavior
+### Transcendent Ability power
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: Set "All Splinters collected" on the champion. All values come from the patch data.
 
-Syndra collects Splinters of Wrath from gaining levels and damaging enemies which upgrade her abilities. Dark Sphere: Syndra can hold an additional charge Force of Will: Bonus true damage. Scatter the Weak: Increased width and slows all targets Unleashed Power: Executes low health targets
+15%
+
+### Transcendent
+
+- Relevance: neither
+- Disposition: out-of-scope
+- Coverage: out-of-scope
+- Template or handler: none
+- Reason: This does not change the damage of a combo.
+
+Upgraded abilities are described on the ability itself.
 
 ## Q - Dark Sphere
 
@@ -31,10 +41,10 @@ Coverage: partial
 
 Description signature: 9e17ba3a19803f4f369c98f681bfa94e72a65eef6ece56f2cefb991850ac56c9
 
-- championDetail: 1fcfda11fe8a5a3ed886b0820dde67c97052f13e2850f6ccf077cc0e2638c6f9
-- championBin: 67d718217f727d023311d533db7786e905dff1e34121cb4f99023ccd1272c269
+- championDetail: 3ad5b901db244bea2cd2a951371b1e15363edb7300928e8765dc7af9516838cc
+- championBin: c64ec636d613c50bb9beb727e8dc2814c6c565bd43c01ebcc6fdc6e39b688a33
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
 
@@ -64,10 +74,10 @@ Coverage: partial
 
 Description signature: faccd2a10a739d5c01415efc0315a91852a0fc93e4dd13c1e2e01f4403491b86
 
-- championDetail: 1fcfda11fe8a5a3ed886b0820dde67c97052f13e2850f6ccf077cc0e2638c6f9
-- championBin: 67d718217f727d023311d533db7786e905dff1e34121cb4f99023ccd1272c269
+- championDetail: 3ad5b901db244bea2cd2a951371b1e15363edb7300928e8765dc7af9516838cc
+- championBin: c64ec636d613c50bb9beb727e8dc2814c6c565bd43c01ebcc6fdc6e39b688a33
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
 
@@ -97,10 +107,10 @@ Coverage: partial
 
 Description signature: f317f661ee9eef1fd7daa26551acae2bb77e28477cc5a30cc505c27e001895e7
 
-- championDetail: 1fcfda11fe8a5a3ed886b0820dde67c97052f13e2850f6ccf077cc0e2638c6f9
-- championBin: 67d718217f727d023311d533db7786e905dff1e34121cb4f99023ccd1272c269
+- championDetail: 3ad5b901db244bea2cd2a951371b1e15363edb7300928e8765dc7af9516838cc
+- championBin: c64ec636d613c50bb9beb727e8dc2814c6c565bd43c01ebcc6fdc6e39b688a33
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
 
@@ -130,29 +140,29 @@ Coverage: partial
 
 Description signature: fa0d187fbeaad7a645fb4d47266be497c093dd71e8606c6a0c1fc18fd412031d
 
-- championDetail: 1fcfda11fe8a5a3ed886b0820dde67c97052f13e2850f6ccf077cc0e2638c6f9
-- championBin: 67d718217f727d023311d533db7786e905dff1e34121cb4f99023ccd1272c269
+- championDetail: 3ad5b901db244bea2cd2a951371b1e15363edb7300928e8765dc7af9516838cc
+- championBin: c64ec636d613c50bb9beb727e8dc2814c6c565bd43c01ebcc6fdc6e39b688a33
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: Also open: its passive part, the kill threshold or kill bonus.
 
-### Unleashed Power Primary Damage
+### Unleashed Power Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Unleashed Power Remaining Combat Behavior
+### Unleashed Power Other Effects
 
 - Relevance: attacker
-- Disposition: template
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:134:R:review-required
+- Reason: Not included yet: Also open: its passive part, the kill threshold or kill bonus.
 
-Passive: Dark Sphere gains an additional Ability Haste for each rank of Unleashed Power. Syndra draws on her full cataclysmic power, launching the 3 Dark Spheres orbiting her plus up to 4 more nearby at an enemy champion. Each Dark Sphere deals magic damage (max magic damage). Splinters of Wrath: This Ability executes enemies below % Health.
+Also open: its passive part, the kill threshold or kill bonus.

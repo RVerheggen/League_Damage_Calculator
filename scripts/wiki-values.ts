@@ -1,0 +1,111 @@
+/**
+ * Facts the game files do not publish, read by hand from ordinary pages of the League of Legends
+ * Wiki (https://wiki.leagueoflegends.com, CC BY-SA 3.0). Nothing here is fetched during a sync,
+ * because the wiki asks automated clients not to use its API. Recheck a page when its ability is
+ * flagged for review.
+ */
+export const WIKI_CHECKED_PATCH = "16.24";
+
+/** Seconds an empowered attack or charge stays ready. */
+export const wikiDurations = {
+  "champion:24:W": { page: "Jax", seconds: 10 },
+  "champion:53:E": { page: "Blitzcrank", seconds: 5 },
+  "champion:89:Q": { page: "Leona", seconds: 6 },
+  "champion:122:W": { page: "Darius", seconds: 4 },
+  spellblade: { page: "Sheen", seconds: 10 },
+} as const;
+
+/**
+ * Rengar's Bonetooth Necklace. The game text leaves these numbers out. The table on the page gives
+ * 1, 4, 9, 16, 25 and 36% bonus attack damage: the square of the trophy count.
+ */
+export const trophies = { page: "Rengar", maximum: 6, shareForOne: 0.01 } as const;
+
+/** Packmates attack at Naafiri's own speed, although the files also list a speed of their own. */
+export const petsAtOwnSpeed = { 950: { page: "Naafiri" } } as const;
+
+/**
+ * Abilities that apply on-hit effects at full strength, from the page "On-hit effect". Abilities
+ * that apply them at reduced strength or only in one form are left out. The name guards against an
+ * ability being replaced.
+ */
+export const abilitiesApplyingOnHit: Readonly<Record<string, string>> = {
+  "champion:19:Q": "Jaws of the Beast",
+  "champion:19:R": "Infinite Duress",
+  "champion:28:E": "Whiplash",
+  "champion:39:Q": "Bladesurge",
+  "champion:41:Q": "Parrrley",
+  "champion:55:E": "Shunpo",
+  "champion:81:Q": "Mystic Shot",
+  "champion:105:Q": "Urchin Strike",
+  "champion:106:W": "Frenzied Maul",
+  "champion:114:Q": "Lunge",
+  "champion:157:Q": "Steel Tempest",
+  "champion:221:Q": "Burst Fire",
+  "champion:233:Q": "Head Rush",
+  "champion:234:Q": "Blade of the Ruined King",
+  "champion:234:R": "Heartbreaker",
+  "champion:235:Q": "Piercing Darkness",
+  "champion:777:Q": "Mortal Steel",
+  "champion:805:E": "Ashen Pursuit",
+  "champion:901:Q": "Super Scorcher Breath",
+};
+
+/**
+ * Abilities without direct damage whose description marks crowd control. Each was read in the patch
+ * text and answers one question: does the cast itself put crowd control on the enemy? "applies" does.
+ * The others only mention it for oneself, an ally, or minions, put it on a later attack, or apply it
+ * later or only under a condition. A sync reports abilities that are missing here or were replaced.
+ */
+export const crowdControlWithoutDamage: Readonly<Record<string, { name: string; effect: "applies" | "self" | "ally" | "minions" | "attack" | "later" | "conditional" }>> = {
+  "champion:112:W": { name: "Gravity Field", effect: "applies" },
+  "champion:117:W": { name: "Whimsy", effect: "applies" },
+  "champion:117:R": { name: "Wild Growth", effect: "applies" },
+  "champion:122:E": { name: "Apprehend", effect: "applies" },
+  "champion:163:W": { name: "Seismic Shove", effect: "applies" },
+  "champion:203:E": { name: "Mounting Dread", effect: "applies" },
+  "champion:26:E": { name: "Time Warp", effect: "applies" },
+  "champion:27:W": { name: "Mega Adhesive", effect: "applies" },
+  "champion:29:W": { name: "Venom Cask", effect: "applies" },
+  "champion:30:W": { name: "Wall of Pain", effect: "applies" },
+  "champion:40:R": { name: "Monsoon", effect: "applies" },
+  "champion:45:E": { name: "Event Horizon", effect: "applies" },
+  "champion:48:E": { name: "Pillar of Ice", effect: "applies" },
+  "champion:59:W": { name: "Golden Aegis", effect: "applies" },
+  "champion:60:E": { name: "Cocoon / Rappel", effect: "applies" },
+  "champion:75:W": { name: "Wither", effect: "applies" },
+  "champion:77:R": { name: "Wingborne Storm", effect: "applies" },
+  "champion:888:R": { name: "Hostile Takeover", effect: "applies" },
+  "champion:11:R": { name: "Highlander", effect: "self" },
+  "champion:12:R": { name: "Unbreakable Will", effect: "self" },
+  "champion:121:R": { name: "Void Assault", effect: "self" },
+  "champion:141:E": { name: "Shadow Step", effect: "self" },
+  "champion:2:R": { name: "Ragnarok", effect: "self" },
+  "champion:41:W": { name: "Remove Scurvy", effect: "self" },
+  "champion:53:W": { name: "Overdrive", effect: "self" },
+  "champion:37:E": { name: "Song of Celerity", effect: "self" },
+  "champion:25:E": { name: "Black Shield", effect: "ally" },
+  "champion:267:E": { name: "Tidecaller's Blessing", effect: "ally" },
+  "champion:350:W": { name: "You and Me!", effect: "ally" },
+  "champion:902:R": { name: "Breath of Life", effect: "ally" },
+  "champion:266:R": { name: "World Ender", effect: "minions" },
+  "champion:114:E": { name: "Bladework", effect: "attack" },
+  "champion:31:E": { name: "Vorpal Spikes", effect: "attack" },
+  "champion:5:Q": { name: "Three Talon Strike", effect: "attack" },
+  "champion:72:Q": { name: "Shattered Earth / Upheaval", effect: "attack" },
+  "champion:77:E": { name: "Blazing Stampede", effect: "attack" },
+  "champion:904:Q": { name: "The Darkin Glaive", effect: "attack" },
+  "champion:19:E": { name: "Primal Howl", effect: "later" },
+  "champion:429:R": { name: "Fate's Call", effect: "later" },
+  "champion:23:W": { name: "Mocking Shout", effect: "conditional" },
+  "champion:420:E": { name: "Test of Spirit", effect: "conditional" },
+  "champion:98:Q": { name: "Twilight Assault", effect: "conditional" },
+};
+
+/**
+ * Share of max health at which damage by missing health stops growing, for abilities whose patch data
+ * does not say so. Source: League of Legends Wiki, https://wiki.leagueoflegends.com/en-us/Riven
+ */
+export const missingHealthStopsAt: Record<string, number> = {
+  "champion:92:R": 0.25,
+};

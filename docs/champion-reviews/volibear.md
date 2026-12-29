@@ -1,29 +1,39 @@
 # Volibear combat review
 
-Patch: 16.16
+Patch: 16.24
 
 ## P - The Relentless Storm
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: 543acd7a44f41f8b4deacd954cf3c2acb8d4320ca540f3db10f4b03bec98c069
 
-- championDetail: e5cc3affd9de23b8da5f9ecbf083bfd16455b78345d8ee0950ca6cd589d2374a
-- championBin: 1cc8de00c6f2e64d3d77530219f62a472816c9ea717bd6f0d11afb16935e1e1e
+- championDetail: fcd32f7aac22137335503ee6f25635bf75eb411574da94fe1c1e4178e25b2ab1
+- championBin: a538c1ac683172ead20a84a150def0a2b6ffa141bd801f605d43c1cf1f81c279
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the timed-stat-modifier family, but a complete reviewed binding has not been compiled yet.
+All values come from the patch data. All values come from the patch data.
 
-### The Relentless Storm Remaining Combat Behavior
+### The Relentless Storm
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: timed-stat-modifier
-- Reason: The full patch description is retained and assigned to the timed-stat-modifier family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: on-hit
+- Reason: All values come from the patch data.
 
-Volibear's Attacks and abilities grant Attack Speed, and eventually cause his Attacks to deal bonus magic damage to nearby enemies.
+11 to 60 by level + 45% AP + 20% bonus AD
+
+### The Relentless Storm Attack speed
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: All values come from the patch data.
+
+5% + 4% per 100 AP per stack, up to 5
 
 ## Q - Thundering Smash
 
@@ -31,10 +41,10 @@ Coverage: partial
 
 Description signature: b73611e6df893a95aa2690f8257c6608a253d8acaae04989ac476620f041a747
 
-- championDetail: e5cc3affd9de23b8da5f9ecbf083bfd16455b78345d8ee0950ca6cd589d2374a
-- championBin: 1cc8de00c6f2e64d3d77530219f62a472816c9ea717bd6f0d11afb16935e1e1e
+- championDetail: fcd32f7aac22137335503ee6f25635bf75eb411574da94fe1c1e4178e25b2ab1
+- championBin: a538c1ac683172ead20a84a150def0a2b6ffa141bd801f605d43c1cf1f81c279
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
 The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet.
 
@@ -60,36 +70,26 @@ Volibear gains Move Speed, doubled to towards enemy champions for the next secon
 
 ## W - Frenzied Maul
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: d3320307de2a6a99bb6556b5a538463a796286a8f3a02e63989d7630b3faf88b
 
-- championDetail: e5cc3affd9de23b8da5f9ecbf083bfd16455b78345d8ee0950ca6cd589d2374a
-- championBin: 1cc8de00c6f2e64d3d77530219f62a472816c9ea717bd6f0d11afb16935e1e1e
+- championDetail: fcd32f7aac22137335503ee6f25635bf75eb411574da94fe1c1e4178e25b2ab1
+- championBin: a538c1ac683172ead20a84a150def0a2b6ffa141bd801f605d43c1cf1f81c279
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Frenzied Maul Primary Damage
+### Frenzied Maul Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Frenzied Maul Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: stacking-proc
-- Reason: The full patch description is retained and assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
-
-Volibear mauls an enemy, dealing physical damage and marking them for seconds. If this Ability is used on a marked target, its damage is increased to and Volibear restores plus missing Health.
+All damage parts come from the patch data.
 
 ## E - Sky Splitter
 
@@ -97,62 +97,52 @@ Coverage: partial
 
 Description signature: fd6ab836c2c02672f6f47a442d85184cc5ee4d5cdf89ed356ad486b44972c99a
 
-- championDetail: e5cc3affd9de23b8da5f9ecbf083bfd16455b78345d8ee0950ca6cd589d2374a
-- championBin: 1cc8de00c6f2e64d3d77530219f62a472816c9ea717bd6f0d11afb16935e1e1e
+- championDetail: fcd32f7aac22137335503ee6f25635bf75eb411574da94fe1c1e4178e25b2ab1
+- championBin: a538c1ac683172ead20a84a150def0a2b6ffa141bd801f605d43c1cf1f81c279
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: Also open: the shield.
 
-### Sky Splitter Primary Damage
+### Sky Splitter Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Sky Splitter Remaining Combat Behavior
+### Sky Splitter Other Effects
 
 - Relevance: attacker
-- Disposition: template
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: shield-with-lockout
-- Reason: The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:106:E:review-required
+- Reason: Not included yet: Also open: the shield.
 
-Volibear summons a thundercloud that fires a lightning bolt, dealing plus % max Health magic damage and Slowing by % for seconds. If Volibear is inside the blast zone, he gains a plus % max Health Shield for seconds.
+Also open: the shield.
 
 ## R - Stormbringer
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: c07ec1e3a8ae45e1a77346908ea9ba7df49c266b90ca9f41a2ece36c81e18870
 
-- championDetail: e5cc3affd9de23b8da5f9ecbf083bfd16455b78345d8ee0950ca6cd589d2374a
-- championBin: 1cc8de00c6f2e64d3d77530219f62a472816c9ea717bd6f0d11afb16935e1e1e
+- championDetail: fcd32f7aac22137335503ee6f25635bf75eb411574da94fe1c1e4178e25b2ab1
+- championBin: a538c1ac683172ead20a84a150def0a2b6ffa141bd801f605d43c1cf1f81c279
 
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.16.
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the scheduled-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Stormbringer Primary Damage
+### Stormbringer Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Stormbringer Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: scheduled-damage
-- Reason: The full patch description is retained and assigned to the scheduled-damage family, but a complete reviewed binding has not been compiled yet.
-
-Volibear transforms and leaps, gaining Health and Attack Range for the next seconds. Upon landing, Volibear cracks the earth, Disabling nearby towers for seconds and dealing physical damage to them. Nearby enemies are Slowed by %, decaying over 1 second. Enemies directly underneath Volibear suffer physical damage.
+All damage parts come from the patch data.

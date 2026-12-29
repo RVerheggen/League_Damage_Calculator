@@ -1,8 +1,9 @@
 "use client";
 
 import { useMemo, useState, type ReactNode } from "react";
-import { Copy, GripVertical, Plus, Trash2, ArrowUp, ArrowDown, Clock3 } from "lucide-react";
+import { ArrowDownIcon, ArrowUpIcon, ClockIcon, PlusIcon, Square2StackIcon, TrashIcon } from "@heroicons/react/16/solid";
 import { Badge } from "@/components/ui/badge";
+import { DragHandleIcon } from "./drag-handle-icon";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -72,9 +73,9 @@ export function ComboBuilder({
         <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2"><h2 className="panel-title">Combo</h2>{settings}</div>
           <div className="flex flex-wrap gap-1.5" role="group" aria-label="Add a step">
             {champion?.actions.map((definition) => (
-              <Button key={definition.id} size="sm" variant="outline" onClick={() => add(definition.kind, definition.key, definition)}><Plus /> {definition.key}</Button>
-            )) ?? <Button size="sm" variant="outline" onClick={() => add("attack", "AA")}><Plus /> AA</Button>}
-            <Button size="sm" variant="outline" onClick={() => add("wait", "WAIT")}><Clock3 /> Wait</Button>
+              <Button key={definition.id} size="sm" variant="outline" onClick={() => add(definition.kind, definition.key, definition)}><PlusIcon /> {definition.key}</Button>
+            )) ?? <Button size="sm" variant="outline" onClick={() => add("attack", "AA")}><PlusIcon /> AA</Button>}
+            <Button size="sm" variant="outline" onClick={() => add("wait", "WAIT")}><ClockIcon /> Wait</Button>
           </div>
       </div>
         <div className="divide-y divide-border">
@@ -115,8 +116,8 @@ export function ComboBuilder({
                 className="row-span-2 cursor-grab touch-none p-1 sm:row-span-1 text-muted-foreground active:cursor-grabbing"
                 aria-label={`Drag Action ${index + 1}`}
                 title="Drag To Reorder"
-              ><GripVertical className="size-4" /></button>
-              <span className="action-glyph row-span-2 sm:row-span-1">{entry.kind === "wait" ? <Clock3 className="size-4" aria-hidden="true" /> : entry.key}</span>
+              ><DragHandleIcon className="size-4" /></button>
+              <span className="action-glyph row-span-2 sm:row-span-1">{entry.kind === "wait" ? <ClockIcon className="size-4" aria-hidden="true" /> : entry.key}</span>
               <div className={entry.enabled ? "min-w-0" : "min-w-0 opacity-60"}>
                 <div className="flex items-center gap-2">
                   <p className="truncate text-base font-medium">{actionName(entry, champion)}</p>
@@ -183,12 +184,12 @@ export function ComboBuilder({
               <div className="col-span-2 flex items-center justify-end gap-1 sm:col-span-1">
               <Switch className="mr-2" checked={entry.enabled} onCheckedChange={(checked) => update(entry.id, { enabled: checked })} aria-label={`Enable action ${index + 1}`} />
               <div className="flex items-center">
-                <Button variant="ghost" size="icon-sm" onClick={() => move(index, -1)} disabled={index === 0} aria-label="Move action up"><ArrowUp /></Button>
-                <Button variant="ghost" size="icon-sm" onClick={() => move(index, 1)} disabled={index === combo.length - 1} aria-label="Move action down"><ArrowDown /></Button>
+                <Button variant="ghost" size="icon-sm" onClick={() => move(index, -1)} disabled={index === 0} aria-label="Move action up"><ArrowUpIcon /></Button>
+                <Button variant="ghost" size="icon-sm" onClick={() => move(index, 1)} disabled={index === combo.length - 1} aria-label="Move action down"><ArrowDownIcon /></Button>
               </div>
               <div className="flex items-center">
-                <Button variant="ghost" size="icon-sm" onClick={() => duplicate(entry, index)} aria-label="Duplicate action"><Copy /></Button>
-                <Button variant="ghost" size="icon-sm" onClick={() => onChange(combo.filter((candidate) => candidate.id !== entry.id))} aria-label="Remove action"><Trash2 /></Button>
+                <Button variant="ghost" size="icon-sm" onClick={() => duplicate(entry, index)} aria-label="Duplicate action"><Square2StackIcon /></Button>
+                <Button variant="ghost" size="icon-sm" onClick={() => onChange(combo.filter((candidate) => candidate.id !== entry.id))} aria-label="Remove action"><TrashIcon /></Button>
               </div>
               </div>
             </div>

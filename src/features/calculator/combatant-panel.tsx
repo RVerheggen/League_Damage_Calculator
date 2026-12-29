@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { ChevronRight, Plus, RotateCcw, X } from "lucide-react";
+import { ArrowUturnLeftIcon, ChevronRightIcon, PlusIcon, XMarkIcon } from "@heroicons/react/16/solid";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -118,7 +118,7 @@ export function CombatantPanel({
             <h2 className="panel-title truncate">{champion?.name ?? "Loading"}</h2>
             <p className="mt-0.5 truncate text-sm text-muted-foreground">{side === "attacker" ? "Attacker" : "Target"}{champion ? `, ${champion.roles.join(" and ")}` : ""}</p>
           </div>
-          <ChevronRight className="size-4 text-muted-foreground transition-transform group-hover:translate-x-0.5" />
+          <ChevronRightIcon className="size-4 text-muted-foreground transition-transform group-hover:translate-x-0.5" />
         </button>
         <div className="space-y-2">
           <div className="flex items-center justify-between text-xs">
@@ -204,7 +204,7 @@ export function CombatantPanel({
                       onClick={() => { setItemSlot(index); setPicker("item"); }}
                       aria-label={item ? `Replace ${item.name}` : `Add Item ${index + 1}`}
                     >
-                      {item ? <img src={item.icon} alt="" className="size-full object-cover" /> : <Plus className="size-3.5" />}
+                      {item ? <img src={item.icon} alt="" className="size-full object-cover" /> : <PlusIcon className="size-4" />}
                     </TooltipTrigger>
                     {item ? <ItemDetailsTooltipContent item={item} /> : <TooltipContent>Add Item</TooltipContent>}
                   </Tooltip>
@@ -220,7 +220,7 @@ export function CombatantPanel({
                       }}
                       className="absolute -right-1.5 -top-1.5 z-10 grid size-5 place-items-center rounded-full border border-border bg-background text-muted-foreground shadow-md transition-colors hover:border-destructive/60 hover:bg-destructive hover:text-white focus-visible:border-destructive focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-destructive/35"
                     >
-                      <X className="size-3" />
+                      <XMarkIcon className="size-4" />
                     </button>
                   )}
                 </div>
@@ -228,7 +228,7 @@ export function CombatantPanel({
             })}
           </div>
           {selectedItems.length > 0 && (
-            <div className="mt-2 flex justify-end"><Button variant="ghost" size="xs" onClick={() => onChange({ ...config, itemIds: [] })}><RotateCcw /> Clear Build</Button></div>
+            <div className="mt-2 flex justify-end"><Button variant="ghost" size="xs" onClick={() => onChange({ ...config, itemIds: [] })}><ArrowUturnLeftIcon /> Clear Build</Button></div>
           )}
           {inputDefinitions.map((definition) => (
             <div key={definition.id} className="mt-3 flex items-center justify-between gap-3 border-t border-border pt-3 text-sm">
@@ -281,7 +281,7 @@ export function CombatantPanel({
                     }}
                     className="flex items-center gap-1.5 rounded-md border border-border bg-background/30 px-2 py-1 text-xs"
                   >
-                    <img src={rune.icon} alt="" className="size-4" />{rune.name}<X className="size-3 text-muted-foreground" />
+                    <img src={rune.icon} alt="" className="size-4" />{rune.name}<XMarkIcon className="size-4 text-muted-foreground" />
                   </button>
                 ))}
               </div>
@@ -311,7 +311,7 @@ export function CombatantPanel({
                   </label>
                 ))}
               </div>
-              <Button variant="ghost" size="sm" onClick={() => onChange({ ...config, overrides: {} })}><RotateCcw /> Reset Overrides</Button>
+              <Button variant="ghost" size="sm" onClick={() => onChange({ ...config, overrides: {} })}><ArrowUturnLeftIcon /> Reset Overrides</Button>
             </AccordionContent>
           </AccordionItem>
         </Accordion>

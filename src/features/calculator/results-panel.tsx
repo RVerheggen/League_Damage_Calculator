@@ -1,6 +1,6 @@
 "use client";
 
-import { AlertTriangle } from "lucide-react";
+import { ExclamationTriangleIcon } from "@heroicons/react/16/solid";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
@@ -50,14 +50,14 @@ function TriggerNode({ trigger, depth = 0 }: { trigger: StepTrigger; depth?: num
 }
 
 export function ResultsPanel({ result, error }: { result: SimulationResult | null; error?: string | null }) {
-  if (error) return <Alert variant="destructive"><AlertTriangle /><AlertTitle>Calculation Paused</AlertTitle><AlertDescription>{error}</AlertDescription></Alert>;
+  if (error) return <Alert variant="destructive"><ExclamationTriangleIcon /><AlertTitle>Calculation Paused</AlertTitle><AlertDescription>{error}</AlertDescription></Alert>;
   if (!result) return <section className="panel grid min-h-40 place-items-center p-4 text-sm text-muted-foreground">Loading the selected champions...</section>;
   return (
     <section className="panel p-4 sm:p-5">
       <h2 className="panel-title">Full breakdown</h2>
       <p className="mt-1 text-sm text-muted-foreground">Open a step to see its formula and everything it set off.</p>
       {result.warnings.length > 0 && (
-        <Alert className="mt-4"><AlertTriangle /><AlertTitle>Not included in this result</AlertTitle><AlertDescription>{result.warnings.join(" ")}</AlertDescription></Alert>
+        <Alert className="mt-4"><ExclamationTriangleIcon /><AlertTitle>Not included in this result</AlertTitle><AlertDescription>{result.warnings.join(" ")}</AlertDescription></Alert>
       )}
       <div className="mt-4"><BreakdownTable before={result.totals.preMitigation} after={result.totals.postMitigation} /></div>
           <Accordion className="mt-4 border-t border-border">

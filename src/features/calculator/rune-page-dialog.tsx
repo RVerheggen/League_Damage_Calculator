@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
-import { Check, RotateCcw } from "lucide-react";
+import { ArrowUturnLeftIcon, CheckIcon } from "@heroicons/react/16/solid";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -63,7 +63,7 @@ function RuneOption({
         style={{ "--rune-accent": accent } as CSSProperties}
       >
         <img src={rune.icon} alt="" />
-        <span className="rune-check" aria-hidden="true"><Check /></span>
+        <span className="rune-check" aria-hidden="true"><CheckIcon /></span>
       </TooltipTrigger>
       <TooltipContent
         side="top"
@@ -360,7 +360,7 @@ export function RunePageDialog({
         </ScrollArea>
 
         <div className="flex items-center justify-between gap-3 border-t border-border bg-background/35 px-5 py-3">
-          <Button variant="ghost" size="sm" onClick={() => { onSelectedIdsChange([]); onSelectedShardIdsChange([]); }} disabled={!selectedIds.length && !shardSelections}><RotateCcw /> Clear page</Button>
+          <Button variant="ghost" size="sm" onClick={() => { onSelectedIdsChange([]); onSelectedShardIdsChange([]); }} disabled={!selectedIds.length && !shardSelections}><ArrowUturnLeftIcon /> Clear page</Button>
           <Button size="sm" onClick={() => onOpenChange(false)}>Done</Button>
         </div>
       </DialogContent>

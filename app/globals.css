@@ -336,9 +336,8 @@
   }
 
   .rune-check svg {
-    width: 0.7rem;
-    height: 0.7rem;
-    stroke-width: 3;
+    width: 1rem;
+    height: 1rem;
   }
 
   .rune-option.is-selected .rune-check {

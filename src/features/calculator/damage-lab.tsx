@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { Database, Layers3, Link2, Share2 } from "lucide-react";
+import { CircleStackIcon, LinkIcon, ShareIcon, Square3Stack3DIcon } from "@heroicons/react/16/solid";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -153,7 +153,7 @@ export function DamageLab() {
           </div>
           <div className="flex items-center gap-2">
             <Sheet>
-              <SheetTrigger render={<Button variant="ghost" size="sm" />}><Layers3 /> Coverage</SheetTrigger>
+              <SheetTrigger render={<Button variant="ghost" size="sm" />}><Square3Stack3DIcon /> Coverage</SheetTrigger>
               <SheetContent className="border-border bg-popover sm:max-w-md">
                 <SheetHeader><SheetTitle>Patch Coverage</SheetTitle><SheetDescription>Every imported effect carries an explicit coverage classification.</SheetDescription></SheetHeader>
                 <div className="space-y-4 overflow-y-auto px-4 pb-6">
@@ -162,7 +162,7 @@ export function DamageLab() {
                     <div><strong className="block text-xl">{data.manifest?.itemCount ?? 0}</strong><span className="text-xs text-muted-foreground">Items</span></div>
                     <div><strong className="block text-xl">{data.manifest?.runeCount ?? 0}</strong><span className="text-xs text-muted-foreground">Perks</span></div>
                   </CardContent></Card>
-                  <Alert><Database /><AlertTitle>Immutable Source Snapshot</AlertTitle><AlertDescription>CommunityDragon definitions and Riot static base stats are hashed and stored under patch {data.patch}. Share links keep that patch ID.</AlertDescription></Alert>
+                  <Alert><CircleStackIcon /><AlertTitle>Immutable Source Snapshot</AlertTitle><AlertDescription>CommunityDragon definitions and Riot static base stats are hashed and stored under patch {data.patch}. Share links keep that patch ID.</AlertDescription></Alert>
                   {data.manifest?.needsReview?.length ? (
                     <div className="rounded-lg border border-warning/30 bg-warning/5 p-3">
                       <p className="mb-2 text-xs font-semibold text-warning">Changed since last review: {data.manifest.needsReview.length}</p>
@@ -191,16 +191,16 @@ export function DamageLab() {
                 </div>
               </SheetContent>
             </Sheet>
-            <Button variant="outline" size="sm" onClick={share}>{shared ? <Link2 /> : <Share2 />}{shared ? "Copied" : "Share"}</Button>
+            <Button variant="outline" size="sm" onClick={share}>{shared ? <LinkIcon /> : <ShareIcon />}{shared ? "Copied" : "Share"}</Button>
           </div>
         </div>
       </header>
 
       <div className="relative z-10 mx-auto max-w-[1740px] px-4 py-6 lg:px-8">
-        {data.loading && <Alert className="mb-5"><Database /><AlertTitle>Loading Patch Snapshot</AlertTitle><AlertDescription>Preparing champion, item, and rune indexes.</AlertDescription></Alert>}
-        {incompatibleScenario && <Alert className="mb-5"><Link2 /><AlertTitle>Incompatible Shared Scenario</AlertTitle><AlertDescription>This link uses an older scenario schema and was not imported. A new schema 2 scenario has been opened instead.</AlertDescription></Alert>}
+        {data.loading && <Alert className="mb-5"><CircleStackIcon /><AlertTitle>Loading Patch Snapshot</AlertTitle><AlertDescription>Preparing champion, item, and rune indexes.</AlertDescription></Alert>}
+        {incompatibleScenario && <Alert className="mb-5"><LinkIcon /><AlertTitle>Incompatible Shared Scenario</AlertTitle><AlertDescription>This link uses an older scenario schema and was not imported. A new schema 2 scenario has been opened instead.</AlertDescription></Alert>}
 
-        {data.unavailablePatch && <Alert className="mb-5"><Link2 /><AlertTitle>Shared Patch No Longer Available</AlertTitle><AlertDescription>This link was made on patch {data.unavailablePatch}. It now uses patch {data.patch}, so results may differ from what was shared.</AlertDescription></Alert>}
+        {data.unavailablePatch && <Alert className="mb-5"><LinkIcon /><AlertTitle>Shared Patch No Longer Available</AlertTitle><AlertDescription>This link was made on patch {data.unavailablePatch}. It now uses patch {data.patch}, so results may differ from what was shared.</AlertDescription></Alert>}
 
         <Verdict result={calculation.result} combo={activeScenario.combo} attackerName={attackerChampion?.name} attackerLevel={scenario.attacker.level} targetName={defenderChampion?.name} />
 

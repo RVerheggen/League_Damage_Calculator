@@ -164,7 +164,7 @@ Cream for the main action, outlined for the rest, no background for header and r
 Typed values are cream. Placeholders are dimmer and italic, and say what happens when the field is empty, such as Auto or Full. Focus is a single 2px line drawn inside the edge, so it never doubles or gets cut off. Browser number arrows are hidden.
 
 ### Icons
-Game things use the League client's own icons from the current patch: champions, abilities, items, runes, shards, the rune symbol and the stat symbols (`src/features/calculator/client-icons.ts`). Plain actions such as copy, delete and share use Lucide.
+Game things use the League client's own icons from the current patch: champions, abilities, items, runes, shards, the rune symbol and the stat symbols (`src/features/calculator/client-icons.ts`). Plain actions such as copy, delete and share use Heroicons Micro, always at 16px, the size it is drawn for. The drag handle is our own, on the same grid.
 
 ### Item slots and runes
 Empty slots show a plus. Unselected runes are greyed out; selected ones get full color and their path's accent.

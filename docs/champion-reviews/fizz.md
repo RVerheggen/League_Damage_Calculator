@@ -13,17 +13,17 @@ Description signature: 901a7123efba4660d5076ab7e6a19906ddd1d1826a7b62d7d9092b653
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
+Not included yet: The flat damage reduction on every hit taken.
 
-### Nimble Fighter Remaining Combat Behavior
+### Nimble Fighter Other Effects
 
-- Relevance: attacker
-- Disposition: template
+- Relevance: both
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: conditional-amplifier
-- Reason: The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:105:P:review-required
+- Reason: Not included yet: The flat damage reduction on every hit taken.
 
-Fizz can move through units and takes a flat amount of reduced damage from all sources
+The flat damage reduction on every hit taken.
 
 ## Q - Urchin Strike
 

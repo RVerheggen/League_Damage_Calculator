@@ -4,7 +4,7 @@ Patch: 16.24
 
 ## P - Rage Gene
 
-Coverage: out-of-scope
+Coverage: modeled
 
 Description signature: 6869ae789279b74a0238c0c7662bd7dee7e6a591c7de2476345074a3006dec46
 
@@ -13,17 +13,57 @@ Description signature: 6869ae789279b74a0238c0c7662bd7dee7e6a591c7de2476345074a30
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+Set "Mega Gnar" on the champion. All values come from the patch data. Set "Mega Gnar" on the champion. All values come from the patch data. Set "Mega Gnar" on the champion. All values come from the patch data. Set "Mega Gnar" on the champion. All values come from the patch data. All values come from the patch data.
 
-### Rage Gene
+### Rage Gene Max health
 
-- Relevance: neither
-- Disposition: out-of-scope
-- Coverage: out-of-scope
-- Template or handler: none
-- Reason: The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: Set "Mega Gnar" on the champion. All values come from the patch data.
 
-While in combat Gnar generates Rage. At maximum Rage his next ability will transform him into Mega Gnar, granting increased survivability and access to new spells.
+100 to 831 by level
+
+### Rage Gene Armor
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: Set "Mega Gnar" on the champion. All values come from the patch data.
+
+3.5 to 54.5 by level
+
+### Rage Gene Magic resist
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: Set "Mega Gnar" on the champion. All values come from the patch data.
+
+3.5 to 63 by level
+
+### Rage Gene Attack damage
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: Set "Mega Gnar" on the champion. All values come from the patch data.
+
+6 to 48.5 by level
+
+### Rage Gene Mini Attack Speed
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: All values come from the patch data.
+
+bonus attack speed in small form
 
 ## Q - Boomerang Throw / Boulder Toss
 

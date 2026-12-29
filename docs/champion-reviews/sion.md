@@ -4,7 +4,7 @@ Patch: 16.24
 
 ## P - Glory in Death
 
-Coverage: unsupported
+Coverage: out-of-scope
 
 Description signature: f312cbb9952b244d94bc54f981476a55d551d322b0e5b13575e99d192dd00f63
 
@@ -13,17 +13,17 @@ Description signature: f312cbb9952b244d94bc54f981476a55d551d322b0e5b13575e99d192
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+This does not change the damage of a combo.
 
-### Glory in Death Remaining Combat Behavior
+### Glory in Death
 
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+- Relevance: neither
+- Disposition: out-of-scope
+- Coverage: out-of-scope
+- Template or handler: none
+- Reason: This does not change the damage of a combo.
 
-After being killed, Sion will temporarily reanimate with rapidly decaying Health. His attacks become very rapid, heal him, and deal bonus damage based on his target's maximum Health.
+It only works when someone dies.
 
 ## Q - Decimating Smash
 

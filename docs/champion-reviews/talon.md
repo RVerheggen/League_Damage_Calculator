@@ -4,7 +4,7 @@ Patch: 16.24
 
 ## P - Blade's End
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: 7a94baf61bbeffa46a65589abedf61a2c539ab2ad8e3c7022313fbb209f4079d
 
@@ -13,17 +13,17 @@ Description signature: 7a94baf61bbeffa46a65589abedf61a2c539ab2ad8e3c7022313fbb20
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
+All values come from the patch data.
 
-### Blade's End Remaining Combat Behavior
+### Blade's End
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: stacking-proc
-- Reason: The full patch description is retained and assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: mark-and-consume
+- Reason: All values come from the patch data.
 
-Talon's spells Wound champions and large monsters, stacking up to 3 times. When Talon attacks a champion with 3 stacks of Wound, they bleed for heavy damage over time.
+80 to 280 by level + 210% bonus AD
 
 ## Q - Noxian Diplomacy
 

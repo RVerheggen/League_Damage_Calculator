@@ -4,7 +4,7 @@ Patch: 16.24
 
 ## P - Second Skin
 
-Coverage: unsupported
+Coverage: partial
 
 Description signature: 83e524d2fff3b9624423739c1e3742ad5a7acfbf4a81b0a4bfb068a59265dd52
 
@@ -13,17 +13,27 @@ Description signature: 83e524d2fff3b9624423739c1e3742ad5a7acfbf4a81b0a4bfb068a59
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Basic attacks and allied crowd control build a per-target Plasma threshold. The source is assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
+Set "Evolved" on a combo step. All values come from the patch data. Not included yet: The burst when Void Seeker itself fills the Plasma stacks.
 
-### Second Skin Remaining Combat Behavior
+### Plasma
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
+- Coverage: modeled
 - Template or handler: stacking-proc
-- Reason: Basic attacks and allied crowd control build a per-target Plasma threshold. The source is assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
+- Reason: Set "Evolved" on a combo step. All values come from the patch data.
 
-Kai'Sa's basic attacks stack Plasma, dealing increasing bonus magic damage. Allies' immobilizing effects help stack Plasma. Additionally, Kai'Sa's item purchases upgrade her basic spells to have more powerful properties.
+bonus magic damage that grows with stacks, and missing health damage when a full stack is used
+
+### Second Skin Other Effects
+
+- Relevance: both
+- Disposition: custom
+- Coverage: unsupported
+- Template or handler: champion:145:P:review-required
+- Reason: Not included yet: The burst when Void Seeker itself fills the Plasma stacks.
+
+The burst when Void Seeker itself fills the Plasma stacks.
 
 ## Q - Icathian Rain
 

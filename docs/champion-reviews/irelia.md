@@ -4,7 +4,7 @@ Patch: 16.24
 
 ## P - Ionian Fervor
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: d8e25d779f4a4492a9ece74aa1466254b2ebc6ad1fe916b73a0b891e2ff4dbf6
 
@@ -13,17 +13,37 @@ Description signature: d8e25d779f4a4492a9ece74aa1466254b2ebc6ad1fe916b73a0b891e2
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the timed-stat-modifier family, but a complete reviewed binding has not been compiled yet.
+All values come from the patch data. All values come from the patch data. All values come from the patch data.
 
-### Ionian Fervor Remaining Combat Behavior
+### Ionian Fervor Attack speed
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
+- Coverage: modeled
 - Template or handler: timed-stat-modifier
-- Reason: The full patch description is retained and assigned to the timed-stat-modifier family, but a complete reviewed binding has not been compiled yet.
+- Reason: All values come from the patch data.
 
-When Irelia strikes enemies with spells she gains stacking bonus Attack Speed. At maximum stacks she also gains bonus damage on hit.
+10% to 25% by level per stack, up to 4
+
+### Ionian Fervor
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: on-hit
+- Reason: All values come from the patch data.
+
+10 to 61 by level + 20% bonus AD
+
+### Ionian Fervor Refresh
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: All values come from the patch data.
+
+attacks keep the stacks active
 
 ## Q - Bladesurge
 

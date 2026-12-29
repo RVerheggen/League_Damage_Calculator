@@ -19,12 +19,12 @@ Schema 3 contains review records for all 865 primary champion sources:
 - 692 Q, W, E, and R sources
 - 865 reviewed sources
 - 0 unreviewed sources
-- 130 Modeled sources
-- 408 Partially Modeled sources
-- 214 Unsupported sources
-- 113 Out Of Scope sources
+- 234 Modeled sources
+- 419 Partially Modeled sources
+- 92 Unsupported sources
+- 120 Out Of Scope sources
 
-Ability-only coverage is 128 Modeled, 408 Partially Modeled, 89 Unsupported, and 67 Out Of Scope.
+Ability-only coverage is 130 Modeled, 406 Partially Modeled, 89 Unsupported, and 67 Out Of Scope. Passive coverage is 104 Modeled, 13 Partially Modeled, 3 Unsupported, and 53 Out Of Scope.
 
 Each generated record includes stable source IDs, attacker and defender relevance, template, custom, or out-of-scope disposition, exact retained behavior text, exclusions, a specific coverage reason, patch and source signatures, validation notes, and formula or value bindings where reviewed. A conservative record retains the full remaining behavior as Unsupported when it has not yet been split into executable components. Complete review coverage does not imply complete modeling coverage.
 
@@ -59,6 +59,15 @@ The runtime supports counters, refresh, consumption, expiry, buffs, debuffs, shi
 - By default a cast is complete and lands every hit on one enemy at full charge. Bonuses that need earlier setup start off.
 - Damage over time is counted at the moment of the cast.
 - An ability is only Modeled when its text promises nothing else that matters. Shields, damage reduction, resistance changes, attack speed, kill thresholds, cooldown changes, and on-hit effects at reduced strength keep it Partially Modeled.
+
+## Champion passives delivered
+
+118 passives are described in `scripts/passive-catalog.ts` with the shared blocks from `scripts/passive-effects.ts`. Diana and Akshan keep their earlier modules. Passives that cannot change a result are listed there with the reason.
+
+- Bonuses that need a position, a mark, or another enemy are options on the combo step and start off. Stacks collected during a game, takedowns, and forms are settings on the champion.
+- Shields and damage reduction that are normally ready at the start of a fight are settings on the target and start on.
+- Unsupported: Pantheon's empowered ability, Fizz's flat damage reduction, and Rengar's trophies.
+- Partly missing: pets that attack on their own (their hits can be added to an attack), kill thresholds (Aurelion Sol, Mel, Zeri), Aphelios weapons, Seraphine's repeated ability, Kled's second health bar, Kindred marks on E, Rell's own gained resistances, Smolder's burn, and Kai'Sa W filling the last Plasma stack.
 
 ## Migrated reference behavior
 
@@ -102,7 +111,7 @@ Kog'Maw's bonus range and monster cap, Gwen's dash, range, and attack reset, and
 - Shen Twilight Assault: three attacks, typed Spirit Blade champion collision, normal and empowered damage, eight-second expiry, and conditional attack speed.
 - Malphite Thunderclap: base passive armor, six-second armed attack, first aftershock, and five-second repeated aftershocks.
 
-Malphite W remains Partially Modeled because live Granite Shield loss is not yet linked to the passive armor multiplier. Kled W is now correctly non-castable and assigned to automatic-attack-sequence. Draven Q is assigned to recurring-attack-state. Master Yi P and Sett P are assigned to attack-cycle rather than Out Of Scope. Xayah W is also no longer incorrectly Out Of Scope.
+Malphite W remains Partially Modeled because live Granite Shield loss is not yet linked to the passive armor multiplier. Kled W is now correctly non-castable and assigned to automatic-attack-sequence. Draven Q is assigned to recurring-attack-state. Master Yi P and Sett P are modeled in the passive catalog. Xayah W is also no longer incorrectly Out Of Scope.
 
 The full patch 16.16 candidate audit and the boundary between these shapes is in [repeated-attack-family-audit.md](./repeated-attack-family-audit.md).
 

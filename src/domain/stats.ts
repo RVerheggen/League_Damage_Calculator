@@ -113,6 +113,7 @@ export function resolveStats(
     percentMagicPen: overrides.percentMagicPen ?? percentMagicPen,
     critChance: overrides.critChance ?? critChance,
     critDamage: overrides.critDamage ?? critDamage,
+    baseCritDamage: champion.stats.critDamage ?? DEFAULT_CRIT_DAMAGE,
     attackSpeed: champion.stats.attackSpeed * (1 + attackSpeedGrowth),
     bonusAttackSpeed: attackSpeedGrowth + itemAttackSpeed / 100,
   };

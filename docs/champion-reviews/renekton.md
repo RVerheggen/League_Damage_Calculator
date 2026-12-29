@@ -13,7 +13,7 @@ Description signature: d58fe85991153691a7f128bd75ea8c306654c6682791038d5ea1f9a18
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+This does not change the damage of a combo.
 
 ### Reign of Anger
 
@@ -21,9 +21,9 @@ The reviewed patch description contains no damage, mitigation, shield, offensive
 - Disposition: out-of-scope
 - Coverage: out-of-scope
 - Template or handler: none
-- Reason: The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+- Reason: This does not change the damage of a combo.
 
-Renekton's attacks generate Fury, increased when he is low on life. This Fury can empower his abilities with bonus effects.
+The stronger abilities are chosen on the ability itself.
 
 ## Q - Cull the Meek
 

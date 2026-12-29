@@ -1,5 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { abilityDamageCatalog } from "./ability-damage-catalog.ts";
+import type { PassiveModel } from "./passive-effects.ts";
+import { passiveCatalog } from "./passive-catalog.ts";
 import { createHash } from "node:crypto";
 import type { FormulaNode } from "../src/domain/formula";
 import { describeFormula } from "../src/domain/describe-formula.ts";
@@ -36,6 +38,8 @@ type ChampionLike = Pick<ChampionDefinition, "id" | "alias" | "name" | "title" |
   actions?: ActionDefinition[];
   inputs?: ScenarioInputDefinition[];
   effectPrograms?: EffectProgramDefinition[];
+  /** The passive as compiled from the passive catalog. */
+  passiveModel?: PassiveModel;
 };
 
 type KnownSource = {
@@ -570,20 +574,7 @@ function knownSources(): Map<string, KnownSource> {
     components: [component("draven-q-axes", "Spinning Axe Recurrence", "Casting Q readies an axe, a successful attack consumes one held axe for bonus physical damage, and catching it readies another. Draven may hold two axes.", "unsupported", "recurring-attack-state", "The runtime needs a typed per-attack catch result and post-hit axe return timing before this can compile safely.", { formulaBindings: ["DravenQ.TotalDamage"], valueBindings: ["DravenQ.AxeDuration", "DravenQ.MaxAxes"] })],
   });
 
-  set(11, "P", {
-    coverage: "unsupported",
-    coverageNote: "Double Strike is damage-relevant and mapped to the attack-cycle family. It must count qualifying attacks and emit a second attack packet at its threshold.",
-    components: [component("masteryi-p-double-strike", "Double Strike Cycle", "Consecutive basic attacks advance a cycle whose threshold attack strikes twice.", "unsupported", "attack-cycle", "The runtime does not yet combine a persistent attack cycle with a second basic-attack packet and its trigger policy.")],
-  });
 
-  set(875, "P", {
-    coverage: "unsupported",
-    coverageNote: "Pit Grit is damage-relevant and mapped to the attack-cycle family. Left and right punches alternate, and the right punch has separate damage and timing.",
-    components: [
-      component("sett-p-punch-cycle", "Left And Right Punch Cycle", "Basic attacks alternate between left and right punches. The right punch is faster and deals additional damage.", "unsupported", "attack-cycle", "The runtime does not yet persist an alternating attack variant while preserving the selected attack outcome."),
-      component("sett-p-regeneration", "Missing-Health Regeneration", "Sett gains health regeneration based on missing health.", "out-of-scope", null, "Healing totals are outside scope because this one-way damage simulation does not use attacker regeneration to change outgoing damage."),
-    ],
-  });
 
   set(498, "W", {
     coverage: "unsupported",
@@ -761,7 +752,6 @@ const reviewedFamilyOverrides = new Map<string, { template: EffectTemplateId; re
   [sourceId(203, "E"), { template: "stacking-proc", reason: "The target mark counts attacks and procs on the third attack within its duration." }],
   [sourceId(518, "W"), { template: "attack-cycle", reason: "Basic attacks advance a third-attack bonus-damage cycle." }],
   [sourceId(4, "E"), { template: "attack-cycle", reason: "Basic attacks advance a fourth-attack bonus-damage cycle." }],
-  [sourceId(5, "P"), { template: "attack-cycle", reason: "Basic attacks advance a third-attack damage and healing cycle." }],
 ]);
 
 function inferredTemplate(description: string): EffectTemplateId | null {
@@ -1346,7 +1336,9 @@ export function applyChampionCatalog(champion: ChampionLike, patch: string, sour
   }];
 
   const passiveSource = sourceId(champion.id, "P");
-  const knownPassive = known.get(passiveSource);
+  const { parameters: passiveOptions = [], ...compiledPassive } = champion.passiveModel ?? { components: undefined };
+  const knownPassive: KnownSource | undefined = known.get(passiveSource) ?? (compiledPassive.components ? compiledPassive : undefined);
+  delete champion.passiveModel;
   if (champion.passive) {
     const description = champion.passive.description;
     const components = knownPassive?.components ?? genericComponents(passiveSource, champion.passive.name, description, inferredTemplate(description) ? "unsupported" : "out-of-scope", false);
@@ -1408,6 +1400,11 @@ export function applyChampionCatalog(champion: ChampionLike, patch: string, sour
     if (knownSpell?.inputs?.length) inputs.push(...knownSpell.inputs);
   }
 
+  for (const { on, definition } of passiveOptions) {
+    // An option only shows on abilities that can hit with damage.
+    const damaging = (action: ActionDefinition) => action.kind === "attack" || Boolean(champion.spells.find((spell) => spell.key === action.key)?.damageType);
+    for (const action of actions) if (on.includes(action.key) && damaging(action)) action.parameters = [...action.parameters, structuredClone(definition)];
+  }
   champion.actions = actions;
   champion.inputs = inputs;
   champion.effectPrograms = programs;
@@ -1433,6 +1430,6 @@ const boundSourceIds = new Set([
 ]);
 
 /** Every hand-written module that produces results and must be checked against new patches. */
-export const reviewedModules: ReadonlyMap<string, "bound" | "hand-typed"> = new Map([...Object.keys(abilityDamageCatalog).map((key) => [`champion:${key}`, "bound"] as [string, "bound" | "hand-typed"]), ...[...known]
+export const reviewedModules: ReadonlyMap<string, "bound" | "hand-typed"> = new Map([...[...Object.keys(abilityDamageCatalog), ...Object.keys(passiveCatalog).map((id) => `${id}:P`)].map((key) => [`champion:${key}`, "bound"] as [string, "bound" | "hand-typed"]), ...[...known]
   .filter(([, value]) => value.coverage === "modeled" || value.coverage === "partial")
   .map(([id]) => [id, boundSourceIds.has(id) ? "bound" as const : "hand-typed" as const] as [string, "bound" | "hand-typed"])]);

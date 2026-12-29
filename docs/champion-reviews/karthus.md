@@ -13,7 +13,7 @@ Description signature: 8ad55dbab1df4f629c72c5af0ad98de276b70aafa4381a8890e36f1a1
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+This does not change the damage of a combo.
 
 ### Death Defied
 
@@ -21,9 +21,9 @@ The reviewed patch description contains no damage, mitigation, shield, offensive
 - Disposition: out-of-scope
 - Coverage: out-of-scope
 - Template or handler: none
-- Reason: The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+- Reason: This does not change the damage of a combo.
 
-Upon dying, Karthus enters a spirit form that allows him to continue casting spells.
+It only works when someone dies.
 
 ## Q - Lay Waste
 

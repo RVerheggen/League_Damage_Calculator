@@ -13,7 +13,7 @@ Description signature: 628de5916a8b4362c1447369d97f2b1d68d36f79890b0ab013a140f19
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+This does not change the damage of a combo.
 
 ### Rock Surfing
 
@@ -21,9 +21,9 @@ The reviewed patch description contains no damage, mitigation, shield, offensive
 - Disposition: out-of-scope
 - Coverage: out-of-scope
 - Template or handler: none
-- Reason: The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+- Reason: This does not change the damage of a combo.
 
-Taliyah gains Move Speed near walls.
+It only changes move speed or range.
 
 ## Q - Threaded Volley
 

@@ -13,7 +13,7 @@ Description signature: e2eda413a495ef50704a0f07329551204d81cbd2e628247ed68bd094e
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+This does not change the damage of a combo.
 
 ### Noxious Slipstream
 
@@ -21,9 +21,9 @@ The reviewed patch description contains no damage, mitigation, shield, offensive
 - Disposition: out-of-scope
 - Coverage: out-of-scope
 - Template or handler: none
-- Reason: The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+- Reason: This does not change the damage of a combo.
 
-Singed drafts off nearby champions, gaining a burst of Move Speed when passing them.
+It only changes move speed or range.
 
 ## Q - Poison Trail
 

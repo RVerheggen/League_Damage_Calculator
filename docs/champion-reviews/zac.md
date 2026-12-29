@@ -4,7 +4,7 @@ Patch: 16.24
 
 ## P - Cell Division
 
-Coverage: unsupported
+Coverage: out-of-scope
 
 Description signature: d807fedb1783c87e04a5e92898fb9915c56ac7dbc9b9c97946892c4e8bc98a51
 
@@ -13,17 +13,17 @@ Description signature: d807fedb1783c87e04a5e92898fb9915c56ac7dbc9b9c97946892c4e8
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the resistance-modifier family, but a complete reviewed binding has not been compiled yet.
+This does not change the damage of a combo.
 
-### Cell Division Remaining Combat Behavior
+### Cell Division
 
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: resistance-modifier
-- Reason: The full patch description is retained and assigned to the resistance-modifier family, but a complete reviewed binding has not been compiled yet.
+- Relevance: neither
+- Disposition: out-of-scope
+- Coverage: out-of-scope
+- Template or handler: none
+- Reason: This does not change the damage of a combo.
 
-Each time Zac hits an enemy with an ability, he sheds a chunk of himself that can be reabsorbed to restore Health. Upon taking fatal damage, Zac splits into 4 bloblets that attempt to recombine. If any bloblets remain, he will revive with an amount of Health depending on the Health of the surviving bloblets. Each bloblet has a percentage of Zac's maximum Health, Armor and Magic Resistance. This ability has a 5 minute cooldown.
+It only restores health or mana.
 
 ## Q - Stretching Strikes
 

@@ -4,7 +4,7 @@ Patch: 16.24
 
 ## P - Short Fuse
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: a5f819c8434925d28ecb7b2d63328d9ed3bb8eba458e54d562c5be4f76b6f5fc
 
@@ -13,17 +13,17 @@ Description signature: a5f819c8434925d28ecb7b2d63328d9ed3bb8eba458e54d562c5be4f7
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet.
+All values come from the patch data.
 
-### Short Fuse Remaining Combat Behavior
+### Short Fuse
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: timed-on-hit
-- Reason: The full patch description is retained and assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: limited-attack-state
+- Reason: All values come from the patch data.
 
-Periodically, Ziggs' next basic attack deals bonus magic damage. This cooldown is reduced whenever Ziggs uses an ability.
+20 to 160 by level + 50% AP
 
 ## Q - Bouncing Bomb
 

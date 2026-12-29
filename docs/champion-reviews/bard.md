@@ -4,7 +4,7 @@ Patch: 16.24
 
 ## P - Traveler's Call
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: 0ff5d3638450e74e27e5925588bbbf6c72378e641ecda0b755e81bbe0f7f11eb
 
@@ -13,17 +13,17 @@ Description signature: 0ff5d3638450e74e27e5925588bbbf6c72378e641ecda0b755e81bbe0
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Set "Uses a Meep" on a combo step. All values come from the patch data.
 
-### Traveler's Call Remaining Combat Behavior
+### Traveler's Call - Meep
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: on-hit
+- Reason: Set "Uses a Meep" on a combo step. All values come from the patch data.
 
-Meeps: Bard attracts lesser spirits that assist with his basic attacks to deal extra magic damage. When Bard has collected enough Chimes, his meeps will also deal damage in an area and slow enemies hit. Chimes: Ancient chimes randomly appear for Bard to collect. These grant experience, restore mana, and provide out of combat Move Speed.
+30 + 40% AP + whole steps of 1.2 per stack
 
 ## Q - Cosmic Binding
 

@@ -4,7 +4,7 @@ Patch: 16.24
 
 ## P - Guerrilla Warfare
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: bb7a6aad8d31245a80c1a3aca0c71d4d6ed84142e00d4ef8f98c9c8c546d3ae9
 
@@ -13,17 +13,17 @@ Description signature: bb7a6aad8d31245a80c1a3aca0c71d4d6ed84142e00d4ef8f98c9c8c5
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the timed-stat-modifier family, but a complete reviewed binding has not been compiled yet.
+Set "Leaves stealth" on the champion. All values come from the patch data.
 
-### Guerrilla Warfare Remaining Combat Behavior
+### Guerrilla Warfare Attack speed
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
+- Coverage: modeled
 - Template or handler: timed-stat-modifier
-- Reason: The full patch description is retained and assigned to the timed-stat-modifier family, but a complete reviewed binding has not been compiled yet.
+- Reason: Set "Leaves stealth" on the champion. All values come from the patch data.
 
-If Teemo stands still and takes no actions for a short duration, he becomes Invisible indefinitely. If he's in brush, Teemo can enter and maintain his Invisibility while moving. After leaving Invisibility, Teemo gains the Element of Surprise, increasing his Attack Speed for a few seconds.
+20% to 80% by level
 
 ## Q - Blinding Dart
 

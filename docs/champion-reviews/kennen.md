@@ -13,7 +13,7 @@ Description signature: 3f7b0b91f7380963c60e4129c19c83a7fd2a7a044d598c7dfb5179a1d
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+This does not change the damage of a combo.
 
 ### Mark of the Storm
 
@@ -21,9 +21,9 @@ The reviewed patch description contains no damage, mitigation, shield, offensive
 - Disposition: out-of-scope
 - Coverage: out-of-scope
 - Template or handler: none
-- Reason: The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+- Reason: This does not change the damage of a combo.
 
-Kennen stuns enemies he hits 3 times with his abilities.
+It only stuns, slows or moves.
 
 ## Q - Thundering Shuriken
 

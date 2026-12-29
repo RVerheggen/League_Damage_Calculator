@@ -248,8 +248,8 @@ export const abilityDamageCatalog: Record<string, Fragment[]> = {
   // Malzahar, Smolder, Zaahen, Talon, Hwei, Riven, Naafiri, Kog'Maw, Illaoi, Zyra-style summons stay out
   "90:W": [repeat("VoidlingBonusDamageTooltip", "Voidling attacks", OPEN_COUNT, { start: 1 })],
   "90:R": [hit("TotalDamageTooltip"), extra("zone", "Full time in the zone", "ZoneDamageTooltip%max", true)],
-  "901:W": [hit("InitialDamage"), extra("explosion", "Explosion", "ExplosionDamage", true), gap("The bonus from Dragon Practice stacks is not included.")],
-  "901:E": [repeat("DamagePerHit", "Bombs", "NumOfAttacksBase"), gap("The bonus from Dragon Practice stacks is not included.")],
+  "901:W": [hit("InitialDamage"), extra("explosion", "Explosion", "ExplosionDamage", true)],
+  "901:E": [repeat("DamagePerHit", "Bombs", "NumOfAttacksBase")],
   "901:R": [either("center", "Center hit", "TotalDamage", "TooltipOnly_TotalSweetspotDamage")],
   "904:W": [hit("InitialDamage"), extra("pull", "Pull", "SecondaryDamage", true)],
   "904:E": [either("edge", "Edge hit", "BaseDamageCalc", [hit("BonusDamageCalc"), hit("PercentHPDamage%max")])],

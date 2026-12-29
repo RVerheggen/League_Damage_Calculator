@@ -4,7 +4,7 @@ Patch: 16.24
 
 ## P - Living Forge
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: 385d9edb0659beb0e19b6d412dc93b1174aa2db6fd570870c1ffe42eca980055
 
@@ -13,17 +13,37 @@ Description signature: 385d9edb0659beb0e19b6d412dc93b1174aa2db6fd570870c1ffe42ec
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the resistance-modifier family, but a complete reviewed binding has not been compiled yet.
+All values come from the patch data. All values come from the patch data. All values come from the patch data.
 
-### Living Forge Remaining Combat Behavior
+### Living Forge Max health
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: resistance-modifier
-- Reason: The full patch description is retained and assigned to the resistance-modifier family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: All values come from the patch data.
 
-Ornn gains an additional bonus Armor and Magic Resist from all sources. Ornn can spend gold to forge non-consumable items anywhere. Additionally, he can create masterwork items for himself and for his allies.
+(0.1 + 0.04 per stack) x 100% bonus health
+
+### Living Forge Armor
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: All values come from the patch data.
+
+(0.1 + 0.04 per stack) x 100% bonus armor
+
+### Living Forge Magic resist
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: All values come from the patch data.
+
+(0.1 + 0.04 per stack) x 100% bonus magic resist
 
 ## Q - Volcanic Rupture
 

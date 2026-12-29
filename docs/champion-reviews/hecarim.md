@@ -4,7 +4,7 @@ Patch: 16.24
 
 ## P - Warpath
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: bc2583ca9564a2bac05dac5f8e57938002efc0b9501ff2ed1b6b86b33ad27da8
 
@@ -13,17 +13,17 @@ Description signature: bc2583ca9564a2bac05dac5f8e57938002efc0b9501ff2ed1b6b86b33
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the timed-stat-modifier family, but a complete reviewed binding has not been compiled yet.
+All values come from the patch data.
 
-### Warpath Remaining Combat Behavior
+### Warpath Attack damage
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
+- Coverage: modeled
 - Template or handler: timed-stat-modifier
-- Reason: The full patch description is retained and assigned to the timed-stat-modifier family, but a complete reviewed binding has not been compiled yet.
+- Reason: All values come from the patch data.
 
-Hecarim gains Attack Damage equal to a percentage of his bonus Move Speed.
+(100% bonus move speed) x (0.12 to 0.24 by level)
 
 ## Q - Rampage
 

@@ -4,7 +4,7 @@ Patch: 16.24
 
 ## P - Way of the Hunter
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: 440fd5cf2d08a7e0664cfb14e327cc87d53faf99ba79460d616156278a02d8ad
 
@@ -13,17 +13,47 @@ Description signature: 440fd5cf2d08a7e0664cfb14e327cc87d53faf99ba79460d616156278
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+All values come from the patch data. All values come from the patch data. All values come from the patch data. All values come from the patch data.
 
-### Way of the Hunter Remaining Combat Behavior
+### Way of the Hunter - Second Blade replaces the attack
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: attack-cycle
+- Reason: All values come from the patch data.
 
-Yone deals magic damage with every second Attack. In addition, his critical strike chance is increased.
+50% total AD physical + 50% total AD magic
+
+### Way of the Hunter Attack damage
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: All values come from the patch data.
+
+max(0, 10000% total critical chance - 50)
+
+### Way of the Hunter Critical strike chance
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: All values come from the patch data.
+
+100%
+
+### Way of the Hunter Critical strike damage
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: All values come from the patch data.
+
+-5%
 
 ## Q - Mortal Steel
 

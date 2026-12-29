@@ -41,6 +41,8 @@ type RuntimeStatModifier = {
   level: number;
   expiresAt: number | null;
   activeWhileState?: string;
+  fromBase?: boolean;
+  inputs: Record<string, boolean | number | string>;
   label: string;
 };
 
@@ -48,6 +50,8 @@ type RuntimeAmplifier = {
   key: string;
   side: RuntimeSide;
   damageType?: DamageType;
+  applies: "dealt" | "taken";
+  as?: DamageType;
   amount: number;
   expiresAt: number | null;
   label: string;
@@ -99,11 +103,17 @@ export type EffectEventContext = {
   ranks: Record<string, number>;
   level: number;
   inputs: Record<string, boolean | number | string>;
+  /** Health left on the owning side, when it changes during the combo. */
+  ownHealthShare?: number;
   eventValues?: Record<string, boolean | number | string>;
 };
 
 export type EffectExecution = {
   damage: DamageVector;
+  /** What the current attack deals instead of its plain damage. */
+  replacedAttack?: DamageVector;
+  /** Extra strikes that apply on-hit effects again. */
+  onHitRepeats: number;
   nodes: StepTrigger[];
 };
 
@@ -168,6 +178,13 @@ function rankFor(program: EffectProgramDefinition, context: EffectEventContext) 
   return Math.max(1, context.ranks[program.rankSource] ?? 1);
 }
 
+/** The target's resistance before this side's flat reductions, so a growing reduction is not taken from its own result. */
+function unreducedResistance(target: ResolvedStats, state: EffectRuntimeState, side: RuntimeSide, stat: "armor" | "magicResist") {
+  return [...state.resistanceModifiers.values()]
+    .filter((entry) => entry.side !== side && entry.stat === stat && entry.mode === "flat-reduction")
+    .reduce((total, entry) => total + entry.amount, target[stat]);
+}
+
 function formulaContext(
   state: EffectRuntimeState,
   program: EffectProgramDefinition,
@@ -188,6 +205,9 @@ function formulaContext(
       currentHealth: context.targetCurrentHealth,
       maxHealth: context.defender.maxHealth,
       missingHealth: Math.max(0, context.defender.maxHealth - context.targetCurrentHealth),
+      missingHealthShare: context.defender.maxHealth > 0 ? Math.max(0, 1 - context.targetCurrentHealth / context.defender.maxHealth) : 0,
+      armor: unreducedResistance(context.defender, state, context.side, "armor"),
+      magicResist: unreducedResistance(context.defender, state, context.side, "magicResist"),
     },
     counters: values,
     state: values,
@@ -208,8 +228,9 @@ function evaluate(
   return evaluateFormula(node, formulaContext(state, program, context, stats));
 }
 
-function compare(actual: boolean | number | string | undefined, operator: "eq" | "gte" | "lt", expected: boolean | number | string) {
+function compare(actual: boolean | number | string | undefined, operator: "eq" | "neq" | "gte" | "lt", expected: boolean | number | string) {
   if (operator === "eq") return actual === expected;
+  if (operator === "neq") return actual !== expected;
   if (typeof actual !== "number" || typeof expected !== "number") return false;
   return operator === "gte" ? actual >= expected : actual < expected;
 }
@@ -222,6 +243,8 @@ function matchesCondition(condition: EffectCondition, state: EffectRuntimeState,
   if (condition.type === "hit") return context.hit === condition.value;
   if (condition.type === "target-champion") return condition.value;
   if (condition.type === "target-health") return compare(context.targetCurrentHealth / Math.max(1, context.defender.maxHealth), condition.operator, condition.value);
+  if (condition.type === "level") return compare(context.level, condition.operator, condition.value);
+  if (condition.type === "own-health") return compare(context.ownHealthShare ?? context.attacker.currentHealth / Math.max(1, context.attacker.maxHealth), condition.operator, condition.value);
   if (condition.type === "damage-type") return context.damageType === condition.value;
   if (condition.type === "state-active") return Boolean(getStateValue(state, program, context, condition.key, condition.scope));
   if (condition.type === "state-inactive") return !getStateValue(state, program, context, condition.key, condition.scope);
@@ -259,6 +282,7 @@ function executeOperation(
   program: EffectProgramDefinition,
   context: EffectEventContext,
   nodes: StepTrigger[],
+  execution: Pick<EffectExecution, "replacedAttack" | "onHitRepeats">,
 ) {
   const source = triggerSource(program);
   const scope = "scope" in operation ? operation.scope ?? "source-target" : "source-target";
@@ -312,8 +336,10 @@ function executeOperation(
   }
   if (operation.type === "extend-state") {
     const entry = getStateValue(state, program, context, operation.key, scope);
-    if (entry?.expiresAt !== null && entry) entry.expiresAt += Math.max(0, evaluate(operation.duration, state, program, context));
-    nodes.push(stateNode(source, operation.label, `${operation.key} duration was extended.`));
+    if (!entry || entry.expiresAt === null) return emptyDamage();
+    const change = evaluate(operation.duration, state, program, context);
+    entry.expiresAt = Math.max(context.timestamp, entry.expiresAt + change);
+    nodes.push(stateNode(source, operation.label, `${operation.key} duration was ${change < 0 ? "shortened" : "extended"}.`));
     return emptyDamage();
   }
   if (operation.type === "damage") {
@@ -322,6 +348,20 @@ function executeOperation(
     const raw = packet(resolveDamageType(operation, context.attacker), Math.max(0, amount));
     nodes.push({ source, label: operation.label, kind: "damage", preMitigation: raw, postMitigation: emptyDamage(), note: operation.formulaLabel });
     return raw;
+  }
+  if (operation.type === "replace-attack") {
+    const raw = operation.parts.reduce((total, part) => {
+      const amount = Math.max(0, evaluate(part.formula, state, program, context));
+      return addDamage(total, packet(part.damageType, part.critical === "attack" ? amount * Number(context.eventValues?.criticalMultiplier ?? 1) : amount));
+    }, emptyDamage());
+    execution.replacedAttack = raw;
+    nodes.push({ source, label: operation.label, kind: "damage", preMitigation: raw, postMitigation: emptyDamage(), note: `Replaces the plain attack: ${operation.formulaLabel}` });
+    return emptyDamage();
+  }
+  if (operation.type === "repeat-on-hit") {
+    execution.onHitRepeats += 1;
+    nodes.push(stateNode(source, operation.label, "On-hit effects apply once more."));
+    return emptyDamage();
   }
   if (operation.type === "shield") {
     const lockout = operation.lockoutKey ? getStateValue(state, program, context, operation.lockoutKey, "participant") : undefined;
@@ -334,7 +374,7 @@ function executeOperation(
     state.shieldEntries.set(shieldKey, {
       side: context.side,
       amount,
-      expiresAt: context.timestamp + Math.max(0, evaluate(operation.duration, state, program, context)),
+      expiresAt: durationExpiry(operation.duration, state, program, context) ?? Number.POSITIVE_INFINITY,
       label: operation.label,
       source,
     });
@@ -350,7 +390,7 @@ function executeOperation(
         label: `${operation.label} Lockout`,
       });
     }
-    nodes.push(stateNode(source, operation.label, `Granted a ${Number(amount.toFixed(2))} shield for ${Number(evaluate(operation.duration, state, program, context).toFixed(2))} seconds.`));
+    nodes.push(stateNode(source, operation.label, `Granted a ${Number(amount.toFixed(2))} shield ${operation.duration ? `for ${Number(evaluate(operation.duration, state, program, context).toFixed(2))} seconds` : "until it is broken"}.`));
     return emptyDamage();
   }
   if (operation.type === "stat-modifier") {
@@ -366,6 +406,8 @@ function executeOperation(
       level: context.level,
       expiresAt: durationExpiry(operation.duration, state, program, context),
       activeWhileState: operation.activeWhileState,
+      fromBase: operation.fromBase,
+      inputs: context.inputs,
       label: operation.label,
     });
     nodes.push(stateNode(source, operation.label, `Applied a ${operation.stat} modifier.`));
@@ -377,18 +419,21 @@ function executeOperation(
       key: operation.key,
       side: context.side,
       damageType: operation.damageType,
+      applies: operation.applies ?? "dealt",
+      as: operation.as,
       amount,
       expiresAt: durationExpiry(operation.duration, state, program, context),
       label: operation.label,
     });
-    nodes.push(stateNode(source, operation.label, `Applied ${Number((amount * 100).toFixed(2))}% damage amplification.`));
+    nodes.push(stateNode(source, operation.label, `Applied ${Number((amount * 100).toFixed(2))}% ${operation.applies === "taken" ? "damage taken" : "damage amplification"}.`));
     return emptyDamage();
   }
   if (operation.type === "resistance-modifier") {
     const amount = evaluate(operation.formula, state, program, context);
     state.resistanceModifiers.set(`${context.side}:${program.sourceId}:${operation.key}`, {
       key: operation.key,
-      side: context.side,
+      // A reduction weakens the other side.
+      side: context.side === "attacker" ? "defender" : "attacker",
       stat: operation.stat,
       mode: operation.mode,
       amount,
@@ -416,21 +461,27 @@ function executeOperation(
     const replacementKey = operation.replaceKey
       ? scopedKey(program, context.side, operation.scope ?? "source-target", operation.replaceKey, context.targetId)
       : undefined;
+    const running = replacementKey && operation.keepTicks
+      ? Math.min(...state.scheduledPackets.filter((scheduled) => scheduled.replaceKey === replacementKey).map((scheduled) => scheduled.executeAt))
+      : Number.POSITIVE_INFINITY;
+    const first = Math.min(running, context.timestamp + delay);
+    const end = context.timestamp + delay + tickInterval * (tickCount - 1);
+    const ticks = first < context.timestamp + delay && tickInterval > 0 ? Math.floor((end - first) / tickInterval + 1e-6) + 1 : tickCount;
     if (replacementKey) state.scheduledPackets = state.scheduledPackets.filter((scheduled) => scheduled.replaceKey !== replacementKey);
-    for (let tick = 1; tick <= tickCount; tick += 1) {
-      const executeAt = context.timestamp + delay + tickInterval * (tick - 1);
+    for (let tick = 1; tick <= ticks; tick += 1) {
+      const executeAt = first + tickInterval * (tick - 1);
       state.scheduledPackets.push({
         id: `${context.action?.id ?? program.id}:${operation.label}:${context.timestamp}:${tick}`,
         replaceKey: replacementKey,
         executeAt,
-        label: tickCount === 1 ? operation.label : `${operation.label} ${tick}/${tickCount}`,
+        label: ticks === 1 ? operation.label : `${operation.label} ${tick}/${ticks}`,
         raw: packet(operation.damageType, amountPerTick),
         source,
         note: operation.formulaLabel,
       });
     }
-    const duration = delay + tickInterval * (tickCount - 1);
-    nodes.push(stateNode(source, `${operation.label} Scheduled`, `${tickCount} packet${tickCount === 1 ? "" : "s"} will resolve over ${duration.toFixed(2)} seconds.`));
+    const duration = end - context.timestamp;
+    nodes.push(stateNode(source, `${operation.label} Scheduled`, `${ticks} packet${ticks === 1 ? "" : "s"} will resolve over ${duration.toFixed(2)} seconds.`));
     return emptyDamage();
   }
   nodes.push(stateNode(source, operation.label, operation.description));
@@ -444,6 +495,7 @@ export function executeEffectEvent(
 ): EffectExecution {
   let damage = emptyDamage();
   const nodes: StepTrigger[] = [];
+  const execution: Pick<EffectExecution, "replacedAttack" | "onHitRepeats"> = { onHitRepeats: 0 };
   const triggers = programs
     .flatMap((program, declarationIndex) => program.triggers
       .filter((trigger) => trigger.event === context.event)
@@ -452,7 +504,7 @@ export function executeEffectEvent(
   for (const { program, trigger } of triggers) {
     if (!trigger.conditions.every((condition) => matchesCondition(condition, state, program, context))) continue;
     const children: StepTrigger[] = [];
-    for (const operation of trigger.operations) damage = addDamage(damage, executeOperation(operation, state, program, context, children));
+    for (const operation of trigger.operations) damage = addDamage(damage, executeOperation(operation, state, program, context, children, execution));
     if (children.length) {
       nodes.push({
         source: triggerSource(program),
@@ -465,7 +517,7 @@ export function executeEffectEvent(
       });
     }
   }
-  return { damage, nodes };
+  return { damage, nodes, ...execution };
 }
 
 export function expireRuntimeState(state: EffectRuntimeState, timestamp: number): StepTrigger[] {
@@ -506,6 +558,7 @@ function modifierFormulaContext(base: ResolvedStats, modifier: RuntimeStatModifi
     stats: formulaStats(base),
     state: values,
     counters: values,
+    inputs: modifier.inputs,
     conditions: {},
   };
 }
@@ -515,7 +568,7 @@ export function applyRuntimeStatModifiers(base: ResolvedStats, state: EffectRunt
   for (const modifier of state.statModifiers.values()) {
     if (modifier.side !== side || (modifier.expiresAt !== null && timestamp >= modifier.expiresAt)) continue;
     if (modifier.activeWhileState && ![...state.values.values()].some((entry) => entry.side === side && entry.key === modifier.activeWhileState)) continue;
-    const amount = evaluateFormula(modifier.formula, modifierFormulaContext(next, modifier, state));
+    const amount = evaluateFormula(modifier.formula, modifierFormulaContext(modifier.fromBase ? base : next, modifier, state));
     if (modifier.stat === "attackDamage") {
       const delta = modifier.mode === "percent" ? base.attackDamage * amount : amount;
       next = { ...next, attackDamage: next.attackDamage + delta, bonusAttackDamage: next.bonusAttackDamage + delta };
@@ -528,6 +581,19 @@ export function applyRuntimeStatModifiers(base: ResolvedStats, state: EffectRunt
     } else if (modifier.stat === "attackSpeed") {
       const attackSpeed = next.attackSpeed ?? 0;
       next = { ...next, attackSpeed: attackSpeed + (modifier.mode === "percent" ? (base.attackSpeed ?? 0) * amount : amount), bonusAttackSpeed: (next.bonusAttackSpeed ?? 0) + (modifier.mode === "percent" ? amount : 0) };
+    } else if (modifier.stat === "maxHealth") {
+      const delta = modifier.mode === "percent" ? base.maxHealth * amount : amount;
+      const full = next.currentHealth >= next.maxHealth;
+      const maxHealth = Math.max(1, next.maxHealth + delta);
+      next = { ...next, maxHealth, bonusHealth: Math.max(0, (next.bonusHealth ?? 0) + delta), currentHealth: full ? maxHealth : Math.min(next.currentHealth, maxHealth) };
+    } else if (modifier.stat === "mana") {
+      const delta = modifier.mode === "percent" ? (base.mana ?? 0) * amount : amount;
+      next = { ...next, mana: (next.mana ?? 0) + delta, bonusMana: (next.bonusMana ?? 0) + delta };
+    } else if (modifier.stat === "critChance" || modifier.stat === "critDamage") {
+      // Formulas use shares such as 0.25, while these stats are stored in percentage points.
+      next = { ...next, [modifier.stat]: next[modifier.stat] + (modifier.mode === "percent" ? base[modifier.stat] * amount : amount * 100) };
+    } else if (modifier.stat === "lethality") {
+      next = { ...next, lethality: next.lethality + (modifier.mode === "percent" ? base.lethality * amount : amount) };
     } else if (prefersAbilityPower(next.bonusAttackDamage, next.abilityPower, next.adaptiveType)) {
       next = { ...next, abilityPower: next.abilityPower + amount * (base.abilityPowerMultiplier ?? 1) };
     } else {
@@ -538,13 +604,32 @@ export function applyRuntimeStatModifiers(base: ResolvedStats, state: EffectRunt
   return next;
 }
 
-export function runtimeDamageMultiplier(state: EffectRuntimeState, side: RuntimeSide, type: DamageType, timestamp: number) {
+function runtimeDamageMultiplier(state: EffectRuntimeState, applies: "dealt" | "taken", side: RuntimeSide, type: DamageType, timestamp: number) {
   let multiplier = 1;
   for (const entry of state.amplifiers.values()) {
-    if (entry.side !== side || (entry.expiresAt !== null && timestamp >= entry.expiresAt)) continue;
+    if (entry.applies !== applies || entry.side !== side || entry.as || (entry.expiresAt !== null && timestamp >= entry.expiresAt)) continue;
     if (!entry.damageType || entry.damageType === type) multiplier *= 1 + entry.amount;
   }
   return multiplier;
+}
+
+const multiplied = (damage: DamageVector, state: EffectRuntimeState, applies: "dealt" | "taken", side: RuntimeSide, timestamp: number) => damageVector(
+  damage.physical * runtimeDamageMultiplier(state, applies, side, "physical", timestamp),
+  damage.magic * runtimeDamageMultiplier(state, applies, side, "magic", timestamp),
+  damage.true * runtimeDamageMultiplier(state, applies, side, "true", timestamp),
+);
+
+/** Changes to the damage a side receives. They belong to mitigation, like armor. */
+export const applyRuntimeDamageTaken = (damage: DamageVector, state: EffectRuntimeState, side: RuntimeSide, timestamp: number) => multiplied(damage, state, "taken", side, timestamp);
+
+/** Applies every multiplier on dealt damage, then adds damage that repeats a share of the hit as another type. */
+export function applyRuntimeDamageModifiers(damage: DamageVector, state: EffectRuntimeState, side: RuntimeSide, timestamp: number) {
+  let total = multiplied(damage, state, "dealt", side, timestamp);
+  for (const entry of state.amplifiers.values()) {
+    if (!entry.as || entry.side !== side || (entry.expiresAt !== null && timestamp >= entry.expiresAt)) continue;
+    total = addDamage(total, packet(entry.as, (entry.damageType ? damage[entry.damageType] : damage.total) * entry.amount));
+  }
+  return total;
 }
 
 export function applyRuntimeResistanceModifiers(base: ResolvedStats, state: EffectRuntimeState, side: RuntimeSide, timestamp: number) {

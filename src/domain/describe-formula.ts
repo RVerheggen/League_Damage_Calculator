@@ -19,9 +19,19 @@ const targetLabels: Record<string, string> = {
   maxHealth: "target max health",
   currentHealth: "target current health",
   missingHealth: "target missing health",
+  missingHealthShare: "of the target's missing health share",
+  armor: "target armor",
+  magicResist: "target magic resist",
 };
 
-const round = (value: number) => String(Number(value.toFixed(3)));
+/** Very small shares keep two digits, so they never read as zero. */
+const round = (value: number) => String(Number(Math.abs(value) < 0.01 ? value.toPrecision(2) : value.toFixed(3)));
+
+/** Turns the key of an entered value into words: "champion:63:P:collected" is a stack, "passivePlantHits" are plant hits. */
+function inputLabel(key: string) {
+  const name = key.split(":").at(-1)!.replace(/^passive(?=[A-Z])/, "");
+  return name === "collected" ? "stack" : name.replace(/([a-z])([A-Z])/g, "$1 $2").toLowerCase();
+}
 
 function numbers(values: number[], scale: number, percent: boolean) {
   const scaled = values.map((value) => round(value * scale * (percent ? 100 : 1)));
@@ -30,6 +40,7 @@ function numbers(values: number[], scale: number, percent: boolean) {
 }
 
 function statLabel(key: string) {
+  if (key === "missingHealthShare") return "missing health share";
   const match = key.match(/^(base|bonus|total)(.+)$/);
   if (!match) return key;
   const label = statLabels[match[2]] ?? match[2];
@@ -95,14 +106,24 @@ export function describeFormula(node: FormulaNode, percent = false, scale = 1): 
     case "ranked": return numbers(node.values, scale, percent);
     case "stat": {
       const coefficient = (node.coefficient ?? 1) * scale;
+      // These stats are shares themselves, so they read per 100% instead of per 100 points.
+      if (/(CritChance|CritDamage|AttackSpeed)$/.test(node.key) && (percent || Math.abs(coefficient) > 5)) return `${round(coefficient * (percent ? 100 : 1))}${percent ? "%" : ""} per 100% ${statLabel(node.key)}`;
       return percent
         ? `${round(coefficient * 10000)}% per 100 ${statLabel(node.key)}`
         : `${round(coefficient * 100)}% ${statLabel(node.key)}`;
     }
     case "target-stat": return `${round((node.coefficient ?? 1) * scale * 100)}% ${targetLabels[node.key] ?? node.key}`;
-    case "input": return `${round((node.coefficient ?? 1) * scale * (percent ? 100 : 1))}${percent ? "%" : ""} per ${node.key}`;
+    case "input": {
+      const label = inputLabel(node.key);
+      const amount = (node.coefficient ?? 1) * scale;
+      if (label === "bonus move speed") return `${round(amount * 100)}% ${label}`;
+      return amount === 1 && !percent ? `number of ${label === "stack" ? "stacks" : label}` : `${round(amount * (percent ? 100 : 1))}${percent ? "%" : ""} per ${label}`;
+    }
+    case "event": return node.key === "criticalMultiplier" ? "critical strike multiplier" : node.key === "critShare" ? "critical strike chance" : UNDESCRIBED;
+    case "ranked-level-interpolation": return `${numbers(node.starts, scale, percent)} to ${numbers(node.ends, scale, percent)} by level`;
+    case "clamp": return describeFormula(node.node, percent, scale);
     case "counter": return "collected stacks";
-    case "state": return `${node.key} stacks`;
+    case "state": return "number of stacks";
     case "level-interpolation": return `${numbers([node.start], scale, percent)} to ${numbers([node.end], scale, percent)} by level`;
     case "breakpoints": return `${numbers(node.values.map((entry) => entry.value), scale, percent)} by level`;
     case "level-breakpoints": {
@@ -115,6 +136,7 @@ export function describeFormula(node: FormulaNode, percent = false, scale = 1): 
     }
     case "sum": return mergeStatTerms(node.nodes).map((entry) => describeFormula(entry, percent, scale)).join(" + ").replaceAll("+ -", "- ");
     case "between": return `${describeFormula(node.from, percent, scale)} to ${describeFormula(node.to, percent, scale)} by ${node.scale}`;
+    case "floor": return `whole steps of ${describeFormula(node.node, percent, scale)}`;
     case "max": return `max(${node.nodes.map((entry) => describeFormula(entry, percent, scale)).join(", ")})`;
     case "min": return `min(${node.nodes.map((entry) => describeFormula(entry, percent, scale)).join(", ")})`;
     case "product": {

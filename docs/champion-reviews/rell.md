@@ -4,7 +4,7 @@ Patch: 16.24
 
 ## P - Break the Mold
 
-Coverage: unsupported
+Coverage: partial
 
 Description signature: 327d0a4201a6ac4a4d8eeabcaa5567bd755a0f8e45651291d3c5468f8c783313
 
@@ -13,17 +13,37 @@ Description signature: 327d0a4201a6ac4a4d8eeabcaa5567bd755a0f8e45651291d3c5468f8
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the resistance-modifier family, but a complete reviewed binding has not been compiled yet.
+All values come from the patch data. All values come from the patch data. Not included yet: The armor and magic resist Rell gains from the steal.
 
-### Break the Mold Remaining Combat Behavior
+### Break the Mold
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: resistance-modifier
-- Reason: The full patch description is retained and assigned to the resistance-modifier family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: on-hit
+- Reason: All values come from the patch data.
 
-Rell's Attacks and Abilities deal additional magic damage and steal Armor and Magic Resist on hit.
+5% total armor + 5% total magic resist
+
+### Break the Mold Steal
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: resistance-modifier
+- Reason: All values come from the patch data.
+
+takes armor and magic resist with every hit
+
+### Break the Mold Other Effects
+
+- Relevance: both
+- Disposition: custom
+- Coverage: unsupported
+- Template or handler: champion:526:P:review-required
+- Reason: Not included yet: The armor and magic resist Rell gains from the steal.
+
+The armor and magic resist Rell gains from the steal.
 
 ## Q - Shattering Strike
 

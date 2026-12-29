@@ -4,7 +4,7 @@ Patch: 16.24
 
 ## P - Adaptive Defenses
 
-Coverage: unsupported
+Coverage: out-of-scope
 
 Description signature: bc656fcd51c384616ba7a7f2c156141d3dca3fd506bfddb3dd1b7e4a284f5ba9
 
@@ -13,17 +13,17 @@ Description signature: bc656fcd51c384616ba7a7f2c156141d3dca3fd506bfddb3dd1b7e4a2
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet.
+This does not change the damage of a combo.
 
-### Adaptive Defenses Remaining Combat Behavior
+### Adaptive Defenses
 
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: shield-with-lockout
-- Reason: The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet.
+- Relevance: neither
+- Disposition: out-of-scope
+- Coverage: out-of-scope
+- Template or handler: none
+- Reason: This does not change the damage of a combo.
 
-Basic attacks on champions grant a shield equal to a percentage of Camille's maximum health against their damage type (Physical or Magic) for a brief duration.
+The shield protects the champion who is attacking, and the target does not hit back.
 
 ## Q - Precision Protocol
 

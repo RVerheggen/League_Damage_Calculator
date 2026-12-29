@@ -53,6 +53,8 @@ The game files do not state a few facts: how long Jax W, Darius W, Blitzcrank E,
 
 `scripts/ability-damage-catalog.ts` describes which hits an ability deals and which options the combo builder offers, using the names from the patch data. `scripts/ability-damage.ts` compiles those lines during a sync. If a name disappears, the ability falls back to its single main calculation and is listed for review.
 
+`scripts/passive-catalog.ts` does the same for champion passives. Each line picks a shared block from `scripts/passive-effects.ts`, such as a bonus on attacks, every third hit, empowered attacks after a cast, a burn, or a stat gain, and names the patch values it uses.
+
 `stackThenProc` in `scripts/effect-templates.ts` is the one definition behind three-hit passives, marks that another ability detonates, and single charges that empower the next hit. A module states what builds stacks, what releases them, and what happens then. Vayne W, Akshan P, Diana P, Varus W, the Spellblade items, Electrocute, and Press the Attack use it.
 
 Items and runes are labelled as modeled only when their module in `scripts/global-effect-catalog.ts` built an effect from the patch data.

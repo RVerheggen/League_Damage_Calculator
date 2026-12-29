@@ -4,7 +4,7 @@ Patch: 16.24
 
 ## P - Stage Presence
 
-Coverage: unsupported
+Coverage: partial
 
 Description signature: c6fa9658142a5aac816de3211e05a31d49bad8700364944a59583e1e8bed254a
 
@@ -13,17 +13,27 @@ Description signature: c6fa9658142a5aac816de3211e05a31d49bad8700364944a59583e1e8
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet.
+Set "Notes used" on a combo step. All values come from the patch data. Not included yet: The third ability that is cast twice.
 
-### Stage Presence Remaining Combat Behavior
+### Stage Presence - Notes
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: timed-on-hit
-- Reason: The full patch description is retained and assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: on-hit
+- Reason: Set "Notes used" on a combo step. All values come from the patch data.
 
-Every third basic spell will cast twice from Seraphine. Additionally, casting spells near allies grants her bonus magic damage and range on her next basic attack.
+(4 to 25 by level + 4% AP) x (number of notes used)
+
+### Stage Presence Other Effects
+
+- Relevance: both
+- Disposition: custom
+- Coverage: unsupported
+- Template or handler: champion:147:P:review-required
+- Reason: Not included yet: The third ability that is cast twice.
+
+The third ability that is cast twice.
 
 ## Q - High Note
 

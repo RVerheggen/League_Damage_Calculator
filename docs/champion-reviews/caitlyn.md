@@ -4,7 +4,7 @@ Patch: 16.24
 
 ## P - Headshot
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: cf08b4a79015b878cf31683eed38674a6af5ee7d998a25e71858bc25a3230964
 
@@ -13,17 +13,37 @@ Description signature: cf08b4a79015b878cf31683eed38674a6af5ee7d998a25e71858bc25a
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Basic attacks advance a cycle, while trapped and netted targets create separate ready states. The source is assigned to the attack-cycle family, but a complete reviewed binding has not been compiled yet.
+All values come from the patch data. Set "Netted target" on a combo step. All values come from the patch data. Set "Trapped target" on a combo step. All values come from the patch data.
 
-### Headshot Remaining Combat Behavior
+### Headshot
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: attack-cycle
-- Reason: Basic attacks advance a cycle, while trapped and netted targets create separate ready states. The source is assigned to the attack-cycle family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: stacking-proc
+- Reason: All values come from the patch data.
 
-Every few basic attacks, or against a target she has trapped or netted, Caitlyn will fire a headshot dealing bonus damage that scales with her critical strike chance. On trapped or netted targets, Caitlyn's Headshot attack range is doubled.
+(0.6 to 0.8 by level + (100% total critical damage - 1) x 100% total critical chance x 0.8) x 100% total AD
+
+### Headshot - Net Headshot
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: on-hit
+- Reason: Set "Netted target" on a combo step. All values come from the patch data.
+
+(0.6 to 0.8 by level + (100% total critical damage - 1) x 100% total critical chance x 0.8) x 100% total AD
+
+### Headshot - Trap Headshot
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: on-hit
+- Reason: Set "Trapped target" on a combo step. All values come from the patch data.
+
+(0.6 to 0.8 by level + (100% total critical damage - 1) x 100% total critical chance x 0.8) x 100% total AD + 35 / 80 / 125 / 170 / 215 + 30% bonus AD
 
 ## Q - Piltover Peacemaker
 

@@ -2,8 +2,10 @@
 import { createHash } from "node:crypto";
 import { mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
-import { compileAbilityDamage, remainingBehavior } from "./ability-damage.ts";
+import { compileAbilityDamage, remainingBehavior, type AbilitySource } from "./ability-damage.ts";
 import { abilityDamageCatalog } from "./ability-damage-catalog.ts";
+import { aside, compilePassive } from "./passive-effects.ts";
+import { passiveCatalog, passivesWithoutDamage } from "./passive-catalog.ts";
 import { applyChampionCatalog, reviewedModules } from "./champion-effect-catalog.ts";
 import { describeFormula } from "../src/domain/describe-formula.ts";
 import { evaluateFormula } from "../src/domain/formula.ts";
@@ -130,7 +132,7 @@ type SerializedFormulaNode =
   | { type: "level-interpolation"; start: number; end: number }
   | { type: "ranked-level-interpolation"; starts: number[]; ends: number[] }
   | { type: "level-table"; values: number[] }
-  | { type: "level-breakpoints"; base: number; initialPerLevel: number; breakpoints: Array<{ level: number; perLevel: number }> }
+  | { type: "level-breakpoints"; base: number; initialPerLevel: number; breakpoints: Array<{ level: number; perLevel: number; bonus?: number }> }
   | { type: "stat"; key: string; coefficient?: number }
   | { type: "counter"; key: string; coefficient?: number }
   | { type: "sum" | "product" | "min" | "max"; nodes: SerializedFormulaNode[] }
@@ -256,6 +258,12 @@ function resolveBinCalculation(name: string, spellData: any, seen = new Set<stri
   return resolved;
 }
 
+/** A breakpoint without its own growth ends the growth before it, because the files leave out values of zero. */
+function levelBreakpoints(base = 0, initialPerLevel = 0, breakpoints: Array<{ level?: number; perLevel?: number; bonus?: number }> = []): SerializedFormulaNode {
+  return { type: "level-breakpoints", base, initialPerLevel, breakpoints: breakpoints.flatMap(({ level, perLevel = 0, bonus = 0 }) =>
+    level === undefined ? [] : [{ level, perLevel, ...(bonus ? { bonus } : {}) }]) };
+}
+
 function parseBinCalculation(name: string, spellData: any, seen = new Set<string>()): ParsedBinCalculation | null {
   const calculations = spellData?.mSpellCalculations ?? {};
   const entry = Object.entries<any>(calculations).find(([key]) => key.toLowerCase() === name.toLowerCase());
@@ -293,12 +301,22 @@ function parseBinCalculation(name: string, spellData: any, seen = new Set<string
     if (type === "ByCharLevelInterpolationCalculationPart") return { type: "level-interpolation", start: Number(part.mStartValue ?? 0), end: Number(part.mEndValue ?? 0) };
     if (type === "ByCharLevelFormulaCalculationPart") return { type: "level-table", values: (Array.isArray(part.mValues) ? part.mValues : Array.isArray(part.values) ? part.values : []).map(Number) };
     if (type === "ByCharLevelBreakpointsCalculationPart") {
-      const initialEntry = Object.entries(part).find(([key, value]) => !["mLevel1Value", "mBreakpoints", "__type"].includes(key) && typeof value === "number");
-      const breakpoints = (Array.isArray(part.mBreakpoints) ? part.mBreakpoints : []).flatMap((breakpoint: any) => {
-        const perLevelEntry = Object.entries(breakpoint).find(([key, value]) => !["mLevel", "__type"].includes(key) && typeof value === "number");
-        return typeof breakpoint.mLevel === "number" && perLevelEntry ? [{ level: Number(breakpoint.mLevel), perLevel: Number(perLevelEntry[1]) }] : [];
-      });
-      return { type: "level-breakpoints", base: Number(part.mLevel1Value ?? 0), initialPerLevel: Number(initialEntry?.[1] ?? 0), breakpoints };
+      return levelBreakpoints(part.mLevel1Value, part.mInitialBonusPerLevel, (part.mBreakpoints ?? []).map((entry: any) =>
+        ({ level: entry.mLevel, perLevel: entry.mBonusPerLevelAtAndAfter, bonus: entry.mAdditionalBonusAtThisLevel })));
+    }
+    // The same two level shapes with every number stored under a data value name.
+    if (type === "{4ce08984}" || type === "{b22609db}") {
+      const missing: string[] = [];
+      const named = (key: unknown) => {
+        if (key === undefined) return 0;
+        const values = dataValues.get(String(key).toLowerCase());
+        if (!values || values.some((entry) => entry !== values[0])) missing.push(String(key));
+        return values?.[0] ?? 0;
+      };
+      const formula = levelBreakpoints(named(part["{91d404a5}"]), named(part["{bbd778a2}"] ?? part["{b2cd0eb0}"]), (part["{9823b29a}"] ?? []).map((entry: any) =>
+        ({ level: entry.level, perLevel: named(entry["{b0d8b2ac}"]), bonus: named(entry["{ae9b464d}"]) })));
+      unresolvedParts.push(...missing);
+      return formula;
     }
     if (type === "AbilityResourceByCoefficientCalculationPart") {
       const resource = Number(part.mAbilityResource ?? 0);
@@ -460,32 +478,57 @@ function normalizeSpell(spell: any, binSpellData?: any) {
   };
 }
 
+/** Looks up named values in one ability record, or in another one written as "spell.Name:Value". */
+function patchValues(ownRecord: any, binObject: Record<string, any>) {
+  const recordFor = (name: string): [any, string] => {
+    const reference = name.match(/^spell\.(\w+):(.+)$/i);
+    if (!reference) return [ownRecord, name];
+    const record = Object.keys(binObject).find((entry) => entry.toLowerCase().endsWith(`/${reference[1].toLowerCase()}`) && binObject[entry]?.mSpell?.mSpellCalculations);
+    return [record && binObject[record]?.mSpell, reference[2]];
+  };
+  return {
+    calculation: (name: string) => {
+      const [record, own] = recordFor(name);
+      return parseBinCalculation(own, record) as ReturnType<AbilitySource["calculation"]>;
+    },
+    data: (name: string) => {
+      const [record, own] = recordFor(name);
+      const effect = own.match(/^Effect(\d+)Amount$/i);
+      const values = effect ? record?.mEffectAmount?.[Number(effect[1]) - 1]?.value
+        : (record?.DataValues ?? []).find((entry: any) => String(entry.name).toLowerCase() === own.toLowerCase())?.values
+          ?? (own === "Cooldown" ? record?.cooldownTime : undefined);
+      return Array.isArray(values) ? rankedBinValues(values) : null;
+    },
+  };
+}
+
+/** Builds a passive from the reviewed catalog. When a name is gone from the patch data it falls back to its description. */
+function passiveModel(championId: number, name: string, passiveSpell: any, binObject: Record<string, any>, strings: any, bindingErrors: Map<string, string>) {
+  const fragments = passiveCatalog[championId];
+  const reason = passivesWithoutDamage[championId];
+  if (!fragments) return reason ? compilePassive(championId, name, [aside(reason)], { description: "", calculation: () => null, data: () => null }) : undefined;
+  const keys = passiveSpell?.mClientData?.mTooltipData?.mLocKeys ?? {};
+  const text = strings[String(keys.keyTooltipExtended ?? "").toLowerCase()] ?? strings[String(keys.keyTooltip ?? "").toLowerCase()] ?? "";
+  try {
+    return compilePassive(championId, name, fragments, { description: resolveTextPointers(text, strings), ...patchValues(passiveSpell, binObject) });
+  } catch (error) {
+    bindingErrors.set(`champion:${championId}:P`, (error as Error).message);
+    return undefined;
+  }
+}
+
 /** Applies the reviewed damage parts. When a name is gone from the patch data, the ability keeps its plain single calculation. */
 function applyAbilityDamage(key: string, spell: any, detail: any, binSpell: any, binObject: Record<string, any>, bindingErrors: Map<string, string>) {
   const fragments = abilityDamageCatalog[key];
   if (!fragments) return;
   const ranks = spell.key === "R" ? 3 : 5;
-  const recordFor = (name: string): [any, string] => {
-    const reference = name.match(/^spell\.(\w+):(.+)$/i);
-    if (!reference) return [binSpell, name];
-    const record = Object.keys(binObject).find((entry) => entry.toLowerCase().endsWith(`/${reference[1].toLowerCase()}`) && binObject[entry]?.mSpell?.mSpellCalculations);
-    return [record && binObject[record]?.mSpell, reference[2]];
-  };
+  const values = patchValues(binSpell, binObject);
   try {
     const { damage, parameters, gap } = compileAbilityDamage(fragments, {
       ranks,
       description: String(detail?.dynamicDescription ?? ""),
-      calculation: (name) => {
-        const [record, own] = recordFor(name);
-        return parseBinCalculation(own, record) as ReturnType<Parameters<typeof compileAbilityDamage>[1]["calculation"]>;
-      },
-      data: (name) => {
-        const [record, own] = recordFor(name);
-        const effect = own.match(/^Effect(\d+)Amount$/i);
-        const values = effect ? record?.mEffectAmount?.[Number(effect[1]) - 1]?.value
-          : (record?.DataValues ?? []).find((entry: any) => String(entry.name).toLowerCase() === own.toLowerCase())?.values;
-        return Array.isArray(values) ? rankedBinValues(values).slice(0, ranks) : null;
-      },
+      calculation: values.calculation,
+      data: (name) => values.data(name)?.slice(0, ranks) ?? null,
     });
     const first = damage.parts[0];
     const plain = { championLevel: 1, effects: {}, named: {}, stats: {}, targetStats: {}, inputs: Object.fromEntries(parameters.map((entry) => [entry.id, entry.defaultValue])), conditions: {} };
@@ -801,6 +844,7 @@ async function main() {
       const adaptiveType = Number(binRecord?.mAdaptiveForceToAbilityPowerWeight ?? 0) > 0 ? "magic" as const : "physical" as const;
       for (const spell of normalizedSpells) if (abilitiesApplyingOnHit[`champion:${summary.id}:${spell.key}`] === spell.name) spell.appliesOnHit = true;
       for (const [spellIndex, spell] of normalizedSpells.entries()) applyAbilityDamage(`${summary.id}:${spell.key}`, spell, detailSpells[spellIndex], binSpells[spellIndex], binObject, bindingErrors);
+      const passiveSpell = binObject[binRecord?.mCharacterPassiveSpell ?? ""]?.mSpell;
       const champion = applyChampionCatalog({
         id: summary.id,
         alias: summary.alias,
@@ -812,6 +856,7 @@ async function main() {
         passive: detail.passive
           ? { name: detail.passive.name, description: cleanHtml(detail.passive.description), icon: assetUrl(detail.passive.abilityIconPath) }
           : null,
+        passiveModel: detail.passive ? passiveModel(summary.id, detail.passive.name, passiveSpell, binObject, localizedStringData, bindingErrors) : undefined,
         spells: normalizedSpells,
       }, patch, {
         championDetail: details[batchIndex].source.sha256,
@@ -824,7 +869,6 @@ async function main() {
         if (checked?.name !== spell.name) uncheckedCrowdControl.push(`${summary.name} ${spell.key} - ${spell.name}`);
         else if (checked.effect === "applies") spell.appliesCrowdControl = true;
       }
-      const passiveSpell = binObject[binRecord?.mCharacterPassiveSpell ?? ""]?.mSpell;
       for (const [index, source] of [champion.passive, ...champion.spells].entries()) {
         const binding = source && reviewedModules.get(source.review?.sourceId ?? "");
         if (!source?.review || !binding) continue;

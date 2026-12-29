@@ -4,7 +4,7 @@ Patch: 16.24
 
 ## P - Void Stone
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: d036d507d3f17a4bbcd735ce26ba5422a0edd8b89400d9e7ea0f9eca30ec6428
 
@@ -13,17 +13,17 @@ Description signature: d036d507d3f17a4bbcd735ce26ba5422a0edd8b89400d9e7ea0f9eca3
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
+All values come from the patch data.
 
-### Void Stone Remaining Combat Behavior
+### Void Stone
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
+- Coverage: modeled
 - Template or handler: conditional-amplifier
-- Reason: The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
+- Reason: All values come from the patch data.
 
-Kassadin takes reduced magic damage and ignores unit collision.
+10% less from magic damage
 
 ## Q - Null Sphere
 

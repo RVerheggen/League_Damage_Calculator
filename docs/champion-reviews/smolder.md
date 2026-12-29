@@ -4,7 +4,7 @@ Patch: 16.24
 
 ## P - Dragon Practice
 
-Coverage: unsupported
+Coverage: partial
 
 Description signature: 0e4a4fdae8fad36c6288fe288f7c884fedd1ccb5271a10485cf98277ce9956f3
 
@@ -13,17 +13,47 @@ Description signature: 0e4a4fdae8fad36c6288fe288f7c884fedd1ccb5271a10485cf98277c
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+All values come from the patch data. All values come from the patch data. All values come from the patch data. Not included yet: The burn of Super Scorcher Breath at high stacks.
 
-### Dragon Practice Remaining Combat Behavior
+### Dragon Practice - Super Scorcher Breath
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: on-hit
+- Reason: All values come from the patch data.
 
-Hitting champions with Abilities and killing enemies with Super Scorcher Breath grants a stack of Dragon Practice. Stacks increase the damage of Smolders basic Abilities.
+(number of stacks) x (1 + (-1 + 100% total critical damage) x 100% total critical chance x 1.4) x 0.25
+
+### Dragon Practice - Achooo!
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: on-hit
+- Reason: All values come from the patch data.
+
+0.55 per stack
+
+### Dragon Practice - Flap, Flap, Flap
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: on-hit
+- Reason: All values come from the patch data.
+
+(number of stacks) x (1 + (-1 + 100% total critical damage) x 75% total critical chance) x (number of hits) x 0.08
+
+### Dragon Practice Other Effects
+
+- Relevance: both
+- Disposition: custom
+- Coverage: unsupported
+- Template or handler: champion:901:P:review-required
+- Reason: Not included yet: The burn of Super Scorcher Breath at high stacks.
+
+The burn of Super Scorcher Breath at high stacks.
 
 ## Q - Super Scorcher Breath
 
@@ -60,7 +90,7 @@ Smolder belches flame, dealing physical damage + magic damage. If the target die
 
 ## W - Achooo!
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 8b4894e2a4f1118accddbe27eaf15d91a320437f6cab19652a182b5b28e1edee
 
@@ -69,7 +99,7 @@ Description signature: 8b4894e2a4f1118accddbe27eaf15d91a320437f6cab19652a182b5b2
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Every hit of this ability can be chosen. Not included yet: The bonus from Dragon Practice stacks is not included.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
 ### Achooo! Damage
 
@@ -77,23 +107,13 @@ Every hit of this ability can be chosen. Not included yet: The bonus from Dragon
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: Every hit of this ability can be chosen.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
 All damage parts come from the patch data.
 
-### Achooo! Other Effects
-
-- Relevance: attacker
-- Disposition: custom
-- Coverage: unsupported
-- Template or handler: champion:901:W:review-required
-- Reason: Not included yet: The bonus from Dragon Practice stacks is not included.
-
-The bonus from Dragon Practice stacks is not included.
-
 ## E - Flap, Flap, Flap
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 4a5c07787a98ce20dec3b971192e00229e34f783665d6a88c761e141c8569780
 
@@ -102,7 +122,7 @@ Description signature: 4a5c07787a98ce20dec3b971192e00229e34f783665d6a88c761e141c
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Every hit of this ability can be chosen. Not included yet: The bonus from Dragon Practice stacks is not included.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
 ### Flap, Flap, Flap Damage
 
@@ -110,19 +130,9 @@ Every hit of this ability can be chosen. Not included yet: The bonus from Dragon
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: Every hit of this ability can be chosen.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
 All damage parts come from the patch data.
-
-### Flap, Flap, Flap Other Effects
-
-- Relevance: attacker
-- Disposition: custom
-- Coverage: unsupported
-- Template or handler: champion:901:E:review-required
-- Reason: Not included yet: The bonus from Dragon Practice stacks is not included.
-
-The bonus from Dragon Practice stacks is not included.
 
 ## R - MMOOOMMMM!
 

@@ -4,7 +4,7 @@ Patch: 16.24
 
 ## P - Echoing Flames
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: ae92b4dd9fb9c093d7a0858a64f2791c3f3340c0588728858af7fa591b411bae
 
@@ -13,17 +13,17 @@ Description signature: ae92b4dd9fb9c093d7a0858a64f2791c3f3340c0588728858af7fa591
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Set "Another leg is ready" on a combo step. All values come from the patch data.
 
-### Echoing Flames Remaining Combat Behavior
+### Echoing Flames
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: limited-attack-state
+- Reason: Set "Another leg is ready" on a combo step. All values come from the patch data.
 
-Urgot's basic attacks and Purge periodically trigger blasts of flame from his legs, dealing physical damage.
+(0.4 to 1 by level) x 100% total AD + (2% to 6% by level) target max health
 
 ## Q - Corrosive Charge
 

@@ -4,7 +4,7 @@ Patch: 16.24
 
 ## P - Rising Spell Force
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: d36bcc280aa6f20a4134a7e953eaa5ec5378f8ac2819b20009e8ae24a601e272
 
@@ -13,17 +13,17 @@ Description signature: d36bcc280aa6f20a4134a7e953eaa5ec5378f8ac2819b20009e8ae24a
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
+All values come from the patch data.
 
-### Rising Spell Force Remaining Combat Behavior
+### Rising Spell Force Attack speed
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: stacking-proc
-- Reason: The full patch description is retained and assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: All values come from the patch data.
 
-Ezreal gains increasing Attack Speed each time he successfully hits a spell, stacking up to 5 times.
+10% per stack, up to 5
 
 ## Q - Mystic Shot
 

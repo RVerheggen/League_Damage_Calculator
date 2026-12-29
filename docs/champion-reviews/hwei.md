@@ -4,7 +4,7 @@ Patch: 16.24
 
 ## P - Signature of the Visionary
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: d9b16d68207feaf640a0fb39f9ee2b0d5af8b52515080444fb2cca3bed01dc2f
 
@@ -13,17 +13,17 @@ Description signature: d9b16d68207feaf640a0fb39f9ee2b0d5af8b52515080444fb2cca3be
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
+All values come from the patch data.
 
-### Signature of the Visionary Remaining Combat Behavior
+### Signature of the Visionary
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
+- Coverage: modeled
 - Template or handler: stacking-proc
-- Reason: The full patch description is retained and assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
+- Reason: All values come from the patch data.
 
-Hwei primes enemy champions he damages with his abilities for his signature finishing touch. Hitting an enemy with a second damaging spell completes his signature, leaving it beneath them. The signature detonates after a short delay, dealing magic damage to all enemies in range.
+40 to 285 by level + 35% AP
 
 ## Q - Subject: Disaster
 

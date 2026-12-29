@@ -4,7 +4,7 @@ Patch: 16.24
 
 ## P - Contempt for the Weak
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: c6c958eb7bf4ecfced7eca73c2da89cce0feec233c712f87aacb00535c14c2d4
 
@@ -13,17 +13,17 @@ Description signature: c6c958eb7bf4ecfced7eca73c2da89cce0feec233c712f87aacb00535
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+All values come from the patch data.
 
-### Contempt for the Weak Remaining Combat Behavior
+### Contempt for the Weak
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: limited-attack-state
+- Reason: All values come from the patch data.
 
-Zed's basic attacks against low health targets deals bonus Magic Damage. This effect can only occur once every few seconds against the same enemy champion.
+(5% to 10% by level) target max health
 
 ## Q - Razor Shuriken
 

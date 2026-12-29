@@ -13,17 +13,27 @@ Description signature: 64fe2f229aee6871559df3eb1b127db4474b2a9d28323a5c81aed4efe
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the timed-stat-modifier family, but a complete reviewed binding has not been compiled yet.
+Not included yet: The attack damage from Bonetooth Necklace trophies. This does not change the damage of a combo.
 
-### Unseen Predator Remaining Combat Behavior
+### Unseen Predator Other Effects
 
-- Relevance: attacker
-- Disposition: template
+- Relevance: both
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: timed-stat-modifier
-- Reason: The full patch description is retained and assigned to the timed-stat-modifier family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:107:P:review-required
+- Reason: Not included yet: The attack damage from Bonetooth Necklace trophies.
 
-While in Brush, Rengar leaps at his target with his basic attack. Rengar generates Ferocity whenever he casts an ability. At Max Ferocity, his next ability is empowered. Killing enemy champions awards trophies on Rengar's Bonetooth Necklace, granting bonus attack damage.
+The attack damage from Bonetooth Necklace trophies.
+
+### Unseen Predator
+
+- Relevance: neither
+- Disposition: out-of-scope
+- Coverage: out-of-scope
+- Template or handler: none
+- Reason: This does not change the damage of a combo.
+
+Empowered abilities at full Ferocity are chosen on the ability itself.
 
 ## Q - Savagery
 

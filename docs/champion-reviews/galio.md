@@ -4,7 +4,7 @@ Patch: 16.24
 
 ## P - Colossal Smash
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: b639c69af1afd51fca0481d3f2b443c4edda004141f2bf563920839da8256de4
 
@@ -13,17 +13,17 @@ Description signature: b639c69af1afd51fca0481d3f2b443c4edda004141f2bf563920839da
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet.
+All values come from the patch data.
 
-### Colossal Smash Remaining Combat Behavior
+### Colossal Smash replaces the attack
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: timed-on-hit
-- Reason: The full patch description is retained and assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: attack-cycle
+- Reason: All values come from the patch data.
 
-Every few seconds, Galio's next basic attack deals bonus magic damage in an area.
+15 to 115 by level + 100% total AD + 40% AP + 60% bonus magic resist + (critical strike multiplier - 1) x 100% total AD magic
 
 ## Q - Winds of War
 

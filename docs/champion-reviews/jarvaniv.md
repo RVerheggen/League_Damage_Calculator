@@ -4,7 +4,7 @@ Patch: 16.24
 
 ## P - Martial Cadence
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: d5028cb4a78a4da06b52e2b45d2e5dbbe0354b3f2653c0d35743fd79872dfaac
 
@@ -13,17 +13,17 @@ Description signature: d5028cb4a78a4da06b52e2b45d2e5dbbe0354b3f2653c0d35743fd798
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Set "Attacked another target first" on a combo step. All values come from the patch data.
 
-### Martial Cadence Remaining Combat Behavior
+### Martial Cadence
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: limited-attack-state
+- Reason: Set "Attacked another target first" on a combo step. All values come from the patch data.
 
-Jarvan's first basic attack on an enemy deals bonus physical damage based on their current Health. This effect cannot occur again on the same enemy for a few seconds.
+8% target current health
 
 ## Q - Dragon Strike
 

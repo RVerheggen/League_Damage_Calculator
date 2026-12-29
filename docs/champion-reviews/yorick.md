@@ -4,7 +4,7 @@ Patch: 16.24
 
 ## P - Shepherd of Souls
 
-Coverage: out-of-scope
+Coverage: partial
 
 Description signature: 66b6b82bcd8f96a39f5f161a579c5b2d6175b026f8e1b43ad856246123debec2
 
@@ -13,17 +13,27 @@ Description signature: 66b6b82bcd8f96a39f5f161a579c5b2d6175b026f8e1b43ad85624612
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+Set "Mist Walker hits" on a combo step. All values come from the patch data. Not included yet: Attacks of the Mist Walkers on their own; add them to a basic attack step.
 
 ### Shepherd of Souls
 
-- Relevance: neither
-- Disposition: out-of-scope
-- Coverage: out-of-scope
-- Template or handler: none
-- Reason: The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: on-hit
+- Reason: Set "Mist Walker hits" on a combo step. All values come from the patch data.
 
-The Cursed Horde: Yorick can summon Mist Walkers to swarm and attack nearby enemies.
+(15 to 100 by level + 20% bonus AD) x (number of mist walker hits)
+
+### Shepherd of Souls Other Effects
+
+- Relevance: both
+- Disposition: custom
+- Coverage: unsupported
+- Template or handler: champion:83:P:review-required
+- Reason: Not included yet: Attacks of the Mist Walkers on their own; add them to a basic attack step.
+
+Attacks of the Mist Walkers on their own; add them to a basic attack step.
 
 ## Q - Last Rites
 

@@ -4,7 +4,7 @@ Patch: 16.24
 
 ## P - Death in Lavender 
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: 29ea239bd179a198944dba25cd9bf1e80fcda8f4d33e70734132524cb673d862
 
@@ -13,17 +13,27 @@ Description signature: 29ea239bd179a198944dba25cd9bf1e80fcda8f4d33e70734132524cb
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the timed-stat-modifier family, but a complete reviewed binding has not been compiled yet.
+All values come from the patch data. All values come from the patch data.
 
-### Death in Lavender  Remaining Combat Behavior
+### Death in Lavender  Attack speed
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
+- Coverage: modeled
 - Template or handler: timed-stat-modifier
-- Reason: The full patch description is retained and assigned to the timed-stat-modifier family, but a complete reviewed binding has not been compiled yet.
+- Reason: All values come from the patch data.
 
-Bel'Veth gains permanent attack speed stacks after taking down large minions and monsters and champions. She also gains temporary bonus attack speed after using an ability.
+(0.1 to 2 by level) x (number of stacks) x 1%
+
+### Death in Lavender  attack speed
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: arm-next-hit
+- Reason: All values come from the patch data.
+
+20% to 20% by level
 
 ## Q - Void Surge
 

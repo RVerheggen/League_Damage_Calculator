@@ -4,7 +4,7 @@ Patch: 16.24
 
 ## P - Crimson Curse
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: ce7d39aa68602f5cb37d170367b8abb419e513881d3e53fa9f7db4fd7c10e63e
 
@@ -13,17 +13,17 @@ Description signature: ce7d39aa68602f5cb37d170367b8abb419e513881d3e53fa9f7db4fd7
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+All values come from the patch data.
 
-### Crimson Curse Remaining Combat Behavior
+### Crimson Curse
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: scheduled-damage
+- Reason: All values come from the patch data.
 
-Briar's attacks and abilities apply a stacking bleed that heals her for a portion of the damage it deals. Perpetually hungry, she gains increased healing based on her missing Health, but lacks innate Health Regeneration.
+10 to 50 by level + 50% bonus AD over 5 seconds, up to 5 stacks
 
 ## Q - Head Rush
 

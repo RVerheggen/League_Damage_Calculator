@@ -4,7 +4,7 @@ Patch: 16.24
 
 ## P - More Sparkles!
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: 60af694aab721e27c4198f4f2d017b0ec237fa08b8819bf6f3eaf2504e56b7c7
 
@@ -13,17 +13,17 @@ Description signature: 60af694aab721e27c4198f4f2d017b0ec237fa08b8819bf6f3eaf2504
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet.
+All values come from the patch data.
 
-### More Sparkles! Remaining Combat Behavior
+### More Sparkles!
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: timed-on-hit
-- Reason: The full patch description is retained and assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: arm-next-hit
+- Reason: All values come from the patch data.
 
-Zoe's next basic attack after casting a spell deals bonus magic damage.
+16 to 130 by level + 20% AP
 
 ## Q - Paddle Star!
 

@@ -4,7 +4,7 @@ Patch: 16.24
 
 ## P - Fired Up!
 
-Coverage: unsupported
+Coverage: out-of-scope
 
 Description signature: 5f9c1fd1069774cea528d03abfd5767da9399a4420eb547e229ec68ab07c2813
 
@@ -13,17 +13,17 @@ Description signature: 5f9c1fd1069774cea528d03abfd5767da9399a4420eb547e229ec68ab
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+This does not change the damage of a combo.
 
-### Fired Up! Remaining Combat Behavior
+### Fired Up!
 
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+- Relevance: neither
+- Disposition: out-of-scope
+- Coverage: out-of-scope
+- Template or handler: none
+- Reason: This does not change the damage of a combo.
 
-Milio's abilities enchant allies on touch, making their next damage deal a burst of extra damage and burn the target.
+The bonus damage needs an ally to attack.
 
 ## Q - Ultra Mega Fire Kick
 

@@ -4,7 +4,7 @@ Patch: 16.24
 
 ## P - Daredevil Impulse
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: 17346fe04a56312eb128299bcd61681001cc4223628ec87d02ea51a25fd0745d
 
@@ -13,17 +13,17 @@ Description signature: 17346fe04a56312eb128299bcd61681001cc4223628ec87d02ea51a25
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Set "In melee range" on a combo step. All values come from the patch data.
 
-### Daredevil Impulse Remaining Combat Behavior
+### Daredevil Impulse
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: on-hit
+- Reason: Set "In melee range" on a combo step. All values come from the patch data.
 
-Samira builds a combo by hitting attacks or abilities unique from the previous hit. Samira's attacks in melee range deal additional magic damage. Samira's attacks against enemies affected by Immobilizing effects will dash her to her attack range. If the enemy is Knocked Up, she also keeps them Knocked Up briefly.
+2 to 19 by level + (0.035 to 0.105 by level) x 100% total AD to 4 to 38 by level + (0.035 to 0.105 by level) x 100% total AD x 2 by target missing health
 
 ## Q - Flair
 

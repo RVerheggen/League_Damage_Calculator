@@ -4,7 +4,7 @@ Patch: 16.24
 
 ## P - Mirror Image
 
-Coverage: unsupported
+Coverage: out-of-scope
 
 Description signature: acd767be3085db9dda5b40462997d786efe75151bb832d298f54ddf110a0a549
 
@@ -13,17 +13,17 @@ Description signature: acd767be3085db9dda5b40462997d786efe75151bb832d298f54ddf11
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+This does not change the damage of a combo.
 
-### Mirror Image Remaining Combat Behavior
+### Mirror Image
 
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+- Relevance: neither
+- Disposition: out-of-scope
+- Coverage: out-of-scope
+- Template or handler: none
+- Reason: This does not change the damage of a combo.
 
-When LeBlanc drops below 40% Health, she becomes invisible for 1 second and creates a Mirror Image that deals no damage and lasts for up to 8 seconds.
+It only turns the champion invisible.
 
 ## Q - Sigil of Malice
 

@@ -13,7 +13,7 @@ Description signature: cfe4e986c7b1368ae1e0ecce4dd3bc1388d33f09a3ce5c8db9a3a5bcf
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+This does not change the damage of a combo.
 
 ### Hextech Capacitor
 
@@ -21,9 +21,9 @@ The reviewed patch description contains no damage, mitigation, shield, offensive
 - Disposition: out-of-scope
 - Coverage: out-of-scope
 - Template or handler: none
-- Reason: The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+- Reason: This does not change the damage of a combo.
 
-When Jayce swaps weapons he gains Move Speed for a short duration.
+It only changes move speed or range.
 
 ## Q - To the Skies! / Shock Blast
 

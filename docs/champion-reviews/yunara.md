@@ -4,7 +4,7 @@ Patch: 16.24
 
 ## P - Vow of the First Lands
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: 28c6db4e395808f32cd51597ef7d2eb67df71fc913e00b7f51ee870a16a57177
 
@@ -13,17 +13,17 @@ Description signature: 28c6db4e395808f32cd51597ef7d2eb67df71fc913e00b7f51ee870a1
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+All values come from the patch data.
 
-### Vow of the First Lands Remaining Combat Behavior
+### Vow of the First Lands
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: on-hit
+- Reason: All values come from the patch data.
 
-Yunara's Critical Strikes deal bonus magic damage.
+(100% total critical damage) x (0.1 + 0.1% AP) x (critical strike chance) x 100% total AD
 
 ## Q - Cultivation of Spirit
 

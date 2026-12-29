@@ -4,7 +4,7 @@ Patch: 16.24
 
 ## P - Organic Deconstruction
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: 2692191204b5deb528405a0c1b5eb1143b79636d2b073e0a3c5b27e95d06f6fd
 
@@ -13,17 +13,17 @@ Description signature: 2692191204b5deb528405a0c1b5eb1143b79636d2b073e0a3c5b27e95
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
+All values come from the patch data.
 
-### Organic Deconstruction Remaining Combat Behavior
+### Organic Deconstruction
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: conditional-amplifier
-- Reason: The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: stacking-proc
+- Reason: All values come from the patch data.
 
-Vel'Koz's abilities apply Organic Deconstruction to enemies on hit. If 3 stacks are accumulated, the enemy will take a burst of true damage.
+65% AP + 35 to 205 by level
 
 ## Q - Plasma Fission
 

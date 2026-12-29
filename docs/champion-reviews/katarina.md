@@ -4,7 +4,7 @@ Patch: 16.24
 
 ## P - Voracity
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: b022d04406fde585bf47e710c2a36ec1e88d6062985affc8cd2d0e33c86c1fc3
 
@@ -13,17 +13,17 @@ Description signature: b022d04406fde585bf47e710c2a36ec1e88d6062985affc8cd2d0e33c
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
+Set "Picks up a dagger" on a combo step. All values come from the patch data.
 
-### Voracity Remaining Combat Behavior
+### Voracity - Dagger
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: conditional-amplifier
-- Reason: The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: on-hit
+- Reason: Set "Picks up a dagger" on a combo step. All values come from the patch data.
 
-Whenever an enemy champion dies that Katarina has damaged recently, her remaining ability cooldowns are dramatically reduced. If Katarina picks up a Dagger, she uses it to slash through all nearby enemies, dealing magic damage.
+68.185 to 240.015 by level + 60% bonus AD + (0.7 to 1 by level) x 100% AP
 
 ## Q - Bouncing Blade
 

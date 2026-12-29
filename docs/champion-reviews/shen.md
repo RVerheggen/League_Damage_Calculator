@@ -4,7 +4,7 @@ Patch: 16.24
 
 ## P - Ki Barrier
 
-Coverage: unsupported
+Coverage: out-of-scope
 
 Description signature: 402204ff948a1bb708841b27b98776a2cfddd331db3035e3184eb3c4f547bf8e
 
@@ -13,17 +13,17 @@ Description signature: 402204ff948a1bb708841b27b98776a2cfddd331db3035e3184eb3c4f
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet.
+This does not change the damage of a combo.
 
-### Ki Barrier Remaining Combat Behavior
+### Ki Barrier
 
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: shield-with-lockout
-- Reason: The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet.
+- Relevance: neither
+- Disposition: out-of-scope
+- Coverage: out-of-scope
+- Template or handler: none
+- Reason: This does not change the damage of a combo.
 
-After casting a spell, Shen gets a shield. Affecting other champions reduces the cooldown of this effect.
+The shield protects the champion who is attacking, and the target does not hit back.
 
 ## Q - Twilight Assault
 

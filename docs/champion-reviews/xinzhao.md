@@ -4,7 +4,7 @@ Patch: 16.24
 
 ## P - Determination
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: 49e012b89760ae73217c20eb9e18753b42a106a1f4e536fa8c78317afb8bc197
 
@@ -13,17 +13,17 @@ Description signature: 49e012b89760ae73217c20eb9e18753b42a106a1f4e536fa8c78317af
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Basic attacks advance a third-attack damage and healing cycle. The source is assigned to the attack-cycle family, but a complete reviewed binding has not been compiled yet.
+All values come from the patch data.
 
-### Determination Remaining Combat Behavior
+### Determination
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: attack-cycle
-- Reason: Basic attacks advance a third-attack damage and healing cycle. The source is assigned to the attack-cycle family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: stacking-proc
+- Reason: All values come from the patch data.
 
-Every third attack deals bonus damage and heals Xin Zhao.
+(0.15 to 0.6 by level) x 100% total AD + (0.05 to 0.2 by level) x 100% AP
 
 ## Q - Three Talon Strike
 

@@ -4,7 +4,7 @@ Patch: 16.24
 
 ## P - Clean Cuts
 
-Coverage: unsupported
+Coverage: out-of-scope
 
 Description signature: 0655bd53018639f07046d2eff04585b563affd47ac4385fe1a9c3302d2cc7313
 
@@ -13,17 +13,17 @@ Description signature: 0655bd53018639f07046d2eff04585b563affd47ac4385fe1a9c3302d
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Ability casts grant a bounded set of piercing attacks that leave feathers. The source is assigned to the limited-attack-state family, but a complete reviewed binding has not been compiled yet.
+This does not change the damage of a combo.
 
-### Clean Cuts Remaining Combat Behavior
+### Clean Cuts
 
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: limited-attack-state
-- Reason: Ability casts grant a bounded set of piercing attacks that leave feathers. The source is assigned to the limited-attack-state family, but a complete reviewed binding has not been compiled yet.
+- Relevance: neither
+- Disposition: out-of-scope
+- Coverage: out-of-scope
+- Template or handler: none
+- Reason: This does not change the damage of a combo.
 
-After using an ability, Xayah's next basic attacks will hit all targets along their path and leave a Feather.
+The extra damage only hits other enemies in the path.
 
 ## Q - Double Daggers
 

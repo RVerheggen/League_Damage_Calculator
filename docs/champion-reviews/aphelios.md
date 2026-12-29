@@ -4,7 +4,7 @@ Patch: 16.24
 
 ## P - The Hitman and the Seer
 
-Coverage: unsupported
+Coverage: partial
 
 Description signature: 4a9d59e9fce912e86b81dc6d0ff4710fb868606e161139f1f2a6c1b76ed2b3d1
 
@@ -13,17 +13,47 @@ Description signature: 4a9d59e9fce912e86b81dc6d0ff4710fb868606e161139f1f2a6c1b76
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Weapon, off-hand, ammunition, and rotation state change later attacks and abilities. The source is assigned to the recurring-attack-state family, but a complete reviewed binding has not been compiled yet.
+All values come from the patch data. All values come from the patch data. All values come from the patch data. Not included yet: The attack effects of each Lunari weapon.
 
-### The Hitman and the Seer Remaining Combat Behavior
+### The Hitman and the Seer Attack damage
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: recurring-attack-state
-- Reason: Weapon, off-hand, ammunition, and rotation state change later attacks and abilities. The source is assigned to the recurring-attack-state family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: All values come from the patch data.
 
-Aphelios wields 5 Lunari Weapons made by his sister Alune. He has access to two at a time: one main-hand and one off-hand. Each weapon has a unique Basic Attack and Ability. Attacks and abilities consume a weapon's ammo. When out of ammo, Aphelios discards the weapon and Alune summons the next of the 5.
+4 per ranks ad
+
+### The Hitman and the Seer Attack speed
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: All values come from the patch data.
+
+9% per ranks as
+
+### The Hitman and the Seer Lethality
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: All values come from the patch data.
+
+4.5 per ranks lethality
+
+### The Hitman and the Seer Other Effects
+
+- Relevance: both
+- Disposition: custom
+- Coverage: unsupported
+- Template or handler: champion:523:P:review-required
+- Reason: Not included yet: The attack effects of each Lunari weapon.
+
+The attack effects of each Lunari weapon.
 
 ## Q - Weapon Abilites
 

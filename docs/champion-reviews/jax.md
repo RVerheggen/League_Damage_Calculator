@@ -4,7 +4,7 @@ Patch: 16.24
 
 ## P - Relentless Assault
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: 8096ca40d2973ae2146f15473fd43d5c2bef3efe07fe14b0f4cec6b3b9bf89da
 
@@ -13,17 +13,17 @@ Description signature: 8096ca40d2973ae2146f15473fd43d5c2bef3efe07fe14b0f4cec6b3b
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the timed-stat-modifier family, but a complete reviewed binding has not been compiled yet.
+All values come from the patch data.
 
-### Relentless Assault Remaining Combat Behavior
+### Relentless Assault Attack speed
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
+- Coverage: modeled
 - Template or handler: timed-stat-modifier
-- Reason: The full patch description is retained and assigned to the timed-stat-modifier family, but a complete reviewed binding has not been compiled yet.
+- Reason: All values come from the patch data.
 
-Jax's consecutive basic attacks continuously increase his Attack Speed.
+5% to 12.5% by level per stack, up to 8
 
 ## Q - Leap Strike
 

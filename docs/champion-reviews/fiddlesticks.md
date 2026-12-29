@@ -13,7 +13,7 @@ Description signature: a98dadf3206a3317d1aa8062436db1d77ed830d12bfed11c08c3847dc
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+This does not change the damage of a combo.
 
 ### A Harmless Scarecrow
 
@@ -21,9 +21,9 @@ The reviewed patch description contains no damage, mitigation, shield, offensive
 - Disposition: out-of-scope
 - Coverage: out-of-scope
 - Template or handler: none
-- Reason: The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+- Reason: This does not change the damage of a combo.
 
-Fiddlesticks' trinket is replaced by scarecrow effigies.
+It only gives gold, experience or vision.
 
 ## Q - Terrify
 

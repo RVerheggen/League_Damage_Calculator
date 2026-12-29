@@ -4,7 +4,7 @@ Patch: 16.24
 
 ## P - Garden of Thorns
 
-Coverage: out-of-scope
+Coverage: partial
 
 Description signature: 2ef79942ad9300e157f9eb69b0deed9e50a3461c818a523a82d038c1367cd746
 
@@ -13,17 +13,27 @@ Description signature: 2ef79942ad9300e157f9eb69b0deed9e50a3461c818a523a82d038c13
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+Set "Plant hits" on a combo step. All values come from the patch data. Not included yet: Plants attack on their own; add their hits to a basic attack step.
 
 ### Garden of Thorns
 
-- Relevance: neither
-- Disposition: out-of-scope
-- Coverage: out-of-scope
-- Template or handler: none
-- Reason: The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: on-hit
+- Reason: Set "Plant hits" on a combo step. All values come from the patch data.
 
-Seeds spawn around Zyra periodically, becoming faster with level. Zyra can cast Deadly Spines or Grasping Roots near seeds to grow plants, who fight for Zyra.
+(15 to 75 by level + 20% AP) x (number of plant hits)
+
+### Garden of Thorns Other Effects
+
+- Relevance: both
+- Disposition: custom
+- Coverage: unsupported
+- Template or handler: champion:143:P:review-required
+- Reason: Not included yet: Plants attack on their own; add their hits to a basic attack step.
+
+Plants attack on their own; add their hits to a basic attack step.
 
 ## Q - Deadly Spines
 

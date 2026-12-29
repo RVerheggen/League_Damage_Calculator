@@ -4,7 +4,7 @@ Patch: 16.24
 
 ## P - Gathering Fire
 
-Coverage: unsupported
+Coverage: out-of-scope
 
 Description signature: 8ee7b27e88b2fbf260a7dc3389d30d432ca9c5ec99e1ba74e7381b96eca95c56
 
@@ -13,17 +13,17 @@ Description signature: 8ee7b27e88b2fbf260a7dc3389d30d432ca9c5ec99e1ba74e7381b96e
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the cooldown-modifier family, but a complete reviewed binding has not been compiled yet.
+This does not change the damage of a combo.
 
-### Gathering Fire Remaining Combat Behavior
+### Gathering Fire
 
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: cooldown-modifier
-- Reason: The full patch description is retained and assigned to the cooldown-modifier family, but a complete reviewed binding has not been compiled yet.
+- Relevance: neither
+- Disposition: out-of-scope
+- Coverage: out-of-scope
+- Template or handler: none
+- Reason: This does not change the damage of a combo.
 
-Karma's damaging abilities will reduce the cooldown of Mantra.
+It only shortens a cooldown.
 
 ## Q - Inner Flame
 

@@ -4,7 +4,7 @@ Patch: 16.24
 
 ## P - Frost Shot
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: 3714ec5208c4a87aaa4f289ac56bc2cbb598d48220dd4dc3813aa98166e1928b
 
@@ -13,17 +13,17 @@ Description signature: 3714ec5208c4a87aaa4f289ac56bc2cbb598d48220dd4dc3813aa9816
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
+All values come from the patch data.
 
-### Frost Shot Remaining Combat Behavior
+### Frost Shot replaces the attack
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: conditional-amplifier
-- Reason: The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: attack-cycle
+- Reason: All values come from the patch data.
 
-Ashe's attacks slow their target, causing her to deal increased damage to these targets. Ashe's critical strikes deal no bonus damage but apply an empowered slow to the target.
+(1 + (1 + 100% bonus critical damage) x 100% total critical chance) x 100% total AD physical
 
 ## Q - Ranger's Focus
 

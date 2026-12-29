@@ -4,7 +4,7 @@ Patch: 16.24
 
 ## P - Sunlight
 
-Coverage: unsupported
+Coverage: out-of-scope
 
 Description signature: bc4c2f00a9a94e6ff1564bbd7cdb47fdc2d4779a7b239462db687c3a09572a62
 
@@ -13,17 +13,17 @@ Description signature: bc4c2f00a9a94e6ff1564bbd7cdb47fdc2d4779a7b239462db687c3a0
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+This does not change the damage of a combo.
 
-### Sunlight Remaining Combat Behavior
+### Sunlight
 
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+- Relevance: neither
+- Disposition: out-of-scope
+- Coverage: out-of-scope
+- Template or handler: none
+- Reason: This does not change the damage of a combo.
 
-Damaging spells afflict enemies with Sunlight for 1.5 seconds. When allied Champions deal damage to those targets, they consume the Sunlight to deal additional magic damage.
+The bonus damage needs an ally to attack.
 
 ## Q - Shield of Daybreak
 

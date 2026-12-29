@@ -13,7 +13,7 @@ Description signature: 79f396f3befc3c3e9af62b25736f59528d8c44432c01ea62fe3042666
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+This does not change the damage of a combo.
 
 ### Shurima's Legacy
 
@@ -21,9 +21,9 @@ The reviewed patch description contains no damage, mitigation, shield, offensive
 - Disposition: out-of-scope
 - Coverage: out-of-scope
 - Template or handler: none
-- Reason: The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+- Reason: This does not change the damage of a combo.
 
-Azir can summon the Disc of the Sun from the ruins of allied or enemy turrets.
+It only replaces a turret.
 
 ## Q - Conquering Sands
 

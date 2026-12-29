@@ -13,7 +13,7 @@ Description signature: 079bbf2eeb098be9eb89dcedf26fd385da1c5a5b57357626b5e1a7cef
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+This does not change the damage of a combo.
 
 ### Fleet of Foot
 
@@ -21,9 +21,9 @@ The reviewed patch description contains no damage, mitigation, shield, offensive
 - Disposition: out-of-scope
 - Coverage: out-of-scope
 - Template or handler: none
-- Reason: The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+- Reason: This does not change the damage of a combo.
 
-Sivir gains a short burst of Move Speed when she attacks an enemy champion.
+It only changes move speed or range.
 
 ## Q - Boomerang Blade
 

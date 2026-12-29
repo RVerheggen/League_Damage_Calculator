@@ -4,7 +4,7 @@ Patch: 16.24
 
 ## P - New Destiny
 
-Coverage: out-of-scope
+Coverage: modeled
 
 Description signature: 2a76d2137dac3c3e822afac3e70db5d3bdffb915f771bb4a4cec22beba97432a
 
@@ -13,17 +13,17 @@ Description signature: 2a76d2137dac3c3e822afac3e70db5d3bdffb915f771bb4a4cec22beb
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+Set "Bullets that hit" on a combo step. All values come from the patch data.
 
-### New Destiny
+### New Destiny replaces the attack
 
-- Relevance: neither
-- Disposition: out-of-scope
-- Coverage: out-of-scope
-- Template or handler: none
-- Reason: The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: attack-cycle
+- Reason: Set "Bullets that hit" on a combo step. All values come from the patch data.
 
-Graves' shotgun has some unique properties. He must reload when he runs out of ammo. Attacks fire 4 bullets, which cannot pass through units. Non-champions struck by multiple bullets are knocked back.
+bullets that hit, where each extra bullet deals a third, and critical strikes fire more bullets
 
 ## Q - End of the Line
 

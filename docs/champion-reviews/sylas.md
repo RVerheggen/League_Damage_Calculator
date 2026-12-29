@@ -4,7 +4,7 @@ Patch: 16.24
 
 ## P - Petricite Burst
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: ac9d8059d54e2e267dd03ebd0d16a01f28bdcfecac5d5577d3dfd6804fb08b7b
 
@@ -13,17 +13,17 @@ Description signature: ac9d8059d54e2e267dd03ebd0d16a01f28bdcfecac5d5577d3dfd6804
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Spellcasts store Petricite Burst charges that later attacks consume. The source is assigned to the limited-attack-state family, but a complete reviewed binding has not been compiled yet.
+All values come from the patch data.
 
-### Petricite Burst Remaining Combat Behavior
+### Petricite Burst
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: limited-attack-state
-- Reason: Spellcasts store Petricite Burst charges that later attacks consume. The source is assigned to the limited-attack-state family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: arm-next-hit
+- Reason: All values come from the patch data.
 
-After casting a spell, Sylas stores a charge of Petricite Burst. Sylas's basic attacks will expend a charge and whirl his energized chains around him dealing bonus magic damage to enemies hit. While Sylas has a charge of Petricite Burst, he gains attack speed.
+130% total AD + 30% AP. Petricite Burst attack speed: 125%
 
 ## Q - Chain Lash
 

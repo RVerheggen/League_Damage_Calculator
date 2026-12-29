@@ -4,7 +4,7 @@ Patch: 16.24
 
 ## P - Clockwork Windup
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: 04524022b2ec594dbda058e2dcb5697261de8e00d21a98dd7bdf2a27d438965e
 
@@ -13,17 +13,17 @@ Description signature: 04524022b2ec594dbda058e2dcb5697261de8e00d21a98dd7bdf2a27d
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+All values come from the patch data.
 
-### Clockwork Windup Remaining Combat Behavior
+### Clockwork Windup
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: on-hit
+- Reason: All values come from the patch data.
 
-Orianna's Attacks deal additional magic damage. This damage increases the more Orianna Attacks the same target.
+bonus magic damage that grows with each attack on the same target
 
 ## Q - Command: Attack
 

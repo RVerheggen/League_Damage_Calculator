@@ -4,7 +4,7 @@ Patch: 16.24
 
 ## P - Phenomenal Evil Power
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: 8d6212f5533bf6e032ebbc2106a4b6e0f0f2632061bee73fd15ee60cc036ebb6
 
@@ -13,17 +13,17 @@ Description signature: 8d6212f5533bf6e032ebbc2106a4b6e0f0f2632061bee73fd15ee60cc
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the timed-stat-modifier family, but a complete reviewed binding has not been compiled yet.
+All values come from the patch data.
 
-### Phenomenal Evil Power Remaining Combat Behavior
+### Phenomenal Evil Power Ability power
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
+- Coverage: modeled
 - Template or handler: timed-stat-modifier
-- Reason: The full patch description is retained and assigned to the timed-stat-modifier family, but a complete reviewed binding has not been compiled yet.
+- Reason: All values come from the patch data.
 
-Veigar is the greatest Evil to ever strike at the hearts of Runeterra - and he's only getting bigger! Striking an enemy Champion with a spell or scoring a takedown grants Veigar permanently increased Ability Power.
+number of stacks
 
 ## Q - Baleful Strike
 

@@ -4,7 +4,7 @@ Patch: 16.24
 
 ## P - Threads of Vibration
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: 5dd69cedfc3916ca8c0438eaeac3d4a05e3f152153ca38a65023c6974407fd3e
 
@@ -13,17 +13,17 @@ Description signature: 5dd69cedfc3916ca8c0438eaeac3d4a05e3f152153ca38a65023c6974
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
+All values come from the patch data.
 
-### Threads of Vibration Remaining Combat Behavior
+### Threads of Vibration
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: conditional-amplifier
-- Reason: The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: scheduled-damage
+- Reason: All values come from the patch data.
 
-Skarner's Attacks, Shattered Earth, Upheaval, and Impale, apply Quaking. At max stacks of Quaking, enemies take max Health magic damage over its duration.
+(5% to 9% by level) target max health over 4 seconds
 
 ## Q - Shattered Earth / Upheaval
 

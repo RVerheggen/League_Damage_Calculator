@@ -94,7 +94,7 @@ export type AbilitySource = {
 };
 
 const healthKeys = { max: "maxHealth", current: "currentHealth", missing: "missingHealth" } as const;
-const words: Record<string, number> = { two: 2, three: 3, four: 4, five: 5, six: 6, ten: 10 };
+const words: Record<string, number> = { two: 2, twice: 2, second: 2, three: 3, third: 3, four: 4, five: 5, six: 6, ten: 10 };
 const literal = (value: number): FormulaNode => ({ type: "literal", value });
 const product = (...nodes: FormulaNode[]): FormulaNode => nodes.length === 1 ? nodes[0] : { type: "product", nodes };
 const sum = (...nodes: FormulaNode[]): FormulaNode => nodes.length === 1 ? nodes[0] : { type: "sum", nodes };
@@ -113,7 +113,8 @@ function taggedType(description: string, name: string): DamageType | null {
   return opened && !opened[1] ? opened[2].toLowerCase().replace("damage", "") as DamageType : null;
 }
 
-export function compileAbilityDamage(fragments: Fragment[], source: AbilitySource): { damage: AbilityDamageDefinition; parameters: ActionParameterDefinition[]; gap?: string } {
+/** Reads values written in the notation above for one ability or passive. */
+export function valueReader(source: AbilitySource) {
   const existingRanks = (node: FormulaNode): FormulaNode => {
     if (node.type === "ranked") return { ...node, values: node.values.slice(0, source.ranks) };
     return "nodes" in node ? { ...node, nodes: node.nodes.map(existingRanks) } : "node" in node ? { ...node, node: existingRanks(node.node) } : node;
@@ -161,6 +162,12 @@ export function compileAbilityDamage(fragments: Fragment[], source: AbilitySourc
     const amount = constant(from);
     return typeof from === "string" ? amount : amount / 100;
   };
+  const typeOf = (text: string) => text.split(/ \+ |\*/).map((entry) => entry.replace(/^[~^=]|%.*$/g, "")).map((name) => taggedType(source.description, name)).find((type) => type !== null);
+  return { value, constant, health, typeOf };
+}
+
+export function compileAbilityDamage(fragments: Fragment[], source: AbilitySource): { damage: AbilityDamageDefinition; parameters: ActionParameterDefinition[]; gap?: string } {
+  const { value, constant, health, typeOf } = valueReader(source);
   /** A plain number, optionally one lower, or null when it depends on rank or stats. */
   const fixed = (node: FormulaNode): number | null => {
     const values = node.type === "literal" ? [node.value] : node.type === "ranked" ? node.values.slice(0, source.ranks) : null;
@@ -196,8 +203,7 @@ export function compileAbilityDamage(fragments: Fragment[], source: AbilitySourc
   })).values()];
   const parts = fragments.flatMap((fragment) => fragment.parts ?? []).map((part): AbilityDamagePart => {
     let formula = value(part.value);
-    const names = part.value.split(/ \+ |\*/).map((entry) => entry.replace(/^[~^=]|%.*$/g, ""));
-    const damageType = part.type ?? names.map((name) => taggedType(source.description, name)).find(Boolean);
+    const damageType = part.type ?? typeOf(part.value);
     if (!damageType) throw new Error(`No damage type is known for ${part.value}`);
     if (part.to) {
       const fullAt = part.by !== "charge" && part.by?.missingHealthFrom;

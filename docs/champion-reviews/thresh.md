@@ -4,7 +4,7 @@ Patch: 16.24
 
 ## P - Damnation
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: d7c63547bb3008b7e5856659f4f1f1ce9ed2f7d9dfa9e5fc59a2eaa7e5a95ec2
 
@@ -13,17 +13,27 @@ Description signature: d7c63547bb3008b7e5856659f4f1f1ce9ed2f7d9dfa9e5fc59a2eaa7e
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the resistance-modifier family, but a complete reviewed binding has not been compiled yet.
+All values come from the patch data. All values come from the patch data.
 
-### Damnation Remaining Combat Behavior
+### Damnation Ability power
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: resistance-modifier
-- Reason: The full patch description is retained and assigned to the resistance-modifier family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: All values come from the patch data.
 
-Thresh can harvest the souls of enemies that die near him, permanently granting him Armor and Ability Power.
+number of stacks
+
+### Damnation Armor
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: All values come from the patch data.
+
+number of stacks
 
 ## Q - Death Sentence
 

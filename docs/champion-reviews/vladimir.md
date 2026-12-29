@@ -4,7 +4,7 @@ Patch: 16.24
 
 ## P - Crimson Pact
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: 723d0c63236bb2ac8d2ce90308b4be7bfd08ce72616233a7154e83df4044af2a
 
@@ -13,17 +13,27 @@ Description signature: 723d0c63236bb2ac8d2ce90308b4be7bfd08ce72616233a7154e83df4
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the timed-stat-modifier family, but a complete reviewed binding has not been compiled yet.
+All values come from the patch data. All values come from the patch data.
 
-### Crimson Pact Remaining Combat Behavior
+### Crimson Pact Max health
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
+- Coverage: modeled
 - Template or handler: timed-stat-modifier
-- Reason: The full patch description is retained and assigned to the timed-stat-modifier family, but a complete reviewed binding has not been compiled yet.
+- Reason: All values come from the patch data.
 
-Every 30 points of bonus Health gives Vladimir 1 Ability Power and every 1 point of Ability Power gives Vladimir 1.6 bonus Health (does not stack with itself).
+160% AP
+
+### Crimson Pact Ability power
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: All values come from the patch data.
+
+3.333% bonus health
 
 ## Q - Transfusion
 

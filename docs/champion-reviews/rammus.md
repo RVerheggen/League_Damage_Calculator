@@ -4,7 +4,7 @@ Patch: 16.24
 
 ## P - Spiked Shell
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: 0b9b9b4b17ca9df2ef6e7718855c891d2dfba623b4017fda4f157ccbe236e5e3
 
@@ -13,17 +13,17 @@ Description signature: 0b9b9b4b17ca9df2ef6e7718855c891d2dfba623b4017fda4f157ccbe
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the resistance-modifier family, but a complete reviewed binding has not been compiled yet.
+All values come from the patch data.
 
-### Spiked Shell Remaining Combat Behavior
+### Spiked Shell Attack damage
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: resistance-modifier
-- Reason: The full patch description is retained and assigned to the resistance-modifier family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: All values come from the patch data.
 
-Rammus gains bonus Attack Damage scaling with his Armor and Magic Resistance.
+15% total armor + 15% total magic resist
 
 ## Q - Powerball
 

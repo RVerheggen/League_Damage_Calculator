@@ -4,7 +4,7 @@ Patch: 16.24
 
 ## P - Arcane Mastery
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: d9f5c1cf3a0704040ac67ae12add4834382688d22a13feaf06f775a807665ba8
 
@@ -13,17 +13,17 @@ Description signature: d9f5c1cf3a0704040ac67ae12add4834382688d22a13feaf06f775a80
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the timed-stat-modifier family, but a complete reviewed binding has not been compiled yet.
+All values come from the patch data.
 
-### Arcane Mastery Remaining Combat Behavior
+### Arcane Mastery Mana
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
+- Coverage: modeled
 - Template or handler: timed-stat-modifier
-- Reason: The full patch description is retained and assigned to the timed-stat-modifier family, but a complete reviewed binding has not been compiled yet.
+- Reason: All values come from the patch data.
 
-Ryze's spells deal extra damage based on his Bonus Mana, and he gains a percentage increase to his maximum Mana based on his Ability Power.
+10% per 100 AP
 
 ## Q - Overload
 

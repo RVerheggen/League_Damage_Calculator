@@ -4,7 +4,7 @@ Patch: 16.24
 
 ## P - Mortal Will
 
-Coverage: out-of-scope
+Coverage: unsupported
 
 Description signature: 54c28397ffbfe4392dd6f3e13328e8f68615d127b26db1ba2b8ca930ef884ec6
 
@@ -13,17 +13,17 @@ Description signature: 54c28397ffbfe4392dd6f3e13328e8f68615d127b26db1ba2b8ca930e
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+Not included yet: The empowered basic ability after five casts or attacks.
 
-### Mortal Will
+### Mortal Will Other Effects
 
-- Relevance: neither
-- Disposition: out-of-scope
-- Coverage: out-of-scope
-- Template or handler: none
-- Reason: The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+- Relevance: both
+- Disposition: custom
+- Coverage: unsupported
+- Template or handler: champion:80:P:review-required
+- Reason: Not included yet: The empowered basic ability after five casts or attacks.
 
-Every few spells or attacks, Pantheon's next spell is empowered.
+The empowered basic ability after five casts or attacks.
 
 ## Q - Comet Spear
 

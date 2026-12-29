@@ -4,7 +4,7 @@ Patch: 16.24
 
 ## P - Inherent Glamour
 
-Coverage: unsupported
+Coverage: out-of-scope
 
 Description signature: 35c1cb5d2668c90b7eb8ea5ab609018a4f970a4f4be544cc2805cfeafca83bb6
 
@@ -13,17 +13,17 @@ Description signature: 35c1cb5d2668c90b7eb8ea5ab609018a4f970a4f4be544cc2805cfeaf
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+This does not change the damage of a combo.
 
-### Inherent Glamour Remaining Combat Behavior
+### Inherent Glamour
 
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+- Relevance: neither
+- Disposition: out-of-scope
+- Coverage: out-of-scope
+- Template or handler: none
+- Reason: This does not change the damage of a combo.
 
-Neeko can look like an ally champion or as other units on the map. Receiving immobilizing crowd control, casting damaging spells, damaging enemy towers as a non-champion, or your disguise taking damage equal to its healthbar breaks the disguise.
+It only changes how the champion looks.
 
 ## Q - Blooming Burst
 

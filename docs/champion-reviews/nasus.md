@@ -13,7 +13,7 @@ Description signature: 99c5d24b4add3aa80b86b61a70d4a71d9450dd034957594dffeaf1f7c
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+This does not change the damage of a combo.
 
 ### Soul Eater
 
@@ -21,9 +21,9 @@ The reviewed patch description contains no damage, mitigation, shield, offensive
 - Disposition: out-of-scope
 - Coverage: out-of-scope
 - Template or handler: none
-- Reason: The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+- Reason: This does not change the damage of a combo.
 
-Nasus drains his foe's spiritual energy, giving him bonus Life Steal.
+It only restores health or mana.
 
 ## Q - Siphoning Strike
 

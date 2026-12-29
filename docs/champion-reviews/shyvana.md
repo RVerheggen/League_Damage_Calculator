@@ -4,7 +4,7 @@ Patch: 16.24
 
 ## P - Scalemail
 
-Coverage: out-of-scope
+Coverage: modeled
 
 Description signature: 70962b19a80b62ea100283770f018009e5531cda37eacf658ce792a0624b6609
 
@@ -13,17 +13,27 @@ Description signature: 70962b19a80b62ea100283770f018009e5531cda37eacf658ce792a06
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+All values come from the patch data. All values come from the patch data.
 
-### Scalemail
+### Scalemail Armor
 
-- Relevance: neither
-- Disposition: out-of-scope
-- Coverage: out-of-scope
-- Template or handler: none
-- Reason: The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: All values come from the patch data.
 
-Takedowns on enemy champions, large minions, and large monsters grant Shyvana Scalemail stacks, improving her defenses.
+0.3 per stack
+
+### Scalemail Magic resist
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: All values come from the patch data.
+
+0.3 per stack
 
 ## Q - Emberstrike
 

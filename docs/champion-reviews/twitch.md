@@ -4,7 +4,7 @@ Patch: 16.24
 
 ## P - Deadly Venom
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: aea6b920537ed5dc223d6bfbbea3a273f83091b0e22b278d0d4ce08a26907769
 
@@ -13,17 +13,17 @@ Description signature: aea6b920537ed5dc223d6bfbbea3a273f83091b0e22b278d0d4ce08a2
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet.
+All values come from the patch data.
 
-### Deadly Venom Remaining Combat Behavior
+### Deadly Venom
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: timed-on-hit
-- Reason: The full patch description is retained and assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: scheduled-damage
+- Reason: All values come from the patch data.
 
-Twitch's basic attacks infect the target %i:OnHit% On-Hit, dealing true damage each second.
+1 to 5 by level + 3% AP per second over 6 seconds, up to 6 stacks
 
 ## Q - Ambush
 

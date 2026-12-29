@@ -13,7 +13,7 @@ Description signature: 9ae8dd7cdd0a470130c3064922cf47f46dde13b989d894ab05ffdf748
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+This does not change the damage of a combo.
 
 ### Hextech Affinity
 
@@ -21,9 +21,9 @@ The reviewed patch description contains no damage, mitigation, shield, offensive
 - Disposition: out-of-scope
 - Coverage: out-of-scope
 - Template or handler: none
-- Reason: The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+- Reason: This does not change the damage of a combo.
 
-Gain Move Speed while near allied towers and turrets deployed by Heimerdinger.
+It only changes move speed or range.
 
 ## Q - H-28 G Evolution Turret
 

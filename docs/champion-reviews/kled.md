@@ -4,7 +4,7 @@ Patch: 16.24
 
 ## P - Skaarl, the Cowardly Lizard
 
-Coverage: unsupported
+Coverage: partial
 
 Description signature: 7ccf9f1243bc47ecc599d68ca2b41375fb63dab46c99aa8a8bb2d22f20be2b5c
 
@@ -13,17 +13,47 @@ Description signature: 7ccf9f1243bc47ecc599d68ca2b41375fb63dab46c99aa8a8bb2d22f2
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
+Set "Dismounted" on the champion. All values come from the patch data. Set "Dismounted" on the champion. All values come from the patch data. Set "Dismounted" on the champion. All values come from the patch data. Not included yet: Skaarl's own health bar.
 
-### Skaarl, the Cowardly Lizard Remaining Combat Behavior
+### Skaarl, the Cowardly Lizard Armor
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: conditional-amplifier
-- Reason: The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: Set "Dismounted" on the champion. All values come from the patch data.
 
-Kled rides his trusty steed, Skaarl, who takes damage for him. When Skaarl's health depletes, Kled dismounts. While dismounted, Kled's abilities change and he deals less damage to champions. Kled can restore Skaarl's courage by fighting enemies. At maximum courage, Kled remounts with a portion of Skaarl's health.
+min(5.2 + 1.3% bonus health, 10 + 2.5% bonus health)
+
+### Skaarl, the Cowardly Lizard Magic resist
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: Set "Dismounted" on the champion. All values come from the patch data.
+
+min(5.2 + 1.3% bonus health, 10 + 2.5% bonus health)
+
+### Skaarl, the Cowardly Lizard - On Foot replaces the attack
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: attack-cycle
+- Reason: Set "Dismounted" on the champion. All values come from the patch data.
+
+(1 - 0.15 to -3.7e-9 by level) x 100% total AD physical
+
+### Skaarl, the Cowardly Lizard Other Effects
+
+- Relevance: both
+- Disposition: custom
+- Coverage: unsupported
+- Template or handler: champion:240:P:review-required
+- Reason: Not included yet: Skaarl's own health bar.
+
+Skaarl's own health bar.
 
 ## Q - Bear Trap on a Rope
 

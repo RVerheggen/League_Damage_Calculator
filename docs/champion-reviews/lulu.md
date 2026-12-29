@@ -4,7 +4,7 @@ Patch: 16.24
 
 ## P - Pix, Faerie Companion
 
-Coverage: out-of-scope
+Coverage: modeled
 
 Description signature: 0eed8131be5af9da4024189b3bc2647d1ea6ba4f439aa3c405f1bd3a46646e27
 
@@ -13,17 +13,17 @@ Description signature: 0eed8131be5af9da4024189b3bc2647d1ea6ba4f439aa3c405f1bd3a4
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+All values come from the patch data.
 
 ### Pix, Faerie Companion
 
-- Relevance: neither
-- Disposition: out-of-scope
-- Coverage: out-of-scope
-- Template or handler: none
-- Reason: The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: on-hit
+- Reason: All values come from the patch data.
 
-Pix fires magical bolts of energy whenever the champion he's following attacks another enemy unit. These bolts are homing, but can be intercepted by other units.
+15 to 117 by level + 15% AP
 
 ## Q - Glitterlance
 

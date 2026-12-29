@@ -4,7 +4,7 @@ Patch: 16.24
 
 ## P - Joy Unending
 
-Coverage: unsupported
+Coverage: out-of-scope
 
 Description signature: f7fe14f0a2e3b7a62ac9f083e8cccb1bc5ded363f9d660574cfe440d1c2cf09b
 
@@ -13,17 +13,17 @@ Description signature: f7fe14f0a2e3b7a62ac9f083e8cccb1bc5ded363f9d660574cfe440d1
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet.
+This does not change the damage of a combo.
 
-### Joy Unending Remaining Combat Behavior
+### Joy Unending
 
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: shield-with-lockout
-- Reason: The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet.
+- Relevance: neither
+- Disposition: out-of-scope
+- Coverage: out-of-scope
+- Template or handler: none
+- Reason: This does not change the damage of a combo.
 
-Nilah gains increased experience from last-hitting minions along with the ability to enhance and share nearby healing and shielding from her allies.
+It only shares experience, healing and shields.
 
 ## Q - Formless Blade
 

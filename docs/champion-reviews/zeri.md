@@ -4,7 +4,7 @@ Patch: 16.24
 
 ## P - Living Battery
 
-Coverage: unsupported
+Coverage: partial
 
 Description signature: 3d333d851301092554e5da678e46aebd04cedace29fdc97fa4028ee13799a3ae
 
@@ -13,17 +13,37 @@ Description signature: 3d333d851301092554e5da678e46aebd04cedace29fdc97fa4028ee13
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet.
+All values come from the patch data. Set "Fully charged" on a combo step. All values come from the patch data. Not included yet: The kill threshold of uncharged attacks.
 
-### Living Battery Remaining Combat Behavior
+### Living Battery - Uncharged replaces the attack
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: timed-on-hit
-- Reason: The full patch description is retained and assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: attack-cycle
+- Reason: All values come from the patch data.
 
-Zeri's Attacks deal magic damage and are treated as Abilities. Moving and casting Burst Fire stores up energy in Zeri's Sparkpack. When fully charged her next Attack deals bonus damage.
+10 to 25 by level + 3% AP magic
+
+### Living Battery - Fully Charged replaces the attack
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: attack-cycle
+- Reason: Set "Fully charged" on a combo step. All values come from the patch data.
+
+75 to 160 by level + 110% AP + (1% to 11% by level) target max health magic
+
+### Living Battery Other Effects
+
+- Relevance: both
+- Disposition: custom
+- Coverage: unsupported
+- Template or handler: champion:221:P:review-required
+- Reason: Not included yet: The kill threshold of uncharged attacks.
+
+The kill threshold of uncharged attacks.
 
 ## Q - Burst Fire
 

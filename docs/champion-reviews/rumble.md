@@ -4,7 +4,7 @@ Patch: 16.24
 
 ## P - Junkyard Titan
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: 2fdaf35f856cf4e6f4bf426dd61e8aad54b84d16e8ddeccc287ec5ee11c488b4
 
@@ -13,17 +13,27 @@ Description signature: 2fdaf35f856cf4e6f4bf426dd61e8aad54b84d16e8ddeccc287ec5ee1
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Overheat temporarily grants attack speed and repeated basic-attack damage. The source is assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet.
+Set "Overheated" on a combo step. All values come from the patch data. Set "Overheated" on a combo step. All values come from the patch data.
 
-### Junkyard Titan Remaining Combat Behavior
+### Junkyard Titan
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: timed-on-hit
-- Reason: Overheat temporarily grants attack speed and repeated basic-attack damage. The source is assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: on-hit
+- Reason: Set "Overheated" on a combo step. All values come from the patch data.
 
-Every spell Rumble casts gives him Heat. When he reaches 50% Heat he reaches Danger Zone, granting all his basic abilities bonus effects. When he reaches 100% Heat, he starts Overheating, gaining bonus Attack Speed and granting his basic attacks bonus damage, but making him unable to cast spells for a few seconds.
+5 to 40 by level + 25% AP + 4% target max health
+
+### Junkyard Titan Attack speed
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: Set "Overheated" on a combo step. All values come from the patch data.
+
+30% to 100% by level
 
 ## Q - Flamespitter
 

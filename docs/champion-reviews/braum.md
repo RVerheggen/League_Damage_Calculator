@@ -4,7 +4,7 @@ Patch: 16.24
 
 ## P - Concussive Blows
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: f43c4ed09deea029c31c3ba5e6e30a2831c6b3d8c80d21cdcad49e1ed06ebabf
 
@@ -13,17 +13,27 @@ Description signature: f43c4ed09deea029c31c3ba5e6e30a2831c6b3d8c80d21cdcad49e1ed
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
+All values come from the patch data. All values come from the patch data.
 
-### Concussive Blows Remaining Combat Behavior
+### Concussive Blows - Stunned Target
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: conditional-amplifier
-- Reason: The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: on-hit
+- Reason: All values come from the patch data.
 
-Braum's basic attacks apply Concussive Blows. Once the first stack is applied, ally basic attacks also stack Concussive Blows. Upon reaching 4 stacks, the target is stunned and takes magic damage. For the next few seconds they cannot receive new stacks, but take bonus magic damage from Braum's attacks.
+10.4 to 78.4 by level
+
+### Concussive Blows
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: stacking-proc
+- Reason: All values come from the patch data.
+
+26 to 196 by level
 
 ## Q - Winter's Bite
 

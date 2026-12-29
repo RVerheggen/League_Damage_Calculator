@@ -4,7 +4,7 @@ Patch: 16.24
 
 ## P - Dauntless Instinct
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: 353c658ddc82af41185408d6a23a471b46611d028df5bd0eee04b125c421decf
 
@@ -13,17 +13,27 @@ Description signature: 353c658ddc82af41185408d6a23a471b46611d028df5bd0eee04b125c
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
+All values come from the patch data. Set "All Out" on a combo step. All values come from the patch data.
 
-### Dauntless Instinct Remaining Combat Behavior
+### Dauntless Instinct
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: stacking-proc
-- Reason: The full patch description is retained and assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: mark-and-consume
+- Reason: All values come from the patch data.
 
-K'Sante's Abilities mark targets to take more damage on his next Attack. When All Out, K'Sante deals more damage with all Attacks and Abilities.
+12 + (1% to 2% by level) target max health
+
+### Dauntless Instinct - All Out
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: on-hit
+- Reason: Set "All Out" on a combo step. All values come from the patch data.
+
+(1% + 1% per 100 bonus armor + 1% per 100 bonus magic resist) target max health
 
 ## Q - Ntofo Strikes
 

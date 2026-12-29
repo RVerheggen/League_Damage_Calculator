@@ -4,7 +4,7 @@ Patch: 16.24
 
 ## P - Royal Privilege
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: aa9b31a818836cc86d9d9a9de775e6ebca0ed835e21d621e2826288925751dd3
 
@@ -13,17 +13,17 @@ Description signature: aa9b31a818836cc86d9d9a9de775e6ebca0ed835e21d621e282628892
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Set "Took a new element since" on a combo step. All values come from the patch data.
 
-### Royal Privilege Remaining Combat Behavior
+### Royal Privilege
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: limited-attack-state
+- Reason: Set "Took a new element since" on a combo step. All values come from the patch data.
 
-Qiyana's first basic attack or ability against each enemy deals bonus damage.
+15 to 83 by level + 25% bonus AD + 30% AP
 
 ## Q - Elemental Wrath / Edge of Ixtal
 

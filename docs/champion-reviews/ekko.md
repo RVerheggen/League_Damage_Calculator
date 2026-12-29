@@ -4,7 +4,7 @@ Patch: 16.24
 
 ## P - Z-Drive Resonance
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: 9fb725b49c57cd75ce86002494b8249751bc928888d545e0109cab0d84964781
 
@@ -13,17 +13,17 @@ Description signature: 9fb725b49c57cd75ce86002494b8249751bc928888d545e0109cab0d8
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
+All values come from the patch data.
 
-### Z-Drive Resonance Remaining Combat Behavior
+### Z-Drive Resonance
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
+- Coverage: modeled
 - Template or handler: stacking-proc
-- Reason: The full patch description is retained and assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
+- Reason: All values come from the patch data.
 
-Every third attack or damaging spell on the same target deals bonus magic damage, and grants Ekko a burst of speed if the target is a champion.
+30 to 140 by level + 80% AP
 
 ## Q - Timewinder
 

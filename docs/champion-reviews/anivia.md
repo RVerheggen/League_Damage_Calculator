@@ -4,7 +4,7 @@ Patch: 16.24
 
 ## P - Rebirth
 
-Coverage: unsupported
+Coverage: out-of-scope
 
 Description signature: 0a37d5fa6cc65d5cacdf7c5f91d03f57e71bd052601e0f49506ba9dd5f60a123
 
@@ -13,17 +13,17 @@ Description signature: 0a37d5fa6cc65d5cacdf7c5f91d03f57e71bd052601e0f49506ba9dd5
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+This does not change the damage of a combo.
 
-### Rebirth Remaining Combat Behavior
+### Rebirth
 
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+- Relevance: neither
+- Disposition: out-of-scope
+- Coverage: out-of-scope
+- Template or handler: none
+- Reason: This does not change the damage of a combo.
 
-Upon taking fatal damage, Anivia reverts to an egg and is reborn with full health.
+It only works when someone dies.
 
 ## Q - Flash Frost
 

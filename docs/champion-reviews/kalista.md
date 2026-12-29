@@ -13,7 +13,7 @@ Description signature: 32442c154bb3bfac998bef2c1431fe8e77c1f2507cc7037363050c7ce
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+This does not change the damage of a combo.
 
 ### Martial Poise
 
@@ -21,9 +21,9 @@ The reviewed patch description contains no damage, mitigation, shield, offensive
 - Disposition: out-of-scope
 - Coverage: out-of-scope
 - Template or handler: none
-- Reason: The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+- Reason: This does not change the damage of a combo.
 
-Enter a movement command while winding up Kalista's basic attack or Pierce to lunge a short distance when she launches her attack.
+It only changes move speed or range.
 
 ## Q - Pierce
 

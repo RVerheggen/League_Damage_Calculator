@@ -4,7 +4,7 @@ Patch: 16.24
 
 ## P - Ravenous Flock
 
-Coverage: out-of-scope
+Coverage: modeled
 
 Description signature: 268e39584de4be90030e1a9fd80067496538f312c7e34be189422e2aaa375d8c
 
@@ -13,17 +13,17 @@ Description signature: 268e39584de4be90030e1a9fd80067496538f312c7e34be189422e2aa
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+All values come from the patch data.
 
-### Ravenous Flock
+### Ravenous Flock Max health
 
-- Relevance: neither
-- Disposition: out-of-scope
-- Coverage: out-of-scope
-- Template or handler: none
-- Reason: The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: All values come from the patch data.
 
-Swain's ravens collect Soul Fragments that heal him and permanently increase his maximum health.
+15 per stack
 
 ## Q - Death's Hand
 

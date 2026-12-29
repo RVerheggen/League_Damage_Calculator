@@ -4,7 +4,7 @@ Patch: 16.24
 
 ## P - Staggering Blow
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: aea3a38fd54ae710e3857902547b3e50023479dbc04a1f3c0ab5feab64364176
 
@@ -13,17 +13,17 @@ Description signature: aea3a38fd54ae710e3857902547b3e50023479dbc04a1f3c0ab5feab6
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+All values come from the patch data.
 
-### Staggering Blow Remaining Combat Behavior
+### Staggering Blow
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: limited-attack-state
+- Reason: All values come from the patch data.
 
-Nautilus' first Attack against a target deals increased physical damage and roots them briefly.
+14 to 116 by level
 
 ## Q - Dredge Line
 

@@ -4,7 +4,7 @@ Patch: 16.24
 
 ## P - Power Chord
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: a8a7ae96a9a0166615527f3bf76058a3eaf180429deee64386733e5728fbf18a
 
@@ -13,17 +13,17 @@ Description signature: a8a7ae96a9a0166615527f3bf76058a3eaf180429deee64386733e572
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet.
+All values come from the patch data.
 
-### Power Chord Remaining Combat Behavior
+### Power Chord
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: timed-on-hit
-- Reason: The full patch description is retained and assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: stacking-proc
+- Reason: All values come from the patch data.
 
-Accelerando: Sona gains non-Ultimate ability haste permanently for her basic abilities as she uses her abilities well, up to a cap. Beyond that cap, further successful uses reduce her ultimate's remaining cooldown instead. Power Chord: Every few spell casts, Sona's next attack will deal bonus magic damage in addition to an additional effect based on what basic Ability Sona last activated.
+more damage on the attack after three basic abilities, and more again when Hymn of Valor was last
 
 ## Q - Hymn of Valor
 

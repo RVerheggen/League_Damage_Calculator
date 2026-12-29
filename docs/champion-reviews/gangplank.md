@@ -4,7 +4,7 @@ Patch: 16.24
 
 ## P - Trial by Fire
 
-Coverage: out-of-scope
+Coverage: modeled
 
 Description signature: 384555e46ef58dfeda5a8664793ed2241e3e87e47eaf22940ae0619245ed5476
 
@@ -13,17 +13,17 @@ Description signature: 384555e46ef58dfeda5a8664793ed2241e3e87e47eaf22940ae061924
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+Set "Powder keg destroyed since" on a combo step. All values come from the patch data.
 
 ### Trial by Fire
 
-- Relevance: neither
-- Disposition: out-of-scope
-- Coverage: out-of-scope
-- Template or handler: none
-- Reason: The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: scheduled-damage
+- Reason: Set "Powder keg destroyed since" on a combo step. All values come from the patch data.
 
-Every few seconds, Gangplank's melee strike will set his opponent on fire.
+50 to 250 by level + 100% bonus AD over 2.5 seconds
 
 ## Q - Parrrley
 

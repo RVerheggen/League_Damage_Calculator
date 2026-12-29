@@ -4,7 +4,7 @@ Patch: 16.24
 
 ## P - Blast Shield
 
-Coverage: unsupported
+Coverage: out-of-scope
 
 Description signature: 158914b7d1d7ff821102e0f8ca90eceee10a9f3ca575ef66faf17bbc6efa5596
 
@@ -13,17 +13,17 @@ Description signature: 158914b7d1d7ff821102e0f8ca90eceee10a9f3ca575ef66faf17bbc6
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet.
+This does not change the damage of a combo.
 
-### Blast Shield Remaining Combat Behavior
+### Blast Shield
 
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: shield-with-lockout
-- Reason: The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet.
+- Relevance: neither
+- Disposition: out-of-scope
+- Coverage: out-of-scope
+- Template or handler: none
+- Reason: This does not change the damage of a combo.
 
-Vi charges a shield over time. The shield can be activated by hitting an enemy with an ability.
+The shield protects the champion who is attacking, and the target does not hit back.
 
 ## Q - Vault Breaker
 

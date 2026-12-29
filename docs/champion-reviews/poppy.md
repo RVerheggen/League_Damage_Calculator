@@ -4,7 +4,7 @@ Patch: 16.24
 
 ## P - Iron Ambassador
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: 2d0c452671e0f6c4de9df24964ca340896cfafc62f0c0a0cf2b824dc96e2631a
 
@@ -13,17 +13,27 @@ Description signature: 2d0c452671e0f6c4de9df24964ca340896cfafc62f0c0a0cf2b824dc9
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet.
+All values come from the patch data. Set "Picked up the buckler" on the champion. All values come from the patch data.
 
-### Iron Ambassador Remaining Combat Behavior
+### Iron Ambassador - Buckler
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: shield-with-lockout
-- Reason: The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: limited-attack-state
+- Reason: All values come from the patch data.
 
-Poppy throws her buckler that bounces off the target. Poppy can pick it up to gain a temporary shield.
+20 to 180 by level
+
+### Iron Ambassador Shield
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: shield-with-lockout
+- Reason: Set "Picked up the buckler" on the champion. All values come from the patch data.
+
+(0.11 to 0.2 by level) x 100% total health
 
 ## Q - Hammer Shock
 

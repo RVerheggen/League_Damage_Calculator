@@ -4,7 +4,7 @@ Patch: 16.24
 
 ## P - An Acquired Taste
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: 872a593efe3c5c8d9c1e8f7a78a6b674ffd6cedc85f62c75398c2b0be0dc8235
 
@@ -13,17 +13,17 @@ Description signature: 872a593efe3c5c8d9c1e8f7a78a6b674ffd6cedc85f62c75398c2b0be
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+All values come from the patch data.
 
-### An Acquired Taste Remaining Combat Behavior
+### An Acquired Taste
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: on-hit
+- Reason: All values come from the patch data.
 
-Tahm Kench puts the heft of his immense body behind his attacks, gaining extra damage based on his total health. Damaging enemy champions builds stacks of An Acquired Taste. At three stacks, he can use Devour on an enemy champion.
+5 to 60 by level + 4% bonus health + (100% bonus health) x 100% AP x 0.00012
 
 ## Q - Tongue Lash
 

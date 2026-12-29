@@ -4,7 +4,7 @@ Patch: 16.24
 
 ## P - Spirit Abjuration
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: 4af8fae09483221ddfd0db84c42c23f5462d3b445901014fe8617b402d2fbe1a
 
@@ -13,17 +13,17 @@ Description signature: 4af8fae09483221ddfd0db84c42c23f5462d3b445901014fe8617b402
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+All values come from the patch data.
 
-### Spirit Abjuration Remaining Combat Behavior
+### Spirit Abjuration
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: stacking-proc
+- Reason: All values come from the patch data.
 
-Aurora's spells and attacks exorcise spirits from the enemies she damages. Exorcised spirits follow Aurora around and heal her.
+(1% + 2.7% per 100 AP) target max health
 
 ## Q - Twofold Hex
 

@@ -4,7 +4,7 @@ Patch: 16.24
 
 ## P - Goes Where He Pleases
 
-Coverage: unsupported
+Coverage: out-of-scope
 
 Description signature: 3a4954c088cc15b0e2c96c10314d0e4be53212f2ff6c60a9afb02dec129da938
 
@@ -13,17 +13,17 @@ Description signature: 3a4954c088cc15b0e2c96c10314d0e4be53212f2ff6c60a9afb02dec1
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the cooldown-modifier family, but a complete reviewed binding has not been compiled yet.
+This does not change the damage of a combo.
 
-### Goes Where He Pleases Remaining Combat Behavior
+### Goes Where He Pleases
 
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: cooldown-modifier
-- Reason: The full patch description is retained and assigned to the cooldown-modifier family, but a complete reviewed binding has not been compiled yet.
+- Relevance: neither
+- Disposition: out-of-scope
+- Coverage: out-of-scope
+- Template or handler: none
+- Reason: This does not change the damage of a combo.
 
-Dr. Mundo resists the first Immobilizing effect that hits him, instead losing Health and dropping a chemical cannister nearby. Dr. Mundo can pick it up by walking over it, restoring Health and reducing this Ability's Cooldown. Dr. Mundo also has significantly increased Health regeneration.
+It only restores health or mana.
 
 ## Q - Infected Bonesaw
 

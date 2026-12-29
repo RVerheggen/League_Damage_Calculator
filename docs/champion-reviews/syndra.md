@@ -4,7 +4,7 @@ Patch: 16.24
 
 ## P - Transcendent
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: 8905a3bf1ca6258be322fd3a444b684cf4ef02285d836cb45d5822e85993a066
 
@@ -13,17 +13,27 @@ Description signature: 8905a3bf1ca6258be322fd3a444b684cf4ef02285d836cb45d5822e85
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Set "All Splinters collected" on the champion. All values come from the patch data. This does not change the damage of a combo.
 
-### Transcendent Remaining Combat Behavior
+### Transcendent Ability power
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: Set "All Splinters collected" on the champion. All values come from the patch data.
 
-Syndra collects Splinters of Wrath from gaining levels and damaging enemies which upgrade her abilities. Dark Sphere: Syndra can hold an additional charge Force of Will: Bonus true damage. Scatter the Weak: Increased width and slows all targets Unleashed Power: Executes low health targets
+15%
+
+### Transcendent
+
+- Relevance: neither
+- Disposition: out-of-scope
+- Coverage: out-of-scope
+- Template or handler: none
+- Reason: This does not change the damage of a combo.
+
+Upgraded abilities are described on the ability itself.
 
 ## Q - Dark Sphere
 

@@ -4,7 +4,7 @@ Patch: 16.24
 
 ## P - Divine Ascent
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: 1ff2fae3b94d123b9968ee2aa181b85199848629891d26115aaf82e70450a7c0
 
@@ -13,17 +13,37 @@ Description signature: 1ff2fae3b94d123b9968ee2aa181b85199848629891d26115aaf82e70
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the timed-stat-modifier family, but a complete reviewed binding has not been compiled yet.
+All values come from the patch data. All values come from the patch data. All values come from the patch data.
 
-### Divine Ascent Remaining Combat Behavior
+### Divine Ascent - Fire Wave
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: timed-stat-modifier
-- Reason: The full patch description is retained and assigned to the timed-stat-modifier family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: on-hit
+- Reason: All values come from the patch data.
 
-Kayle's attacks are empowered by the heavens as she levels up and spends skill points. Her wings are lit aflame as she progressively gains Attack Speed, Move Speed, Attack Range, and waves of fire on her attacks.
+20 to 41 by level + 25% AP + 10% bonus AD
+
+### Divine Ascent - Transcendent Fire Wave
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: on-hit
+- Reason: All values come from the patch data.
+
+20 to 41 by level + 25% AP + 10% bonus AD
+
+### Divine Ascent Attack speed
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: All values come from the patch data.
+
+6% per stack, up to 5
 
 ## Q - Radiant Blast
 

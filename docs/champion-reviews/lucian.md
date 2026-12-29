@@ -4,7 +4,7 @@ Patch: 16.24
 
 ## P - Lightslinger
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: fa9502b21a77c816909ea06f922a6673e5dd2335eefe5af88592d4051d2b674b
 
@@ -13,17 +13,27 @@ Description signature: fa9502b21a77c816909ea06f922a6673e5dd2335eefe5af88592d4051
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The passive combines an armed double shot with a separate two-attack magic-damage state and needs split reviewed components. The source is assigned to the limited-attack-state family, but a complete reviewed binding has not been compiled yet.
+All values come from the patch data. Set "Overcharged" on a combo step. All values come from the patch data.
 
-### Lightslinger Remaining Combat Behavior
+### Lightslinger - Second Shot
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: limited-attack-state
-- Reason: The passive combines an armed double shot with a separate two-attack magic-damage state and needs split reviewed components. The source is assigned to the limited-attack-state family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: arm-next-hit
+- Reason: All values come from the patch data.
 
-Whenever Lucian uses an ability, his next attack becomes a double-shot. When Lucian is healed or shielded by an ally, or when a nearby enemy Champion is immobilized, his next 2 basic attacks will deal bonus magic damage.
+(0.5 to 0.6 by level) x 100% total AD to (0.5 to 0.6 by level) x (1.75 + 100% bonus critical damage) x 100% total AD by critical strike
+
+### Lightslinger - Vigilance
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: on-hit
+- Reason: Set "Overcharged" on a combo step. All values come from the patch data.
+
+5 + 15% total AD
 
 ## Q - Piercing Light
 

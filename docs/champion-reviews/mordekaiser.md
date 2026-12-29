@@ -4,7 +4,7 @@ Patch: 16.24
 
 ## P - Darkness Rise
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: cce256c9baf09688b4a8031441f153af4dba51854d9108a68783ccaa202189f3
 
@@ -13,17 +13,27 @@ Description signature: cce256c9baf09688b4a8031441f153af4dba51854d9108a68783ccaa2
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+All values come from the patch data. All values come from the patch data.
 
-### Darkness Rise Remaining Combat Behavior
+### Darkness Rise
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: on-hit
+- Reason: All values come from the patch data.
 
-Mordekaiser gains a powerful damage aura and Move Speed after landing 3 attacks or spells against champions or monsters.
+40% AP
+
+### Darkness Rise
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: scheduled-damage
+- Reason: All values come from the patch data.
+
+5 + 30% AP + (1% to 5% by level) target max health per second over 4 seconds
 
 ## Q - Obliterate
 

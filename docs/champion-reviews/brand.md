@@ -4,7 +4,7 @@ Patch: 16.24
 
 ## P - Blaze
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: c0c46e276636a275a5dc358cd3c73445a3a915433cdf62c64d4fca1450e6fa71
 
@@ -13,17 +13,27 @@ Description signature: c0c46e276636a275a5dc358cd3c73445a3a915433cdf62c64d4fca145
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
+All values come from the patch data. All values come from the patch data.
 
-### Blaze Remaining Combat Behavior
+### Blaze - Ablaze
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: stacking-proc
-- Reason: The full patch description is retained and assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: scheduled-damage
+- Reason: All values come from the patch data.
 
-Brand's spells light his targets ablaze, dealing damage over 4 seconds, stacking up to 3 times. If Brand kills an enemy while it is ablaze he regains mana. When Blaze reaches max stacks on a Champion or large monster, it becomes unstable. It detonates in 2 seconds, applying spell effects and dealing massive damage in an area around the victim.
+2% target max health over 4 seconds, up to 3 stacks
+
+### Blaze - Explosion
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: stacking-proc
+- Reason: All values come from the patch data.
+
+(6% to 12% by level + 2% per 100 AP) target max health
 
 ## Q - Sear
 

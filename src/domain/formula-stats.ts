@@ -28,6 +28,8 @@ export function formulaStats(stats: ResolvedStats): Record<string, number> {
     bonusAttackSpeed: stats.bonusAttackSpeed ?? 0,
     totalCritChance: Math.max(0, Math.min(100, stats.critChance)) / 100,
     totalCritDamage: stats.critDamage / 100,
+    bonusCritDamage: (stats.critDamage - (stats.baseCritDamage ?? stats.critDamage)) / 100,
+    missingHealthShare: stats.maxHealth > 0 ? Math.max(0, 1 - stats.currentHealth / stats.maxHealth) : 0,
     totalLethality: stats.lethality,
   };
 }

@@ -4,7 +4,7 @@ Patch: 16.24
 
 ## P - Bridge Between
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: 0baa17f177914a2cbf5eb2123cf5e623097798a42612d7ee9065e00e6fe2ed66
 
@@ -13,17 +13,17 @@ Description signature: 0baa17f177914a2cbf5eb2123cf5e623097798a42612d7ee9065e00e6
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-A stance cast grants attack speed to the next two attacks. The source is assigned to the limited-attack-state family, but a complete reviewed binding has not been compiled yet.
+All values come from the patch data.
 
-### Bridge Between Remaining Combat Behavior
+### Bridge Between attack speed
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: limited-attack-state
-- Reason: A stance cast grants attack speed to the next two attacks. The source is assigned to the limited-attack-state family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: arm-next-hit
+- Reason: All values come from the patch data.
 
-Udyr has four basic Abilities that swap between Stances and can Recast an Ability to renew it with Ultimate benefits. Additionally, after using an Ability, Udyr's next two Attacks gain Attack Speed.
+30%
 
 ## Q - Wilding Claw
 

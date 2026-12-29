@@ -13,7 +13,7 @@ Description signature: 94f318b7fa4acc6cbb8c891532d3df4658a214e47ad9b4421bfb82b9e
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+This does not change the damage of a combo.
 
 ### Pyromania
 
@@ -21,9 +21,9 @@ The reviewed patch description contains no damage, mitigation, shield, offensive
 - Disposition: out-of-scope
 - Coverage: out-of-scope
 - Template or handler: none
-- Reason: The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+- Reason: This does not change the damage of a combo.
 
-After casting 4 spells, Annie's next offensive spell will stun the target. Annie begins the game and respawns with Pyromania available.
+It only stuns, slows or moves.
 
 ## Q - Disintegrate
 

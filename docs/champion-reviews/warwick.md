@@ -4,7 +4,7 @@ Patch: 16.24
 
 ## P - Eternal Hunger
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: 2f62494097dab7a1d73a96160d721da46cf3d30eaf2612ef3a8dfd9fd03f760c
 
@@ -13,17 +13,17 @@ Description signature: 2f62494097dab7a1d73a96160d721da46cf3d30eaf2612ef3a8dfd9fd
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet.
+All values come from the patch data.
 
-### Eternal Hunger Remaining Combat Behavior
+### Eternal Hunger
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: timed-on-hit
-- Reason: The full patch description is retained and assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: on-hit
+- Reason: All values come from the patch data.
 
-Warwick's basic attacks deal bonus magic damage. If Warwick is below 50% health, he heals the same amount. If Warwick is below 25% health, this healing triples.
+6 to 55 by level + 15% bonus AD + 10% AP
 
 ## Q - Jaws of the Beast
 

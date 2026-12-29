@@ -4,7 +4,7 @@ Patch: 16.24
 
 ## P - Fey Feathers
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: af2d70c5aa335c7d8e1ed57ea3cbc9348fbcb0bcc5000789e271369383f43f48
 
@@ -13,17 +13,17 @@ Description signature: af2d70c5aa335c7d8e1ed57ea3cbc9348fbcb0bcc5000789e27136938
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet.
+Set "Fey Feathers ready" on the champion. All values come from the patch data.
 
-### Fey Feathers Remaining Combat Behavior
+### Fey Feathers Shield
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
+- Coverage: modeled
 - Template or handler: shield-with-lockout
-- Reason: The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet.
+- Reason: Set "Fey Feathers ready" on the champion. All values come from the patch data.
 
-Rakan periodically gains a shield.
+30 to 225 by level + 95% AP
 
 ## Q - Gleaming Quill
 

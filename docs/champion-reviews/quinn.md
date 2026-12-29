@@ -4,7 +4,7 @@ Patch: 16.24
 
 ## P - Harrier
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: a56e29f8b26495285781a7f51919bb2e5f59fc52156d07ec592d910d6517b049
 
@@ -13,17 +13,17 @@ Description signature: a56e29f8b26495285781a7f51919bb2e5f59fc52156d07ec592d910d6
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
+Set "Marked by Valor" on a combo step. All values come from the patch data.
 
-### Harrier Remaining Combat Behavior
+### Harrier
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: stacking-proc
-- Reason: The full patch description is retained and assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: on-hit
+- Reason: Set "Marked by Valor" on a combo step. All values come from the patch data.
 
-Valor, Quinn's Demacian eagle, periodically marks enemies with Harrier. Quinn's first basic attack against Harrier targets will deal bonus physical damage.
+15 to 120 by level + 40% bonus AD
 
 ## Q - Blinding Assault
 

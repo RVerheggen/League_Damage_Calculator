@@ -4,7 +4,7 @@ Patch: 16.24
 
 ## P - Double Strike
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: 033514ae286fee809d410bad94b23f7d2ad1a2cc94e45d67b47dd28f53dbda0a
 
@@ -13,17 +13,17 @@ Description signature: 033514ae286fee809d410bad94b23f7d2ad1a2cc94e45d67b47dd28f5
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Double Strike is damage-relevant and mapped to the attack-cycle family. It must count qualifying attacks and emit a second attack packet at its threshold.
+All values come from the patch data.
 
-### Double Strike Cycle
+### Double Strike - Second Strike
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: attack-cycle
-- Reason: The runtime does not yet combine a persistent attack cycle with a second basic-attack packet and its trigger policy.
+- Coverage: modeled
+- Template or handler: stacking-proc
+- Reason: All values come from the patch data.
 
-Consecutive basic attacks advance a cycle whose threshold attack strikes twice.
+50% total AD
 
 ## Q - Alpha Strike
 

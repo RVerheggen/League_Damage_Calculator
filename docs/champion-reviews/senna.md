@@ -4,7 +4,7 @@ Patch: 16.24
 
 ## P - Absolution
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: e7b644f983b9430e532e71952c528eb4960d54f0c7a7c71a7a7d2f2ef918462b
 
@@ -13,17 +13,57 @@ Description signature: e7b644f983b9430e532e71952c528eb4960d54f0c7a7c71a7a7d2f2ef
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
+All values come from the patch data. All values come from the patch data. All values come from the patch data. All values come from the patch data. All values come from the patch data.
 
-### Absolution Remaining Combat Behavior
+### Absolution Attack damage
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: conditional-amplifier
-- Reason: The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: All values come from the patch data.
 
-When units die near Senna, their souls are periodically trapped by the Black Mist. Senna can attack these souls to free them, absorbing the Mist that held them in death. Mist fuels her Relic Cannon's power with increased Attack Damage, Attack Range, and Critical Strike Chance. Attacks from Senna's Relic Cannon take longer to fire, deal bonus damage, and briefly grant her a portion of her target's Move Speed.
+0.75 per stack
+
+### Absolution Critical strike chance
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: All values come from the patch data.
+
+whole steps of 0.5% per stack
+
+### Absolution Critical strike damage
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: All values come from the patch data.
+
+-20%
+
+### Absolution - Relic Cannon
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: on-hit
+- Reason: All values come from the patch data.
+
+20% total AD
+
+### Absolution - Mist
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: stacking-proc
+- Reason: All values come from the patch data.
+
+(1% to 10% by level) target current health
 
 ## Q - Piercing Darkness
 

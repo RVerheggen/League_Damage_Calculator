@@ -742,8 +742,9 @@ test("Gwen Skip 'n Slash applies timed stats and on-hit damage, refunds E once, 
     action("early-e", "ability", "E"),
   ];
   const result = simulate(scenario, champions, new Map(), new Map());
-  closeTo(result.steps.find((step) => step.id === "first")?.preMitigation.magic ?? 0, 35);
-  closeTo(result.steps.find((step) => step.id === "second")?.preMitigation.magic ?? 0, 35);
+  // 35 from Skip 'n Slash and 1.6% of the target's 5000 health from A Thousand Cuts.
+  closeTo(result.steps.find((step) => step.id === "first")?.preMitigation.magic ?? 0, 115);
+  closeTo(result.steps.find((step) => step.id === "second")?.preMitigation.magic ?? 0, 115);
   assert.ok(nestedTriggers(result.steps.find((step) => step.id === "first")?.triggers ?? []).some((trigger) => trigger.label === "Skip 'n Slash Refund Consumed"));
   assert.equal(nestedTriggers(result.steps.find((step) => step.id === "second")?.triggers ?? []).some((trigger) => trigger.label === "Skip 'n Slash Cooldown Refund"), false);
   assert.ok(result.steps.find((step) => step.id === "early-e")?.warnings.some((warning) => warning.includes("before its modeled cooldown")));
@@ -753,7 +754,8 @@ test("Gwen Skip 'n Slash applies timed stats and on-hit damage, refunds E once, 
   expired.attacker.abilityRanks.E = 1;
   expired.combo = [action("e", "ability", "E"), action("wait", "wait", "WAIT", 4), action("attack", "attack", "AA")];
   const expiredResult = simulate(expired, champions, new Map(), new Map());
-  assert.equal(expiredResult.steps.find((step) => step.id === "attack")?.preMitigation.magic, 0);
+  // Only A Thousand Cuts is left: 1% of 5000 health without ability power.
+  closeTo(expiredResult.steps.find((step) => step.id === "attack")?.preMitigation.magic ?? 0, 50);
   assert.ok(nestedTriggers(expiredResult.steps.find((step) => step.id === "wait")?.triggers ?? []).some((trigger) => trigger.label === "Skip 'n Slash Expired"));
 });
 
@@ -844,7 +846,8 @@ test("limited attack states preserve misses, consume one hit at a time, and expi
   knuckle.combo = [action("q", "ability", "Q"), action("one", "attack", "AA", 0.1), action("two", "attack", "AA", 0.1), action("spent", "attack", "AA", 0.1)];
   const knuckleResult = simulate(knuckle, new Map([[875, sett], [900, target]]), new Map(), new Map());
   closeTo(knuckleResult.steps.find((step) => step.id === "one")?.preMitigation.physical ?? 0, 210);
-  closeTo(knuckleResult.steps.find((step) => step.id === "two")?.preMitigation.physical ?? 0, 210);
+  // The second attack is a right punch: 5 plus 55% of 40 bonus attack damage.
+  closeTo(knuckleResult.steps.find((step) => step.id === "two")?.preMitigation.physical ?? 0, 237);
   closeTo(knuckleResult.steps.find((step) => step.id === "spent")?.preMitigation.physical ?? 0, 100);
 
   const expired = duel(875, 900);
@@ -859,7 +862,8 @@ test("limited attack states preserve misses, consume one hit at a time, and expi
   preservedExpiry.combo = [action("q", "ability", "Q"), action("late-first", "attack", "AA", 3.9), action("too-late", "attack", "AA", 0.1)];
   const preservedExpiryResult = simulate(preservedExpiry, new Map([[875, sett], [900, target]]), new Map(), new Map());
   closeTo(preservedExpiryResult.steps.find((step) => step.id === "late-first")?.preMitigation.physical ?? 0, 210);
-  closeTo(preservedExpiryResult.steps.find((step) => step.id === "too-late")?.preMitigation.physical ?? 0, 100);
+  // Knuckle Down is gone, and the normal right punch still adds 27.
+  closeTo(preservedExpiryResult.steps.find((step) => step.id === "too-late")?.preMitigation.physical ?? 0, 127);
 });
 
 test("Shen Twilight Assault selects normal or champion-collision attacks from typed cast data", () => {
@@ -935,8 +939,8 @@ test("repeated attack audit keeps automatic, recurring, and cyclic sources visib
   assert.equal(kled.spells.find((spell) => spell.key === "W")?.castable, false);
   assert.equal(kled.spells.find((spell) => spell.key === "W")?.review?.components[0].template, "automatic-attack-sequence");
   assert.equal(draven.spells.find((spell) => spell.key === "Q")?.review?.components[0].template, "recurring-attack-state");
-  assert.equal(yi.passive?.review.components[0].template, "attack-cycle");
-  assert.equal(sett.passive?.review.components[0].template, "attack-cycle");
+  assert.equal(yi.passive?.review.components[0].template, "stacking-proc");
+  assert.equal(sett.passive?.review.components[0].template, "stacking-proc");
   assert.equal(xayah.spells.find((spell) => spell.key === "W")?.classification, "unsupported");
   const xinQ = xin.spells.find((spell) => spell.key === "Q");
   assert.equal(xinQ?.classification, "unsupported");

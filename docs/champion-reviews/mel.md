@@ -4,7 +4,7 @@ Patch: 16.24
 
 ## P - Searing Brilliance
 
-Coverage: unsupported
+Coverage: partial
 
 Description signature: 6cb71c32bc11cd800bd2da27c072fcfe1857b387a3eb04f35ced5b9450957c9e
 
@@ -13,17 +13,27 @@ Description signature: 6cb71c32bc11cd800bd2da27c072fcfe1857b387a3eb04f35ced5b945
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet.
+All values come from the patch data. Not included yet: The kill threshold from Overwhelm.
 
-### Searing Brilliance Remaining Combat Behavior
+### Searing Brilliance - Extra Projectiles
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: timed-on-hit
-- Reason: The full patch description is retained and assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: arm-next-hit
+- Reason: All values come from the patch data.
 
-Whenever Mel uses an ability, she gains three bonus projectiles (up to nine maximum) on her next attack. When Mel deals damage through an ability or attack, she applies Overwhelm, which can stack infinitely. If the enemy is hit by Mel with enough Overwhelm damage, the stacks are consumed to execute the target.
+(4 to 30 by level + 4% AP) x (number of stacks)
+
+### Searing Brilliance Other Effects
+
+- Relevance: both
+- Disposition: custom
+- Coverage: unsupported
+- Template or handler: champion:800:P:review-required
+- Reason: Not included yet: The kill threshold from Overwhelm.
+
+The kill threshold from Overwhelm.
 
 ## Q - Radiant Barrage
 

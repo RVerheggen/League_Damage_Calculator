@@ -4,7 +4,7 @@ Patch: 16.24
 
 ## P - Pit Grit
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: dcd91c3da8dfa44ad8544f94286d942185e8e2fc66d4c60b8f70a5b4d4da22ec
 
@@ -13,27 +13,17 @@ Description signature: dcd91c3da8dfa44ad8544f94286d942185e8e2fc66d4c60b8f70a5b4d
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Pit Grit is damage-relevant and mapped to the attack-cycle family. Left and right punches alternate, and the right punch has separate damage and timing.
+All values come from the patch data.
 
-### Left And Right Punch Cycle
+### Pit Grit - Right Punch
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: attack-cycle
-- Reason: The runtime does not yet persist an alternating attack variant while preserving the selected attack outcome.
+- Coverage: modeled
+- Template or handler: stacking-proc
+- Reason: All values come from the patch data.
 
-Basic attacks alternate between left and right punches. The right punch is faster and deals additional damage.
-
-### Missing-Health Regeneration
-
-- Relevance: neither
-- Disposition: out-of-scope
-- Coverage: out-of-scope
-- Template or handler: none
-- Reason: Healing totals are outside scope because this one-way damage simulation does not use attacker regeneration to change outgoing damage.
-
-Sett gains health regeneration based on missing health.
+5 to 90 by level + 55% bonus AD
 
 ## Q - Knuckle Down
 

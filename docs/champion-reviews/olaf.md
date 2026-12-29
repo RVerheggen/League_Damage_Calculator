@@ -4,7 +4,7 @@ Patch: 16.24
 
 ## P - Berserker Rage
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: 818ec71598af62843a63df43e3606446619687bf0dfaf814a9cb41b78eed9f43
 
@@ -13,17 +13,17 @@ Description signature: 818ec71598af62843a63df43e3606446619687bf0dfaf814a9cb41b78
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the timed-stat-modifier family, but a complete reviewed binding has not been compiled yet.
+All values come from the patch data.
 
-### Berserker Rage Remaining Combat Behavior
+### Berserker Rage Attack speed
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
+- Coverage: modeled
 - Template or handler: timed-stat-modifier
-- Reason: The full patch description is retained and assigned to the timed-stat-modifier family, but a complete reviewed binding has not been compiled yet.
+- Reason: All values come from the patch data.
 
-Olaf gains Attack Speed and Life Steal based on his missing Health.
+(0.5 to 1 by level) x (min(1, 142.857% missing health share)) x 100%
 
 ## Q - Undertow
 

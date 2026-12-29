@@ -4,7 +4,7 @@ Patch: 16.24
 
 ## P - Whisper
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: 624aeb0fd075d1a6dabc563cf823e7440310b5ea1669377c294aa941e8649224
 
@@ -13,17 +13,37 @@ Description signature: 624aeb0fd075d1a6dabc563cf823e7440310b5ea1669377c294aa941e
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Ammunition and the fourth shot create a persistent ordered attack cycle. The source is assigned to the attack-cycle family, but a complete reviewed binding has not been compiled yet.
+All values come from the patch data. All values come from the patch data. All values come from the patch data.
 
-### Whisper Remaining Combat Behavior
+### Whisper Attack damage
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: attack-cycle
-- Reason: Ammunition and the fourth shot create a persistent ordered attack cycle. The source is assigned to the attack-cycle family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: All values come from the patch data.
 
-Jhin's hand cannon, Whisper, is a precise instrument designed to deal superior damage. It fires at a fixed rate and carries only four shots. Jhin imbues the final bullet with dark magics to critically strike and deal bonus execute damage. Whenever Whisper crits, it inspires Jhin with a burst of Move Speed.
+4% to 44% by level + 35% per 100% total critical chance + 30% per 100% bonus attack speed
+
+### Whisper Critical strike damage
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: All values come from the patch data.
+
+-25%
+
+### Whisper - Final Shot replaces the attack
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: attack-cycle
+- Reason: All values come from the patch data.
+
+(100% total critical damage) x 100% total AD + (15% to 25% by level) target missing health physical
 
 ## Q - Dancing Grenade
 

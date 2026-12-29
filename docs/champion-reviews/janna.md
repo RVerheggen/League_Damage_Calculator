@@ -4,7 +4,7 @@ Patch: 16.24
 
 ## P - Tailwind
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: fa5ba94d14d433e0584becc7b1b9b8a814e46a1a9eb31df59dec773150e8ae6d
 
@@ -13,17 +13,17 @@ Description signature: fa5ba94d14d433e0584becc7b1b9b8a814e46a1a9eb31df59dec77315
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+All values come from the patch data.
 
-### Tailwind Remaining Combat Behavior
+### Tailwind
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: on-hit
+- Reason: All values come from the patch data.
 
-Janna's allies gain Move Speed moving towards her. Janna deals a portion of bonus Move Speed as bonus magic damage on hit and with Zephyr.
+30% bonus move speed
 
 ## Q - Howling Gale
 

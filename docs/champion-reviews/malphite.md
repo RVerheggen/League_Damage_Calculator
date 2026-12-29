@@ -4,7 +4,7 @@ Patch: 16.24
 
 ## P - Granite Shield
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: c277dbe21455cacd268757b7d341d8226bf8e2a4d268012f52ecadb6a6dd2066
 
@@ -13,17 +13,17 @@ Description signature: c277dbe21455cacd268757b7d341d8226bf8e2a4d268012f52ecadb6a
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet.
+Set "Granite Shield ready" on the champion. All values come from the patch data.
 
-### Granite Shield Remaining Combat Behavior
+### Granite Shield
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
+- Coverage: modeled
 - Template or handler: shield-with-lockout
-- Reason: The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet.
+- Reason: Set "Granite Shield ready" on the champion. All values come from the patch data.
 
-Malphite is shielded by a layer of rock which absorbs damage up to 10% of his maximum Health. If Malphite has not been hit for a few seconds, this effect recharges.
+10% total health
 
 ## Q - Seismic Shard
 

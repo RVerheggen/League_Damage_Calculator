@@ -4,7 +4,7 @@ Patch: 16.24
 
 ## P - Battle Fury
 
-Coverage: out-of-scope
+Coverage: modeled
 
 Description signature: 4e9d8e7c2317c222d331d9e42c307f7ba8940cd63edeac1c046537ec5f9cab15
 
@@ -13,17 +13,17 @@ Description signature: 4e9d8e7c2317c222d331d9e42c307f7ba8940cd63edeac1c046537ec5
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+All values come from the patch data.
 
-### Battle Fury
+### Battle Fury Critical strike chance
 
-- Relevance: neither
-- Disposition: out-of-scope
-- Coverage: out-of-scope
-- Template or handler: none
-- Reason: The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: All values come from the patch data.
 
-Tryndamere gains Fury for each attack, critical strike, and killing blow he makes. Fury passively increases his Critical Strike Chance and can be consumed with his Bloodlust spell.
+0.5% per stack
 
 ## Q - Bloodlust
 

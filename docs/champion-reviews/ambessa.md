@@ -4,7 +4,7 @@ Patch: 16.24
 
 ## P - Drakehound's Step
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: a85aafdb41616195c0a929fa7d8f5fc492fe5a072cc91a1f4a83fbe5bffbc105
 
@@ -13,17 +13,17 @@ Description signature: a85aafdb41616195c0a929fa7d8f5fc492fe5a072cc91a1f4a83fbe5b
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet.
+All values come from the patch data.
 
-### Drakehound's Step Remaining Combat Behavior
+### Drakehound's Step
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: timed-on-hit
-- Reason: The full patch description is retained and assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: arm-next-hit
+- Reason: All values come from the patch data.
 
-Entering an attack or movement command while casting an ability will cause Ambessa to dash a short distance once the ability is cast, granting her next attack bonus range, damage, and attack speed, and refunding energy.
+5 to 25 by level + 20% bonus AD. Drakehound's Step attack speed: 50%
 
 ## Q - Cunning Sweep / Sundering Slam
 

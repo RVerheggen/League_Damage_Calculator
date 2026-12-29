@@ -4,7 +4,7 @@ Patch: 16.24
 
 ## P - Silver Stake
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: fdb4f32ebe8619163570e3d69713a4253f9ed484d999066028a3387aff51d07d
 
@@ -13,17 +13,17 @@ Description signature: fdb4f32ebe8619163570e3d69713a4253f9ed484d999066028a3387af
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet.
+All values come from the patch data.
 
-### Silver Stake Remaining Combat Behavior
+### Silver Stake
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: timed-on-hit
-- Reason: The full patch description is retained and assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: on-hit
+- Reason: All values come from the patch data.
 
-Locke's attacks deal additional magic damage On-Hit, increased based on enemy missing Health.
+5 to 40 by level + 10% AP to 10 to 80 by level + 20% AP by target missing health
 
 ## Q - Ritual Nails
 

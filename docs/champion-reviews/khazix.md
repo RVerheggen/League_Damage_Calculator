@@ -4,7 +4,7 @@ Patch: 16.24
 
 ## P - Unseen Threat
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: c966784ec30b58b1631e3e56bd8f0e46dc2aecf0f000ab74afafc4d3c141a0da
 
@@ -13,17 +13,17 @@ Description signature: c966784ec30b58b1631e3e56bd8f0e46dc2aecf0f000ab74afafc4d3c
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
+Set "Unseen by the target" on a combo step. All values come from the patch data.
 
-### Unseen Threat Remaining Combat Behavior
+### Unseen Threat
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: stacking-proc
-- Reason: The full patch description is retained and assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: on-hit
+- Reason: Set "Unseen by the target" on a combo step. All values come from the patch data.
 
-Nearby enemies that are Isolated from their allies are marked. Kha'Zix's abilities have interactions with Isolated targets. When Kha'Zix is not visible to the enemy team, he gains Unseen Threat, causing his next basic attack against an enemy champion to deal bonus magic damage and slow them for a few seconds.
+22 to 141 by level + 50% bonus AD
 
 ## Q - Taste Their Fear
 

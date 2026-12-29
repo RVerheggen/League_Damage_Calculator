@@ -4,7 +4,7 @@ Patch: 16.24
 
 ## P - Sap Magic
 
-Coverage: unsupported
+Coverage: out-of-scope
 
 Description signature: 80e714836962db260a23c1b709f1713e3501f9a10eddca3c8a2a7f40ad9c8955
 
@@ -13,17 +13,17 @@ Description signature: 80e714836962db260a23c1b709f1713e3501f9a10eddca3c8a2a7f40a
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the cooldown-modifier family, but a complete reviewed binding has not been compiled yet.
+This does not change the damage of a combo.
 
-### Sap Magic Remaining Combat Behavior
+### Sap Magic
 
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: cooldown-modifier
-- Reason: The full patch description is retained and assigned to the cooldown-modifier family, but a complete reviewed binding has not been compiled yet.
+- Relevance: neither
+- Disposition: out-of-scope
+- Coverage: out-of-scope
+- Template or handler: none
+- Reason: This does not change the damage of a combo.
 
-Maokai's basic attack also heals him and deals additional damage on a moderate cooldown. Each time Maokai casts a spell or is struck by an enemy's spell, this cooldown is reduced.
+It only restores health or mana.
 
 ## Q - Bramble Smash
 

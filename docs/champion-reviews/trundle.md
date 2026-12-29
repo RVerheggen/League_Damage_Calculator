@@ -13,7 +13,7 @@ Description signature: 5586cee7df692ae9a91a5d0f1dc389edc3fe33c3847f6be73a6ab87f1
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+This does not change the damage of a combo.
 
 ### King's Tribute
 
@@ -21,9 +21,9 @@ The reviewed patch description contains no damage, mitigation, shield, offensive
 - Disposition: out-of-scope
 - Coverage: out-of-scope
 - Template or handler: none
-- Reason: The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+- Reason: This does not change the damage of a combo.
 
-When an enemy unit dies near Trundle, he heals for a percent of its maximum Health.
+It only restores health or mana.
 
 ## Q - Chomp
 

@@ -4,7 +4,7 @@ Patch: 16.24
 
 ## P - Assassin's Mark
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: 28acd9a48d33d2cf64d6e801cd74d3b92c7d4abdc492befda9319ddffca61c99
 
@@ -13,17 +13,17 @@ Description signature: 28acd9a48d33d2cf64d6e801cd74d3b92c7d4abdc492befda9319ddff
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet.
+Set "Crossed the ring" on a combo step. All values come from the patch data.
 
-### Assassin's Mark Remaining Combat Behavior
+### Assassin's Mark
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: timed-on-hit
-- Reason: The full patch description is retained and assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: on-hit
+- Reason: Set "Crossed the ring" on a combo step. All values come from the patch data.
 
-Dealing spell damage to a champion creates a ring of energy around them. Exiting that ring empowers Akali's next Attack with bonus range and damage.
+35 to 182 by level + 60% bonus AD + 55% AP
 
 ## Q - Five Point Strike
 

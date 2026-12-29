@@ -4,7 +4,7 @@ Patch: 16.24
 
 ## P - Hextech Munitions
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: 4138dbdf7c1f1917d690ed3b8b6089fd506876846e0973e26e59f095872d8b3a
 
@@ -13,17 +13,17 @@ Description signature: 4138dbdf7c1f1917d690ed3b8b6089fd506876846e0973e26e59f0958
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the timed-stat-modifier family, but a complete reviewed binding has not been compiled yet.
+All values come from the patch data.
 
-### Hextech Munitions Remaining Combat Behavior
+### Hextech Munitions
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: timed-stat-modifier
-- Reason: The full patch description is retained and assigned to the timed-stat-modifier family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: on-hit
+- Reason: All values come from the patch data.
 
-A percentage of Corki's basic attack damage is dealt as bonus true damage.
+20% total AD
 
 ## Q - Phosphorus Bomb
 

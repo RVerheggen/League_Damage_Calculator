@@ -4,7 +4,7 @@ Patch: 16.24
 
 ## P - Stone Skin
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: d69bf04b6ad4af6f1871e465dd08b9ba9df63a7bdf037a9b94feb371c3c6a668
 
@@ -13,17 +13,17 @@ Description signature: d69bf04b6ad4af6f1871e465dd08b9ba9df63a7bdf037a9b94feb371c
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the resistance-modifier family, but a complete reviewed binding has not been compiled yet.
+All values come from the patch data.
 
-### Stone Skin Remaining Combat Behavior
+### Stone Skin Armor
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: resistance-modifier
-- Reason: The full patch description is retained and assigned to the resistance-modifier family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: All values come from the patch data.
 
-Wukong gains stacking armor and max health regeneration while fighting champions and monsters.
+(4.5 to 10 by level) x (1 + number of stacks)
 
 ## Q - Crushing Blow
 

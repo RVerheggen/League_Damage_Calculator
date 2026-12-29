@@ -4,7 +4,7 @@ Patch: 16.24
 
 ## P - Call of the Freljord
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: 875d498245367c032f4e915d460de7d84d527d0cec40cb2100c9179f8b7c4e7c
 
@@ -13,17 +13,27 @@ Description signature: 875d498245367c032f4e915d460de7d84d527d0cec40cb2100c9179f8
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The temporary Call buff changes attack speed and repeated basic-attack damage. The source is assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet.
+All values come from the patch data. This does not change the damage of a combo.
 
-### Call of the Freljord Remaining Combat Behavior
+### Call of the Freljord Attack Speed
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: timed-on-hit
-- Reason: The temporary Call buff changes attack speed and repeated basic-attack damage. The source is assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: All values come from the patch data.
 
-Nunu increases the attack speed and Move Speed of Willump and a nearby ally, and causes Willump's basic attacks to damage enemies around the target.
+bonus attack speed after dealing damage
+
+### Call of the Freljord
+
+- Relevance: neither
+- Disposition: out-of-scope
+- Coverage: out-of-scope
+- Template or handler: none
+- Reason: This does not change the damage of a combo.
+
+The extra damage only hits other enemies nearby.
 
 ## Q - Consume
 

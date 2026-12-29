@@ -4,7 +4,7 @@ Patch: 16.24
 
 ## P - Illumination
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: 2a39d497159dce83991173489eac8471525b3a65bdc01970b06594b61bcb4305
 
@@ -13,17 +13,17 @@ Description signature: 2a39d497159dce83991173489eac8471525b3a65bdc01970b06594b61
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet.
+All values come from the patch data.
 
-### Illumination Remaining Combat Behavior
+### Illumination
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: timed-on-hit
-- Reason: The full patch description is retained and assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: mark-and-consume
+- Reason: All values come from the patch data.
 
-Lux's damaging spells charge the target with energy for a few seconds. Lux's next attack ignites the energy, dealing bonus magic damage (depending on Lux's level) to the target.
+30 to 200 by level + 35% AP
 
 ## Q - Light Binding
 

@@ -4,7 +4,7 @@ Patch: 16.24
 
 ## P - Perseverance
 
-Coverage: unsupported
+Coverage: out-of-scope
 
 Description signature: b65352c4cf6a0037a8fe35ac00a6c94b8ae76d702f52c8603ce8913fed19f227
 
@@ -13,17 +13,17 @@ Description signature: b65352c4cf6a0037a8fe35ac00a6c94b8ae76d702f52c8603ce8913fe
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the scheduled-damage family, but a complete reviewed binding has not been compiled yet.
+This does not change the damage of a combo.
 
-### Perseverance Remaining Combat Behavior
+### Perseverance
 
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: scheduled-damage
-- Reason: The full patch description is retained and assigned to the scheduled-damage family, but a complete reviewed binding has not been compiled yet.
+- Relevance: neither
+- Disposition: out-of-scope
+- Coverage: out-of-scope
+- Template or handler: none
+- Reason: This does not change the damage of a combo.
 
-If Garen has not recently been struck by damage or enemy abilities, he regenerates a percentage of his total health each second.
+It only restores health or mana.
 
 ## Q - Decisive Strike
 

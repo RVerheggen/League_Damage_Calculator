@@ -4,7 +4,7 @@ Patch: 16.24
 
 ## P - Backstab
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: 8b182f0da43613e8ed33a33f7148e873ab85dbebd6590aaea0882075b8e49a81
 
@@ -13,17 +13,37 @@ Description signature: 8b182f0da43613e8ed33a33f7148e873ab85dbebd6590aaea0882075b
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Set "From behind" on a combo step. All values come from the patch data. Set "From behind" on a combo step. All values come from the patch data. Set "From behind" on a combo step. All values come from the patch data.
 
-### Backstab Remaining Combat Behavior
+### Backstab
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: on-hit
+- Reason: Set "From behind" on a combo step. All values come from the patch data.
 
-Shaco's basic attacks and Two-Shiv Poison deal additional damage when striking from behind.
+20 to 35 by level + 20% bonus AD
+
+### Backstab - Two-Shiv Poison
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: on-hit
+- Reason: Set "From behind" on a combo step. All values come from the patch data.
+
+15 to 30 by level + 10% bonus AD + 10% AP
+
+### Backstab - Two-Shiv Poison Low Health
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: on-hit
+- Reason: Set "From behind" on a combo step. All values come from the patch data.
+
+22.5 to 45 by level + 15% bonus AD + 15% AP
 
 ## Q - Deceive
 

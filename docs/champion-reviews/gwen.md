@@ -4,7 +4,7 @@ Patch: 16.24
 
 ## P - A Thousand Cuts
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: 06a092b79785a7af2c9dc69548f8cb9ced3464e40b26b1a1a8be77ecf83a8a8d
 
@@ -13,17 +13,17 @@ Description signature: 06a092b79785a7af2c9dc69548f8cb9ced3464e40b26b1a1a8be77ecf
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+All values come from the patch data.
 
-### A Thousand Cuts Remaining Combat Behavior
+### A Thousand Cuts
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: on-hit
+- Reason: All values come from the patch data.
 
-Gwen's attacks deal bonus magic damage based on the targets health. She heals for a portion of the damage dealt to champions by this effect.
+(1% + 0.6% per 100 AP) target max health
 
 ## Q - Snip Snip!
 

@@ -4,7 +4,7 @@ Patch: 16.24
 
 ## P - Deathbringer Stance
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: afff51358e480ca664334c97cac741209ed48233e247ee2b4415f0d85c4585fd
 
@@ -13,17 +13,17 @@ Description signature: afff51358e480ca664334c97cac741209ed48233e247ee2b4415f0d85
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet.
+All values come from the patch data.
 
-### Deathbringer Stance Remaining Combat Behavior
+### Deathbringer Stance
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: timed-on-hit
-- Reason: The full patch description is retained and assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: limited-attack-state
+- Reason: All values come from the patch data.
 
-Periodically, Aatrox's next basic attack deals bonus magic damage and heals him, based on the target's max health.
+(4% to 10% by level) target max health
 
 ## Q - The Darkin Blade
 

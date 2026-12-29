@@ -4,7 +4,7 @@ Patch: 16.24
 
 ## P - Bravado
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: 94abffc61256af5d03e62ec20ea5ddd3b3b1da9f5d9b7296d4cb1c5a77df121a
 
@@ -13,17 +13,27 @@ Description signature: 94abffc61256af5d03e62ec20ea5ddd3b3b1da9f5d9b7296d4cb1c5a7
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-A spellcast empowers two attacks with damage, attack speed, and cooldown changes. The source is assigned to the limited-attack-state family, but a complete reviewed binding has not been compiled yet.
+All values come from the patch data. This does not change the damage of a combo.
 
-### Bravado Remaining Combat Behavior
+### Bravado
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: limited-attack-state
-- Reason: A spellcast empowers two attacks with damage, attack speed, and cooldown changes. The source is assigned to the limited-attack-state family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: arm-next-hit
+- Reason: All values come from the patch data.
 
-Spellcasts empower Taric's next 2 basic attacks to deal bonus magic damage, reduce his spell cooldowns, and attack in quick succession.
+25 to 93 by level + 15% bonus armor. Bravado attack speed: 100%
+
+### Bravado
+
+- Relevance: neither
+- Disposition: out-of-scope
+- Coverage: out-of-scope
+- Template or handler: none
+- Reason: This does not change the damage of a combo.
+
+The shorter ability cooldowns only change how soon a cast is possible.
 
 ## Q - Starlight's Touch
 

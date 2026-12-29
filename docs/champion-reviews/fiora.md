@@ -4,7 +4,7 @@ Patch: 16.24
 
 ## P - Duelist's Dance
 
-Coverage: out-of-scope
+Coverage: modeled
 
 Description signature: dacd6d21e59ad274ea4cf8829a2ebd65c8945ebd5756fb159328e60de12260d8
 
@@ -13,17 +13,17 @@ Description signature: dacd6d21e59ad274ea4cf8829a2ebd65c8945ebd5756fb159328e60de
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+Set "Hits a vital" on a combo step. All values come from the patch data.
 
-### Duelist's Dance
+### Duelist's Dance - Vital
 
-- Relevance: neither
-- Disposition: out-of-scope
-- Coverage: out-of-scope
-- Template or handler: none
-- Reason: The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: on-hit
+- Reason: Set "Hits a vital" on a combo step. All values come from the patch data.
 
-Fiora has revealed a Vital on this Champion. If she hits the Vital, she restores Health and gains Move Speed.
+(3% + 4% per 100 bonus AD) target max health
 
 ## Q - Lunge
 

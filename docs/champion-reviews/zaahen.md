@@ -4,7 +4,7 @@ Patch: 16.24
 
 ## P - Cultivation of War
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: 6d0488f4054da9a738e518fef28f024720764704938fa68c3268fedfe8b972dc
 
@@ -13,17 +13,17 @@ Description signature: 6d0488f4054da9a738e518fef28f024720764704938fa68c3268fedfe
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the timed-stat-modifier family, but a complete reviewed binding has not been compiled yet.
+All values come from the patch data.
 
-### Cultivation of War Remaining Combat Behavior
+### Cultivation of War Attack damage
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
+- Coverage: modeled
 - Template or handler: timed-stat-modifier
-- Reason: The full patch description is retained and assigned to the timed-stat-modifier family, but a complete reviewed binding has not been compiled yet.
+- Reason: All values come from the patch data.
 
-Zaahen's attacks and abilities against enemy champions grant him stacks of Determination, gaining bonus Attack Damage per stack. When filled with Determination, Zaahen gains increased Attack Damage and can revive.
+(0.015 to 0.028 by level) x (1 + whole steps of number of stacks) x 100% per stack, up to 12
 
 ## Q - The Darkin Glaive
 

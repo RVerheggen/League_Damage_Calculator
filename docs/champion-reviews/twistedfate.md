@@ -13,7 +13,7 @@ Description signature: 77775e3498c1b1b189ec517cc4d63daec13de2ea667ba6cc80faa8c7f
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+This does not change the damage of a combo.
 
 ### Loaded Dice
 
@@ -21,9 +21,9 @@ The reviewed patch description contains no damage, mitigation, shield, offensive
 - Disposition: out-of-scope
 - Coverage: out-of-scope
 - Template or handler: none
-- Reason: The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+- Reason: This does not change the damage of a combo.
 
-Upon killing a unit, Twisted Fate rolls his 'lucky' dice receiving 1 to 6 bonus gold.
+It only gives gold, experience or vision.
 
 ## Q - Wild Cards
 

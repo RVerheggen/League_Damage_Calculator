@@ -4,7 +4,7 @@ Patch: 16.24
 
 ## P - Umbra Blades
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: e78c0517deff88746085cb9ec6c2956a7d22a65648205ae0c2c1329138da0f71
 
@@ -13,17 +13,17 @@ Description signature: e78c0517deff88746085cb9ec6c2956a7d22a65648205ae0c2c132913
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet.
+All values come from the patch data.
 
-### Umbra Blades Remaining Combat Behavior
+### Umbra Blades replaces the attack
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: timed-on-hit
-- Reason: The full patch description is retained and assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: attack-cycle
+- Reason: All values come from the patch data.
 
-Every few seconds, Nocturne's next attack strikes surrounding enemies for bonus physical damage and heals himself. Nocturne's basic attacks reduce this cooldown.
+120% total AD to (100% total critical damage) x 100% total AD x 1.1 by critical strike physical
 
 ## Q - Duskbringer
 

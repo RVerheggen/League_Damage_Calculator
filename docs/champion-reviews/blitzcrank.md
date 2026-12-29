@@ -4,7 +4,7 @@ Patch: 16.24
 
 ## P - Mana Barrier
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: c32e77338800868cc1a4ecb62b815990935e384a77a0d321caca23ea5ae3787e
 
@@ -13,17 +13,17 @@ Description signature: c32e77338800868cc1a4ecb62b815990935e384a77a0d321caca23ea5
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet.
+All values come from the patch data.
 
-### Mana Barrier Remaining Combat Behavior
+### Mana Barrier Shield
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
+- Coverage: modeled
 - Template or handler: shield-with-lockout
-- Reason: The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet.
+- Reason: All values come from the patch data.
 
-Blitzcrank gains a shield based on their mana when dropping to low health.
+35% total mana
 
 ## Q - Rocket Grab
 

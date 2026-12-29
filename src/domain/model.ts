@@ -42,7 +42,7 @@ export type EffectEvent =
   | "target-death";
 
 export type StateScope = "participant" | "source" | "target" | "source-target";
-export type RuntimeStat = "attackDamage" | "abilityPower" | "armor" | "magicResist" | "attackSpeed" | "adaptiveForce";
+export type RuntimeStat = "attackDamage" | "abilityPower" | "armor" | "magicResist" | "attackSpeed" | "adaptiveForce" | "maxHealth" | "mana" | "critChance" | "critDamage" | "lethality";
 
 export type EffectCondition =
   | { type: "action-kind"; value: ComboAction["kind"] }
@@ -53,7 +53,10 @@ export type EffectCondition =
   | { type: "state-active"; key: string; scope?: StateScope }
   | { type: "state-inactive"; key: string; scope?: StateScope }
   | { type: "state-value"; key: string; operator: "eq" | "gte" | "lt"; value: number; scope?: StateScope }
-  | { type: "parameter"; key: string; operator: "eq" | "gte" | "lt"; value: boolean | number | string }
+  | { type: "parameter"; key: string; operator: "eq" | "neq" | "gte" | "lt"; value: boolean | number | string }
+  | { type: "level"; operator: "gte" | "lt"; value: number }
+  /** The share of health left on the side that owns the effect. */
+  | { type: "own-health"; operator: "gte" | "lt"; value: number }
   | { type: "target-champion"; value: boolean }
   | { type: "target-health"; operator: "gte" | "lt"; value: number }
   | { type: "damage-type"; value: DamageType };
@@ -74,9 +77,15 @@ export type EffectOperation =
       /** Weighs AD against AP by these ratios instead of comparing the stats themselves. */
       adaptive?: { attackDamage: number; abilityPower: number; tie: "physical" | "magic" };
     }
-  | { type: "shield"; label: string; formula: FormulaNode; duration: FormulaNode; lockoutKey?: string; lockoutDuration?: FormulaNode }
-  | { type: "stat-modifier"; key: string; stat: RuntimeStat; mode: "flat" | "percent"; formula: FormulaNode; duration?: FormulaNode; activeWhileState?: string; label: string }
-  | { type: "damage-amplifier"; key: string; damageType?: DamageType; formula: FormulaNode; duration?: FormulaNode; label: string }
+  /** Swaps the plain damage of the current attack for other packets. */
+  | { type: "replace-attack"; label: string; formulaLabel: string; parts: Array<{ damageType: DamageType; formula: FormulaNode; critical?: "never" | "attack" }> }
+  /** An extra strike of the same attack that applies on-hit effects once more. */
+  | { type: "repeat-on-hit"; label: string }
+  /** Without a duration the shield stays until it is broken. */
+  | { type: "shield"; label: string; formula: FormulaNode; duration?: FormulaNode; lockoutKey?: string; lockoutDuration?: FormulaNode }
+  | { type: "stat-modifier"; key: string; stat: RuntimeStat; mode: "flat" | "percent"; formula: FormulaNode; duration?: FormulaNode; activeWhileState?: string; /** Reads stats from before any other modifier. */ fromBase?: boolean; label: string }
+  /** Changes damage the owner deals, or takes. With `as` the amount is added as a separate damage type. */
+  | { type: "damage-amplifier"; key: string; damageType?: DamageType; applies?: "dealt" | "taken"; as?: DamageType; formula: FormulaNode; duration?: FormulaNode; label: string }
   | { type: "resistance-modifier"; key: string; stat: "armor" | "magicResist"; mode: "flat-reduction" | "percent-reduction"; formula: FormulaNode; duration?: FormulaNode; label: string }
   | { type: "cooldown-modifier"; sourceId: string; mode: "remaining-flat" | "remaining-percent" | "total-percent" | "set-total"; formula: FormulaNode; label: string }
   | {
@@ -89,6 +98,8 @@ export type EffectOperation =
       tickCount?: FormulaNode;
       tickInterval?: FormulaNode;
       replaceKey?: string;
+      /** A repeated application lengthens the effect without restarting its tick timer. */
+      keepTicks?: boolean;
       scope?: StateScope;
     }
   | { type: "trace"; label: string; description: string };
@@ -169,6 +180,8 @@ export type ActionParameterDefinition = {
 
 export type ScenarioInputDefinition = ActionParameterDefinition & {
   description: string;
+  /** Left out when the setting matters for both sides. */
+  side?: "attacker" | "defender";
 };
 
 export type ActionDefinition = {
@@ -442,6 +455,7 @@ export type ResolvedStats = {
   percentMagicPen: number;
   critChance: number;
   critDamage: number;
+  baseCritDamage?: number;
   attackSpeed?: number;
   /** Bonus attack speed from levels and items as a fraction. */
   bonusAttackSpeed?: number;
@@ -487,6 +501,8 @@ export type SimulationResult = {
   };
   attackerStats: ResolvedStats;
   defenderStats: ResolvedStats;
+  /** Both sides when the combo starts, with effects that are always active. */
+  openingStats: { attacker: ResolvedStats; defender: ResolvedStats };
   lethalStepId: string | null;
   warnings: string[];
 };

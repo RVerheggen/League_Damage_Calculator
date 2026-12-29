@@ -4,7 +4,7 @@ Patch: 16.24
 
 ## P - Cosmic Creator
 
-Coverage: out-of-scope
+Coverage: partial
 
 Description signature: 78fedabc212d86feed86ba80d4d73cd03b148e044a089947bc5b75e4b24be63c
 
@@ -13,17 +13,27 @@ Description signature: 78fedabc212d86feed86ba80d4d73cd03b148e044a089947bc5b75e4b
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+All values come from the patch data. Not included yet: The higher kill threshold of Singularity.
 
-### Cosmic Creator
+### Cosmic Creator - Stardust
 
-- Relevance: neither
-- Disposition: out-of-scope
-- Coverage: out-of-scope
-- Template or handler: none
-- Reason: The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: on-hit
+- Reason: All values come from the patch data.
 
-Aurelion Sol's damaging Abilities break down enemies into stacks of Stardust, which permanently improves each of his abilities.
+(number of stacks) x (number of hits) x 100% target max health x 0.00031
+
+### Cosmic Creator Other Effects
+
+- Relevance: both
+- Disposition: custom
+- Coverage: unsupported
+- Template or handler: champion:136:P:review-required
+- Reason: Not included yet: The higher kill threshold of Singularity.
+
+The higher kill threshold of Singularity.
 
 ## Q - Breath of Light
 

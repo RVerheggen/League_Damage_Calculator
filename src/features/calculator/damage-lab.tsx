@@ -108,8 +108,8 @@ export function DamageLab() {
     }
   }, [attackerChampion, defenderChampion, activeScenario, championIndex, itemIndex, runeIndex]);
 
-  const attackerStats = attackerChampion ? resolveStats(scenario.attacker, attackerChampion, itemIndex, runeIndex) : null;
-  const defenderStats = defenderChampion ? resolveStats(scenario.defender, defenderChampion, itemIndex, runeIndex) : null;
+  const attackerStats = attackerChampion ? calculation.result?.openingStats.attacker ?? resolveStats(scenario.attacker, attackerChampion, itemIndex, runeIndex) : null;
+  const defenderStats = defenderChampion ? calculation.result?.openingStats.defender ?? resolveStats(scenario.defender, defenderChampion, itemIndex, runeIndex) : null;
 
   const share = async () => {
     const fragment = encodeScenario(activeScenario);

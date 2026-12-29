@@ -68,7 +68,7 @@ export function CombatantPanel({
   const inputDefinitions = useMemo(() => [
     ...(champion?.inputs ?? []),
     ...selectedItems.flatMap((item) => item.inputs ?? []),
-  ], [champion, selectedItems]);
+  ].filter((input) => !input.side || (input.side === "attacker") === (side === "attacker")), [champion, selectedItems, side]);
   const runeIndex = useMemo(() => new Map(runes.map((rune) => [rune.id, rune])), [runes]);
   const treeRuneIds = useMemo(() => config.runeIds.filter((id) => (runeIndex.get(id)?.styleId ?? 1) > 0), [config.runeIds, runeIndex]);
   const legacyShardIds = useMemo(() => config.runeIds.filter((id) => runeIndex.get(id)?.styleId === 0), [config.runeIds, runeIndex]);
@@ -257,7 +257,7 @@ export function CombatantPanel({
                   max={definition.max}
                   step={definition.step}
                   value={Number(config.inputs[definition.id] ?? definition.defaultValue)}
-                  onChange={(event) => onChange({ ...config, inputs: { ...config.inputs, [definition.id]: Number(event.target.value) } })}
+                  onChange={(event) => onChange({ ...config, inputs: { ...config.inputs, [definition.id]: Math.max(definition.min ?? -Infinity, Math.min(definition.max ?? Infinity, Number(event.target.value) || 0)) } })}
                   className="h-7 w-20"
                 />
               )}

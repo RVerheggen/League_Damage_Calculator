@@ -4,7 +4,7 @@ Patch: 16.24
 
 ## P - Leverage
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: 3caea64183b1afd3feb2bd19a9b65512be48bd55e9ca1332c0e7ad5165baec4a
 
@@ -13,17 +13,37 @@ Description signature: 3caea64183b1afd3feb2bd19a9b65512be48bd55e9ca1332c0e7ad516
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
+All values come from the patch data. All values come from the patch data. This does not change the damage of a combo.
 
-### Leverage Remaining Combat Behavior
+### Leverage
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: stacking-proc
-- Reason: The full patch description is retained and assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: limited-attack-state
+- Reason: All values come from the patch data.
 
-Renata's Attacks deal bonus damage and mark enemies. Renata's allies can damage marked enemies to deal bonus damage.
+(1% to 2% by level + 2% per 100 AP) target max health
+
+### Leverage Mark
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: mark-and-consume
+- Reason: All values come from the patch data.
+
+attacks keep the mark active
+
+### Leverage
+
+- Relevance: neither
+- Disposition: out-of-scope
+- Coverage: out-of-scope
+- Template or handler: none
+- Reason: This does not change the damage of a combo.
+
+Allies also use up the mark, which needs a second attacker.
 
 ## Q - Handshake
 

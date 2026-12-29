@@ -4,7 +4,7 @@ Patch: 16.24
 
 ## P - Dream-Laden Bough
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: af5bfa8866873ede1746ba35a1e4f4a7d95b61c3d088d9c75b54184c78e299d3
 
@@ -13,17 +13,17 @@ Description signature: af5bfa8866873ede1746ba35a1e4f4a7d95b61c3d088d9c75b54184c7
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+All values come from the patch data.
 
-### Dream-Laden Bough Remaining Combat Behavior
+### Dream-Laden Bough - Dream Dust
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: scheduled-damage
+- Reason: All values come from the patch data.
 
-Hitting a champion or monster with a skill will deal additional max Health damage over time.
+(5% + 1.25% per 100 AP) target max health over 3 seconds
 
 ## Q - Blooming Blows
 

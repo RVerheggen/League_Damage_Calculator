@@ -4,7 +4,7 @@ Patch: 16.24
 
 ## P - Fury of the North
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: b0ef9363f68def144e395d710a577c5defdcdf56d8d443143b843365e0504220
 
@@ -13,17 +13,37 @@ Description signature: b0ef9363f68def144e395d710a577c5defdcdf56d8d443143b843365e
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the resistance-modifier family, but a complete reviewed binding has not been compiled yet.
+Set "Frost Armor ready" on the champion. All values come from the patch data. Set "Frost Armor ready" on the champion. All values come from the patch data. Set "Stunned target" on a combo step. All values come from the patch data.
 
-### Fury of the North Remaining Combat Behavior
+### Fury of the North Armor
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: resistance-modifier
-- Reason: The full patch description is retained and assigned to the resistance-modifier family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: Set "Frost Armor ready" on the champion. All values come from the patch data.
 
-After being out of combat, Sejuani gains Frost Armor which grants Armor and Magic Resist and immunity to slows. Frost Armor persists for a short time after Sejuani takes damage. Sejuani can damage a stunned enemy to shatter it, dealing massive magic damage.
+10 + 75% bonus armor
+
+### Fury of the North Magic resist
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: Set "Frost Armor ready" on the champion. All values come from the patch data.
+
+10 + 75% bonus magic resist
+
+### Fury of the North - Icebreaker
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: on-hit
+- Reason: Set "Stunned target" on a combo step. All values come from the patch data.
+
+10% target max health
 
 ## Q - Arctic Assault
 

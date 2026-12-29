@@ -4,7 +4,7 @@ Patch: 16.24
 
 ## P - Love Tap
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: dc175846fa217f452bd0b334d14146300eeea37d1a705fa628adbf81132cef3a
 
@@ -13,17 +13,17 @@ Description signature: dc175846fa217f452bd0b334d14146300eeea37d1a705fa628adbf811
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Set "Attacked another target first" on a combo step. All values come from the patch data.
 
-### Love Tap Remaining Combat Behavior
+### Love Tap
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: limited-attack-state
+- Reason: Set "Attacked another target first" on a combo step. All values come from the patch data.
 
-Miss Fortune deals bonus physical damage whenever she basic attacks a new target.
+(0.5 to 1 by level) x 100% total AD
 
 ## Q - Double Up
 

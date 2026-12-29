@@ -4,7 +4,7 @@ Patch: 16.24
 
 ## P - Spider Queen
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: ea6005e622c416704d6cbb7bd132116dbad7bee4fb1696e58a24501fec73123c
 
@@ -13,17 +13,17 @@ Description signature: ea6005e622c416704d6cbb7bd132116dbad7bee4fb1696e58a24501fe
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet.
+Set "Spider form" on a combo step. All values come from the patch data.
 
-### Spider Queen Remaining Combat Behavior
+### Spider Queen
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: timed-on-hit
-- Reason: The full patch description is retained and assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: on-hit
+- Reason: Set "Spider form" on a combo step. All values come from the patch data.
 
-Human Form: When Elise's abilities hit an enemy, she gains a dormant Spiderling. Spider Form: Basic attacks deal bonus magic damage and restore health to Elise.
+14 / 24 / 34 / 44 + 15% AP
 
 ## Q - Neurotoxin / Venomous Bite
 

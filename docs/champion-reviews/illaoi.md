@@ -4,7 +4,7 @@ Patch: 16.24
 
 ## P - Prophet of an Elder God
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: 0a1c6b09e0f5449f7e0209a50df80b292fddd9aa7a988ff98f2fc0d56b84899a
 
@@ -13,17 +13,17 @@ Description signature: 0a1c6b09e0f5449f7e0209a50df80b292fddd9aa7a988ff98f2fc0d56
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+All values come from the patch data.
 
-### Prophet of an Elder God Remaining Combat Behavior
+### Prophet of an Elder God - Tentacles
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: on-hit
+- Reason: All values come from the patch data.
 
-Illaoi and the Vessels she creates spawn Tentacles on nearby impassible terrain. Tentacles swing at spirits, Vessels, and victims of Illaoi's Harsh lesson. Tentacles deal physical damage to enemies hit, and will heal Illaoi if they damage a champion.
+damage of Tentacle Smash per slam, where slams after the first deal less
 
 ## Q - Tentacle Smash
 

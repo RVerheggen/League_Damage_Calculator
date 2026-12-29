@@ -4,7 +4,7 @@ Patch: 16.24
 
 ## P - Doom 'n Gloom
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: 2c31ab6b816be50cffe9a03ac0864f93cb2326161f6b44960388b90befcb8584
 
@@ -13,17 +13,17 @@ Description signature: 2c31ab6b816be50cffe9a03ac0864f93cb2326161f6b44960388b90be
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
+Set "Target has Gloom" on a combo step. All values come from the patch data.
 
-### Doom 'n Gloom Remaining Combat Behavior
+### Doom 'n Gloom
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: stacking-proc
-- Reason: The full patch description is retained and assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: on-hit
+- Reason: Set "Target has Gloom" on a combo step. All values come from the patch data.
 
-Vex periodically becomes empowered, causing her next basic Ability to fear enemies and interrupt dashes. Whenever a nearby enemy dashes, Vex applies a mark that can be consumed for bonus damage that also reduces the cooldown of her empowered state.
+40 to 150 by level + 25% AP
 
 ## Q - Mistral Bolt
 

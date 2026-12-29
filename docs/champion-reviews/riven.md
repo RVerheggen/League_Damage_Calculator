@@ -4,7 +4,7 @@ Patch: 16.24
 
 ## P - Runic Blade
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: 7553efc9d3f28e3aeda1f4bf0e2948e0e9b33966a05f959f61d0424db6e0d775
 
@@ -13,17 +13,17 @@ Description signature: 7553efc9d3f28e3aeda1f4bf0e2948e0e9b33966a05f959f61d0424db
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Ability casts store bounded Runic Blade charges that later attacks consume. The source is assigned to the limited-attack-state family, but a complete reviewed binding has not been compiled yet.
+All values come from the patch data.
 
-### Runic Blade Remaining Combat Behavior
+### Runic Blade
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: limited-attack-state
-- Reason: Ability casts store bounded Runic Blade charges that later attacks consume. The source is assigned to the limited-attack-state family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: arm-next-hit
+- Reason: All values come from the patch data.
 
-Riven's abilities charge her blade, and her basic attacks expend charges to deal an additional damage.
+(0.3 to 0.45 by level) x 100% total AD
 
 ## Q - Broken Wings
 

@@ -4,7 +4,7 @@ Patch: 16.24
 
 ## P - Get Excited!
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: de9590041710c0c4324d3c14c5e9d49f29ef21a20fda8ec22b000854a2c40661
 
@@ -13,17 +13,17 @@ Description signature: de9590041710c0c4324d3c14c5e9d49f29ef21a20fda8ec22b000854a
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the timed-stat-modifier family, but a complete reviewed binding has not been compiled yet.
+All values come from the patch data.
 
-### Get Excited! Remaining Combat Behavior
+### Get Excited! Attack speed
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
+- Coverage: modeled
 - Template or handler: timed-stat-modifier
-- Reason: The full patch description is retained and assigned to the timed-stat-modifier family, but a complete reviewed binding has not been compiled yet.
+- Reason: All values come from the patch data.
 
-Jinx receives massively increased Move Speed and Attack Speed whenever she helps kill or destroy an enemy champions epic jungle monster, or structure.
+25% per stack
 
 ## Q - Switcheroo!
 

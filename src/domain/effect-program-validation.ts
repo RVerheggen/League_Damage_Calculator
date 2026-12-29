@@ -22,6 +22,7 @@ function formulaErrors(node: FormulaNode, location: string): string[] {
     node.breakpoints.forEach((entry, index) => {
       finite(entry.level, `breakpoints[${index}].level`);
       finite(entry.perLevel, `breakpoints[${index}].perLevel`);
+      if (entry.bonus !== undefined) finite(entry.bonus, `breakpoints[${index}].bonus`);
     });
   } else if (node.type === "breakpoints") {
     if (!node.values.length) errors.push(`${location}.values must not be empty.`);
@@ -42,6 +43,8 @@ function formulaErrors(node: FormulaNode, location: string): string[] {
       if (node.add !== undefined) finite(node.add, "add");
       if (node.multiply !== undefined) finite(node.multiply, "multiply");
     }
+  } else if (node.type === "floor") {
+    errors.push(...formulaErrors(node.node, `${location}.node`));
   } else if (node.type === "between") {
     errors.push(...formulaErrors(node.from, `${location}.from`), ...formulaErrors(node.to, `${location}.to`), ...formulaErrors(node.position, `${location}.position`));
   } else if (node.type === "conditional") {
@@ -61,6 +64,7 @@ function operationFormulas(operation: EffectOperation) {
   else if (operation.type === "decrement-state") formulas.push(["amount", operation.amount], ["refreshDuration", operation.refreshDuration]);
   else if (operation.type === "extend-state") formulas.push(["duration", operation.duration]);
   else if (operation.type === "damage") formulas.push(["formula", operation.formula]);
+  else if (operation.type === "replace-attack") formulas.push(...operation.parts.map((part, index): [string, FormulaNode] => [`parts[${index}].formula`, part.formula]));
   else if (operation.type === "shield") formulas.push(["formula", operation.formula], ["duration", operation.duration], ["lockoutDuration", operation.lockoutDuration]);
   else if (operation.type === "stat-modifier" || operation.type === "damage-amplifier" || operation.type === "resistance-modifier") formulas.push(["formula", operation.formula], ["duration", operation.duration]);
   else if (operation.type === "cooldown-modifier") formulas.push(["formula", operation.formula]);

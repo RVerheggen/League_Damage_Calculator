@@ -4,7 +4,7 @@ Patch: 16.24
 
 ## P - Void Shift
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: ae698593e84a0dd8c9281b3088409302313a8f1c57477c9c919fec022d5273cd
 
@@ -13,17 +13,17 @@ Description signature: ae698593e84a0dd8c9281b3088409302313a8f1c57477c9c919fec022
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
+Set "Void Shift ready" on the champion. All values come from the patch data.
 
-### Void Shift Remaining Combat Behavior
+### Void Shift
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
+- Coverage: modeled
 - Template or handler: conditional-amplifier
-- Reason: The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
+- Reason: Set "Void Shift ready" on the champion. All values come from the patch data.
 
-When he hasn't recently taken damage or been crowd controlled, Malzahar gains massive damage reduction and crowd control immunity, lingering for a short period after taking damage.
+90% less damage
 
 ## Q - Call of the Void
 

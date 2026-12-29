@@ -4,7 +4,7 @@ Patch: 16.24
 
 ## P - Living Vengeance
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: 179d65717a414f9b1ec6a0eef4a35d5dcb1cd6042914d80ade86ca93cb1b737e
 
@@ -13,17 +13,67 @@ Description signature: 179d65717a414f9b1ec6a0eef4a35d5dcb1cd6042914d80ade86ca93c
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the timed-stat-modifier family, but a complete reviewed binding has not been compiled yet.
+Set "Champion takedown" on the champion. All values come from the patch data. Set "Champion takedown" on the champion. All values come from the patch data. Set "Champion takedown" on the champion. All values come from the patch data. Set "Minion kill" on the champion. All values come from the patch data. Set "Minion kill" on the champion. All values come from the patch data. Set "Minion kill" on the champion. All values come from the patch data.
 
-### Living Vengeance Remaining Combat Behavior
+### Living Vengeance Attack damage
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
+- Coverage: modeled
 - Template or handler: timed-stat-modifier
-- Reason: The full patch description is retained and assigned to the timed-stat-modifier family, but a complete reviewed binding has not been compiled yet.
+- Reason: Set "Champion takedown" on the champion. All values come from the patch data.
 
-On kill or assist, Varus temporarily gains Attack Damage and Ability Power. This bonus is larger if the enemy is a champion.
+4200% bonus attack speed
+
+### Living Vengeance Ability power
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: Set "Champion takedown" on the champion. All values come from the patch data.
+
+4200% bonus attack speed
+
+### Living Vengeance Attack speed
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: Set "Champion takedown" on the champion. All values come from the patch data.
+
+30%
+
+### Living Vengeance Attack damage
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: Set "Minion kill" on the champion. All values come from the patch data.
+
+1400% bonus attack speed
+
+### Living Vengeance Ability power
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: Set "Minion kill" on the champion. All values come from the patch data.
+
+1400% bonus attack speed
+
+### Living Vengeance Attack speed
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: Set "Minion kill" on the champion. All values come from the patch data.
+
+10% to 20% by level
 
 ## Q - Piercing Arrow
 

@@ -4,7 +4,7 @@ Patch: 16.24
 
 ## P - Way of the Wanderer
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: 56975a09745e9759244070304180def60bfcae596448016e8d129ca5e39a2c14
 
@@ -13,17 +13,47 @@ Description signature: 56975a09745e9759244070304180def60bfcae596448016e8d129ca5e
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet.
+All values come from the patch data. All values come from the patch data. All values come from the patch data. Set "Full Flow" on the champion. All values come from the patch data.
 
-### Way of the Wanderer Remaining Combat Behavior
+### Way of the Wanderer Attack damage
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: shield-with-lockout
-- Reason: The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: All values come from the patch data.
 
-Yasuo's Critical Strike Chance is increased. Additionally, Yasuo builds toward a shield whenever he is moving. The shield triggers when he takes damage from a champion or monster.
+max(0, 10000% total critical chance - 50)
+
+### Way of the Wanderer Critical strike chance
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: All values come from the patch data.
+
+100%
+
+### Way of the Wanderer Critical strike damage
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: All values come from the patch data.
+
+-5%
+
+### Way of the Wanderer Shield
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: shield-with-lockout
+- Reason: Set "Full Flow" on the champion. All values come from the patch data.
+
+125 to 600 by level
 
 ## Q - Steel Tempest
 

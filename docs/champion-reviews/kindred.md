@@ -4,7 +4,7 @@ Patch: 16.24
 
 ## P - Mark of the Kindred
 
-Coverage: unsupported
+Coverage: partial
 
 Description signature: 5e16c8c9579ec6c7a8b0e3248f159e5435200a1f2b82355eb3f46585dfc3ba49
 
@@ -13,17 +13,27 @@ Description signature: 5e16c8c9579ec6c7a8b0e3248f159e5435200a1f2b82355eb3f46585d
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
+All values come from the patch data. Not included yet: The bonus of Marks on Mounting Dread.
 
-### Mark of the Kindred Remaining Combat Behavior
+### Mark of the Kindred - Wolf's Frenzy
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: stacking-proc
-- Reason: The full patch description is retained and assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: on-hit
+- Reason: All values come from the patch data.
 
-Kindred can mark targets to Hunt. Successfully completing a Hunt permanently empowers Kindred's basic abilities. Every 4 hunts completed also increases Kindred's basic attack range.
+(0.01 per stack) x (number of hits) x 100% target current health
+
+### Mark of the Kindred Other Effects
+
+- Relevance: both
+- Disposition: custom
+- Coverage: unsupported
+- Template or handler: champion:203:P:review-required
+- Reason: Not included yet: The bonus of Marks on Mounting Dread.
+
+The bonus of Marks on Mounting Dread.
 
 ## Q - Dance of Arrows
 

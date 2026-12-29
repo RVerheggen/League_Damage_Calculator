@@ -4,7 +4,7 @@ Patch: 16.24
 
 ## P - Hemorrhage
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: a08988be67ef3b3856201a871be61885fc7022fe9f17d6a1e9b486f9c251e13f
 
@@ -13,17 +13,27 @@ Description signature: a08988be67ef3b3856201a871be61885fc7022fe9f17d6a1e9b486f9c
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
+All values come from the patch data. All values come from the patch data.
 
-### Hemorrhage Remaining Combat Behavior
+### Hemorrhage
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: stacking-proc
-- Reason: The full patch description is retained and assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: scheduled-damage
+- Reason: All values come from the patch data.
 
-Darius' attacks and damaging abilities cause enemies to bleed for physical damage over 5 seconds, stacking up to 5 times. Darius enrages and gains massive Attack Damage when his target reaches max stacks.
+13 to 30 by level + 25% bonus AD over 5 seconds, up to 5 stacks
+
+### Noxian Might
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: All values come from the patch data.
+
+bonus attack damage at full stacks, and every hit then applies all stacks
 
 ## Q - Decimate
 

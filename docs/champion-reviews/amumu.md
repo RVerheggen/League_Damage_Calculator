@@ -4,7 +4,7 @@ Patch: 16.24
 
 ## P - Cursed Touch
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: 2baee033a69e4a6646189e7ef960c61e617b8b79b76cb571730cf1f97b065a93
 
@@ -13,17 +13,17 @@ Description signature: 2baee033a69e4a6646189e7ef960c61e617b8b79b76cb571730cf1f97
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
+All values come from the patch data.
 
-### Cursed Touch Remaining Combat Behavior
+### Cursed Touch - Curse
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
+- Coverage: modeled
 - Template or handler: conditional-amplifier
-- Reason: The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
+- Reason: All values come from the patch data.
 
-Amumu's basic attacks Curse his enemies, causing them to take bonus true damage from incoming magic damage.
+10% extra from magic damage as true damage
 
 ## Q - Bandage Toss
 

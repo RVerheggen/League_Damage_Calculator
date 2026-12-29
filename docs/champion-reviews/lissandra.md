@@ -4,7 +4,7 @@ Patch: 16.24
 
 ## P - Iceborn Subjugation
 
-Coverage: unsupported
+Coverage: out-of-scope
 
 Description signature: 9cda24f3244320ff064775cce3eace8bf872b0128e956d08fba0f86ec384d1f3
 
@@ -13,17 +13,17 @@ Description signature: 9cda24f3244320ff064775cce3eace8bf872b0128e956d08fba0f86ec
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the scheduled-damage family, but a complete reviewed binding has not been compiled yet.
+This does not change the damage of a combo.
 
-### Iceborn Subjugation Remaining Combat Behavior
+### Iceborn Subjugation
 
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: scheduled-damage
-- Reason: The full patch description is retained and assigned to the scheduled-damage family, but a complete reviewed binding has not been compiled yet.
+- Relevance: neither
+- Disposition: out-of-scope
+- Coverage: out-of-scope
+- Template or handler: none
+- Reason: This does not change the damage of a combo.
 
-When an enemy champion dies near Lissandra they become a Frozen Thrall. Frozen Thralls slow nearby enemies and then, after a delay, shatter from the intense cold, dealing magic damage to nearby targets.
+It only works when someone dies.
 
 ## Q - Ice Shard
 

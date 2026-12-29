@@ -4,7 +4,7 @@ Patch: 16.24
 
 ## P - Flurry
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: 30ca2a66afdc813a013017c4ea0df795c5329b24a90194f41c3683df40d0f8a0
 
@@ -13,17 +13,17 @@ Description signature: 30ca2a66afdc813a013017c4ea0df795c5329b24a90194f41c3683df4
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-A spellcast empowers the next two attacks with attack speed and resource restoration. The source is assigned to the limited-attack-state family, but a complete reviewed binding has not been compiled yet.
+All values come from the patch data.
 
-### Flurry Remaining Combat Behavior
+### Flurry attack speed
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: limited-attack-state
-- Reason: A spellcast empowers the next two attacks with attack speed and resource restoration. The source is assigned to the limited-attack-state family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: arm-next-hit
+- Reason: All values come from the patch data.
 
-After Lee Sin uses an ability, his next 2 basic attacks gain Attack Speed and return Energy.
+40%
 
 ## Q - Sonic Wave / Resonating Strike
 

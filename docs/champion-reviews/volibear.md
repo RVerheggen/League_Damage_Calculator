@@ -4,7 +4,7 @@ Patch: 16.24
 
 ## P - The Relentless Storm
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: 543acd7a44f41f8b4deacd954cf3c2acb8d4320ca540f3db10f4b03bec98c069
 
@@ -13,17 +13,27 @@ Description signature: 543acd7a44f41f8b4deacd954cf3c2acb8d4320ca540f3db10f4b03be
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the timed-stat-modifier family, but a complete reviewed binding has not been compiled yet.
+All values come from the patch data. All values come from the patch data.
 
-### The Relentless Storm Remaining Combat Behavior
+### The Relentless Storm
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: timed-stat-modifier
-- Reason: The full patch description is retained and assigned to the timed-stat-modifier family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: on-hit
+- Reason: All values come from the patch data.
 
-Volibear's Attacks and abilities grant Attack Speed, and eventually cause his Attacks to deal bonus magic damage to nearby enemies.
+11 to 60 by level + 45% AP + 20% bonus AD
+
+### The Relentless Storm Attack speed
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: All values come from the patch data.
+
+5% + 4% per 100 AP per stack, up to 5
 
 ## Q - Thundering Smash
 

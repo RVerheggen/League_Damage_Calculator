@@ -13,7 +13,7 @@ Description signature: 415e744aa96c166a19638f3f043a02654da511373f08d4ac582f499b5
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+This does not change the damage of a combo.
 
 ### Essence Theft
 
@@ -21,9 +21,9 @@ The reviewed patch description contains no damage, mitigation, shield, offensive
 - Disposition: out-of-scope
 - Coverage: out-of-scope
 - Template or handler: none
-- Reason: The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+- Reason: This does not change the damage of a combo.
 
-After killing 9 minions or monsters, Ahri heals. After taking down an enemy champion, Ahri heals for a greater amount.
+It only restores health or mana.
 
 ## Q - Orb of Deception
 

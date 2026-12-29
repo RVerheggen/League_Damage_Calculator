@@ -4,7 +4,7 @@ Patch: 16.24
 
 ## P - The Darkin Scythe
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: 0dc50fec5f82971fe93bf7318ccb176ff25720aa779376acaa6cde047e5d3d26
 
@@ -13,17 +13,17 @@ Description signature: 0dc50fec5f82971fe93bf7318ccb176ff25720aa779376acaa6cde047
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Set "Shadow Assassin" on the champion. All values come from the patch data.
 
-### The Darkin Scythe Remaining Combat Behavior
+### The Darkin Scythe - Shadow Assassin
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: conditional-amplifier
+- Reason: Set "Shadow Assassin" on the champion. All values come from the patch data.
 
-Kayn wields an ancient weapon and fights Rhaast, the darkin within it, for control. Either the Darkin will triumph, or Kayn will master Rhaast and become the Shadow Assassin. Darkin: Heal for a percentage of spell damage dealt to champions. Shadow Assassin: For the first few seconds in combat with enemy champions, deal bonus damage.
+20% to 40% by level extra damage as magic damage
 
 ## Q - Reaping Slash
 

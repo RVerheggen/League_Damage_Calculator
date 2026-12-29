@@ -4,7 +4,7 @@ Patch: 16.24
 
 ## P - Soul Siphon
 
-Coverage: unsupported
+Coverage: out-of-scope
 
 Description signature: 04a1cafc1df43e9678afae1c24da3edee5d89bf8bf81c72247630a489edb3c6e
 
@@ -13,17 +13,17 @@ Description signature: 04a1cafc1df43e9678afae1c24da3edee5d89bf8bf81c72247630a489
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+This does not change the damage of a combo.
 
-### Soul Siphon Remaining Combat Behavior
+### Soul Siphon
 
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+- Relevance: neither
+- Disposition: out-of-scope
+- Coverage: out-of-scope
+- Template or handler: none
+- Reason: This does not change the damage of a combo.
 
-Morgana drains spirit from her enemies, healing as she deals damage to champions, large minions, and medium and larger jungler monsters.
+It only restores health or mana.
 
 ## Q - Dark Binding
 

@@ -4,7 +4,7 @@ Patch: 16.24
 
 ## P - Gift of the Drowned Ones
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: 46e1d0b685d21bfe327c3a4b58faf9d9c4051b1532f65e1df7f5b729ee2dceb5
 
@@ -13,17 +13,27 @@ Description signature: 46e1d0b685d21bfe327c3a4b58faf9d9c4051b1532f65e1df7f5b729e
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+All values come from the patch data. All values come from the patch data.
 
-### Gift of the Drowned Ones Remaining Combat Behavior
+### Gift of the Drowned Ones Attack damage
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: All values come from the patch data.
 
-When Pyke is hidden from enemies, he regenerates damage that he has recently taken from champions. Pyke also cannot gain extra Maximum Health from any source, and instead gains Bonus AD.
+7.143% bonus health
+
+### Gift of the Drowned Ones Max health
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: All values come from the patch data.
+
+-100% bonus health
 
 ## Q - Bone Skewer
 

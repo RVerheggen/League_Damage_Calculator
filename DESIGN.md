@@ -2,22 +2,22 @@
 name: All In
 description: LoL combo damage calculator
 colors:
-  background: "#1b1614"
-  card: "#231c19"
-  popover: "#2a221e"
-  muted: "#2f2622"
-  secondary: "#362c27"
-  accent: "#3d322c"
-  border: "#40352f"
-  input: "#57483f"
-  health: "#7d685c"
-  muted-foreground: "#bcab9e"
-  foreground: "#f7ede4"
-  primary: "#f7ede4"
-  primary-foreground: "#1b1614"
+  background: "#141312"
+  card: "#1c1b1a"
+  popover: "#232120"
+  muted: "#282624"
+  secondary: "#302e2c"
+  accent: "#383533"
+  border: "#363331"
+  input: "#524e4b"
+  health: "#6f6a66"
+  muted-foreground: "#b3aca6"
+  foreground: "#f5efe9"
+  primary: "#f5efe9"
+  primary-foreground: "#141312"
   damage-physical: "#ff6b3d"
   damage-magic: "#8fa8ff"
-  damage-true: "#f7ede4"
+  damage-true: "#f5efe9"
   warning: "#f2c14e"
   destructive: "#ff6478"
   ring: "#ff9a78"
@@ -73,7 +73,7 @@ The code is the source: tokens and shared classes live in `app/globals.css`. Cha
 
 The app answers one question: does this combo kill? The answer is the largest thing on the page, and the target's health bar shows why. Everything below it is there to change the setup or check the numbers.
 
-The look is warm and dark, like embers: brown surfaces, cream text, and orange for damage. One shape carries the identity, a health bar cut at an angle. It appears in the logo, the main bar, the champion portraits and the combo keys. Everything else is a plain, familiar tool.
+The look is dark and quiet, like charcoal: near-neutral grey surfaces, cream text, and orange for damage. One shape carries the identity, a health bar cut at an angle. It appears in the logo, the main bar, the champion portraits and the combo keys. Everything else is a plain, familiar tool.
 
 **Key Characteristics:**
 - The verdict comes first at every screen size.
@@ -83,7 +83,7 @@ The look is warm and dark, like embers: brown surfaces, cream text, and orange f
 
 ## Colors
 
-Warm browns with one hot orange and one cool blue.
+Near-neutral charcoal greys with one hot orange and one cool blue.
 
 ### Primary
 - **Ember** (`damage-physical`): physical damage, the kill headline, the logo's cut-off piece and text selection.
@@ -95,7 +95,7 @@ Warm browns with one hot orange and one cool blue.
 - **Cream** (`foreground`, `primary`, `damage-true`): text, main buttons, switched-on controls and true damage.
 - **Soft Cream** (`muted-foreground`): labels and supporting text.
 - **Worn Health** (`health`): the health the target has left.
-- **Browns, dark to light** (`background`, `card`, `popover`, `muted`, `secondary`, `accent`): page, panels, floating layers and hover states.
+- **Charcoals, dark to light** (`background`, `card`, `popover`, `muted`, `secondary`, `accent`): page, panels, floating layers and hover states.
 - **Lines** (`border`, `input`): panel borders and dividers, then control borders.
 
 ### Status
@@ -106,7 +106,7 @@ Warm browns with one hot orange and one cool blue.
 The rune dialog also uses one accent per rune path, so players recognise them: Precision `#f2c14e`, Domination `#ef5b6c`, Sorcery `#9b7cff`, Inspiration `#4abac4`, Resolve `#7fc46b`. They stay inside that dialog.
 
 ### Named Rules
-**The Damage Color Rule.** Orange and blue describe damage. Buttons, links and decoration use cream and brown.
+**The Damage Color Rule.** Orange and blue describe damage. Buttons, links and decoration use cream and charcoal.
 
 ## Typography
 
@@ -133,7 +133,7 @@ Panels are padded 1rem, or 1.25rem for the combo and breakdown on wider screens.
 
 ## Elevation & Depth
 
-The page is flat. Panels stand out through a slightly lighter brown and a 1px border, without shadows. Only layers that really float, such as tooltips and dialogs, have a shadow.
+The page is flat. Panels stand out through a slightly lighter grey and a 1px border, without shadows. Only layers that really float, such as tooltips and dialogs, have a shadow.
 
 ## Shapes
 
@@ -149,16 +149,22 @@ The Last Sliver: a health bar with one piece cut off, orange for the piece and c
 ## Components
 
 ### Verdict and health bar (signature)
-The headline says who survives with how much health, or who dies. One line below gives the damage, time and share of health, or the damage to spare. Each hit is its own segment with a 3px gap, sized by the health it took and split by damage type. Remaining health is on the left. Segments too narrow for a label show none; the name and amount are in the hover text. Sizes change over 420ms with `cubic-bezier(0.16, 1, 0.3, 1)`, and instantly when reduced motion is on.
+The headline says who survives with how much health, or who dies. One line below gives the damage, time and share of health, or the damage to spare. Each hit is its own segment with a 3px gap, sized by the health it took and split by damage type. Remaining health is on the left. A caption above says whose bar it is and how to read it, and the remaining piece shows the health left. Segments too narrow for a label show none; the combo list has the name and amount. The bar is a chart, not a control: no hover effect and no pointer. Sizes change over 420ms with `cubic-bezier(0.16, 1, 0.3, 1)`, and instantly when reduced motion is on.
 
 ### Combo steps
 Slanted key, name and options, then the damage and the health left, then the controls. A switched-off step fades but stays readable.
 
 ### Panels
-Brown surface, 1px border, soft corners. Never a panel inside a panel.
+Charcoal surface, 1px border, soft corners. Never a panel inside a panel.
 
 ### Buttons
-Cream for the main action, outlined for the rest, no background for header and row actions. Hover changes the background, focus shows a visible ring, and disabled buttons fade to 50%.
+Cream for the main action, outlined for the rest, no background for header and row actions. Hover changes the background, focus shows one 2px line in the focus color, and disabled buttons fade to 50%.
+
+### Fields
+Typed values are cream. Placeholders are dimmer and italic, and say what happens when the field is empty, such as Auto or Full. Focus is a single 2px line drawn inside the edge, so it never doubles or gets cut off. Browser number arrows are hidden.
+
+### Icons
+Game things use the League client's own icons from the current patch: champions, abilities, items, runes, shards, the rune symbol and the stat symbols (`src/features/calculator/client-icons.ts`). Plain actions such as copy, delete and share use Lucide.
 
 ### Item slots and runes
 Empty slots show a plus. Unselected runes are greyed out; selected ones get full color and their path's accent.

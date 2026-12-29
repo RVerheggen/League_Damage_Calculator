@@ -132,10 +132,10 @@ export function DamageLab() {
     </div>
   );
   const attackerPanel = (
-    <CombatantPanel side="attacker" config={scenario.attacker} champion={attackerChampion} champions={data.champions} items={data.items} runes={data.runes} runeStyles={data.runeStyles} stats={attackerStats} onChange={(attacker) => setScenario((current) => ({ ...current, attacker }))} />
+    <CombatantPanel side="attacker" config={scenario.attacker} champion={attackerChampion} champions={data.champions} items={data.items} runes={data.runes} runeStyles={data.runeStyles} patch={data.patch} stats={attackerStats} onChange={(attacker) => setScenario((current) => ({ ...current, attacker }))} />
   );
   const targetPanel = (
-    <CombatantPanel side="target" config={scenario.defender} champion={defenderChampion} champions={data.champions} items={data.items} runes={data.runes} runeStyles={data.runeStyles} stats={defenderStats} onChange={(defender) => setScenario((current) => ({ ...current, defender }))} />
+    <CombatantPanel side="target" config={scenario.defender} champion={defenderChampion} champions={data.champions} items={data.items} runes={data.runes} runeStyles={data.runeStyles} patch={data.patch} stats={defenderStats} onChange={(defender) => setScenario((current) => ({ ...current, defender }))} />
   );
   const comboPanel = <ComboBuilder combo={activeScenario.combo} champion={attackerChampion} result={calculation.result} settings={settings} onChange={(combo) => setScenario((current) => ({ ...current, combo }))} />;
   const resultsPanel = <ResultsPanel result={calculation.result} error={calculation.error ?? championError ?? data.error} />;

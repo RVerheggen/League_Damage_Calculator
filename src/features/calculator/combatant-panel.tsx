@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { ChevronRight, Plus, RotateCcw, Sparkles, X } from "lucide-react";
+import { ChevronRight, Plus, RotateCcw, X } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -20,6 +20,7 @@ import type {
   StatOverrides,
 } from "@/src/domain/model";
 import type { ChampionSummary } from "./use-game-data";
+import { clientIcon } from "./client-icons";
 import { AbilityDetailsTooltipContent } from "./ability-details-tooltip";
 import { PassiveDetailsTooltipContent } from "./passive-details-tooltip";
 import { PickerDialog } from "./picker-dialog";
@@ -48,6 +49,7 @@ export function CombatantPanel({
   runes,
   runeStyles,
   stats,
+  patch,
   onChange,
 }: {
   side: "attacker" | "target";
@@ -58,6 +60,7 @@ export function CombatantPanel({
   runes: RuneDefinition[];
   runeStyles: RuneStyleDefinition[];
   stats: ResolvedStats | null;
+  patch: string;
   onChange: (next: CombatantConfig) => void;
 }) {
   const [picker, setPicker] = useState<"champion" | "item" | "rune" | null>(null);
@@ -107,7 +110,7 @@ export function CombatantPanel({
   return (
     <section className="panel" aria-label={side === "attacker" ? "Attacker" : "Target"}>
       <div className="space-y-4 border-b border-border p-4">
-        <button className="group flex w-full items-center gap-3 rounded-md text-left outline-none focus-visible:ring-3 focus-visible:ring-ring/50" onClick={() => setPicker("champion")}>
+        <button className="group flex w-full items-center gap-3 rounded-md text-left outline-none focus-visible:ring-2 focus-visible:ring-ring" onClick={() => setPicker("champion")}>
           <div className="champion-frame size-16">
             {champion && <img src={champion.icon} alt="" className="size-full object-cover" />}
           </div>
@@ -135,14 +138,14 @@ export function CombatantPanel({
       </div>
       <div className="space-y-5 p-4">
         <div className="grid grid-cols-4 gap-2">
-          {[
-            ["Health", stats?.maxHealth],
-            ["AD", stats?.attackDamage],
-            ["Armor", stats?.armor],
-            ["MR", stats?.magicResist],
-          ].map(([label, value]) => (
-            <div className="stat-cell" key={label as string}>
-              <span>{label}</span>
+          {([
+            ["Health", stats?.maxHealth, "health"],
+            ["AD", stats?.attackDamage, "attackDamage"],
+            ["Armor", stats?.armor, "armor"],
+            ["MR", stats?.magicResist, "magicResist"],
+          ] as const).map(([label, value, icon]) => (
+            <div className="stat-cell" key={label}>
+              <span><img src={clientIcon(patch, icon)} alt="" />{label}</span>
               <strong>{typeof value === "number" ? Math.round(value).toLocaleString() : "..."}</strong>
             </div>
           ))}
@@ -258,7 +261,7 @@ export function CombatantPanel({
 
         <div>
           <Button variant="outline" className="w-full justify-between " onClick={() => setPicker("rune")}>
-            <span className="flex items-center gap-2"><Sparkles className="size-4 text-primary" /> Runes and shards</span>
+            <span className="flex items-center gap-2"><img src={clientIcon(patch, "runes")} alt="" className="size-5" /> Runes and shards</span>
             <Badge variant="secondary">{selectedRunes.length}</Badge>
           </Button>
           {selectedRunes.length > 0 && (
@@ -293,7 +296,7 @@ export function CombatantPanel({
               <div className="grid grid-cols-2 gap-2">
                 <div className="space-y-1 text-xs text-muted-foreground">
                   <label htmlFor={`${side}-current-health`}>Current Health</label>
-                  <Input id={`${side}-current-health`} type="number" min={0} value={config.currentHealth ?? ""} placeholder={stats ? Math.round(stats.maxHealth).toString() : "Derived"} onChange={(event) => onChange({ ...config, currentHealth: event.target.value === "" ? null : Number(event.target.value) })} />
+                  <Input id={`${side}-current-health`} type="number" min={0} value={config.currentHealth ?? ""} placeholder="Full" onChange={(event) => onChange({ ...config, currentHealth: event.target.value === "" ? null : Number(event.target.value) })} />
                 </div>
                 <div className="space-y-1 text-xs text-muted-foreground">
                   <label htmlFor={`${side}-starting-shield`}>Starting Shield</label>
@@ -304,7 +307,7 @@ export function CombatantPanel({
                 {overrideFields.map((field) => (
                   <label key={field.key} className="space-y-1 text-xs text-muted-foreground">
                     {field.label}
-                    <Input type="number" min={field.min} max={field.max} value={config.overrides[field.key] ?? ""} placeholder="Derived" onChange={(event) => setOverride(field.key, event.target.value)} />
+                    <Input type="number" min={field.min} max={field.max} value={config.overrides[field.key] ?? ""} placeholder="Auto" onChange={(event) => setOverride(field.key, event.target.value)} />
                   </label>
                 ))}
               </div>
@@ -323,6 +326,7 @@ export function CombatantPanel({
         onSelect={handlePick}
       />
       <RunePageDialog
+        icon={clientIcon(patch, "runes")}
         open={picker === "rune"}
         onOpenChange={(open) => { if (!open) setPicker(null); }}
         runes={runes}

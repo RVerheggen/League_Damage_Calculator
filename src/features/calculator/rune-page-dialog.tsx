@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
-import { Check, CircleAlert, RotateCcw, Sparkles } from "lucide-react";
+import { Check, RotateCcw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -158,13 +158,12 @@ function RuneTree({
         <span className="rune-tree-emblem"><img src={style.icon} alt="" /></span>
         <span><small>{heading}</small><strong>{style.name}</strong></span>
       </div>
-      <div className="rune-tree-rail">
+      <div>
         {slots.map((slot) => {
           const rowRunes = slot.runeIds.map((id) => runes.get(id)).filter(Boolean) as RuneDefinition[];
           const rowLabel = slot.type === "kKeyStone" ? "Keystone" : null;
           return (
             <div className="rune-row" key={`${style.id}-${slot.index}`}>
-              <span className="rune-node" aria-hidden="true" />
               {rowLabel && <p>{rowLabel}</p>}
               <div className="rune-options">
                 {rowRunes.map((rune) => (
@@ -197,6 +196,7 @@ function chooseInitialStyles(selectedIds: number[], runes: Map<number, RuneDefin
 }
 
 export function RunePageDialog({
+  icon,
   open,
   onOpenChange,
   runes,
@@ -206,6 +206,7 @@ export function RunePageDialog({
   onSelectedIdsChange,
   onSelectedShardIdsChange,
 }: {
+  icon: string;
   open: boolean;
   onOpenChange: (open: boolean) => void;
   runes: RuneDefinition[];
@@ -308,7 +309,7 @@ export function RunePageDialog({
         <DialogHeader className="border-b border-border px-5 py-4 pr-14">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
-              <DialogTitle className="flex items-center gap-2"><Sparkles className="size-4 text-primary" /> Rune page</DialogTitle>
+              <DialogTitle className="flex items-center gap-2"><img src={icon} alt="" className="size-6" /> Rune page</DialogTitle>
               <DialogDescription className="mt-1">Choose one primary path, a different secondary path, and one option in each shard row.</DialogDescription>
             </div>
             <div className="flex items-center gap-2 text-xs text-muted-foreground">
@@ -324,7 +325,7 @@ export function RunePageDialog({
               <StyleSelector label="Secondary Path" styles={orderedStyles} selectedId={secondaryStyleId} disabledId={primaryStyleId} onSelect={setSecondaryStyle} />
             </div>
 
-            <div className="grid gap-4 lg:grid-cols-[1.08fr_0.92fr]">
+            <div className="grid gap-4 lg:grid-cols-2">
               <RuneTree heading="Primary" style={primary} runes={runeIndex} selectedIds={selectedIds} onSelect={selectPrimaryRune} />
               <RuneTree heading="Secondary" style={secondary} runes={runeIndex} selectedIds={selectedIds} secondary onSelect={selectSecondaryRune} />
             </div>
@@ -334,7 +335,7 @@ export function RunePageDialog({
                 <div>
                   <h3 className="panel-title">Shards</h3>
                 </div>
-                <p className="flex items-center gap-1.5 text-xs text-muted-foreground"><CircleAlert className="size-3.5" /> One shard from each row</p>
+                <p className="text-xs text-muted-foreground">One shard from each row</p>
               </div>
               <div className="mt-4 grid gap-3 sm:grid-cols-3">
                 {shardRows.map(({ rowIndex, runes: rowRunes }) => (

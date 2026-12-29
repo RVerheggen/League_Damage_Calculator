@@ -100,7 +100,7 @@ export function ComboBuilder({
                 drop(Number.isInteger(from) ? from : draggedIndex ?? -1, index);
                 setDraggedIndex(null);
               }}
-              className="grid grid-cols-[auto_auto_minmax(0,1fr)_auto] items-center gap-x-2.5 gap-y-1 px-2 py-3 hover:bg-muted/50 sm:px-3 lg:grid-cols-[auto_auto_minmax(0,1fr)_auto_auto]"
+              className="grid grid-cols-[auto_auto_minmax(0,1fr)_auto] items-center gap-x-2.5 gap-y-1 px-2 py-3 hover:bg-muted/50 sm:grid-cols-[auto_auto_minmax(0,1fr)_auto_auto] sm:px-3"
             >
               <button
                 type="button"
@@ -112,11 +112,11 @@ export function ComboBuilder({
                   setDraggedIndex(index);
                 }}
                 onDragEnd={() => setDraggedIndex(null)}
-                className="cursor-grab touch-none p-1 text-muted-foreground active:cursor-grabbing"
+                className="row-span-2 cursor-grab touch-none p-1 sm:row-span-1 text-muted-foreground active:cursor-grabbing"
                 aria-label={`Drag Action ${index + 1}`}
                 title="Drag To Reorder"
               ><GripVertical className="size-4" /></button>
-              <span className="action-glyph">{entry.kind === "wait" ? <Clock3 className="size-4" aria-hidden="true" /> : entry.key}</span>
+              <span className="action-glyph row-span-2 sm:row-span-1">{entry.kind === "wait" ? <Clock3 className="size-4" aria-hidden="true" /> : entry.key}</span>
               <div className={entry.enabled ? "min-w-0" : "min-w-0 opacity-60"}>
                 <div className="flex items-center gap-2">
                   <p className="truncate text-base font-medium">{actionName(entry, champion)}</p>
@@ -180,7 +180,7 @@ export function ComboBuilder({
               <div className="min-w-16 text-right">
                 {step && entry.kind !== "wait" && <><strong className="block text-lg leading-tight font-semibold">{Math.round(step.healthDamage).toLocaleString()}</strong><span className="text-sm text-muted-foreground">{Math.round(step.targetHealth).toLocaleString()} left</span></>}
               </div>
-              <div className="col-span-full flex items-center justify-end gap-1 lg:col-span-1">
+              <div className="col-span-2 flex items-center justify-end gap-1 sm:col-span-1">
               <Switch className="mr-2" checked={entry.enabled} onCheckedChange={(checked) => update(entry.id, { enabled: checked })} aria-label={`Enable action ${index + 1}`} />
               <div className="flex items-center">
                 <Button variant="ghost" size="icon-sm" onClick={() => move(index, -1)} disabled={index === 0} aria-label="Move action up"><ArrowUp /></Button>

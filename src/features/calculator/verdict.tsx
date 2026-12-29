@@ -31,7 +31,7 @@ export function Verdict({ result, combo, attackerName, attackerLevel, targetName
   const seconds = (lethal ?? result.steps.at(-1))?.timestamp ?? 0;
   const time = `${Number(seconds.toFixed(1)).toLocaleString()} seconds`;
 
-  const headline = !result.steps.length ? `${targetName} has ${rounded(start)} health` : result.lethalStepId ? `${targetName} dies` : `${targetName} survives with ${rounded(left)}`;
+  const headline = !result.steps.length ? `${targetName} has ${rounded(start)} health` : result.lethalStepId ? `${targetName} dies` : `${targetName} survives with ${rounded(left)} health`;
   const line = !result.steps.length
     ? "Add an attack or ability to the combo to see what it does."
     : result.lethalStepId
@@ -41,12 +41,13 @@ export function Verdict({ result, combo, attackerName, attackerLevel, targetName
   return (
     <section className="verdict" data-lethal={Boolean(result.lethalStepId)}>
       <div aria-live="polite" aria-atomic="true"><h1>{headline}</h1><p className="verdict-line">{line}</p></div>
+      <p className="health-caption">{targetName}&apos;s health bar. Each colored piece is one hit, starting on the right.</p>
       <div className="health-bar" role="img" aria-label={`${rounded(left)} of ${rounded(full)} health left. ${hits.map((hit) => `${hit.step.label} takes ${rounded(hit.taken)}`).join(", ")}`}>
-        <span className="health-left" style={{ flexGrow: left }} />
+        <span className="health-left" style={{ flexGrow: left }}><b>{rounded(left)} left</b></span>
         {hits.slice().reverse().map(({ step, taken: amount }) => (
-          <span key={step.id} className="health-hit" title={`${step.label}: ${rounded(amount)}`} style={{ flexGrow: amount }}>
+          <span key={step.id} className="health-hit" style={{ flexGrow: amount }}>
             {damageTypes.map((type) => step.postMitigation[type] > 0 && <i key={type} data-type={type} style={{ flexGrow: step.postMitigation[type] }} />)}
-            {amount / full > 0.065 && keys.has(step.id) && <b>{keys.get(step.id)}</b>}
+            {keys.has(step.id) && <b>{keys.get(step.id)}</b>}
           </span>
         ))}
         {full - start >= 1 && <span className="health-missing" style={{ flexGrow: full - start }} />}

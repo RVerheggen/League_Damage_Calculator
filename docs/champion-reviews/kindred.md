@@ -4,7 +4,7 @@ Patch: 16.24
 
 ## P - Mark of the Kindred
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 5e16c8c9579ec6c7a8b0e3248f159e5435200a1f2b82355eb3f46585dfc3ba49
 
@@ -13,7 +13,7 @@ Description signature: 5e16c8c9579ec6c7a8b0e3248f159e5435200a1f2b82355eb3f46585d
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-All values come from the patch data. Not included yet: The bonus of Marks on Mounting Dread.
+All values come from the patch data.
 
 ### Mark of the Kindred - Wolf's Frenzy
 
@@ -24,16 +24,6 @@ All values come from the patch data. Not included yet: The bonus of Marks on Mou
 - Reason: All values come from the patch data.
 
 (0.01 per stack) x (number of hits) x 100% target current health
-
-### Mark of the Kindred Other Effects
-
-- Relevance: both
-- Disposition: custom
-- Coverage: unsupported
-- Template or handler: champion:203:P:review-required
-- Reason: Not included yet: The bonus of Marks on Mounting Dread.
-
-The bonus of Marks on Mounting Dread.
 
 ## Q - Dance of Arrows
 
@@ -103,7 +93,7 @@ Also open: its passive part, the exact moment of the empowered attack, scaling w
 
 ## E - Mounting Dread
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: 1160d2153d5afcdc8fa36d3c36e6ef2e8130f180d1917b1a35a11686f59f3d25
 
@@ -112,17 +102,17 @@ Description signature: 1160d2153d5afcdc8fa36d3c36e6ef2e8130f180d1917b1a35a11686f
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The target mark counts attacks and procs on the third attack within its duration. The source is assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
+All values come from the patch data.
 
-### Mounting Dread Remaining Combat Behavior
+### Mounting Dread
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: stacking-proc
-- Reason: The target mark counts attacks and procs on the third attack within its duration. The source is assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: mark-and-consume
+- Reason: All values come from the patch data.
 
-Kindred weakens an enemy, Slowing them by % for second. Kindred's third Attack against the target within seconds of each other directs Wolf to pounce on the enemy, dealing an additional plus missing Health physical damage.
+the third attack on the target deals flat and missing health damage, raised by Marks
 
 ## R - Lamb's Respite
 

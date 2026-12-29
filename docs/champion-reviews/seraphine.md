@@ -4,7 +4,7 @@ Patch: 16.24
 
 ## P - Stage Presence
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: c6fa9658142a5aac816de3211e05a31d49bad8700364944a59583e1e8bed254a
 
@@ -13,27 +13,37 @@ Description signature: c6fa9658142a5aac816de3211e05a31d49bad8700364944a59583e1e8
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Set "Notes used" on a combo step. All values come from the patch data. Not included yet: The third ability that is cast twice.
+All values come from the patch data. Set "Notes from allies" on a combo step. All values come from the patch data. All values come from the patch data.
 
 ### Stage Presence - Notes
 
 - Relevance: both
 - Disposition: template
 - Coverage: modeled
-- Template or handler: on-hit
-- Reason: Set "Notes used" on a combo step. All values come from the patch data.
+- Template or handler: arm-next-hit
+- Reason: All values come from the patch data.
 
-(4 to 25 by level + 4% AP) x (number of notes used)
+(4 to 25 by level + 4% AP) x (number of stacks)
 
-### Stage Presence Other Effects
+### Stage Presence - Ally Notes
 
 - Relevance: both
-- Disposition: custom
-- Coverage: unsupported
-- Template or handler: champion:147:P:review-required
-- Reason: Not included yet: The third ability that is cast twice.
+- Disposition: template
+- Coverage: modeled
+- Template or handler: on-hit
+- Reason: Set "Notes from allies" on a combo step. All values come from the patch data.
 
-The third ability that is cast twice.
+(4 to 25 by level + 4% AP) x (number of notes from allies) x 0.25
+
+### Echo
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: stacking-proc
+- Reason: All values come from the patch data.
+
+every third basic ability is cast twice
 
 ## Q - High Note
 

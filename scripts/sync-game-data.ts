@@ -5,7 +5,7 @@ import path from "node:path";
 import { compileAbilityDamage, remainingBehavior, type AbilitySource } from "./ability-damage.ts";
 import { abilityDamageCatalog } from "./ability-damage-catalog.ts";
 import { aside, compilePassive } from "./passive-effects.ts";
-import { passiveCatalog, passivesWithoutDamage } from "./passive-catalog.ts";
+import { abilityStateCatalog, passiveCatalog, passivesWithoutDamage, petRecords } from "./passive-catalog.ts";
 import { applyChampionCatalog, reviewedModules } from "./champion-effect-catalog.ts";
 import { describeFormula } from "../src/domain/describe-formula.ts";
 import { evaluateFormula } from "../src/domain/formula.ts";
@@ -478,13 +478,21 @@ function normalizeSpell(spell: any, binSpellData?: any) {
   };
 }
 
-/** Looks up named values in one ability record, or in another one written as "spell.Name:Value". */
+/** The same record as it is before the first rank is learned. */
+const unlearned = (record: any) => record && { ...record, DataValues: (record.DataValues ?? []).map((entry: any) => ({ ...entry, values: Array.isArray(entry.values) ? entry.values.map(() => entry.values[0]) : entry.values })) };
+
+/**
+ * Looks up named values in one ability record, or in another one written as "spell.Name:Value".
+ * "spell.Name@0:Value" reads an ability before its first rank, and "pet.Name:AttackSpeed" reads a pet.
+ */
 function patchValues(ownRecord: any, binObject: Record<string, any>) {
   const recordFor = (name: string): [any, string] => {
-    const reference = name.match(/^spell\.(\w+):(.+)$/i);
+    const reference = name.match(/^spell\.(\w+)(@0)?:(.+)$/i);
     if (!reference) return [ownRecord, name];
     const record = Object.keys(binObject).find((entry) => entry.toLowerCase().endsWith(`/${reference[1].toLowerCase()}`) && binObject[entry]?.mSpell?.mSpellCalculations);
-    return [record && binObject[record]?.mSpell, reference[2]];
+    // Some patches publish a record under a number, and only its script name is readable.
+    const spell = record ? binObject[record]?.mSpell : Object.values(binObject).find((entry: any) => String(entry?.mScriptName).toLowerCase() === reference[1].toLowerCase())?.mSpell;
+    return [reference[2] ? unlearned(spell) : spell, reference[3]];
   };
   return {
     calculation: (name: string) => {
@@ -492,6 +500,12 @@ function patchValues(ownRecord: any, binObject: Record<string, any>) {
       return parseBinCalculation(own, record) as ReturnType<AbilitySource["calculation"]>;
     },
     data: (name: string) => {
+      const pet = name.match(/^pet\.(\w+):AttackSpeed$/i);
+      if (pet) {
+        const record = binObject[Object.keys(binObject).find((entry) => entry.toLowerCase() === `characters/${pet[1].toLowerCase()}/characterrecords/root`) ?? ""];
+        const speed = record?.attackSpeedModifiable?.baseValue ?? record?.attackSpeed;
+        return typeof speed === "number" ? five().map(() => speed) : null;
+      }
       const [record, own] = recordFor(name);
       const effect = own.match(/^Effect(\d+)Amount$/i);
       const values = effect ? record?.mEffectAmount?.[Number(effect[1]) - 1]?.value
@@ -517,6 +531,18 @@ function passiveModel(championId: number, name: string, passiveSpell: any, binOb
   }
 }
 
+/** Builds an ability that sets something up instead of hitting, such as a mark that later attacks use. */
+function spellModel(championId: number, spell: any, detail: any, binSpell: any, binObject: Record<string, any>, bindingErrors: Map<string, string>) {
+  const fragments = abilityStateCatalog[`${championId}:${spell.key}`];
+  if (!fragments) return undefined;
+  try {
+    return compilePassive(championId, spell.name, fragments, { description: String(detail?.dynamicDescription ?? ""), ...patchValues(binSpell, binObject) }, spell.key);
+  } catch (error) {
+    bindingErrors.set(`champion:${championId}:${spell.key}`, (error as Error).message);
+    return undefined;
+  }
+}
+
 /** Applies the reviewed damage parts. When a name is gone from the patch data, the ability keeps its plain single calculation. */
 function applyAbilityDamage(key: string, spell: any, detail: any, binSpell: any, binObject: Record<string, any>, bindingErrors: Map<string, string>) {
   const fragments = abilityDamageCatalog[key];
@@ -524,7 +550,7 @@ function applyAbilityDamage(key: string, spell: any, detail: any, binSpell: any,
   const ranks = spell.key === "R" ? 3 : 5;
   const values = patchValues(binSpell, binObject);
   try {
-    const { damage, parameters, gap } = compileAbilityDamage(fragments, {
+    const { damage, parameters, gap, covered } = compileAbilityDamage(fragments, {
       ranks,
       description: String(detail?.dynamicDescription ?? ""),
       calculation: values.calculation,
@@ -540,7 +566,7 @@ function applyAbilityDamage(key: string, spell: any, detail: any, binSpell: any,
       id: `${spell.key.toLowerCase()}-part-${index + 1}`, label: part.label ?? "Damage", kind: "direct-damage", coverage: "modeled",
       description: `${part.damageType.charAt(0).toUpperCase()}${part.damageType.slice(1)} damage${part.hits ? " per hit" : ""}.`, damageType: part.damageType, formula: part.formula, formulaLabel: describeFormula(part.formula),
     }));
-    spell.remainingBehavior = remainingBehavior(spell.description, JSON.stringify(damage), gap, (binSpell?.DataValues ?? []).map((entry: any) => String(entry.name)));
+    spell.remainingBehavior = remainingBehavior(spell.description, JSON.stringify(damage), gap, (binSpell?.DataValues ?? []).map((entry: any) => String(entry.name)), covered);
   } catch (error) {
     bindingErrors.set(`champion:${key}`, (error as Error).message);
   }
@@ -811,13 +837,15 @@ async function main() {
     const bins = await Promise.all(batch.map((champion) =>
       getJson<any>(`${CDRAGON}/${patch}/game/data/characters/${String(champion.alias).toLowerCase()}/${String(champion.alias).toLowerCase()}.bin.json`)
     ));
+    const petBins = await Promise.all(batch.map((champion) => Promise.all((petRecords[champion.id] ?? []).map((name) => getJson<any>(`${CDRAGON}/${patch}/game/data/characters/${name}/${name}.bin.json`)))));
     for (let batchIndex = 0; batchIndex < batch.length; batchIndex += 1) {
       const summary = batch[batchIndex];
       const detail = details[batchIndex].data;
       detailSources.push(details[batchIndex].source);
       binSources.push(bins[batchIndex].source);
       const binRecord = findCharacterRecord(bins[batchIndex].data);
-      const binObject = bins[batchIndex].data as Record<string, any>;
+      const binObject = Object.assign({}, ...petBins[batchIndex].map((entry) => entry.data), bins[batchIndex].data) as Record<string, any>;
+      binSources.push(...petBins[batchIndex].map((entry) => entry.source));
       const binSpells = (binRecord?.spellNames ?? []).map((spellName: string) => {
         const spellKey = Object.keys(binObject).find((key) => key.endsWith(`/Spells/${spellName}`));
         return spellKey ? binObject[spellKey]?.mSpell : null;
@@ -857,6 +885,10 @@ async function main() {
           ? { name: detail.passive.name, description: cleanHtml(detail.passive.description), icon: assetUrl(detail.passive.abilityIconPath) }
           : null,
         passiveModel: detail.passive ? passiveModel(summary.id, detail.passive.name, passiveSpell, binObject, localizedStringData, bindingErrors) : undefined,
+        spellModels: Object.fromEntries(normalizedSpells.flatMap((spell: any, spellIndex: number) => {
+          const model = spellModel(summary.id, spell, detailSpells[spellIndex], binSpells[spellIndex], binObject, bindingErrors);
+          return model ? [[spell.key, model]] : [];
+        })),
         spells: normalizedSpells,
       }, patch, {
         championDetail: details[batchIndex].source.sha256,

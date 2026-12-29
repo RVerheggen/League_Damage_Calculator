@@ -4,7 +4,7 @@ Patch: 16.24
 
 ## P - Mortal Will
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: 54c28397ffbfe4392dd6f3e13328e8f68615d127b26db1ba2b8ca930ef884ec6
 
@@ -13,17 +13,27 @@ Description signature: 54c28397ffbfe4392dd6f3e13328e8f68615d127b26db1ba2b8ca930e
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Not included yet: The empowered basic ability after five casts or attacks.
+All values come from the patch data. This does not change the damage of a combo.
 
-### Mortal Will Other Effects
+### Mortal Will
 
 - Relevance: both
-- Disposition: custom
-- Coverage: unsupported
-- Template or handler: champion:80:P:review-required
-- Reason: Not included yet: The empowered basic ability after five casts or attacks.
+- Disposition: template
+- Coverage: modeled
+- Template or handler: stacking-proc
+- Reason: All values come from the patch data.
 
-The empowered basic ability after five casts or attacks.
+every five attacks or abilities empower the next basic ability. Comet Spear deals more damage, and Shield Vault makes the next attack strike three times
+
+### Mortal Will
+
+- Relevance: neither
+- Disposition: out-of-scope
+- Coverage: out-of-scope
+- Template or handler: none
+- Reason: This does not change the damage of a combo.
+
+The empowered Aegis Assault only gives Pantheon armor, magic resist and move speed.
 
 ## Q - Comet Spear
 
@@ -36,7 +46,7 @@ Description signature: ef03d00e958df42e0049182c7ae0b50c6f984cebb2ef3b7918f2b6414
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Every hit of this ability can be chosen. Not included yet: The empowered version is not included. Also open: cooldown changes.
+Every hit of this ability can be chosen. Not included yet: Also open: cooldown changes.
 
 ### Comet Spear Damage
 
@@ -54,13 +64,13 @@ All damage parts come from the patch data.
 - Disposition: custom
 - Coverage: unsupported
 - Template or handler: champion:80:Q:review-required
-- Reason: Not included yet: The empowered version is not included. Also open: cooldown changes.
+- Reason: Not included yet: Also open: cooldown changes.
 
-The empowered version is not included. Also open: cooldown changes.
+Also open: cooldown changes.
 
 ## W - Shield Vault
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: dbcad7244abf6b74a357a21c222424607fa77fa1e1e3d9ed7cffd6c13f3a297c
 
@@ -69,7 +79,7 @@ Description signature: dbcad7244abf6b74a357a21c222424607fa77fa1e1e3d9ed7cffd6c13
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Every hit of this ability can be chosen. Not included yet: The empowered triple attack is not included. Also open: the exact moment of the empowered attack.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
 ### Shield Vault Damage
 
@@ -77,19 +87,9 @@ Every hit of this ability can be chosen. Not included yet: The empowered triple 
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: Every hit of this ability can be chosen.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
 All damage parts come from the patch data.
-
-### Shield Vault Other Effects
-
-- Relevance: attacker
-- Disposition: custom
-- Coverage: unsupported
-- Template or handler: champion:80:W:review-required
-- Reason: Not included yet: The empowered triple attack is not included. Also open: the exact moment of the empowered attack.
-
-The empowered triple attack is not included. Also open: the exact moment of the empowered attack.
 
 ## E - Aegis Assault
 

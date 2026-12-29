@@ -21,7 +21,7 @@ type PartSource = PartOptions & HealthBand & {
   hits?: { option?: string; minus?: number; constant?: Count };
 };
 type OptionSource = Omit<ActionParameterDefinition, "defaultValue" | "max"> & { defaultValue?: boolean | number | string; max?: Count };
-export type Fragment = { options?: OptionSource[]; parts?: PartSource[]; recast?: DamageCondition[]; gap?: string };
+export type Fragment = { options?: OptionSource[]; parts?: PartSource[]; recast?: DamageCondition[]; gap?: string; covered?: string };
 
 const flag = (id: string, value: boolean | string = true): DamageCondition => ({ parameter: id, values: [value] });
 const within = (condition: DamageCondition, fragments: Fragment[]): Fragment => ({
@@ -84,6 +84,8 @@ export const repeatable = (value: string): Fragment => ({
 });
 /** Something the options above still leave out, which keeps the ability marked as partly modeled. */
 export const gap = (text: string): Fragment => ({ gap: text });
+/** A behavior the text mentions that the passive catalog already includes, named as in `otherEffects`. */
+export const covered = (behavior: string): Fragment => ({ covered: behavior });
 
 export type AbilitySource = {
   /** Ranks this ability can reach. The files also hold values for ranks that do not exist. */
@@ -166,7 +168,7 @@ export function valueReader(source: AbilitySource) {
   return { value, constant, health, typeOf };
 }
 
-export function compileAbilityDamage(fragments: Fragment[], source: AbilitySource): { damage: AbilityDamageDefinition; parameters: ActionParameterDefinition[]; gap?: string } {
+export function compileAbilityDamage(fragments: Fragment[], source: AbilitySource): { damage: AbilityDamageDefinition; parameters: ActionParameterDefinition[]; gap?: string; covered: string[] } {
   const { value, constant, health, typeOf } = valueReader(source);
   /** A plain number, optionally one lower, or null when it depends on rank or stats. */
   const fixed = (node: FormulaNode): number | null => {
@@ -229,7 +231,7 @@ export function compileAbilityDamage(fragments: Fragment[], source: AbilitySourc
   });
   const recasts = fragments.flatMap((fragment) => fragment.recast ?? []);
   const gaps = fragments.flatMap((fragment) => fragment.gap ? [fragment.gap] : []);
-  return { damage: { parts, ...(recasts.length ? { recasts } : {}) }, parameters: unique, ...(gaps.length ? { gap: gaps.join(" ") } : {}) };
+  return { damage: { parts, ...(recasts.length ? { recasts } : {}) }, parameters: unique, ...(gaps.length ? { gap: gaps.join(" ") } : {}), covered: fragments.flatMap((fragment) => fragment.covered ? [fragment.covered] : []) };
 }
 
 const otherEffects: Array<[RegExp, string]> = [
@@ -244,8 +246,8 @@ const otherEffects: Array<[RegExp, string]> = [
 ];
 
 /** Lists what the ability text still promises beyond the damage parts, so an ability is never called complete by accident. */
-export function remainingBehavior(description: string, damage: string, gap?: string, dataNames: string[] = []) {
-  const found = otherEffects.filter(([pattern]) => pattern.test(description)).map(([, label]) => label);
+export function remainingBehavior(description: string, damage: string, gap?: string, dataNames: string[] = [], covered: string[] = []) {
+  const found = otherEffects.filter(([pattern, label]) => pattern.test(description) && !covered.includes(label)).map(([, label]) => label);
   if (/critical/i.test(description) && !damage.includes("Crit")) found.push("critical strikes.");
   // The text rarely mentions it, but the patch data names the share of on-hit effects an ability applies.
   if (dataNames.some((name) => /OnHit(?:Ratio|Multiplier|DamageReduction)$/i.test(name))) found.push("on-hit effects at reduced strength.");

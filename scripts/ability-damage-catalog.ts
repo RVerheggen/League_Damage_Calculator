@@ -1,4 +1,4 @@
-import { byMissingHealth, charge, choose, either, extra, gap, hit, recast, repeat, repeatable, stacks, type Fragment } from "./ability-damage.ts";
+import { byMissingHealth, charge, choose, covered, either, extra, gap, hit, recast, repeat, repeatable, stacks, type Fragment } from "./ability-damage.ts";
 import { missingHealthStopsAt } from "./wiki-values.ts";
 
 /**
@@ -54,7 +54,7 @@ export const abilityDamageCatalog: Record<string, Fragment[]> = {
   "131:W": [repeat("TotalDamage", "Spheres", /creates (\w+) orbiting/)],
   "134:R": [repeat("DamageCalc", "Spheres", "MaxSpheresToUse", { min: 3, start: 3 })],
   "136:Q": [repeat("DamagePerSecond", "Seconds", OPEN_SECONDS, { start: 3, label: "Breath" }), repeat("BurstDamage + BurstBonusTrueDamageToChamps%max", "Seconds", OPEN_SECONDS, { start: 3, label: "Burst" })],
-  "136:E": [repeat("DamagePerSecond", "Seconds", "Duration")],
+  "136:E": [repeat("DamagePerSecond", "Seconds", "Duration"), covered("the kill threshold or kill bonus.")],
   "14:Q": [charge("MinDamageTotal", "MaxDamageTotal")],
   "14:W": [hit("TotalDamage + MaxHPDamageRatio%max")],
   "14:R": [charge("MinDamageTotal", "MaxDamageTotal", "Distance")],
@@ -211,8 +211,8 @@ export const abilityDamageCatalog: Record<string, Fragment[]> = {
   "799:W": [either("braced", "Braced against damage", "Calc_Damage_Low", "Calc_Damage_High")],
   "8:Q": [either("empowered", "Empowered", "BaseDamageTooltip", "EmpoweredDamageTooltip")],
   "8:E": [charge("MinDamageTooltip", "MaxDamageTooltip")],
-  "80:Q": [either("hold", "Thrown spear", threshold("CritHealthThreshold", "TapDamageCalc", "ExecuteDamageCalcModified"), threshold("CritHealthThreshold", "HoldDamageCalc", "ExecuteDamageCalcModified"), true), gap("The empowered version is not included.")],
-  "80:W": [hit("MaxHealthDamageCalc%max"), gap("The empowered triple attack is not included.")],
+  "80:Q": [either("hold", "Thrown spear", threshold("CritHealthThreshold", "TapDamageCalc", "ExecuteDamageCalcModified"), threshold("CritHealthThreshold", "HoldDamageCalc", "ExecuteDamageCalcModified"), true)],
+  "80:W": [hit("MaxHealthDamageCalc%max"), covered("the exact moment of the empowered attack.")],
   "80:E": [hit("DamageCalc"), extra("slam", "Shield slam", "ShieldDamageCalc", true)],
   "80:R": [hit("DamageCalc"), extra("spear", "Spear hit", "spell.PantheonQ:HoldDamageCalc", false)],
 

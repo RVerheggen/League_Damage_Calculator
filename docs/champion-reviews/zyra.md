@@ -4,7 +4,7 @@ Patch: 16.24
 
 ## P - Garden of Thorns
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 2ef79942ad9300e157f9eb69b0deed9e50a3461c818a523a82d038c1367cd746
 
@@ -13,27 +13,17 @@ Description signature: 2ef79942ad9300e157f9eb69b0deed9e50a3461c818a523a82d038c13
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Set "Plant hits" on a combo step. All values come from the patch data. Not included yet: Plants attack on their own; add their hits to a basic attack step.
+Set "Plants" on the champion. All values come from the patch data.
 
-### Garden of Thorns
+### Plants
 
 - Relevance: both
 - Disposition: template
 - Coverage: modeled
-- Template or handler: on-hit
-- Reason: Set "Plant hits" on a combo step. All values come from the patch data.
+- Template or handler: automatic-attack-sequence
+- Reason: Set "Plants" on the champion. All values come from the patch data.
 
-(15 to 75 by level + 20% AP) x (number of plant hits)
-
-### Garden of Thorns Other Effects
-
-- Relevance: both
-- Disposition: custom
-- Coverage: unsupported
-- Template or handler: champion:143:P:review-required
-- Reason: Not included yet: Plants attack on their own; add their hits to a basic attack step.
-
-Plants attack on their own; add their hits to a basic attack step.
+15 to 75 by level + 20% AP per hit, attacking on their own
 
 ## Q - Deadly Spines
 

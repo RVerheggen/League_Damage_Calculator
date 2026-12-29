@@ -4,7 +4,7 @@ Patch: 16.24
 
 ## P - Break the Mold
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 327d0a4201a6ac4a4d8eeabcaa5567bd755a0f8e45651291d3c5468f8c783313
 
@@ -13,7 +13,7 @@ Description signature: 327d0a4201a6ac4a4d8eeabcaa5567bd755a0f8e45651291d3c5468f8
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-All values come from the patch data. All values come from the patch data. Not included yet: The armor and magic resist Rell gains from the steal.
+All values come from the patch data. All values come from the patch data. All values come from the patch data.
 
 ### Break the Mold
 
@@ -35,15 +35,15 @@ All values come from the patch data. All values come from the patch data. Not in
 
 takes armor and magic resist with every hit
 
-### Break the Mold Other Effects
+### Break the Mold Gained Resistances
 
 - Relevance: both
-- Disposition: custom
-- Coverage: unsupported
-- Template or handler: champion:526:P:review-required
-- Reason: Not included yet: The armor and magic resist Rell gains from the steal.
+- Disposition: template
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: All values come from the patch data.
 
-The armor and magic resist Rell gains from the steal.
+Rell keeps what the steal takes
 
 ## Q - Shattering Strike
 

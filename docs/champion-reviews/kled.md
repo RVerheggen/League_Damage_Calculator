@@ -4,7 +4,7 @@ Patch: 16.24
 
 ## P - Skaarl, the Cowardly Lizard
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 7ccf9f1243bc47ecc599d68ca2b41375fb63dab46c99aa8a8bb2d22f20be2b5c
 
@@ -13,7 +13,7 @@ Description signature: 7ccf9f1243bc47ecc599d68ca2b41375fb63dab46c99aa8a8bb2d22f2
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Set "Dismounted" on the champion. All values come from the patch data. Set "Dismounted" on the champion. All values come from the patch data. Set "Dismounted" on the champion. All values come from the patch data. Not included yet: Skaarl's own health bar.
+Set "Dismounted" on the champion. All values come from the patch data. Set "Dismounted" on the champion. All values come from the patch data. Set "Dismounted" on the champion. All values come from the patch data. All values come from the patch data.
 
 ### Skaarl, the Cowardly Lizard Armor
 
@@ -45,15 +45,15 @@ min(5.2 + 1.3% bonus health, 10 + 2.5% bonus health)
 
 (1 - 0.15 to -3.7e-9 by level) x 100% total AD physical
 
-### Skaarl, the Cowardly Lizard Other Effects
+### Skaarl
 
 - Relevance: both
-- Disposition: custom
-- Coverage: unsupported
-- Template or handler: champion:240:P:review-required
-- Reason: Not included yet: Skaarl's own health bar.
+- Disposition: template
+- Coverage: modeled
+- Template or handler: shield-with-lockout
+- Reason: All values come from the patch data.
 
-Skaarl's own health bar.
+his health has to run out first, and damage beyond it is lost. Kled then fights on foot with more armor and magic resist
 
 ## Q - Bear Trap on a Rope
 

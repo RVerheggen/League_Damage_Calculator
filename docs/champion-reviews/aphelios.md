@@ -4,7 +4,7 @@ Patch: 16.24
 
 ## P - The Hitman and the Seer
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 4a9d59e9fce912e86b81dc6d0ff4710fb868606e161139f1f2a6c1b76ed2b3d1
 
@@ -13,7 +13,7 @@ Description signature: 4a9d59e9fce912e86b81dc6d0ff4710fb868606e161139f1f2a6c1b76
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-All values come from the patch data. All values come from the patch data. All values come from the patch data. Not included yet: The attack effects of each Lunari weapon.
+All values come from the patch data. All values come from the patch data. All values come from the patch data. Set "Infernum" on a combo step. All values come from the patch data. Set "Calibrum mark" on a combo step. All values come from the patch data. All values come from the patch data. This does not change the damage of a combo.
 
 ### The Hitman and the Seer Attack damage
 
@@ -45,15 +45,45 @@ All values come from the patch data. All values come from the patch data. All va
 
 4.5 per ranks lethality
 
-### The Hitman and the Seer Other Effects
+### The Hitman and the Seer - Infernum
 
 - Relevance: both
-- Disposition: custom
-- Coverage: unsupported
-- Template or handler: champion:523:P:review-required
-- Reason: Not included yet: The attack effects of each Lunari weapon.
+- Disposition: template
+- Coverage: modeled
+- Template or handler: on-hit
+- Reason: Set "Infernum" on a combo step. All values come from the patch data.
 
-The attack effects of each Lunari weapon.
+10% total AD
+
+### The Hitman and the Seer - Calibrum Mark
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: on-hit
+- Reason: Set "Calibrum mark" on a combo step. All values come from the patch data.
+
+15 + 15% bonus AD
+
+### The Hitman and the Seer - Crescendum
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: on-hit
+- Reason: All values come from the patch data.
+
+extra damage per returning chakram, where each further one deals less
+
+### The Hitman and the Seer
+
+- Relevance: neither
+- Disposition: out-of-scope
+- Coverage: out-of-scope
+- Template or handler: none
+- Reason: This does not change the damage of a combo.
+
+Severum heals and Gravitum slows, and their attacks deal normal damage.
 
 ## Q - Weapon Abilites
 

@@ -4,7 +4,7 @@ Patch: 16.24
 
 ## P - Dragon Practice
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 0e4a4fdae8fad36c6288fe288f7c884fedd1ccb5271a10485cf98277ce9956f3
 
@@ -13,7 +13,7 @@ Description signature: 0e4a4fdae8fad36c6288fe288f7c884fedd1ccb5271a10485cf98277c
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-All values come from the patch data. All values come from the patch data. All values come from the patch data. Not included yet: The burn of Super Scorcher Breath at high stacks.
+All values come from the patch data. All values come from the patch data. All values come from the patch data. All values come from the patch data. All values come from the patch data.
 
 ### Dragon Practice - Super Scorcher Breath
 
@@ -45,15 +45,25 @@ All values come from the patch data. All values come from the patch data. All va
 
 (number of stacks) x (1 + (-1 + 100% total critical damage) x 75% total critical chance) x (number of hits) x 0.08
 
-### Dragon Practice Other Effects
+### Dragon Practice - Scorched
 
 - Relevance: both
-- Disposition: custom
-- Coverage: unsupported
-- Template or handler: champion:901:P:review-required
-- Reason: Not included yet: The burn of Super Scorcher Breath at high stacks.
+- Disposition: template
+- Coverage: modeled
+- Template or handler: scheduled-damage
+- Reason: All values come from the patch data.
 
-The burn of Super Scorcher Breath at high stacks.
+(2.5% per 100 bonus AD + 0.005% per stack) target max health over 3 seconds
+
+### Dragon Practice - Scorched Kill
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: on-hit
+- Reason: All values come from the patch data.
+
+kills below 6.5% target max health
 
 ## Q - Super Scorcher Breath
 

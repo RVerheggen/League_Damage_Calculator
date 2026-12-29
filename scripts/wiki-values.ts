@@ -16,6 +16,15 @@ export const wikiDurations = {
 } as const;
 
 /**
+ * Rengar's Bonetooth Necklace. The game text leaves these numbers out. The page gives 1% to 36% bonus
+ * attack damage for one to six trophies, and each step is the square of the trophy count.
+ */
+export const trophies = { page: "Rengar", maximum: 6, shareForOne: 0.01 } as const;
+
+/** Packmates attack at Naafiri's own speed, although the files also list a speed of their own. */
+export const petsAtOwnSpeed = { 950: { page: "Naafiri" } } as const;
+
+/**
  * Abilities that apply on-hit effects at full strength, from the page "On-hit effect". Abilities
  * that apply them at reduced strength or only in one form are left out. The name guards against an
  * ability being replaced.

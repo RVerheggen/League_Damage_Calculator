@@ -4,7 +4,7 @@ Patch: 16.24
 
 ## P - We Are More
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 48d6b0028ea5527fdf4377747391b23dcd8c9b7124e184a7b631506ed95ae4a6
 
@@ -13,47 +13,17 @@ Description signature: 48d6b0028ea5527fdf4377747391b23dcd8c9b7124e184a7b631506ed
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-All values come from the patch data. Set "Packmate hits" on a combo step. All values come from the patch data. Set "Packmate hits" on a combo step. All values come from the patch data. Not included yet: Attacks of the Packmates on their own; add them to a basic attack step.
+Set "Packmates" on the champion. All values come from the patch data.
 
-### Frenzy
-
-- Relevance: both
-- Disposition: template
-- Coverage: modeled
-- Template or handler: timed-on-hit
-- Reason: All values come from the patch data.
-
-Packmates hit harder after an ability
-
-### We Are More - Packmates
+### Packmates
 
 - Relevance: both
 - Disposition: template
 - Coverage: modeled
-- Template or handler: on-hit
-- Reason: Set "Packmate hits" on a combo step. All values come from the patch data.
+- Template or handler: automatic-attack-sequence
+- Reason: Set "Packmates" on the champion. All values come from the patch data.
 
-(10 to 20 by level + 4% bonus AD) x (number of packmate hits)
-
-### We Are More - Frenzied Packmates
-
-- Relevance: both
-- Disposition: template
-- Coverage: modeled
-- Template or handler: on-hit
-- Reason: Set "Packmate hits" on a combo step. All values come from the patch data.
-
-(10 to 20 by level + 4% bonus AD) x (number of packmate hits) x 1.3
-
-### We Are More Other Effects
-
-- Relevance: both
-- Disposition: custom
-- Coverage: unsupported
-- Template or handler: champion:950:P:review-required
-- Reason: Not included yet: Attacks of the Packmates on their own; add them to a basic attack step.
-
-Attacks of the Packmates on their own; add them to a basic attack step.
+10 to 20 by level + 4% bonus AD per hit, more after an ability, attacking on their own
 
 ## Q - Darkin Daggers
 

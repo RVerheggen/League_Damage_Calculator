@@ -84,6 +84,9 @@ export type EffectRuntimeState = {
   resistanceModifiers: Map<string, RuntimeResistanceModifier>;
   cooldownReadyAt: Record<string, number>;
   scheduledPackets: ScheduledRuntimePacket[];
+  executes: Map<string, { side: RuntimeSide; label: string; amount: number; damageType?: DamageType; countShields: boolean; expiresAt: number; source: StepTrigger["source"] }>;
+  flatReductions: Map<string, { side: RuntimeSide; amount: number; maximumShare: number }>;
+  secondHealth: Partial<Record<RuntimeSide, { label: string; amount: number }>>;
   shields: Record<RuntimeSide, number>;
   shieldEntries: Map<string, { side: RuntimeSide; amount: number; expiresAt: number; label: string; source: StepTrigger["source"] }>;
 };
@@ -114,6 +117,8 @@ export type EffectExecution = {
   replacedAttack?: DamageVector;
   /** Extra strikes that apply on-hit effects again. */
   onHitRepeats: number;
+  /** Extra times the current ability lands. */
+  castRepeats: number;
   nodes: StepTrigger[];
 };
 
@@ -125,6 +130,9 @@ export function createEffectRuntimeState(startingAttackerShield = 0, startingDef
     resistanceModifiers: new Map(),
     cooldownReadyAt: {},
     scheduledPackets: [],
+    executes: new Map(),
+    flatReductions: new Map(),
+    secondHealth: {},
     shields: {
       attacker: Math.max(0, startingAttackerShield),
       defender: Math.max(0, startingDefenderShield),
@@ -282,7 +290,7 @@ function executeOperation(
   program: EffectProgramDefinition,
   context: EffectEventContext,
   nodes: StepTrigger[],
-  execution: Pick<EffectExecution, "replacedAttack" | "onHitRepeats">,
+  execution: Pick<EffectExecution, "replacedAttack" | "onHitRepeats" | "castRepeats">,
 ) {
   const source = triggerSource(program);
   const scope = "scope" in operation ? operation.scope ?? "source-target" : "source-target";
@@ -361,6 +369,30 @@ function executeOperation(
   if (operation.type === "repeat-on-hit") {
     execution.onHitRepeats += 1;
     nodes.push(stateNode(source, operation.label, "On-hit effects apply once more."));
+    return emptyDamage();
+  }
+  if (operation.type === "repeat-cast") {
+    execution.castRepeats += 1;
+    nodes.push(stateNode(source, operation.label, "The ability is cast a second time."));
+    return emptyDamage();
+  }
+  if (operation.type === "execute") {
+    const amount = Math.max(0, evaluate(operation.formula, state, program, context));
+    state.executes.set(`${context.side}:${program.sourceId}:${operation.key}`, {
+      side: context.side, label: operation.label, amount, damageType: operation.damageType, countShields: operation.countShields ?? false, source,
+      expiresAt: durationExpiry(operation.duration, state, program, context) ?? context.timestamp,
+    });
+    nodes.push(stateNode(source, operation.label, `Kills the target below ${Number(amount.toFixed(1))} health${operation.damageType ? `, less its reduction of ${operation.damageType} damage` : ""}.`));
+    return emptyDamage();
+  }
+  if (operation.type === "flat-reduction") {
+    const amount = Math.max(0, evaluate(operation.formula, state, program, context));
+    state.flatReductions.set(`${context.side}:${program.sourceId}`, { side: context.side, amount, maximumShare: operation.maximumShare });
+    nodes.push(stateNode(source, operation.label, `Every hit is reduced by ${Number(amount.toFixed(2))}.`));
+    return emptyDamage();
+  }
+  if (operation.type === "second-health") {
+    state.secondHealth[context.side] = { label: operation.label, amount: Math.max(1, evaluate(operation.formula, state, program, context)) };
     return emptyDamage();
   }
   if (operation.type === "shield") {
@@ -495,7 +527,7 @@ export function executeEffectEvent(
 ): EffectExecution {
   let damage = emptyDamage();
   const nodes: StepTrigger[] = [];
-  const execution: Pick<EffectExecution, "replacedAttack" | "onHitRepeats"> = { onHitRepeats: 0 };
+  const execution: Pick<EffectExecution, "replacedAttack" | "onHitRepeats" | "castRepeats"> = { onHitRepeats: 0, castRepeats: 0 };
   const triggers = programs
     .flatMap((program, declarationIndex) => program.triggers
       .filter((trigger) => trigger.event === context.event)
@@ -630,6 +662,14 @@ export function applyRuntimeDamageModifiers(damage: DamageVector, state: EffectR
     total = addDamage(total, packet(entry.as, (entry.damageType ? damage[entry.damageType] : damage.total) * entry.amount));
   }
   return total;
+}
+
+/** What is left of one hit after fixed reductions, spread evenly over its damage types. */
+export function applyRuntimeFlatReduction(damage: DamageVector, state: EffectRuntimeState, side: RuntimeSide) {
+  let left = damage.total;
+  for (const entry of state.flatReductions.values()) if (entry.side === side) left -= Math.min(entry.amount, damage.total * entry.maximumShare);
+  const share = damage.total > 0 ? Math.max(0, left) / damage.total : 1;
+  return share === 1 ? damage : damageVector(damage.physical * share, damage.magic * share, damage.true * share);
 }
 
 export function applyRuntimeResistanceModifiers(base: ResolvedStats, state: EffectRuntimeState, side: RuntimeSide, timestamp: number) {

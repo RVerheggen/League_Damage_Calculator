@@ -4,7 +4,7 @@ Patch: 16.24
 
 ## P - Nimble Fighter
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: 901a7123efba4660d5076ab7e6a19906ddd1d1826a7b62d7d9092b6536317913
 
@@ -13,17 +13,17 @@ Description signature: 901a7123efba4660d5076ab7e6a19906ddd1d1826a7b62d7d9092b653
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Not included yet: The flat damage reduction on every hit taken.
+All values come from the patch data.
 
-### Nimble Fighter Other Effects
+### Nimble Fighter
 
 - Relevance: both
-- Disposition: custom
-- Coverage: unsupported
-- Template or handler: champion:105:P:review-required
-- Reason: Not included yet: The flat damage reduction on every hit taken.
+- Disposition: template
+- Coverage: modeled
+- Template or handler: conditional-amplifier
+- Reason: All values come from the patch data.
 
-The flat damage reduction on every hit taken.
+every hit taken is reduced by a fixed amount, up to half of that hit
 
 ## Q - Urchin Strike
 

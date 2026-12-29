@@ -67,6 +67,8 @@ function operationFormulas(operation: EffectOperation) {
   else if (operation.type === "replace-attack") formulas.push(...operation.parts.map((part, index): [string, FormulaNode] => [`parts[${index}].formula`, part.formula]));
   else if (operation.type === "shield") formulas.push(["formula", operation.formula], ["duration", operation.duration], ["lockoutDuration", operation.lockoutDuration]);
   else if (operation.type === "stat-modifier" || operation.type === "damage-amplifier" || operation.type === "resistance-modifier") formulas.push(["formula", operation.formula], ["duration", operation.duration]);
+  else if (operation.type === "execute") formulas.push(["formula", operation.formula], ["duration", operation.duration]);
+  else if (operation.type === "flat-reduction" || operation.type === "second-health") formulas.push(["formula", operation.formula]);
   else if (operation.type === "cooldown-modifier") formulas.push(["formula", operation.formula]);
   else if (operation.type === "schedule-damage") formulas.push(
     ["formula", operation.formula],

@@ -2,15 +2,15 @@
   "schemaVersion": 3,
   "patch": "16.24",
   "gameVersion": "16.24.8469498+branch.releases-16-24.content.release",
-  "generatedAt": "2026-12-29T21:05:09.349Z",
+  "generatedAt": "2026-12-29T22:25:46.522Z",
   "locale": "en_US",
   "championCount": 173,
   "itemCount": 222,
   "runeCount": 69,
   "spellCoverage": {
-    "partial": 406,
-    "unsupported": 89,
-    "modeled": 130,
+    "partial": 404,
+    "unsupported": 88,
+    "modeled": 133,
     "out-of-scope": 67
   },
   "unsupportedSpells": [
@@ -369,12 +369,6 @@
       "note": "The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet."
     },
     {
-      "champion": "Kindred",
-      "key": "E",
-      "name": "Mounting Dread",
-      "note": "The target mark counts attacks and procs on the third attack within its duration. The source is assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet."
-    },
-    {
       "champion": "Zeri",
       "key": "E",
       "name": "Spark Surge",
@@ -562,35 +556,35 @@
   },
   "championSourceCoverage": {
     "out-of-scope": 120,
-    "partial": 419,
-    "modeled": 234,
-    "unsupported": 92
+    "partial": 404,
+    "modeled": 253,
+    "unsupported": 88
   },
   "reviewedChampionSourceCount": 865,
   "unreviewedChampionSourceCount": 0,
   "reviewDisposition": {
-    "out-of-scope": 147,
-    "template": 1109,
-    "custom": 128
+    "out-of-scope": 149,
+    "template": 1124,
+    "custom": 110
   },
   "effectFamilies": {
     "direct-damage": 656,
     "cooldown-modifier": 33,
-    "shield-with-lockout": 48,
-    "timed-stat-modifier": 95,
+    "shield-with-lockout": 49,
+    "timed-stat-modifier": 97,
     "resistance-modifier": 24,
     "attack-cycle": 12,
-    "conditional-amplifier": 34,
-    "stacking-proc": 43,
+    "conditional-amplifier": 35,
+    "stacking-proc": 47,
     "limited-attack-state": 22,
-    "scheduled-damage": 37,
-    "on-hit": 46,
-    "timed-on-hit": 30,
-    "arm-next-hit": 17,
-    "mark-and-consume": 6,
+    "scheduled-damage": 38,
+    "on-hit": 48,
+    "timed-on-hit": 29,
+    "arm-next-hit": 18,
+    "automatic-attack-sequence": 4,
+    "mark-and-consume": 7,
     "recurring-attack-state": 3,
-    "multi-hit-action": 2,
-    "automatic-attack-sequence": 1
+    "multi-hit-action": 2
   },
   "unknownCalculationParts": {
     "{9e9e2e5c}": 4
@@ -1651,6 +1645,10 @@
       "sha256": "1bda48b8663b07ea6888a21f75ab959419d4f97b37e3cc87784b3883cf510ed6"
     },
     {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/yorickghoulmelee/yorickghoulmelee.bin.json",
+      "sha256": "f7b1e33a04fb161df26b2c7f4315d834ab4a013ae04b75c322f635363aaab781"
+    },
+    {
       "url": "https://raw.communitydragon.org/16.24/game/data/characters/akali/akali.bin.json",
       "sha256": "b403405c23b417a94ef4556d7f9c6e35b3b4eb9955025671c611558f39701ef4"
     },
@@ -1797,6 +1795,10 @@
     {
       "url": "https://raw.communitydragon.org/16.24/game/data/characters/zyra/zyra.bin.json",
       "sha256": "44de75055c571d64f7209f6cb08ef6320ba5b354ca30910616f8fcd89d6aacd2"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/zyrathornplant/zyrathornplant.bin.json",
+      "sha256": "fb770c857f1dee0f61cc2740ad06dd125524157d0bcb12896a8231d7324a0893"
     },
     {
       "url": "https://raw.communitydragon.org/16.24/game/data/characters/kaisa/kaisa.bin.json",

@@ -4,7 +4,7 @@ Patch: 16.24
 
 ## P - Searing Brilliance
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 6cb71c32bc11cd800bd2da27c072fcfe1857b387a3eb04f35ced5b9450957c9e
 
@@ -13,7 +13,7 @@ Description signature: 6cb71c32bc11cd800bd2da27c072fcfe1857b387a3eb04f35ced5b945
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-All values come from the patch data. Not included yet: The kill threshold from Overwhelm.
+All values come from the patch data. All values come from the patch data. All values come from the patch data. All values come from the patch data.
 
 ### Searing Brilliance - Extra Projectiles
 
@@ -25,15 +25,35 @@ All values come from the patch data. Not included yet: The kill threshold from O
 
 (4 to 30 by level + 4% AP) x (number of stacks)
 
-### Searing Brilliance Other Effects
+### Overwhelm
 
 - Relevance: both
-- Disposition: custom
-- Coverage: unsupported
-- Template or handler: champion:800:P:review-required
-- Reason: Not included yet: The kill threshold from Overwhelm.
+- Disposition: template
+- Coverage: modeled
+- Template or handler: stacking-proc
+- Reason: All values come from the patch data.
 
-The kill threshold from Overwhelm.
+kills the target once the stored damage exceeds its health and shields
+
+### Overwhelm Explosions
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: stacking-proc
+- Reason: All values come from the patch data.
+
+every explosion of Radiant Volley adds a stack
+
+### Overwhelm Rank
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: stacking-proc
+- Reason: All values come from the patch data.
+
+Golden Eclipse raises the stored damage
 
 ## Q - Radiant Barrage
 

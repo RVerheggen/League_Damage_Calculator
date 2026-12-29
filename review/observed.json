@@ -4406,6 +4406,27 @@
         "Cooldown": "18 / 17 / 16 / 15 / 14"
       }
     },
+    "champion:203:E": {
+      "name": "Kindred E - Mounting Dread",
+      "binding": "bound",
+      "description": "Kindred weakens an enemy, Slowing them by % for second. Kindred's third Attack against the target within seconds of each other directs Wolf to pounce on the enemy, dealing an additional plus missing Health physical damage.",
+      "values": {
+        "BaseDamage": "80 / 110 / 140 / 170 / 200",
+        "SlowAmount": "30",
+        "SlowDuration": "1.5",
+        "TotalDuration": "4",
+        "StacksToProc": "4",
+        "SlowAPRatio": "0.05",
+        "BasePercentDamage": "0.05",
+        "CritMod": "0.5",
+        "BonusADRatio": "1",
+        "formula:BaseBiteDamage": "product(sum(ranked,product({\"type\":\"stat\",\"key\":\"bonusAttackDamage\"},ranked)),sum({\"type\":\"literal\",\"value\":1},product(product({\"type\":\"stat\",\"key\":\"totalCritChance\"},ranked),sum({\"type\":\"stat\",\"key\":\"totalCritDamage\",\"coefficient\":1},{\"type\":\"literal\",\"value\":-1}))))",
+        "formula:PercentBiteDamage": "product(sum(ranked,{\"type\":\"counter\",\"key\":\"{64290302}\",\"coefficient\":0.005}),sum({\"type\":\"literal\",\"value\":1},product(product({\"type\":\"stat\",\"key\":\"totalCritChance\"},ranked),sum({\"type\":\"stat\",\"key\":\"totalCritDamage\",\"coefficient\":1},{\"type\":\"literal\",\"value\":-1}))))",
+        "formula:CritDamage": "product(product(sum(ranked,{\"type\":\"counter\",\"key\":\"{64290302}\",\"coefficient\":0.005}),sum({\"type\":\"literal\",\"value\":1},product(product({\"type\":\"stat\",\"key\":\"totalCritChance\"},ranked),sum({\"type\":\"stat\",\"key\":\"totalCritDamage\",\"coefficient\":1},{\"type\":\"literal\",\"value\":-1})))),sum({\"type\":\"literal\",\"value\":1.5},{\"type\":\"stat\",\"key\":\"bonusCritDamage\",\"coefficient\":1}))",
+        "formula:TotalSlow": "sum(ranked,product({\"type\":\"stat\",\"key\":\"totalAbilityPower\"},ranked))",
+        "Cooldown": "14 / 12.5 / 11 / 9.5 / 8"
+      }
+    },
     "champion:221:P": {
       "name": "Zeri P - Living Battery",
       "binding": "bound",

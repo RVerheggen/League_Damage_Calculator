@@ -4,7 +4,7 @@ Patch: 16.24
 
 ## P - Unseen Predator
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: 64fe2f229aee6871559df3eb1b127db4474b2a9d28323a5c81aed4efecba91ec
 
@@ -13,17 +13,17 @@ Description signature: 64fe2f229aee6871559df3eb1b127db4474b2a9d28323a5c81aed4efe
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Not included yet: The attack damage from Bonetooth Necklace trophies. This does not change the damage of a combo.
+All values come from the patch data. This does not change the damage of a combo.
 
-### Unseen Predator Other Effects
+### Unseen Predator Attack damage
 
 - Relevance: both
-- Disposition: custom
-- Coverage: unsupported
-- Template or handler: champion:107:P:review-required
-- Reason: Not included yet: The attack damage from Bonetooth Necklace trophies.
+- Disposition: template
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: All values come from the patch data.
 
-The attack damage from Bonetooth Necklace trophies.
+(number of stacks) x (number of stacks) x 100% bonus AD x 0.01
 
 ### Unseen Predator
 

@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { abilityDamageCatalog } from "./ability-damage-catalog.ts";
 import type { PassiveModel } from "./passive-effects.ts";
-import { passiveCatalog } from "./passive-catalog.ts";
+import { abilityStateCatalog, passiveCatalog } from "./passive-catalog.ts";
 import { createHash } from "node:crypto";
 import type { FormulaNode } from "../src/domain/formula";
 import { describeFormula } from "../src/domain/describe-formula.ts";
@@ -40,6 +40,8 @@ type ChampionLike = Pick<ChampionDefinition, "id" | "alias" | "name" | "title" |
   effectPrograms?: EffectProgramDefinition[];
   /** The passive as compiled from the passive catalog. */
   passiveModel?: PassiveModel;
+  /** Abilities without a direct hit, compiled from the same blocks. */
+  spellModels?: Record<string, PassiveModel>;
 };
 
 type KnownSource = {
@@ -1338,7 +1340,9 @@ export function applyChampionCatalog(champion: ChampionLike, patch: string, sour
   const passiveSource = sourceId(champion.id, "P");
   const { parameters: passiveOptions = [], ...compiledPassive } = champion.passiveModel ?? { components: undefined };
   const knownPassive: KnownSource | undefined = known.get(passiveSource) ?? (compiledPassive.components ? compiledPassive : undefined);
+  const spellModels = champion.spellModels ?? {};
   delete champion.passiveModel;
+  delete champion.spellModels;
   if (champion.passive) {
     const description = champion.passive.description;
     const components = knownPassive?.components ?? genericComponents(passiveSource, champion.passive.name, description, inferredTemplate(description) ? "unsupported" : "out-of-scope", false);
@@ -1359,7 +1363,12 @@ export function applyChampionCatalog(champion: ChampionLike, patch: string, sour
 
   for (const spell of champion.spells) {
     const source = sourceId(champion.id, spell.key);
-    const knownSpell = known.get(source);
+    const compiled = spellModels[spell.key];
+    const knownSpell: KnownSource | undefined = known.get(source) ?? (compiled && {
+      components: compiled.components, programs: compiled.programs, inputs: compiled.inputs, primaryCalculation: null,
+      coverage: aggregateCoverage(compiled.components), coverageNote: compiled.components.map((entry) => entry.reason).join(" "),
+      spellPatch: { damageType: null, baseDamage: five(), ratioAD: 0, ratioAP: 0, scalings: [] },
+    });
     if (knownSpell?.effects) spell.effects = structuredClone(knownSpell.effects);
     if (knownSpell?.coverage) spell.classification = knownSpell.coverage;
     if (knownSpell?.coverageNote) spell.coverageNote = knownSpell.coverageNote;
@@ -1430,6 +1439,6 @@ const boundSourceIds = new Set([
 ]);
 
 /** Every hand-written module that produces results and must be checked against new patches. */
-export const reviewedModules: ReadonlyMap<string, "bound" | "hand-typed"> = new Map([...[...Object.keys(abilityDamageCatalog), ...Object.keys(passiveCatalog).map((id) => `${id}:P`)].map((key) => [`champion:${key}`, "bound"] as [string, "bound" | "hand-typed"]), ...[...known]
+export const reviewedModules: ReadonlyMap<string, "bound" | "hand-typed"> = new Map([...[...Object.keys(abilityDamageCatalog), ...Object.keys(abilityStateCatalog), ...Object.keys(passiveCatalog).map((id) => `${id}:P`)].map((key) => [`champion:${key}`, "bound"] as [string, "bound" | "hand-typed"]), ...[...known]
   .filter(([, value]) => value.coverage === "modeled" || value.coverage === "partial")
   .map(([id]) => [id, boundSourceIds.has(id) ? "bound" as const : "hand-typed" as const] as [string, "bound" | "hand-typed"])]);

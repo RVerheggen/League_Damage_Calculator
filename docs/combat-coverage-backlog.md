@@ -19,12 +19,12 @@ Schema 3 contains review records for all 865 primary champion sources:
 - 692 Q, W, E, and R sources
 - 865 reviewed sources
 - 0 unreviewed sources
-- 234 Modeled sources
-- 419 Partially Modeled sources
-- 92 Unsupported sources
+- 253 Modeled sources
+- 404 Partially Modeled sources
+- 88 Unsupported sources
 - 120 Out Of Scope sources
 
-Ability-only coverage is 130 Modeled, 406 Partially Modeled, 89 Unsupported, and 67 Out Of Scope. Passive coverage is 104 Modeled, 13 Partially Modeled, 3 Unsupported, and 53 Out Of Scope.
+Ability-only coverage is 133 Modeled, 404 Partially Modeled, 88 Unsupported, and 67 Out Of Scope. Passive coverage is 120 Modeled, 0 Partially Modeled, 0 Unsupported, and 53 Out Of Scope.
 
 Each generated record includes stable source IDs, attacker and defender relevance, template, custom, or out-of-scope disposition, exact retained behavior text, exclusions, a specific coverage reason, patch and source signatures, validation notes, and formula or value bindings where reviewed. A conservative record retains the full remaining behavior as Unsupported when it has not yet been split into executable components. Complete review coverage does not imply complete modeling coverage.
 
@@ -66,8 +66,13 @@ The runtime supports counters, refresh, consumption, expiry, buffs, debuffs, shi
 
 - Bonuses that need a position, a mark, or another enemy are options on the combo step and start off. Stacks collected during a game, takedowns, and forms are settings on the champion.
 - Shields and damage reduction that are normally ready at the start of a fight are settings on the target and start on.
-- Unsupported: Pantheon's empowered ability, Fizz's flat damage reduction, and Rengar's trophies.
-- Partly missing: pets that attack on their own (their hits can be added to an attack), kill thresholds (Aurelion Sol, Mel, Zeri), Aphelios weapons, Seraphine's repeated ability, Kled's second health bar, Kindred marks on E, Rell's own gained resistances, Smolder's burn, and Kai'Sa W filling the last Plasma stack.
+- Every passive that can change a result is modeled. These engine patterns were added for the last ones: kill thresholds, abilities that land twice, fixed damage reduction per hit, a second health bar, and pets that attack on their own.
+- Assumptions to confirm in game:
+  - Rengar's trophies follow the square of their number (1% to 36% bonus attack damage). The game files leave the numbers out, and the wiki only gives the ends.
+  - Mel's Overwhelm is reduced by magic resist before it is compared with health and shields.
+  - The cast that uses up Pantheon's stacks does not give a new one.
+  - Each returning chakram of Aphelios adds less than the one before, down to the listed minimum.
+  - Pets start with the first hit of the combo and land their first attack one attack time later. Zyra's plants use the attack speed from their own record.
 
 ## Migrated reference behavior
 

@@ -129,3 +129,87 @@ test("Shadow Assassin adds a share of the damage as magic damage", () => {
   const damage = totals(run(141, [["Q"]]))[0];
   closeTo(totals(run(141, [["Q"]], { inputs: { "champion:141:P:ShadowAssassin": true } }))[0], damage * 1.2);
 });
+
+const option = (parameters: Record<string, boolean | number>): Step => ["AA", 0.1, "normal", parameters];
+
+test("Pantheon empowers the next basic ability after five attacks and casts", () => {
+  sameAs(totals(run(80, [["Q"], ...attacks(4), ["W"], ["AA"], ["AA"]])), [111.4, 100, 100, 100, 100, 60, 120, 100]);
+  sameAs(totals(run(80, [["Q"]], { inputs: { "champion:80:P:MortalWill": 5 } })), [172.8]);
+});
+
+test("pets attack on their own between steps", () => {
+  // Two walkers deal 15 plus 20% bonus attack damage each, once per attack of theirs.
+  const alone = totals(run(83, [["AA"], ["AA", 2]]));
+  const helped = totals(run(83, [["AA"], ["AA", 2]], { inputs: { "champion:83:P:MistWalkers": 2 } }));
+  closeTo(helped[0], alone[0]);
+  assert.ok(helped[1] > alone[1]);
+  sameAs(totals(run(143, [["AA"], ["AA", 2]], { inputs: { "champion:143:P:Plants": 2 } }), "magic"), [0, 30]);
+});
+
+test("Fizz takes a fixed amount off every separate hit", () => {
+  const result = run(99, [["Q"], ["AA"]], { target: 105 });
+  // The attack and the Illumination it sets off are two hits.
+  sameAs(result.steps.map((step) => step.preMitigation.total - step.postMitigation.total), [4, 8]);
+});
+
+test("Rengar's trophies raise attack damage by their square", () => {
+  const damage = (trophies: number) => run(107, [["AA"]], { own: true, items: [1038], inputs: { "champion:107:P:collected": trophies } }).openingStats.attacker.attackDamage;
+  closeTo(damage(6) - damage(0), 40 * 0.36);
+  closeTo(damage(1) - damage(0), 40 * 0.01);
+});
+
+test("kill thresholds finish a target that is low enough", () => {
+  const center: Step = ["E", 0, "normal", { passiveReachesTheCenter: true }];
+  assert.equal(run(136, [center], { health: 60 }).lethalStepId, "s0");
+  assert.ok(!run(136, [["E"]], { health: 60 }).lethalStepId);
+  assert.ok(!run(136, [center], { health: 150 }).lethalStepId);
+  assert.equal(run(221, [["AA"]], { health: 75 }).lethalStepId, "s0");
+  assert.ok(!run(221, [["AA"]], { health: 90 }).lethalStepId);
+  // Super Scorcher Breath kills below 6.5% only once enough stacks are collected.
+  const smolder = (collected: number) => run(901, [["Q"]], { health: 170, inputs: { "champion:901:P:collected": collected } });
+  assert.ok(!smolder(0).lethalStepId);
+  assert.equal(smolder(225).lethalStepId, "s0");
+});
+
+test("Kai'Sa's Void Seeker applies its Plasma one stack at a time", () => {
+  const plain = totals(run(145, [["W"]]))[0];
+  const evolved = totals(run(145, [["W", 0.1, "normal", { passiveEvolved: true }]]))[0];
+  assert.ok(evolved > plain);
+  // Four stacks are up, so the first stack of Void Seeker bursts.
+  assert.ok(totals(run(145, [...attacks(4), ["W"]]))[4] > plain);
+});
+
+test("Seraphine casts every third basic ability twice", () => {
+  const damage = totals(run(147, [["Q"], ["W"], ["Q"], ["Q"]]));
+  closeTo(damage[0], 60);
+  assert.ok(damage[2] > 2 * damage[0] && damage[3] < damage[2]);
+});
+
+test("Kindred's third attack on a marked target bites", () => {
+  const damage = totals(run(203, [["E"], ...attacks(4)], { inputs: { "champion:203:P:collected": 10 } }));
+  sameAs(damage.slice(0, 3), [0, 100, 100]);
+  assert.ok(damage[3] > 200);
+  closeTo(damage[4], 100);
+});
+
+test("Kled falls back to his own health once Skaarl is gone", () => {
+  const lethal = (steps: number, inputs = {}) => run(67, attacks(steps), { target: 240, targetInputs: inputs }).lethalStepId;
+  const mounted = Number(lethal(30)?.slice(1)), onFoot = Number(lethal(30, { "champion:240:P:Dismounted": true })?.slice(1));
+  assert.ok(mounted > onFoot + 5, `${mounted} against ${onFoot}`);
+});
+
+test("Aphelios's weapons change his attacks", () => {
+  // Three returning chakrams add 15%, 13.5% and 12%.
+  sameAs(totals(run(523, [option({ passiveInfernum: true }), option({ passiveChakrams: 3 }), option({})])), [110, 140.5, 100]);
+});
+
+test("Rell keeps the resistances she steals", () => {
+  const magic = totals(run(526, attacks(3)), "magic");
+  assert.ok(magic[1] > magic[0] && magic[2] > magic[1]);
+});
+
+test("Mel's Overwhelm kills through shields and health it covers", () => {
+  const steps: Step[] = [["Q"], ["E"], ["AA"]];
+  assert.ok(run(800, steps, { health: 300 }).lethalStepId);
+  assert.ok(!run(800, steps, { health: 1000 }).lethalStepId);
+});

@@ -4,7 +4,7 @@ Patch: 16.24
 
 ## P - Cosmic Creator
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 78fedabc212d86feed86ba80d4d73cd03b148e044a089947bc5b75e4b24be63c
 
@@ -13,7 +13,7 @@ Description signature: 78fedabc212d86feed86ba80d4d73cd03b148e044a089947bc5b75e4b
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-All values come from the patch data. Not included yet: The higher kill threshold of Singularity.
+All values come from the patch data. Set "Reaches the center" on a combo step. All values come from the patch data.
 
 ### Cosmic Creator - Stardust
 
@@ -25,15 +25,15 @@ All values come from the patch data. Not included yet: The higher kill threshold
 
 (number of stacks) x (number of hits) x 100% target max health x 0.00031
 
-### Cosmic Creator Other Effects
+### Cosmic Creator - Singularity
 
 - Relevance: both
-- Disposition: custom
-- Coverage: unsupported
-- Template or handler: champion:136:P:review-required
-- Reason: Not included yet: The higher kill threshold of Singularity.
+- Disposition: template
+- Coverage: modeled
+- Template or handler: on-hit
+- Reason: Set "Reaches the center" on a combo step. All values come from the patch data.
 
-The higher kill threshold of Singularity.
+kills below (5% + 0.026% per stack) target max health
 
 ## Q - Breath of Light
 
@@ -93,7 +93,7 @@ Aurelion Sol flies in a direction. While flying, Breath of Light has no Cooldown
 
 ## E - Singularity
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 24fd4a0b7b73d69ee77e1ddf486a98dd84d28683840eeb4cd115d85a9f08a631
 
@@ -102,7 +102,7 @@ Description signature: 24fd4a0b7b73d69ee77e1ddf486a98dd84d28683840eeb4cd115d85a9
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Every hit of this ability can be chosen. Not included yet: Also open: the kill threshold or kill bonus.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
 ### Singularity Damage
 
@@ -110,19 +110,9 @@ Every hit of this ability can be chosen. Not included yet: Also open: the kill t
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: Every hit of this ability can be chosen.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
 All damage parts come from the patch data.
-
-### Singularity Other Effects
-
-- Relevance: attacker
-- Disposition: custom
-- Coverage: unsupported
-- Template or handler: champion:136:E:review-required
-- Reason: Not included yet: Also open: the kill threshold or kill bonus.
-
-Also open: the kill threshold or kill bonus.
 
 ## R - Falling Star / The Skies Descend
 

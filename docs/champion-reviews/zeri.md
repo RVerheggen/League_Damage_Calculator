@@ -4,7 +4,7 @@ Patch: 16.24
 
 ## P - Living Battery
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 3d333d851301092554e5da678e46aebd04cedace29fdc97fa4028ee13799a3ae
 
@@ -13,7 +13,7 @@ Description signature: 3d333d851301092554e5da678e46aebd04cedace29fdc97fa4028ee13
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-All values come from the patch data. Set "Fully charged" on a combo step. All values come from the patch data. Not included yet: The kill threshold of uncharged attacks.
+All values come from the patch data. Set "Fully charged" on a combo step. All values come from the patch data. All values come from the patch data.
 
 ### Living Battery - Uncharged replaces the attack
 
@@ -35,15 +35,15 @@ All values come from the patch data. Set "Fully charged" on a combo step. All va
 
 75 to 160 by level + 110% AP + (1% to 11% by level) target max health magic
 
-### Living Battery Other Effects
+### Living Battery - Uncharged Kill
 
 - Relevance: both
-- Disposition: custom
-- Coverage: unsupported
-- Template or handler: champion:221:P:review-required
-- Reason: Not included yet: The kill threshold of uncharged attacks.
+- Disposition: template
+- Coverage: modeled
+- Template or handler: on-hit
+- Reason: All values come from the patch data.
 
-The kill threshold of uncharged attacks.
+kills below 70 to 160 by level + 20% AP
 
 ## Q - Burst Fire
 

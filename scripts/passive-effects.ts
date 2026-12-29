@@ -405,6 +405,45 @@ export const enter = (label: string, description: string, options: { max?: numbe
 }) });
 export const entered = (context: PassiveContext, id: string, coefficient?: number): FormulaNode => ({ type: "input", key: settingId(context, id), ...(coefficient === undefined ? {} : { coefficient }), fallback: 0 });
 
+/** Kills the target when a hit leaves it below an amount of health. Without a time it only counts for that hit. */
+export const finisher = (amount: (context: PassiveContext) => FormulaNode, options: When & { lasts?: Time } = {}): PassiveFragment => ({ build: (context) => {
+  const label = titled(context, options.label ?? "Finisher");
+  const shared = gate(context, options);
+  const formula = amount(context);
+  return {
+    summary: `${label}: kills below ${describeFormula(formula)}`, template: "on-hit", parameters: shared.parameters, inputs: shared.inputs,
+    triggers: shared.triggers("finisher", 30, [{ type: "execute", key: "finisher", label, formula, ...(options.lasts === undefined ? {} : { duration: context.time(options.lasts) }) }]),
+  };
+} });
+
+/**
+ * Pets that attack on their own once the champion has hit the target. Their hits between two steps
+ * are counted at the start of the next step. The first comes one attack after the fight starts.
+ */
+export const pets = (damage: string, options: { label: string; description: string; max: Count; start?: number; type: DamageType; speed: (context: PassiveContext) => FormulaNode; count?: (context: PassiveContext, chosen: FormulaNode) => FormulaNode; boost?: { on: Moment[]; lasts: Time; by: string } }): PassiveFragment => ({ build: (context) => {
+  const id = settingId(context, options.label);
+  const chosen: FormulaNode = { type: "input", key: id, fallback: options.start ?? 0 };
+  const count = options.count ? options.count(context, chosen) : chosen;
+  const whole: FormulaNode = { type: "floor", node: state("pet-clock") };
+  const boosted = options.boost ? sum(literal(1), product(sum(context.value(options.boost.by), literal(-1)), { type: "clamp", node: state("pet-boost"), min: 0, max: 1 })) : null;
+  const single = context.value(damage);
+  const active: EffectCondition = { type: "state-active", key: "pets-active" };
+  const raw = (name: string, priority: number, conditions: EffectCondition[], operations: EffectOperation[]): EffectTriggerDefinition => ({ id: `${context.key}:${name}`, event: "time-advanced", priority, conditions, operations });
+  return {
+    summary: `${options.label}: ${describeFormula(single)} per hit${options.boost ? ", more after an ability" : ""}, attacking on their own`, template: "automatic-attack-sequence",
+    inputs: [{ id, type: "number", label: options.label, description: options.description, min: 0, max: Math.floor(context.number(options.max)), step: 1, defaultValue: options.start ?? 0, side: "attacker" }],
+    triggers: [
+      raw("pets-clock", 10, [active], [{ type: "increment-state", key: "pet-clock", amount: product(event("elapsed"), options.speed(context)), label: `${options.label} Attack Timer` }]),
+      raw("pets-hit", 11, [active, { type: "state-value", key: "pet-clock", operator: "gte", value: 1 }], [
+        context.hit(options.label, options.type, product(whole, count, single, ...(boosted ? [boosted] : []))),
+        { type: "set-state", key: "pet-clock", value: sum(state("pet-clock"), product(whole, literal(-1))), label: `${options.label} Attack Timer` },
+      ]),
+      ...at(context, "pets-start", ["attack", "ability"], 40, [{ type: "set-state", key: "pets-active", value: literal(1), label: `${options.label} Active` }], [{ type: "state-inactive", key: "pets-active" }]),
+      ...(options.boost ? at(context, "pets-boost", options.boost.on, 10, [{ type: "set-state", key: "pet-boost", value: literal(1), duration: context.time(options.boost.lasts), label: `${options.label} Boost` }]) : []),
+    ],
+  };
+} });
+
 /** Anything that fits none of the shapes above, built from the same values. */
 export const custom = (build: (context: PassiveContext) => PassivePart): PassiveFragment => ({ build });
 /** Replaces a long formula text with plain words. */
@@ -430,10 +469,11 @@ export type PassiveModel = {
   inputs: ScenarioInputDefinition[];
 };
 
-export function compilePassive(championId: number, name: string, fragments: PassiveFragment[], source: Omit<AbilitySource, "ranks">): PassiveModel {
-  const key = `champion:${championId}:P`;
+export function compilePassive(championId: number, name: string, fragments: PassiveFragment[], source: Omit<AbilitySource, "ranks">, slot = "P"): PassiveModel {
+  const key = `champion:${championId}:${slot}`;
+  const passiveKey = `champion:${championId}:P`;
   const model: PassiveModel = { components: [], programs: [], parameters: [], inputs: [] };
-  const collected: FormulaNode = { type: "input", key: `${key}:collected`, fallback: 0 };
+  const collected: FormulaNode = { type: "input", key: `${passiveKey}:collected`, fallback: 0 };
   // Stacks collected in a game and move speed cannot be worked out from a build, so the player enters them.
   const playable = (node: FormulaNode): FormulaNode => {
     if (node.type === "counter") return { ...collected, ...(node.coefficient === undefined ? {} : { coefficient: node.coefficient }) };
@@ -464,7 +504,7 @@ export function compilePassive(championId: number, name: string, fragments: Pass
       model.components.push(component("modeled", label, rest.join(": ") || part.summary, [
         ...(part.parameters ?? []).map(({ definition }) => `Set "${definition.label}" on a combo step.`), ...(part.inputs ?? []).map((input) => `Set "${input.label}" on the champion.`), "All values come from the patch data.",
       ].join(" "), part.template));
-      model.programs.push({ id: `${key}:part-${index + 1}`, label: name, owner: "champion", sourceId: key, template: part.template, ...(fragment.rank ? { rankSource: fragment.rank.key } : {}), triggers: part.triggers });
+      model.programs.push({ id: `${key}:part-${index + 1}`, label: name, owner: "champion", sourceId: key, template: part.template, ...(fragment.rank ? { rankSource: fragment.rank.key } : slot === "P" ? {} : { rankSource: slot }), triggers: part.triggers });
     }
     for (const parameter of part.parameters ?? []) {
       const existing = model.parameters.find((entry) => entry.definition.id === parameter.definition.id);

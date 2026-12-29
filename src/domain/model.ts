@@ -39,6 +39,8 @@ export type EffectEvent =
   | "action-complete"
   | "time-advanced"
   | "expiry"
+  /** A second health bar ran out and the champion fights on with the first. */
+  | "health-bar-lost"
   | "target-death";
 
 export type StateScope = "participant" | "source" | "target" | "source-target";
@@ -81,6 +83,14 @@ export type EffectOperation =
   | { type: "replace-attack"; label: string; formulaLabel: string; parts: Array<{ damageType: DamageType; formula: FormulaNode; critical?: "never" | "attack" }> }
   /** An extra strike of the same attack that applies on-hit effects once more. */
   | { type: "repeat-on-hit"; label: string }
+  /** The ability that is being cast lands a second time. */
+  | { type: "repeat-cast"; label: string }
+  /** Kills a target whose health is below the amount after this hit, or after any damage while it lasts. With a damage type the amount is reduced by resistances first. */
+  | { type: "execute"; key: string; label: string; formula: FormulaNode; damageType?: DamageType; countShields?: boolean; duration?: FormulaNode }
+  /** Takes a fixed amount off every separate hit before resistances, up to a share of that hit. */
+  | { type: "flat-reduction"; label: string; formula: FormulaNode; maximumShare: number }
+  /** A health bar that has to run out first. Damage beyond it is lost. */
+  | { type: "second-health"; label: string; formula: FormulaNode }
   /** Without a duration the shield stays until it is broken. */
   | { type: "shield"; label: string; formula: FormulaNode; duration?: FormulaNode; lockoutKey?: string; lockoutDuration?: FormulaNode }
   | { type: "stat-modifier"; key: string; stat: RuntimeStat; mode: "flat" | "percent"; formula: FormulaNode; duration?: FormulaNode; activeWhileState?: string; /** Reads stats from before any other modifier. */ fromBase?: boolean; label: string }

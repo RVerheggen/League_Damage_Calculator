@@ -61,7 +61,7 @@ function PickerOption({
       {displayedBadges.length > 0 && (
         <span className="ml-auto flex shrink-0 flex-wrap justify-end gap-1">
           {displayedBadges.map((badge) => (
-            <Badge key={badge} variant="outline" className="text-[10px] uppercase">{categoryLabel(badge)}</Badge>
+            <Badge key={badge} variant="outline" className="text-xs">{categoryLabel(badge)}</Badge>
           ))}
         </span>
       )}
@@ -105,7 +105,7 @@ export function PickerDialog({
     : entities.filter((entity) => entity.categories?.includes(activeCategory));
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="w-[min(94vw,44rem)] max-w-[44rem] gap-0 overflow-hidden border border-border bg-popover/98 p-0 shadow-2xl shadow-black/50">
+      <DialogContent className="w-[min(94vw,44rem)] max-w-[44rem] gap-0 overflow-hidden border border-border bg-popover p-0 shadow-lg shadow-black/40">
         <DialogHeader className="border-b border-border px-5 py-4">
           <DialogTitle>{title}</DialogTitle>
           <DialogDescription>{description}</DialogDescription>
@@ -122,7 +122,7 @@ export function PickerDialog({
                   variant={activeCategory === category ? "default" : "outline"}
                   aria-pressed={activeCategory === category}
                   onClick={() => setSelectedCategory(category)}
-                  className="uppercase tracking-[0.08em]"
+                  className=""
                 >
                   {category === "all" ? "All" : categoryLabel(category)}
                 </Button>

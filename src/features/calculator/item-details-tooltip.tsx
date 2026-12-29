@@ -60,7 +60,7 @@ export function ItemDetailsTooltipContent({
     <TooltipContent
       side={side}
       sideOffset={10}
-      className="grid w-[22rem] max-w-[calc(100vw-2rem)] items-stretch gap-0 overflow-hidden rounded-xl border border-border/90 bg-popover p-0 text-popover-foreground shadow-2xl shadow-black/55"
+      className="grid w-[22rem] max-w-[calc(100vw-2rem)] items-stretch gap-0 overflow-hidden rounded-xl border border-border/90 bg-popover p-0 text-popover-foreground shadow-lg shadow-black/40"
       arrowClassName="bg-popover fill-popover"
     >
       <div className="flex min-w-0 items-center gap-3 border-b border-border/70 bg-background/35 p-3">
@@ -69,22 +69,22 @@ export function ItemDetailsTooltipContent({
         </span>
         <span className="min-w-0 flex-1 text-left">
           <strong className="block truncate text-sm text-foreground">{item.name}</strong>
-          <span className="mt-1 block font-mono text-[9px] uppercase tracking-[0.13em] text-muted-foreground">
+          <span className="mt-1 block text-xs text-muted-foreground">
             {item.price.toLocaleString()} Gold
           </span>
         </span>
-        <span className="rounded-full border border-primary/25 bg-primary/8 px-2 py-1 font-mono text-[8px] uppercase tracking-[0.1em] text-primary">
+        <span className="rounded-full border border-primary/25 bg-primary/8 px-2 py-1 text-xs text-primary">
           {coverageLabel[item.classification]}
         </span>
       </div>
 
       <div className="space-y-3 p-3 text-left">
         <section>
-          <h4 className="mb-2 font-mono text-[9px] uppercase tracking-[0.14em] text-muted-foreground">Stats</h4>
+          <h4 className="mb-2 text-xs text-muted-foreground">Stats</h4>
           {stats.length ? (
             <div className="grid grid-cols-2 gap-1.5">
               {stats.map((stat) => (
-                <span key={stat} className="border border-border/70 bg-background/35 px-2 py-1.5 text-[11px] text-foreground">
+                <span key={stat} className="rounded-md bg-background/50 px-2 py-1.5 text-xs text-foreground">
                   {stat}
                 </span>
               ))}
@@ -95,13 +95,13 @@ export function ItemDetailsTooltipContent({
         </section>
 
         <section className="border-t border-border/70 pt-3">
-          <h4 className="mb-1.5 font-mono text-[9px] uppercase tracking-[0.14em] text-muted-foreground">Passives And Actives</h4>
+          <h4 className="mb-1.5 text-xs text-muted-foreground">Passives And Actives</h4>
           <p className="text-xs leading-5 text-muted-foreground [overflow-wrap:anywhere]">
             {effectText || "No active or passive text in the patch data."}
           </p>
         </section>
 
-        <p className="border-t border-border/70 pt-2 text-[10px] leading-4 text-muted-foreground">
+        <p className="border-t border-border/70 pt-2 text-xs leading-4 text-muted-foreground">
           {coverageCopy[item.classification]} {item.coverageNote}
         </p>
       </div>

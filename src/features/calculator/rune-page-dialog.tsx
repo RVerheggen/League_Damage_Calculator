@@ -16,11 +16,11 @@ import type { RuneDefinition, RuneStyleDefinition } from "@/src/domain/model";
 import { cn } from "@/lib/utils";
 
 const styleAccents: Record<number, string> = {
-  8000: "#f28a55",
+  8000: "#f2c14e",
   8100: "#ef5b6c",
   8200: "#9b7cff",
   8300: "#4abac4",
-  8400: "#42d2b9",
+  8400: "#7fc46b",
 };
 
 const coverageLabel: Record<RuneDefinition["classification"], string> = {
@@ -68,7 +68,7 @@ function RuneOption({
       <TooltipContent
         side="top"
         sideOffset={10}
-        className="grid w-80 max-w-[calc(100vw-2rem)] items-stretch gap-0 overflow-hidden rounded-xl border border-border/90 bg-popover p-0 text-popover-foreground shadow-2xl shadow-black/50"
+        className="grid w-80 max-w-[calc(100vw-2rem)] items-stretch gap-0 overflow-hidden rounded-xl border border-border/90 bg-popover p-0 text-popover-foreground shadow-lg shadow-black/40"
         arrowClassName="bg-popover fill-popover"
       >
         <div className="flex min-w-0 items-center gap-3 border-b border-border/70 bg-background/35 p-3">
@@ -77,13 +77,13 @@ function RuneOption({
           </span>
           <span className="min-w-0 flex-1">
             <strong className="block truncate text-sm text-foreground">{rune.name}</strong>
-            <span className="mt-0.5 block font-mono text-[9px] uppercase tracking-[0.13em] text-muted-foreground">{rune.styleName}</span>
+            <span className="mt-0.5 block text-xs text-muted-foreground">{rune.styleName}</span>
           </span>
-          <span className="rounded-full border border-primary/25 bg-primary/8 px-2 py-1 font-mono text-[8px] uppercase tracking-[0.1em] text-primary">{coverageLabel[rune.classification]}</span>
+          <span className="rounded-full border border-primary/25 bg-primary/8 px-2 py-1 text-xs text-primary">{coverageLabel[rune.classification]}</span>
         </div>
         <div className="space-y-2 p-3 text-left">
           <p className="text-xs leading-5 text-muted-foreground [overflow-wrap:anywhere]">{rune.description}</p>
-          <p className="border-t border-border/70 pt-2 text-[10px] leading-4 text-muted-foreground">{coverageCopy[rune.classification]} {rune.coverageNote}</p>
+          <p className="border-t border-border/70 pt-2 text-xs leading-4 text-muted-foreground">{coverageCopy[rune.classification]} {rune.coverageNote}</p>
         </div>
       </TooltipContent>
     </Tooltip>
@@ -105,12 +105,12 @@ function StyleSelector({
 }) {
   return (
     <div>
-      <p className="mb-2 font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">{label}</p>
+      <p className="mb-2 text-xs text-muted-foreground">{label}</p>
       <div className="flex flex-wrap gap-2" role="radiogroup" aria-label={label}>
         {styles.map((style) => {
           const selected = selectedId === style.id;
           const disabled = disabledId === style.id;
-          const accent = styleAccents[style.id] ?? "#42d2b9";
+          const accent = styleAccents[style.id] ?? "#7fc46b";
           return (
             <button
               key={style.id}
@@ -149,7 +149,7 @@ function RuneTree({
   onSelect: (rune: RuneDefinition) => void;
 }) {
   if (!style) return null;
-  const accent = styleAccents[style.id] ?? "#42d2b9";
+  const accent = styleAccents[style.id] ?? "#7fc46b";
   const slots = style.slots.filter((slot) => slot.type !== "kStatMod" && (!secondary || slot.type !== "kKeyStone"));
 
   return (
@@ -304,14 +304,14 @@ export function RunePageDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="rune-page-dialog w-[min(97vw,88rem)] max-w-[88rem] gap-0 overflow-hidden border border-border bg-popover/98 p-0 shadow-2xl shadow-black/60 sm:max-w-[88rem]">
+      <DialogContent className="rune-page-dialog w-[min(97vw,88rem)] max-w-[88rem] gap-0 overflow-hidden border border-border bg-popover p-0 shadow-lg shadow-black/40 sm:max-w-[88rem]">
         <DialogHeader className="border-b border-border px-5 py-4 pr-14">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
-              <DialogTitle className="flex items-center gap-2"><Sparkles className="size-4 text-primary" /> Configure Rune Page</DialogTitle>
+              <DialogTitle className="flex items-center gap-2"><Sparkles className="size-4 text-primary" /> Rune page</DialogTitle>
               <DialogDescription className="mt-1">Choose one primary path, a different secondary path, and one option in each shard row.</DialogDescription>
             </div>
-            <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.12em] text-muted-foreground">
+            <div className="flex items-center gap-2 text-xs text-muted-foreground">
               <span>{treeSelections} / 6 perks</span><span className="text-border">/</span><span>{shardSelections} / 3 shards</span>
             </div>
           </div>
@@ -332,10 +332,9 @@ export function RunePageDialog({
             <section className="shard-panel">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-primary">Stat Calibration</p>
-                  <h3 className="mt-1 text-base font-semibold">Shards</h3>
+                  <h3 className="panel-title">Shards</h3>
                 </div>
-                <p className="flex items-center gap-1.5 text-xs text-muted-foreground"><CircleAlert className="size-3.5" /> One Shard From Each Row</p>
+                <p className="flex items-center gap-1.5 text-xs text-muted-foreground"><CircleAlert className="size-3.5" /> One shard from each row</p>
               </div>
               <div className="mt-4 grid gap-3 sm:grid-cols-3">
                 {shardRows.map(({ rowIndex, runes: rowRunes }) => (
@@ -348,7 +347,7 @@ export function RunePageDialog({
                           rune={rune}
                           selected={selectedShardIds[rowIndex] === rune.id}
                           onSelect={() => selectShard(rune, rowIndex)}
-                          accent="#f2bc55"
+                          accent="#f2c14e"
                         />
                       ))}
                     </div>
@@ -360,8 +359,8 @@ export function RunePageDialog({
         </ScrollArea>
 
         <div className="flex items-center justify-between gap-3 border-t border-border bg-background/35 px-5 py-3">
-          <Button variant="ghost" size="sm" onClick={() => { onSelectedIdsChange([]); onSelectedShardIdsChange([]); }} disabled={!selectedIds.length && !shardSelections}><RotateCcw /> Clear Page</Button>
-          <Button size="sm" onClick={() => onOpenChange(false)}>Apply Rune Page</Button>
+          <Button variant="ghost" size="sm" onClick={() => { onSelectedIdsChange([]); onSelectedShardIdsChange([]); }} disabled={!selectedIds.length && !shardSelections}><RotateCcw /> Clear page</Button>
+          <Button size="sm" onClick={() => onOpenChange(false)}>Done</Button>
         </div>
       </DialogContent>
     </Dialog>

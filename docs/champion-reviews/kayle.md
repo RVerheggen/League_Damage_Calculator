@@ -47,7 +47,7 @@ All values come from the patch data. All values come from the patch data. All va
 
 ## Q - Radiant Blast
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 3f0ff1bb5da05c8d0a6cc8fd36c63f7c73179e1e14c8cd61ba0b2422db5ef364
 
@@ -56,7 +56,7 @@ Description signature: 3f0ff1bb5da05c8d0a6cc8fd36c63f7c73179e1e14c8cd61ba0b2422d
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Every hit of this ability can be chosen. Not included yet: It is not certain whether the lower resistance already counts for this hit. It counts after it. All values come from the patch data.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. All values come from the patch data.
 
 ### Radiant Blast Damage
 
@@ -64,19 +64,9 @@ Every hit of this ability can be chosen. Not included yet: It is not certain whe
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: Every hit of this ability can be chosen.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
 All damage parts come from the patch data.
-
-### Radiant Blast Other Effects
-
-- Relevance: attacker
-- Disposition: custom
-- Coverage: unsupported
-- Template or handler: champion:10:Q:review-required
-- Reason: Not included yet: It is not certain whether the lower resistance already counts for this hit. It counts after it.
-
-It is not certain whether the lower resistance already counts for this hit. It counts after it.
 
 ### Radiant Blast Armor Reduction
 

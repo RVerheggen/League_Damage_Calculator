@@ -27,7 +27,7 @@ All values come from the patch data.
 
 ## Q - Switcheroo!
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: c3bc5d2b48af8e5187d015801637e80144ca18b8e52b6115595bb8ff2f6fd699
 
@@ -36,7 +36,7 @@ Description signature: c3bc5d2b48af8e5187d015801637e80144ca18b8e52b6115595bb8ff2
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Set "Rocket launcher" on a combo step. All values come from the patch data. All values come from the patch data. Not included yet: The weaker attack speed bonuses of the rocket launcher are not included.
+Set "Rocket launcher" on a combo step. All values come from the patch data. All values come from the patch data. The rocket launcher also lowers attack speed. That changes no damage, because every step has its own time.
 
 ### Switcheroo!
 
@@ -68,15 +68,15 @@ Set "Rocket launcher" on a combo step. All values come from the patch data. All 
 
 every attack without the rocket launcher adds one
 
-### Switcheroo! Other Effects
+### Switcheroo!
 
-- Relevance: both
-- Disposition: custom
-- Coverage: unsupported
-- Template or handler: champion:222:Q:review-required
-- Reason: Not included yet: The weaker attack speed bonuses of the rocket launcher are not included.
+- Relevance: neither
+- Disposition: out-of-scope
+- Coverage: out-of-scope
+- Template or handler: none
+- Reason: This does not change the damage of a combo.
 
-The weaker attack speed bonuses of the rocket launcher are not included.
+The rocket launcher also lowers attack speed. That changes no damage, because every step has its own time.
 
 ## W - Zap!
 

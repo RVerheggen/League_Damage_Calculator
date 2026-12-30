@@ -36,7 +36,7 @@ Description signature: 6a047d5fb1707c28b87068ec203bd68994f9226afe0b1554542f9061a
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Every hit of this ability can be chosen. Not included yet: It is not certain whether the lower resistance already counts for this hit. It counts after it. The shorter cooldown after picking up the axe is not included. All values come from the patch data.
+Every hit of this ability can be chosen. Not included yet: The shorter cooldown after picking up the axe is not included. All values come from the patch data.
 
 ### Undertow Damage
 
@@ -54,9 +54,9 @@ All damage parts come from the patch data.
 - Disposition: custom
 - Coverage: unsupported
 - Template or handler: champion:2:Q:review-required
-- Reason: Not included yet: It is not certain whether the lower resistance already counts for this hit. It counts after it. The shorter cooldown after picking up the axe is not included.
+- Reason: Not included yet: The shorter cooldown after picking up the axe is not included.
 
-It is not certain whether the lower resistance already counts for this hit. It counts after it. The shorter cooldown after picking up the axe is not included.
+The shorter cooldown after picking up the axe is not included.
 
 ### Undertow Armor Reduction
 

@@ -66,7 +66,7 @@ Description signature: 0f1848249523eaaf132b32b0f2f345c707fdfbc1a5011033644850bb1
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Every hit of this ability can be chosen. Not included yet: Hitting a champion shortens the cooldown, but the game files name that number without giving it. Also open: cooldown changes.
+Every hit of this ability can be chosen. Not included yet: Hitting a champion shortens the cooldown by 0.5 to 1 second, but the game files do not give that number for each level. Also open: cooldown changes.
 
 ### Radiant Barrage Damage
 
@@ -84,9 +84,9 @@ All damage parts come from the patch data.
 - Disposition: custom
 - Coverage: unsupported
 - Template or handler: champion:800:Q:review-required
-- Reason: Not included yet: Hitting a champion shortens the cooldown, but the game files name that number without giving it. Also open: cooldown changes.
+- Reason: Not included yet: Hitting a champion shortens the cooldown by 0.5 to 1 second, but the game files do not give that number for each level. Also open: cooldown changes.
 
-Hitting a champion shortens the cooldown, but the game files name that number without giving it. Also open: cooldown changes.
+Hitting a champion shortens the cooldown by 0.5 to 1 second, but the game files do not give that number for each level. Also open: cooldown changes.
 
 ## W - Rebuttal
 

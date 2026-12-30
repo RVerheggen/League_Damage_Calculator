@@ -1,5 +1,5 @@
 import {
-  afterCast, afterwards, aside, at, avoid, belowOwnHealth, between, bonus, burn, byRank, cooldown, cooldownOf, cooldownShare, critMultiplier, critShare, custom, during, enter, entered, event, everyHits, finisher, gain, guard, handled, inWords, lateHit, literal, markRefresh, missing, missingHealth, multiplier, notPicked, onTicks, pets, picked, product, recharge, repeatDealt, replaceAttack, settingId, shred, sleep, soften, stat, state, sum, sureCritical, untouchable,
+  afterCast, afterwards, aside, at, avoid, belowOwnHealth, between, bonus, burn, byRank, cooldown, cooldownOf, cooldownShare, critMultiplier, critShare, custom, during, enter, entered, event, everyHits, finisher, gain, guard, handled, inWords, lateHit, remember, literal, markRefresh, missing, opening, missingHealth, multiplier, notPicked, onTicks, pets, picked, product, recharge, repeatDealt, replaceAttack, settingId, shred, sleep, soften, stat, state, sum, sureCritical, untouchable,
   type PassiveContext, type PassiveFragment,
 } from "./passive-effects.ts";
 import { laterStackShare, secondHalfAfter, trophies, wikiDurations } from "./wiki-values.ts";
@@ -471,13 +471,19 @@ export const abilityStateCatalog: Record<string, PassiveFragment[]> = {
     afterCast("BonusDamage", { gives: /next (\d) Attacks/, within: once, refreshes: true, critical: true }),
     recharge(["W", "E", "R"], /by (\d) second/, { when: [active("charges-main")] }),
   ],
-  "5:E": [gain("attackSpeed", "ASMod", { on: ["cast:E"], within: "ASDuration" })],
+  // Attack speed from before the combo counts, and temporary bonuses do not.
+  "5:E": [
+    custom((context) => ({ summary: "Own Attack Speed: bonus attack speed from before the combo is remembered", template: "timed-stat-modifier", triggers: [opening(context, "own-speed", [{ type: "set-state", key: "own-speed", value: stat("bonusAttackSpeed"), label: `${context.name} Ready` }], [])] })),
+    inWords("grows with rank, ability power, and the attack speed from before the combo", gain("attackSpeed", (context) => sum(
+      context.value("ASMod"), product(stat("totalAbilityPower"), literal(context.number("APToASRatio"))), product(state("own-speed"), literal(1 / context.number("PermanentASToASRatio"))),
+    ), { on: ["cast:E"], within: "ASDuration" })),
+  ],
   "6:E": [guard("ETotalShieldHealth", { setting: used, lasts: "EShieldDuration" })],
   "6:R": [finisher((context) => product(context.value("RHealthThreshold"), targetMaxHealth), { on: ["R"], lasts: "RSlowDuration" })],
   "8:R": [
-    multiplier("DamageAmp", { on: ["cast:R"], within: "Duration", when: [{ type: "hit", value: true }] }),
-    lateHit("Damage", "Duration"),
-    missing("It is not certain whether its own damage at the end is raised as well. It is counted without."),
+    // It does not raise true damage, but it does raise its own damage at the end.
+    ...(["physical", "magic"] as const).map((damage) => multiplier("DamageAmp", { damage, on: ["cast:R"], within: "Duration", when: [{ type: "hit", value: true }] })),
+    lateHit("Damage + Damage*DamageAmp", "Duration"),
   ],
   "10:Q": [...(["armor", "magicResist"] as const).map((key) => afterwards(shred(key, "ShredPercent", "ShredDuration", { on: ["Q"] })))],
   "10:R": [untouchable("InvulnDuration", used)],
@@ -609,7 +615,7 @@ export const abilityStateCatalog: Record<string, PassiveFragment[]> = {
     afterwards(shred("armor", "ArmorShredPercent", "ShredDuration", { on: ["attack"], when: [active("charges-main")] })),
     afterCast("BonusDamageTT", { within: "BuffDuration" }),
     recharge(["Q"], "CooldownDecrease", { on: ["attack", "ability"] }),
-    missing("The hits of the clone are not included. It is not certain whether the lower armor already counts for the hit that causes it. It counts after it."),
+    missing("The hits of the clone are not included."),
   ],
   "62:E": [gain("attackSpeed", "AttackSpeed", { on: ["cast:E"], within: "AttackSpeedDuration" })],
   "64:W": [guard("ShieldAmount", { setting: used, lasts: "ShieldDuration" })],
@@ -719,6 +725,14 @@ export const abilityStateCatalog: Record<string, PassiveFragment[]> = {
   "121:R": [aside("It only turns invisible. Turn on \"Unseen by the target\" on the attack that follows.")],
   "122:E": [gain("percentArmorPen", "PassivePercentArmorPen"), aside("The pull itself deals no damage.")],
   "126:W": [afterCast("spell.JayceHyperCharge:ActualDamage", { label: "Hyper Charge", type: "physical", replaces: true, critical: true, gives: "spell.JayceHyperCharge:NumAttacks", within: "spell.JayceHyperCharge:Duration", attackSpeed: "spell.JayceHyperCharge:PercentIncreasedAS", castWhen: [picked("form", "cannon")] })],
+  // The dash replaces the attack. A critical strike adds what it would add to a plain attack.
+  "120:E": [
+    remember("chargePercent", "distance", "Distance"),
+    afterCast((context) => sum(
+      { type: "between", from: context.value("MinDamage"), to: context.value("MaxDamage"), position: product(state("distance"), literal(0.01)), scale: "distance" },
+      criticalPart,
+    ), { type: "physical", replaces: true, within: "Duration" }),
+  ],
   "126:R": [
     afterwards(custom((context) => {
       const label = `${context.name} Resistance Reduction`;
@@ -776,7 +790,7 @@ export const abilityStateCatalog: Record<string, PassiveFragment[]> = {
     custom((context) => ({ summary: "Minigun Stacks: every attack without the rocket launcher adds one", template: "timed-stat-modifier", triggers: at(context, "minigun", ["attack"], 12, [
       { type: "increment-state", key: "minigun", amount: literal(1), maximum: literal(context.number("MinigunAttackSpeedStacks")), duration: context.time("MinigunAttackSpeedDuration"), label: "Minigun Stacks" },
     ], [notPicked("passiveRocketLauncher")]) })),
-    missing("The weaker attack speed bonuses of the rocket launcher are not included."),
+    aside("The rocket launcher also lowers attack speed. That changes no damage, because every step has its own time."),
   ],
   "223:W": [recharge(["W"], cooldownShare("W", "ChampRefund"), { on: ["W"], says: "W is ready sooner after a hit" })],
   "223:E": [enter("Thick Skin", "Stored grey health that is turned into a shield at the start of the combo.", { id: "GreyHealth", step: 10, defensive: true }), guard((context) => entered(context, "GreyHealth"), { lasts: "ShieldDuration" })],
@@ -821,7 +835,7 @@ export const abilityStateCatalog: Record<string, PassiveFragment[]> = {
     everyHits("TotalDamageTooltip%max", { need: /Every (\d)rd Attack/i, within: "MarkerBuffDuration" }),
     ...[shred("armor", "ShredAmount", "SharedBuffsDuration", { on: ["attack"], when: thirdHit }), gain("attackSpeed", "AttackSpeed", { on: ["attack"], within: "SharedBuffsDuration", when: thirdHit })].map(afterwards),
   ],
-  "254:E": [afterCast(beyondAttack("TotalDamageTooltip"), { type: "physical", within: "AttackBuffDuration" }), missing("It is not certain how much a critical strike adds to its extra damage. It is counted without.")],
+  "254:E": [afterCast(beyondAttack("TotalDamageTooltip"), { type: "physical", within: "AttackBuffDuration" })],
   "266:R": [gain("attackDamage", "RTotalADAmp", { mode: "percent", on: ["cast:R"], within: "RDuration" })],
   "267:E": [afterCast("TotalDamage", { gives: "HitCount", within: "BuffDuration", usedBy: ["attack", "ability"] })],
   "268:W": [
@@ -936,7 +950,7 @@ export const abilityStateCatalog: Record<string, PassiveFragment[]> = {
   ],
   "150:E": [gain("attackSpeed", "MinibAS", { on: ["cast:E"], within: "MiniASDuration", when: [notPicked("mega")] })],
   "150:R": [aside("The passive part only changes move speed.")],
-  "154:Q": [afterCast("TotalDamage", { label: "Second Strike", replaces: true, within: "TetherDuration" }), aside("The slam needs a second enemy."), missing("It is not certain whether the second strike replaces the damage of the attack. Here it does.")],
+  "154:Q": [afterCast("TotalDamage", { label: "Second Strike", replaces: true, withoutOnHit: true, within: "TetherDuration" }), aside("The slam needs a second enemy.")],
   "154:W": [recharge(["W"], "RefundOnBlobPickup", { on: ["cast:W"], count: { label: "Goo absorbed", max: 4 } })],
   "157:E": [cooldown("PerTargetCooldown")],
   "163:Q": [recharge(["Q"], "WorkedGroundCDR", { on: ["cast:Q"], share: true, when: [picked("workedGround")] })],

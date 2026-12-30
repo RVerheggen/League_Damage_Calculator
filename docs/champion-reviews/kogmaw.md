@@ -27,7 +27,7 @@ It only works when someone dies.
 
 ## Q - Caustic Spittle
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 9999e7dd7535b1e50151d422526cf3b7b97fcfaadf8a9c369d6d692eb7d963f5
 
@@ -36,7 +36,7 @@ Description signature: 9999e7dd7535b1e50151d422526cf3b7b97fcfaadf8a9c369d6d692eb
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Every hit of this ability can be chosen. Not included yet: It is not certain whether the lower resistance already counts for this hit. It counts after it. All values come from the patch data.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. All values come from the patch data.
 
 ### Caustic Spittle Damage
 
@@ -44,19 +44,9 @@ Every hit of this ability can be chosen. Not included yet: It is not certain whe
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: Every hit of this ability can be chosen.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
 All damage parts come from the patch data.
-
-### Caustic Spittle Other Effects
-
-- Relevance: attacker
-- Disposition: custom
-- Coverage: unsupported
-- Template or handler: champion:96:Q:review-required
-- Reason: Not included yet: It is not certain whether the lower resistance already counts for this hit. It counts after it.
-
-It is not certain whether the lower resistance already counts for this hit. It counts after it.
 
 ### Caustic Spittle Attack speed
 

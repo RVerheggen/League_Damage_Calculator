@@ -149,6 +149,8 @@ export type EffectExecution = {
   damage: DamageVector;
   /** What the current attack deals instead of its plain damage. */
   replacedAttack?: DamageVector;
+  /** The strike that replaces the attack does not apply on-hit effects. */
+  withoutOnHit?: boolean;
   /** Extra strikes that apply on-hit effects again. */
   onHitRepeats: number;
   /** Extra times the current ability lands. */
@@ -383,7 +385,7 @@ function executeOperation(
   program: EffectProgramDefinition,
   context: EffectEventContext,
   nodes: StepTrigger[],
-  execution: Pick<EffectExecution, "replacedAttack" | "onHitRepeats" | "castRepeats" | "criticalStrike"> & { replacement?: StepTrigger },
+  execution: Pick<EffectExecution, "replacedAttack" | "withoutOnHit" | "onHitRepeats" | "castRepeats" | "criticalStrike"> & { replacement?: StepTrigger },
 ) {
   const source = triggerSource(program);
   const scope = "scope" in operation ? operation.scope ?? "source-target" : "source-target";
@@ -461,6 +463,7 @@ function executeOperation(
     // Only the last replacement counts, for example when an ability changes an attack that a passive already changed.
     if (execution.replacement) Object.assign(execution.replacement, { kind: "state", preMitigation: emptyDamage(), note: `Replaced by ${operation.label}.` });
     execution.replacedAttack = raw;
+    execution.withoutOnHit = operation.withoutOnHit;
     execution.replacement = { source, label: operation.label, kind: "damage", ...(context.side === "attacker" ? { from: "attack" as const } : {}), preMitigation: raw, postMitigation: emptyDamage(), note: `Replaces the plain attack: ${operation.formulaLabel}` };
     nodes.push(execution.replacement);
     return emptyDamage();
@@ -704,7 +707,7 @@ export function executeEffectEvent(
 ): EffectExecution {
   let damage = emptyDamage();
   const nodes: StepTrigger[] = [];
-  const execution: Pick<EffectExecution, "replacedAttack" | "onHitRepeats" | "castRepeats" | "criticalStrike"> & { replacement?: StepTrigger } = { onHitRepeats: 0, castRepeats: 0 };
+  const execution: Pick<EffectExecution, "replacedAttack" | "withoutOnHit" | "onHitRepeats" | "castRepeats" | "criticalStrike"> & { replacement?: StepTrigger } = { onHitRepeats: 0, castRepeats: 0 };
   const triggers = programs
     .flatMap((program, declarationIndex) => program.triggers
       .filter((trigger) => trigger.event === context.event)
@@ -732,8 +735,8 @@ export function executeEffectEvent(
       });
     }
   }
-  const { replacedAttack, onHitRepeats, castRepeats, criticalStrike } = execution;
-  return { damage, nodes, replacedAttack, onHitRepeats, castRepeats, criticalStrike };
+  const { replacedAttack, withoutOnHit, onHitRepeats, castRepeats, criticalStrike } = execution;
+  return { damage, nodes, replacedAttack, withoutOnHit, onHitRepeats, castRepeats, criticalStrike };
 }
 
 export function expireRuntimeState(state: EffectRuntimeState, timestamp: number): StepTrigger[] {

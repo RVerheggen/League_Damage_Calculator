@@ -13,7 +13,6 @@ export const wikiDurations = {
   "champion:89:Q": { page: "Leona", seconds: 6 },
   "champion:122:W": { page: "Darius", seconds: 4 },
   "champion:5:Q": { page: "Xin Zhao", seconds: 5 },
-  // The next four come from an older list of champion data (patch 15.15), because the wiki could not be opened. To check.
   "champion:4:W": { page: "Twisted Fate", seconds: 6 },
   "champion:12:E": { page: "Alistar", seconds: 6 },
   "champion:38:W": { page: "Kassadin", seconds: 5 },
@@ -58,6 +57,7 @@ export const abilitiesApplyingOnHit: Readonly<Record<string, string>> = {
   "champion:106:W": "Frenzied Maul",
   "champion:114:Q": "Lunge",
   "champion:157:Q": "Steel Tempest",
+  "champion:200:Q": "Void Surge",
   "champion:221:Q": "Burst Fire",
   "champion:233:Q": "Head Rush",
   "champion:234:Q": "Blade of the Ruined King",
@@ -118,6 +118,7 @@ export const crowdControlWithoutDamage: Readonly<Record<string, { name: string; 
   "champion:41:E": { name: "Powder Keg", effect: "attack" },
   "champion:4:W": { name: "Pick a Card", effect: "attack" },
   "champion:58:W": { name: "Ruthless Predator", effect: "attack" },
+  "champion:120:E": { name: "Devastating Charge", effect: "attack" },
   "champion:43:R": { name: "Mantra", effect: "later" },
   "champion:19:E": { name: "Primal Howl", effect: "later" },
   "champion:28:W": { name: "Allure", effect: "later" },

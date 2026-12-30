@@ -96,7 +96,7 @@ export type EffectOperation =
       adaptive?: { attackDamage: number; abilityPower: number; tie: "physical" | "magic" };
     }
   /** Swaps the plain damage of the current attack for other packets. */
-  | { type: "replace-attack"; label: string; formulaLabel: string; parts: Array<{ damageType: DamageType; formula: FormulaNode; critical?: "never" | "attack" }> }
+  | { type: "replace-attack"; label: string; formulaLabel: string; parts: Array<{ damageType: DamageType; formula: FormulaNode; critical?: "never" | "attack" }>; /** The strike that replaces the attack does not apply on-hit effects. */ withoutOnHit?: boolean }
   /** An extra strike of the same attack that applies on-hit effects once more. */
   | { type: "repeat-on-hit"; label: string }
   /** Takes away every shield of the other side. */
@@ -353,6 +353,8 @@ export type SpellDefinition = {
   ratioArmor: number;
   ratioMagicResist: number;
   cooldown: number[];
+  /** Bonus attack speed shortens this cooldown instead of ability haste: the share per 100% bonus attack speed, and the largest share. */
+  cooldownByAttackSpeed?: { share: number; most: number };
   classification: Coverage;
   coverageNote: string;
   castable?: boolean;

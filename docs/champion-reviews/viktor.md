@@ -27,7 +27,7 @@ The stronger abilities are chosen on the ability itself.
 
 ## Q - Siphon Power
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 736a6871cd77405590b9d1fc88f80ae0e04d89e8229b4f951b89085a82ea34b8
 
@@ -36,7 +36,7 @@ Description signature: 736a6871cd77405590b9d1fc88f80ae0e04d89e8229b4f951b89085a8
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Every hit of this ability can be chosen. Not included yet: It is not certain whether the empowered attack can critically strike. It is counted without. All values come from the patch data. Set "Siphon Power" on the champion. All values come from the patch data. Set "Siphon Power Upgraded" on the champion. All values come from the patch data.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. All values come from the patch data. Set "Siphon Power" on the champion. All values come from the patch data. Set "Siphon Power Upgraded" on the champion. All values come from the patch data.
 
 ### Siphon Power Damage
 
@@ -44,19 +44,9 @@ Every hit of this ability can be chosen. Not included yet: It is not certain whe
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: Every hit of this ability can be chosen.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
 All damage parts come from the patch data.
-
-### Siphon Power Other Effects
-
-- Relevance: attacker
-- Disposition: custom
-- Coverage: unsupported
-- Template or handler: champion:112:Q:review-required
-- Reason: Not included yet: It is not certain whether the empowered attack can critically strike. It is counted without.
-
-It is not certain whether the empowered attack can critically strike. It is counted without.
 
 ### Siphon Power
 

@@ -261,14 +261,15 @@ function actionDefinition(champion: ChampionDefinition, actionId: string, key: s
 }
 
 /** Ability haste never reaches a full reduction: 100 haste halves the cooldown. */
-function hastened(cooldown: number, key: string, stats: ResolvedStats) {
+function hastened(cooldown: number, { key, cooldownByAttackSpeed: bySpeed }: SpellDefinition, stats: ResolvedStats) {
+  if (bySpeed) return cooldown * (1 - Math.min(bySpeed.most, bySpeed.share * (stats.bonusAttackSpeed ?? 0)));
   return cooldown * 100 / (100 + (stats.abilityHaste ?? 0) + ((key === "R" ? stats.ultimateHaste : stats.basicHaste) ?? 0));
 }
 
 function cooldownValues(champion: ChampionDefinition, ranks: Record<string, number>, stats: ResolvedStats) {
   return Object.fromEntries(champion.spells.flatMap((spell) => {
     const seconds = rankValue(spell.cooldown, Math.max(1, ranks[spell.key] ?? 1));
-    return [[`cooldown:${spell.key}`, hastened(seconds, spell.key, stats)], [`base-cooldown:${spell.key}`, seconds]];
+    return [[`cooldown:${spell.key}`, hastened(seconds, spell, stats)], [`base-cooldown:${spell.key}`, seconds]];
   }));
 }
 
@@ -656,10 +657,12 @@ export function simulate(
         const critShare = sure === undefined ? chance : 1;
         attackValues = { criticalMultiplier, critShare, criticalDamageShare: 1 - (1 - critShare) / criticalMultiplier };
         let onHitRepeats = 0;
+        let appliesOnHit = true;
         const land = (event: "basic-attack-hit" | "on-hit") => {
           const effects = executeEffectEvent(attackerPrograms, runtime, eventContext(event, timestamp, action, source, true, attacker, defender, health, scenario, { ...sharedEventValues, criticalMultiplier, critShare }));
           if (effects.replacedAttack) {
             pre = addDamage(earlier, effects.replacedAttack);
+            appliesOnHit = !effects.withoutOnHit;
             formula = "The attack is replaced by a champion effect, listed below.";
           }
           pre = addDamage(pre, effects.damage);
@@ -667,8 +670,8 @@ export function simulate(
           return effects.onHitRepeats;
         };
         onHitRepeats += land("basic-attack-hit");
-        onHitRepeats += land("on-hit");
-        for (let strike = 0; strike < onHitRepeats; strike += 1) land("on-hit");
+        if (appliesOnHit) onHitRepeats += land("on-hit");
+        for (let strike = 0; appliesOnHit && strike < onHitRepeats; strike += 1) land("on-hit");
       }
     } else if (action.kind === "ability") {
       definition = actionDefinition(attackerChampion, action.actionId, action.key, "ability");
@@ -683,7 +686,7 @@ export function simulate(
         formula = `${spell.name} is passive and cannot be cast.`;
       } else {
         source = definition.sourceId;
-        const cooldown = hastened(rankValue(spell.cooldown, rank), key, attacker);
+        const cooldown = hastened(rankValue(spell.cooldown, rank), spell, attacker);
         const readyAt = runtime.cooldownReadyAt[source] ?? 0;
         const continuesCast = spell.damage?.recasts?.some((condition) => matchesCondition(condition, action.parameters, spell.actionParameters ?? [])) ?? false;
         if (!continuesCast && timestamp < readyAt) stepWarnings.push(`${spell.name} was used ${(readyAt - timestamp).toFixed(2)} seconds before its modeled cooldown ended. Sandbox execution continued.`);

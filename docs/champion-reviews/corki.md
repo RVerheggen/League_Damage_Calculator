@@ -73,7 +73,7 @@ All damage parts come from the patch data.
 
 ## E - Gatling Gun
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 6f97ba0c89b499dd925f8c6f92f9c3c37485af4b3e9d41884e5e6a0bb357e6da
 
@@ -82,7 +82,7 @@ Description signature: 6f97ba0c89b499dd925f8c6f92f9c3c37485af4b3e9d41884e5e6a0bb
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Every hit of this ability can be chosen. Not included yet: It is not certain how fast the lower resistances build up. Here each of the first hits adds a part, and it counts after that hit. All values come from the patch data.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. All values come from the patch data.
 
 ### Gatling Gun Damage
 
@@ -90,19 +90,9 @@ Every hit of this ability can be chosen. Not included yet: It is not certain how
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: Every hit of this ability can be chosen.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
 All damage parts come from the patch data.
-
-### Gatling Gun Other Effects
-
-- Relevance: attacker
-- Disposition: custom
-- Coverage: unsupported
-- Template or handler: champion:42:E:review-required
-- Reason: Not included yet: It is not certain how fast the lower resistances build up. Here each of the first hits adds a part, and it counts after that hit.
-
-It is not certain how fast the lower resistances build up. Here each of the first hits adds a part, and it counts after that hit.
 
 ### Gatling Gun Armor Reduction
 

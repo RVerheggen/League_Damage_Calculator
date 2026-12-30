@@ -83,19 +83,32 @@ The runtime supports counters, refresh, consumption, expiry, buffs, debuffs, shi
   - Warwick W below 25% health: the game text says "increased by 200%", the wiki shows double. Double is used.
   - Fiora E: the game files give 3 seconds, the wiki 4. The files are used.
 
+## Rules confirmed on the wiki for patch 16.24
+
+- Kayle Q and Wukong Q lower resistances after their own damage. So do Sion E, Olaf Q, Kog'Maw Q, and the attack after Jayce R. The wiki does not say this for those four; the project owner confirmed it.
+- Viktor's empowered attack gets no extra damage from critical strikes. Vi E and Hecarim E get what a critical strike adds to a plain attack.
+- Hecarim E and the second strike of Zac Q replace the attack. The strike of Zac applies no on-hit effects and cannot strike critically.
+- Bel'Veth Q can strike critically and applies on-hit effects at full strength.
+- Vladimir R raises its own damage at the end, but no true damage.
+- Corki E reaches its full resistance reduction after four ticks.
+- The empowered attacks of Twisted Fate W and Alistar E stay ready for 6 seconds, Kassadin W for 5, and Varus W for 5.5.
+- Yone W has a cooldown of 14 seconds that bonus attack speed lowers to 6. Ability haste does not count. The game files have the same rule for Yone Q.
+- Xin Zhao E gains attack speed from ability power, and from attack speed he had before the combo.
+- Later minigun stacks of Jinx Q are worth half of the first, and feathers of Xayah E stop losing damage at 10%.
+- The wiki gives 2 seconds for the tether of Zac Q, the game files 2.5. The files are used.
+
 ## Abilities that stay Partially Modeled
 
-37 abilities are left. Each shows its own note in the app and on its review page. The main groups are:
+24 abilities are left. Each shows its own note in the app and on its review page. The main groups are:
 
 - Pets and clones that attack on their own: Shaco R, Ivern R, Yorick R, Zyra R, and the clone of Wukong Q.
-- Cooldowns that depend on another stat: Yasuo Q, Yone Q, Veigar W, K'Sante Q, and Bel'Veth Q and W.
-- Cases where the text does not settle the rule, so the calculator picks one and says so: whether a hit already profits from the resistance it removes (Kayle Q, Olaf Q, Sion E, Kog'Maw Q, Wukong Q, Jayce R), whether an empowered attack replaces the normal one (Hecarim E, Zac Q), and how a critical strike counts (Viktor Q, Vi E, Bel'Veth Q).
+- Cooldowns that depend on another stat: Yasuo Q, Olaf Q, Veigar W, K'Sante Q, and Bel'Veth Q and W.
 
 To check once the wiki can be read again:
 
-- How long the empowered attacks of Twisted Fate W, Alistar E, Kassadin W, and Varus W stay ready, and the damage of Briar E without charge. These come from an older list of champion data.
-- Whether attack speed shortens the cooldown of Yone W.
-- The value of later minigun stacks of Jinx Q and the maximum number of feathers of Xayah E.
+- The damage of Briar E without charge. It comes from an older list of champion data (patch 15.15).
+- How the shorter cooldown of Mel Q grows by level. The wiki gives 0.5 to 1 second.
+- Whether attack speed shortens the cooldown of Yasuo Q the way it does for Yone Q. The game files give no numbers for Yasuo.
 
 ## Champion passives delivered
 

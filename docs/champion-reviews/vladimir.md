@@ -106,7 +106,7 @@ All damage parts come from the patch data.
 
 ## R - Hemoplague
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 025ec63332193ac9fa33d240ee4a80480b2ce64dfdc73f32e9ddfe0f45f9a439
 
@@ -115,7 +115,7 @@ Description signature: 025ec63332193ac9fa33d240ee4a80480b2ce64dfdc73f32e9ddfe0f4
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-All values come from the patch data. Not included yet: It is not certain whether its own damage at the end is raised as well. It is counted without.
+All values come from the patch data.
 
 ### Hemoplague
 
@@ -125,7 +125,17 @@ All values come from the patch data. Not included yet: It is not certain whether
 - Template or handler: conditional-amplifier
 - Reason: All values come from the patch data.
 
-10% extra damage
+10% extra from physical damage
+
+### Hemoplague
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: conditional-amplifier
+- Reason: All values come from the patch data.
+
+10% extra from magic damage
 
 ### Hemoplague
 
@@ -135,14 +145,4 @@ All values come from the patch data. Not included yet: It is not certain whether
 - Template or handler: scheduled-damage
 - Reason: All values come from the patch data.
 
-150 / 250 / 350 / 0 / 0 + 70% AP after 4 / 4 / 4 / 0 / 0 seconds
-
-### Hemoplague Other Effects
-
-- Relevance: both
-- Disposition: custom
-- Coverage: unsupported
-- Template or handler: champion:8:R:review-required
-- Reason: Not included yet: It is not certain whether its own damage at the end is raised as well. It is counted without.
-
-It is not certain whether its own damage at the end is raised as well. It is counted without.
+150 / 250 / 350 / 0 / 0 + 70% AP + 15 / 25 / 35 / 0 / 0 + 7% AP after 4 / 4 / 4 / 0 / 0 seconds

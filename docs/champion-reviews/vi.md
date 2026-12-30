@@ -93,7 +93,7 @@ All values come from the patch data.
 
 ## E - Relentless Force
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 9e77c00844a6f7cd6f1cbe3e6a8564766ab34e6c7f9db3ea4c7da53358e97ea0
 
@@ -102,7 +102,7 @@ Description signature: 9e77c00844a6f7cd6f1cbe3e6a8564766ab34e6c7f9db3ea4c7da5335
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-All values come from the patch data. Not included yet: It is not certain how much a critical strike adds to its extra damage. It is counted without.
+All values come from the patch data.
 
 ### Relentless Force
 
@@ -113,16 +113,6 @@ All values come from the patch data. Not included yet: It is not certain how muc
 - Reason: All values come from the patch data.
 
 10 / 35 / 60 / 85 / 110 + 10% total AD + 100% AP
-
-### Relentless Force Other Effects
-
-- Relevance: both
-- Disposition: custom
-- Coverage: unsupported
-- Template or handler: champion:254:E:review-required
-- Reason: Not included yet: It is not certain how much a critical strike adds to its extra damage. It is counted without.
-
-It is not certain how much a critical strike adds to its extra damage. It is counted without.
 
 ## R - Cease and Desist
 

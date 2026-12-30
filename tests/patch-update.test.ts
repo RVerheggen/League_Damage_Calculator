@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { approveSources, compareEvidence, spellValues, type Ledger, type SourceEvidence } from "../scripts/review-ledger";
+import { isModeled } from "../scripts/champion-effect-catalog";
 import { buildPatchReport } from "../scripts/patch-report";
 import { reviewedModules } from "../scripts/champion-effect-catalog";
 import { describeFormula } from "../src/domain/describe-formula";
@@ -69,4 +70,17 @@ test("the patch report lists pending reviews first and reports a missing baselin
   ]);
   assert.match(report, /## Needs review \(1\)[\s\S]*Fixture Q[\s\S]*last reviewed for 1\.1/);
   assert.match(report, /No earlier snapshot/);
+  assert.doesNotMatch(report, /not modeled yet/);
+});
+
+test("the patch report names champions that nobody has described yet", () => {
+  const report = buildPatchReport(null, { patch: "1.2", champions: [], items: [], runes: [] }, [], [{ id: 999, name: "Newcomer" }]);
+  assert.match(report, /## Champions not modeled yet \(1\)\n\n- Newcomer \(`999`\)/);
+});
+
+test("a champion counts as new until one of their abilities or their passive is described", () => {
+  assert.ok(!isModeled(99999));
+  // 1 is Annie. An id that only starts the same is somebody else.
+  assert.ok(isModeled(1));
+  assert.ok(!isModeled(1000));
 });

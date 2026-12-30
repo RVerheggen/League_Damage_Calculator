@@ -23,6 +23,8 @@ export type SnapshotManifest = {
   effectFamilies: Record<string, number>;
   unknownCalculationParts: Record<string, number>;
   needsReview?: Array<{ id: string; name: string; reviewedPatch: string | null; changes: string[] }>;
+  /** Champions that came with this patch and that nobody has described yet. */
+  notModeled?: Array<{ id: number; name: string }>;
   autoUpdated?: Array<{ id: string; name: string }>;
   binInspection: { itemEntryCount: number; perkEntryCount: number; localizedStringCount: number };
   validation: { finiteNumbers: boolean; rankArraysPreserved: boolean; legacyEstimatedStates: number; reviewedCoverageReasons: boolean; reviewedChampionSources: number; unreviewedChampionSources: number };

@@ -54,6 +54,20 @@ test("the pull request text names failed checks, reviews and changes", () => {
   assert.match(text(false), /Crowd control to check: 1:Q/);
 });
 
+test("a new champion is named, and does not stand in the way of the patch", () => {
+  const text = (notModeled?: Array<{ id: number; name: string }>) => pullRequestBody({
+    live, report: "# Patch\n\n## Added and removed\n\n- New champion: Newcomer\n", syncNotes: [], repositoryUrl: "https://github.com/o/r", runUrl: "https://github.com/o/r/actions/runs/1",
+    manifest: { needsReview: [], autoUpdated: [], notModeled }, checks: [{ name: "Domain tests", result: "passed" }],
+  });
+  const named = text([{ id: 999, name: "Newcomer @someone" }]);
+  assert.match(named, /all checks passed/);
+  assert.match(named, /## Not modeled yet \(1\)[\s\S]*\*\*Newcomer/);
+  assert.doesNotMatch(named, /@someone|Do not merge/);
+  assert.match(named, /Merge this pull request to publish it/);
+  assert.doesNotMatch(text([]), /Not modeled yet/);
+  assert.doesNotMatch(text(), /Not modeled yet/);
+});
+
 /** A project with patch 1.9 installed, a real git remote on disk and a pretend GitHub. */
 function project(t: TestContext) {
   const folder = mkdtempSync(path.join(tmpdir(), "patch-job-"));

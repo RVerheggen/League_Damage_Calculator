@@ -1,6 +1,7 @@
 import type { ChampionDefinition, ItemDefinition, ReviewStatus, RuneDefinition } from "../src/domain/model";
 
 export type Snapshot = { patch: string; champions: ChampionDefinition[]; items: ItemDefinition[]; runes: RuneDefinition[] };
+export type UnmodeledChampion = { id: number; name: string };
 export type ReviewedSource = { id: string; name: string; status: ReviewStatus };
 
 const show = (value: unknown): string => (typeof value === "number" ? String(Number(value.toFixed(4))) : Array.isArray(value) ? value.map(show).join(" / ") : String(value));
@@ -49,7 +50,7 @@ function championChanges(previous: ChampionDefinition, champion: ChampionDefinit
   return { numbers, wording };
 }
 
-export function buildPatchReport(before: Snapshot | null, after: Snapshot, reviewed: ReviewedSource[]) {
+export function buildPatchReport(before: Snapshot | null, after: Snapshot, reviewed: ReviewedSource[], notModeled: UnmodeledChampion[] = []) {
   const pending = reviewed.filter((entry) => entry.status.state === "needs-review");
   const automatic = reviewed.filter((entry) => entry.status.state === "auto-updated");
   const lines = [`# Patch ${after.patch} data report`, ""];
@@ -62,6 +63,7 @@ export function buildPatchReport(before: Snapshot | null, after: Snapshot, revie
     `- **${entry.name}** (\`${entry.id}\`), last reviewed for ${entry.status.reviewedPatch ?? "no patch"}`,
     ...entry.status.changes.map((change) => `  - ${change}`),
   ]), "Nothing. Every hand-written module still matches the game data.");
+  section(`Champions not modeled yet (${notModeled.length})`, notModeled.map((entry) => `- ${entry.name} (\`${entry.id}\`): only the main damage of each ability counts`));
   section(`Hand-written modules updated automatically (${automatic.length})`, automatic.flatMap((entry) => [
     `- ${entry.name} (\`${entry.id}\`)`, ...entry.status.changes.map((change) => `  - ${change}`),
   ]));

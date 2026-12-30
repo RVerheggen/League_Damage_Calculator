@@ -200,6 +200,12 @@ export function DamageLab() {
                     <div><strong className="block text-xl">{data.manifest?.runeCount ?? 0}</strong><span className="text-xs text-muted-foreground">Perks</span></div>
                   </CardContent></Card>
                   <Alert><CircleStackIcon /><AlertTitle>Immutable Source Snapshot</AlertTitle><AlertDescription>CommunityDragon definitions and Riot static base stats are hashed and stored under patch {data.patch}. Share links keep that patch ID.</AlertDescription></Alert>
+                  {data.manifest?.notModeled?.length ? (
+                    <div className="rounded-lg border border-warning/30 bg-warning/5 p-3">
+                      <p className="mb-2 text-xs font-semibold text-warning">New champions, not fully modeled yet: {data.manifest.notModeled.length}</p>
+                      <p className="text-xs text-muted-foreground">{data.manifest.notModeled.map((entry) => entry.name).join(", ")}. Only the main damage of their abilities counts.</p>
+                    </div>
+                  ) : null}
                   {data.manifest?.needsReview?.length ? (
                     <div className="rounded-lg border border-warning/30 bg-warning/5 p-3">
                       <p className="mb-2 text-xs font-semibold text-warning">Changed since last review: {data.manifest.needsReview.length}</p>

@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { abilityDamageCatalog } from "./ability-damage-catalog.ts";
 import type { PassiveModel } from "./passive-effects.ts";
-import { abilityStateCatalog, passiveCatalog } from "./passive-catalog.ts";
+import { abilityStateCatalog, passiveCatalog, passivesWithoutDamage } from "./passive-catalog.ts";
 import { createHash } from "node:crypto";
 import type { FormulaNode } from "../src/domain/formula";
 import { describeFormula } from "../src/domain/describe-formula.ts";
@@ -1426,6 +1426,9 @@ const boundSourceIds = new Set([
   sourceId(86, "Q"), sourceId(86, "R"), sourceId(89, "Q"), sourceId(96, "W"), sourceId(98, "Q"), sourceId(105, "W"), sourceId(110, "Q"), sourceId(110, "W"),
   sourceId(122, "W"), sourceId(131, "P"), sourceId(166, "P"), sourceId(166, "Q"), sourceId(875, "Q"), sourceId(887, "E"),
 ]);
+
+/** False for a champion that is new in the patch: nobody has described a single ability or the passive yet. */
+export const isModeled = (championId: number) => championId in passivesWithoutDamage || [...reviewedModules.keys()].some((id) => id.startsWith(`champion:${championId}:`));
 
 /** Every hand-written module that produces results and must be checked against new patches. */
 export const reviewedModules: ReadonlyMap<string, "bound" | "hand-typed"> = new Map([...[...Object.keys(abilityDamageCatalog), ...Object.keys(abilityStateCatalog), ...Object.keys(passiveCatalog).map((id) => `${id}:P`)].map((key) => [`champion:${key}`, "bound"] as [string, "bound" | "hand-typed"]), ...[...known]

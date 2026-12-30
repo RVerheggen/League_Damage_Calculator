@@ -2,7 +2,7 @@
   "schemaVersion": 3,
   "patch": "16.24",
   "gameVersion": "16.24.8469498+branch.releases-16-24.content.release",
-  "generatedAt": "2026-12-30T13:48:43.867Z",
+  "generatedAt": "2026-12-30T14:03:13.648Z",
   "locale": "en_US",
   "championCount": 173,
   "itemCount": 226,
@@ -59,6 +59,7 @@
     "{9e9e2e5c}": 4
   },
   "needsReview": [],
+  "notModeled": [],
   "autoUpdated": [
     {
       "id": "champion:107:W",

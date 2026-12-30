@@ -6,7 +6,7 @@ import { compileAbilityDamage, remainingBehavior, type AbilitySource } from "./a
 import { abilityDamageCatalog } from "./ability-damage-catalog.ts";
 import { aside, compilePassive } from "./passive-effects.ts";
 import { abilitiesNeverCast, abilityStateCatalog, passiveCatalog, passivesWithoutDamage, petRecords } from "./passive-catalog.ts";
-import { applyChampionCatalog, reviewedModules } from "./champion-effect-catalog.ts";
+import { applyChampionCatalog, isModeled, reviewedModules } from "./champion-effect-catalog.ts";
 import { describeFormula } from "../src/domain/describe-formula.ts";
 import { evaluateFormula } from "../src/domain/formula.ts";
 import type { DamageType, ItemDefinition, RuneDefinition } from "../src/domain/model.ts";
@@ -928,6 +928,13 @@ async function main() {
         championDetail: details[batchIndex].source.sha256,
         championBin: bins[batchIndex].source.sha256,
       }, binObject, bindingErrors);
+      if (!isModeled(champion.id)) {
+        // These notes show in the app, next to every ability of a champion that is new in the patch.
+        for (const spell of champion.spells) if (spell.classification !== "out-of-scope") {
+          spell.coverageNote = `${champion.name} is new. ${spell.classification === "unsupported" ? "This ability is not included yet." : "Only the main damage of this ability is included so far."}`;
+        }
+        if (champion.passive && champion.passive.classification !== "out-of-scope") champion.passive.coverageNote = `${champion.name} is new. This passive is not included yet.`;
+      }
       // Runs after the catalog, which moves the damage of some abilities to a later attack.
       for (const [spellIndex, spell] of champion.spells.entries()) {
         const copied = copiedUltimates[`champion:${summary.id}:${spell.key}`];
@@ -1188,6 +1195,7 @@ async function main() {
       counts[part] = (counts[part] ?? 0) + 1;
       return counts;
     }, {} as Record<string, number>);
+  const notModeled = champions.filter((champion) => !isModeled(champion.id)).map(({ id, name }) => ({ id, name }));
   const manifest = {
     schemaVersion: SCHEMA_VERSION,
     patch,
@@ -1208,6 +1216,7 @@ async function main() {
     effectFamilies,
     unknownCalculationParts,
     needsReview: reviewed.filter((entry) => entry.status.state === "needs-review").map(({ id, name, status }) => ({ id, name, reviewedPatch: status.reviewedPatch, changes: status.changes })),
+    notModeled,
     autoUpdated: reviewed.filter((entry) => entry.status.state === "auto-updated").map(({ id, name }) => ({ id, name })),
     unknownCalculationExamples: Object.fromEntries(unknownCalculationExamples),
     binInspection: {
@@ -1226,7 +1235,7 @@ async function main() {
     sources,
   };
 
-  const report = buildPatchReport(previous, { patch, champions, items, runes }, reviewed);
+  const report = buildPatchReport(previous, { patch, champions, items, runes }, reviewed, notModeled);
   if (options.check) {
     console.log(report);
     console.log("\nCheck only. No files were written.");
@@ -1256,6 +1265,7 @@ async function main() {
   for (const expired of (await bundledPatches()).slice(0, -KEPT_PATCHES)) {
     if (expired !== patch) await rm(path.join(dataRoot, expired), { recursive: true, force: true });
   }
+  if (notModeled.length) console.log(`Not modeled yet: ${notModeled.map((entry) => entry.name).join(", ")}`);
   const waiting = manifest.needsReview.length;
   console.log(waiting ? `${waiting} module(s) need review. Run npm run data:review to list them.` : "No modules need review.");
   console.log(`All In snapshot ${patch}: ${champions.length} champions, ${items.length} items, ${runes.length} runes`);

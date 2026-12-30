@@ -51,7 +51,7 @@ The game files do not state a few facts: how long Jax W, Darius W, Blitzcrank E,
 
 ### Automatic patch updates
 
-`.github/workflows/patch-update.yml` looks for a new patch every day. You can also start it by hand from the Actions tab. When there is one, it syncs the data, runs all checks and opens a pull request from `patch/<patch>`. If a check fails, the pull request is a draft that says which one. It never merges and never approves a review.
+`.github/workflows/patch-update.yml` looks for a new patch every day. You can also start it by hand from the Actions tab. When there is one, it syncs the data, runs all checks and opens a pull request from `patch/<patch>`. If a check fails, the pull request is a draft that says which one. A champion that is new in the patch does not hold it up: only the main damage of their abilities counts, and the pull request, the report and the app name them as not modeled yet. As soon as one of their abilities or their passive is described, the tests ask for the rest. It never merges and never approves a review.
 
 This needs one setting: **Settings > Actions > General > Workflow permissions > Allow GitHub Actions to create and approve pull requests**.
 

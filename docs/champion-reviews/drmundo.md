@@ -116,7 +116,7 @@ All values come from the patch data.
 
 ## R - Maximum Dosage
 
-Coverage: out-of-scope
+Coverage: modeled
 
 Description signature: 0ec84dc933a4594be193d14f255e4dd15ab8beea3b9735345ec679d2784cfc11
 
@@ -125,7 +125,17 @@ Description signature: 0ec84dc933a4594be193d14f255e4dd15ab8beea3b9735345ec679d27
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+All values come from the patch data. The rest only restores health and speeds him up.
+
+### Maximum Dosage Max health
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: All values come from the patch data.
+
+a share of missing health, and more at rank 3 because the target is near
 
 ### Maximum Dosage
 
@@ -133,6 +143,6 @@ The reviewed patch description contains no damage, mitigation, shield, offensive
 - Disposition: out-of-scope
 - Coverage: out-of-scope
 - Template or handler: none
-- Reason: The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+- Reason: This does not change the damage of a combo.
 
-Dr. Mundo pumps himself with chemicals, gaining % of his missing Health as max Health, % Move Speed, and regenerating % max Health over seconds. At Rank 3, both healing effects are increased by an additional % per nearby enemy champion.
+The rest only restores health and speeds him up.

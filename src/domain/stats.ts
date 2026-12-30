@@ -114,7 +114,8 @@ export function resolveStats(
 
   const baseHealth = champion.stats.health + champion.stats.healthPerLevel * growth;
   const maxHealthDerived = baseHealth + itemHealth + runeHealth;
-  const attackSpeedGrowth = champion.stats.attackSpeedPerLevel * growth / 100;
+  const bonusAttackSpeed = (champion.stats.attackSpeedPerLevel * growth + itemAttackSpeed + runeAttackSpeed) / 100;
+  const attackSpeedRatio = champion.stats.attackSpeedRatio ?? champion.stats.attackSpeed;
   const armorDerived = champion.stats.armor + champion.stats.armorPerLevel * growth + itemArmor;
   const magicResistDerived = champion.stats.magicResist + champion.stats.magicResistPerLevel * growth + itemMagicResist;
   const attackDamageDerived = baseAttackDamage + itemAttackDamage;
@@ -151,8 +152,9 @@ export function resolveStats(
     critChance: overrides.critChance ?? critChance,
     critDamage: overrides.critDamage ?? critDamage,
     baseCritDamage: champion.stats.critDamage ?? DEFAULT_CRIT_DAMAGE,
-    attackSpeed: champion.stats.attackSpeed * (1 + attackSpeedGrowth),
-    bonusAttackSpeed: attackSpeedGrowth + (itemAttackSpeed + runeAttackSpeed) / 100,
+    attackSpeed: champion.stats.attackSpeed + attackSpeedRatio * bonusAttackSpeed,
+    attackSpeedRatio,
+    bonusAttackSpeed,
     ranged: champion.stats.attackRange > 300,
     abilityHaste,
     basicHaste: 0,

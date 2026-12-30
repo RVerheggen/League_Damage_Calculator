@@ -4,13 +4,13 @@ Generated from the machine-readable patch 16.24 review catalog. The catalog cont
 
 ## Coverage
 
-- modeled: 735
-- out-of-scope: 130
+- modeled: 736
+- out-of-scope: 129
 
 ## Effect families
 
 - direct-damage: 488
-- timed-stat-modifier: 191
+- timed-stat-modifier: 194
 - limited-attack-state: 87
 - on-hit: 71
 - shield-with-lockout: 64

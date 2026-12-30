@@ -17,13 +17,14 @@ const items = new Map(read<ItemDefinition[]>("./fixtures/16.16/items.json").map(
 const closeTo = (actual: number, expected: number) => assert.ok(Math.abs(actual - expected) < 0.01, `${actual} is not close to ${expected}`);
 
 type Step = [key: string, delay?: number, outcome?: "normal" | "miss" | "crit", parameters?: Record<string, boolean | number | string>];
-type Build = { inputs?: Record<string, boolean | number>; targetInputs?: Record<string, boolean | number>; target?: number; items?: number[]; own?: boolean; health?: number; armor?: number; magicResist?: number; critChance?: number; ranks?: Partial<Record<"Q" | "W" | "E" | "R", number>> };
+type Build = { inputs?: Record<string, boolean | number>; targetInputs?: Record<string, boolean | number>; target?: number; items?: number[]; own?: boolean; ownHealth?: number; health?: number; armor?: number; magicResist?: number; critChance?: number; ranks?: Partial<Record<"Q" | "W" | "E" | "R", number>> };
 /** Level 1 with 100 attack damage against 1000 health without resistances, so every number can be checked by hand. */
 function run(championId: number, steps: Step[], build: Build = {}) {
   const target = build.target ?? 67;
   const scenario = defaultScenario("16.16");
   Object.assign(scenario.attacker, { championId, level: 1, itemIds: build.items ?? [], runeIds: [], shardIds: [null, null, null], abilityRanks: { Q: 1, W: 1, E: 1, R: 1, ...build.ranks }, inputs: build.inputs ?? {}, overrides: build.own ? {} : { attackDamage: 100, abilityPower: 0, ...(build.critChance === undefined ? {} : { critChance: build.critChance }) } });
   Object.assign(scenario.defender, { championId: target, level: 1, itemIds: [], runeIds: [], shardIds: [null, null, null], abilityRanks: { Q: 1, W: 1, E: 1, R: 1 }, inputs: build.targetInputs ?? {}, currentHealth: build.health, overrides: { maxHealth: 1000, armor: build.armor ?? 0, magicResist: build.magicResist ?? 0 } });
+  if (build.ownHealth) scenario.attacker.currentHealth = build.ownHealth;
   scenario.settings.continueAfterLethal = true;
   scenario.combo = steps.map(([key, delay = 0.1, outcome = "normal", parameters = {}], index) => ({ id: `s${index}`, actionId: `unresolved:${key}`, kind: key === "AA" ? "attack" : key === "WAIT" ? "wait" : "ability", key, delay, enabled: true, outcome, parameters }));
   return simulate(scenario, new Map([championId, target].map((id) => [id, champion(id)])), items, new Map());
@@ -215,6 +216,53 @@ test("Wukong's clone attacks, copies Crushing Blow and spins along", () => {
   const [own, copy] = ["Cyclone ", "Cyclone - Clone"].map((name) => spin.steps.filter((step) => step.label.startsWith(name) && step.label.includes("/") && (name.includes("-") || !step.label.includes("-"))).reduce((sum, step) => sum + step.preMitigation.total, 0));
   closeTo(copy, 0.4 * own);
   sameAs(summoned(spin, "Clone"), []);
+});
+
+test("attack speed counts items and the ratio of the champion", () => {
+  const RECURVE_BOW = 1043;
+  const speed = (id: number, bows: number) => run(id, [["AA"]], { items: Array<number>(bows).fill(RECURVE_BOW) }).openingStats.attacker.attackSpeed!;
+  const each = items.get(RECURVE_BOW)!.stats.attackSpeedPercent / 100;
+  assert.ok(each > 0);
+  // Wukong starts at 0.69, but bonus attack speed is a share of 0.658. Shaco has one number for both.
+  closeTo(speed(62, 0), 0.69);
+  closeTo(speed(62, 6), 0.69 + 6 * each * 0.658);
+  closeTo(speed(35, 6), champion(35).stats.attackSpeed * (1 + 6 * each));
+  // So a clone attacks more often with items.
+  const clone = (bows: number) => summoned(run(62, [["W"], ["WAIT", 20]], { items: Array<number>(bows).fill(RECURVE_BOW) }), "Clone").length;
+  assert.equal(clone(0), 2);
+  assert.ok(clone(6) > 2);
+});
+
+test("Dr. Mundo's ultimate turns missing health into base health, which raises his attack damage", () => {
+  const attack = (steps: Step[], rank: number, ownHealth: number) => run(36, steps, { own: true, ownHealth, ranks: { R: rank } }).steps.at(-1)!.preMitigation.physical;
+  const more = (rank: number, ownHealth: number) => attack([["R"], ["AA"]], rank, ownHealth) - attack([["AA"]], rank, ownHealth);
+  const share = 0.02;
+  // 300 of his 640 health is missing. Rank 3 adds 5% because the target is near.
+  closeTo(more(1, 340), 300 * 0.15 * share);
+  closeTo(more(3, 340), 300 * 0.3 * share);
+  closeTo(more(1, 640), 0);
+  // The detonation of Heart Zapper follows bonus health, so it stays the same.
+  const zap = (steps: Step[]) => run(36, steps, { own: true, ownHealth: 340 }).steps.map((step) => step.preMitigation.magic).filter((damage) => damage > 0);
+  assert.ok(zap([["W"], ["WAIT", 5]]).length > 1);
+  sameAs(zap([["R"], ["W"], ["WAIT", 5]]), zap([["W"], ["WAIT", 5]]));
+});
+
+test("Volibear's ultimate gives bonus health that Frenzied Maul uses", () => {
+  const maul = (steps: Step[], inputs = {}) => run(106, steps, { inputs }).steps.find((step) => step.label.startsWith("Frenzied Maul"))!.preMitigation.physical;
+  closeTo(maul([["R"], ["W"]]) - maul([["W"]]), 175 * 0.06);
+  closeTo(maul([["W"]], { "champion:106:R:Stormbringer": true }) - maul([["W"]]), 175 * 0.06);
+  closeTo(maul([["R"], ["W"]], { "champion:106:R:Stormbringer": true }) - maul([["W"]]), 175 * 0.06);
+  closeTo(maul([["R"], ["W", 12.5]]) - maul([["W"]]), 0);
+});
+
+test("max health gained during the combo raises current health too", () => {
+  // Blunt Force Trauma deals 5, and 57.143% of the missing health share more. The missing 300 stays 300 when Dr. Mundo gains 45 health.
+  const trauma = (steps: Step[]) => {
+    const [plain, strong] = [steps, [...steps.slice(0, -1), ["E"], steps.at(-1)!] as Step[]].map((list) => run(36, list, { own: true, ownHealth: 340 }).steps.reduce((sum, step) => sum + step.preMitigation.physical, 0));
+    return strong - plain;
+  };
+  closeTo(trauma([["AA"]]), 5 * (1 + 0.4 / 0.7 * 300 / 640));
+  closeTo(trauma([["R"], ["AA"]]), 5 * (1 + 0.4 / 0.7 * 300 / 685));
 });
 
 test("Fizz takes a fixed amount off every separate hit", () => {

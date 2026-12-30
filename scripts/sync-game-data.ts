@@ -636,6 +636,7 @@ function normalizeBinStats(record: any) {
     attackDamage: numeric(record.baseDamage ?? record.baseDamageModifiable, 60),
     attackDamagePerLevel: numeric(record.damagePerLevel ?? record.damagePerLevelModifiable, 3),
     attackSpeed: numeric(record.attackSpeed ?? record.attackSpeedModifiable ?? record.baseAttackSpeed, 0.65),
+    attackSpeedRatio: numeric(record.attackSpeedRatio ?? record.attackSpeedRatioModifiable, numeric(record.attackSpeed ?? record.attackSpeedModifiable ?? record.baseAttackSpeed, 0.65)),
     attackSpeedPerLevel: numeric(record.attackSpeedPerLevel ?? record.attackSpeedPerLevelModifiable, 2),
     moveSpeed: numeric(record.mMoveSpeed ?? record.baseMoveSpeedModifiable, 335),
     attackRange: numeric(record.attackRange ?? record.attackRangeModifiable, 125),

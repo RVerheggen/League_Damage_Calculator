@@ -125,7 +125,7 @@ Description signature: c07ec1e3a8ae45e1a77346908ea9ba7df49c266b90ca9f41a2ece36c8
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Every hit of this ability can be chosen, and nothing else in its text changes the damage.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. All values come from the patch data. Set "Stormbringer" on the champion. All values come from the patch data.
 
 ### Stormbringer Damage
 
@@ -136,3 +136,23 @@ Every hit of this ability can be chosen, and nothing else in its text changes th
 - Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
 All damage parts come from the patch data.
+
+### Stormbringer Max health
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: All values come from the patch data.
+
+175 / 350 / 525 / 700 / 875
+
+### Stormbringer Max health
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: Set "Stormbringer" on the champion. All values come from the patch data.
+
+175 / 350 / 525 / 700 / 875

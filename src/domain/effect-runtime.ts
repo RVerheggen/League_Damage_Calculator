@@ -48,6 +48,9 @@ type RuntimeStatModifier = {
   activeWhileState?: string;
   activeWhileShield?: string;
   fromBase?: boolean;
+  asBase?: boolean;
+  /** Started during the combo. Health entered for the start already holds everything from before it. */
+  during?: boolean;
   last?: boolean;
   inputs: Record<string, boolean | number | string>;
   label: string;
@@ -694,6 +697,8 @@ function executeOperation(
       activeWhileState: operation.activeWhileState,
       activeWhileShield: operation.activeWhileShield,
       fromBase: operation.fromBase,
+      asBase: operation.asBase,
+      during: context.event !== "scenario-start",
       last: operation.last,
       inputs: context.inputs,
       label: operation.label,
@@ -985,12 +990,14 @@ export function applyRuntimeStatModifiers(base: ResolvedStats, state: EffectRunt
       next = { ...next, magicResist: next.magicResist + delta, bonusMagicResist: (next.bonusMagicResist ?? 0) + Math.max(0, delta) };
     } else if (modifier.stat === "attackSpeed") {
       const attackSpeed = next.attackSpeed ?? 0;
-      next = { ...next, attackSpeed: attackSpeed + (modifier.mode === "percent" ? (base.attackSpeed ?? 0) * amount : amount), bonusAttackSpeed: (next.bonusAttackSpeed ?? 0) + (modifier.mode === "percent" ? amount : 0) };
+      next = { ...next, attackSpeed: attackSpeed + (modifier.mode === "percent" ? (base.attackSpeedRatio ?? base.attackSpeed ?? 0) * amount : amount), bonusAttackSpeed: (next.bonusAttackSpeed ?? 0) + (modifier.mode === "percent" ? amount : 0) };
     } else if (modifier.stat === "maxHealth") {
       const delta = modifier.mode === "percent" ? base.maxHealth * amount : amount;
       const full = next.currentHealth >= next.maxHealth;
       const maxHealth = Math.max(1, next.maxHealth + delta);
-      next = { ...next, maxHealth, bonusHealth: Math.max(0, (next.bonusHealth ?? 0) + delta), currentHealth: full ? maxHealth : Math.min(next.currentHealth, maxHealth) };
+      // More max health raises current health by the same amount.
+      const currentHealth = full ? maxHealth : Math.min(next.currentHealth + (modifier.during ? Math.max(0, delta) : 0), maxHealth);
+      next = { ...next, maxHealth, bonusHealth: Math.max(0, (next.bonusHealth ?? 0) + (modifier.asBase ? 0 : delta)), currentHealth };
     } else if (modifier.stat === "mana") {
       const delta = modifier.mode === "percent" ? (base.mana ?? 0) * amount : amount;
       next = { ...next, mana: (next.mana ?? 0) + delta, bonusMana: (next.bonusMana ?? 0) + delta };

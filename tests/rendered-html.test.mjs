@@ -12,7 +12,7 @@ test("builds a static All In application shell", async () => {
   assert.match(html, /<title>All In - LoL Combo Damage Calculator<\/title>/i);
   assert.match(html, /<div id="root"><\/div>/);
   assert.match(html, new RegExp(`(?:src|href)="${expectedBase}assets/`));
-  assert.match(html, /https:\/\/rverheggen\.github\.io\/League_Damage_Calculator\/all-in-social\.png/);
+  assert.match(html, /https:\/\/allin-lol\.pages\.dev\/all-in-social\.png/);
   assert.doesNotMatch(html, /_vinext|codex-preview|react-loading-skeleton/i);
   await access(new URL("../dist/data/current.json", import.meta.url));
   await access(new URL("../dist/.nojekyll", import.meta.url));

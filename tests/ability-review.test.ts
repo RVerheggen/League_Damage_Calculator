@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import test from "node:test";
 import { compileAbilityDamage, hit, remainingBehavior, repeat, reviewed, type AbilitySource } from "../scripts/ability-damage";
 import { singleHits } from "../scripts/ability-damage-catalog";
+import { isModeled } from "../scripts/champion-effect-catalog";
 import { abilityStateCatalog } from "../scripts/passive-catalog";
 import { compareEvidence, type EvidenceFile, type Ledger } from "../scripts/review-ledger";
 import { defaultScenario } from "../src/features/calculator/defaults";
@@ -36,7 +37,8 @@ const patch = read<{ patch: string }>("../public/data/current.json").patch;
 const champions = read<Array<{ id: number }>>(`../public/data/${patch}/champions.json`).map(({ id }) => read<ChampionDefinition>(`../public/data/${patch}/champions/${id}.json`));
 
 test("no ability shows the generic note anymore", () => {
-  const generic = champions.flatMap(({ id, spells }) => spells.filter((spell) => /generic direct-damage evaluator|complete reviewed binding/i.test(spell.coverageNote)).map((spell) => `${id}:${spell.key}`));
+  // Champions that are new in the patch are named in the manifest instead.
+  const generic = champions.filter(({ id }) => isModeled(id)).flatMap(({ id, spells }) => spells.filter((spell) => /generic direct-damage evaluator|complete reviewed binding/i.test(spell.coverageNote)).map((spell) => `${id}:${spell.key}`));
   assert.deepEqual(generic, []);
 });
 

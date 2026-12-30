@@ -31,7 +31,7 @@ export type Pull = { number: number; state: string; draft: boolean; body: string
 export type CheckResult = { name: string; result: "passed" | "failed" | "not run" };
 export type Decision = { action: "none" | "update" | "leave-note"; reason: string };
 type State = { live: Live; branch: Branch | null; pull: Pull | null };
-type Manifest = { needsReview: Array<{ id: string; name: string; reviewedPatch: string | null; changes: string[] }>; autoUpdated: unknown[] };
+type Manifest = { needsReview: Array<{ id: string; name: string; reviewedPatch: string | null; changes: string[] }>; autoUpdated: unknown[]; notModeled?: Array<{ id: number; name: string }> };
 
 export type Tools = {
   root: string;
@@ -102,6 +102,7 @@ export function pullRequestBody({ live, manifest, report, checks, syncNotes, rep
   const count = (amount: number, one: string, many: string) => `${amount} ${amount === 1 ? one : many}`;
   const names = (entries: string[]) => plain(entries.map((entry) => entry.split(": ")[0]).join(", "));
   const pending = manifest.needsReview;
+  const notModeled = manifest.notModeled ?? [];
   const lines = [
     failed.length
       ? `**Do not merge this yet.** The data of patch ${patch} is in, but these checks did not pass: ${failed.map((check) => check.name).join(", ")}.`
@@ -119,6 +120,14 @@ export function pullRequestBody({ live, manifest, report, checks, syncNotes, rep
     }
     if (pending.length > 40) lines.push(`- And ${pending.length - 40} more, see the full report.`);
   } else lines.push("Nothing.");
+  if (notModeled.length) {
+    lines.push(
+      "", `## Not modeled yet (${notModeled.length})`, "",
+      "Nobody has described these champions yet. The calculator counts the main damage of their abilities, but not their passive, extra hits or effects, and it says so in the app. This does not block the patch.", "",
+      ...notModeled.map(({ id, name }) => `- **${plain(name)}** (\`${Number(id)}\`)`), "",
+      "To model one, add its abilities to `scripts/ability-damage-catalog.ts` and its passive to `scripts/passive-catalog.ts`. From then on the tests ask for all of them.",
+    );
+  }
   lines.push(...syncNotes.map((note) => `\n${plain(note).slice(0, 1000)}`), "", "## What changed", "");
   if (!live.items.startsWith(`${patch}.`)) lines.push(`- Riot had not published its item and champion lists for this patch yet. Those of ${live.items} were used. A later run updates this pull request.`);
   lines.push(

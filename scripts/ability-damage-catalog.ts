@@ -413,7 +413,7 @@ export const abilityDamageCatalog: Record<string, Fragment[]> = {
   "523:R": [hit("MaxDamage"), choose("weapon", "Main weapon", [["calibrum", "Calibrum"], ["severum", "Severum"], ["gravitum", "Gravitum"], ["infernum", "Infernum"], ["crescendum", "Crescendum"]].map(([value, label]) => ({
     value, label, parts: [
       ...(value === "infernum" ? [hit("InfernumRBonusDamage", { type: "physical", label: "Infernum" })] : []),
-      hit(`spell.Aphelios${label}Q:AttackDamage*CritDamageModCalc`, { type: "physical", label: `${label} attack`, onHit: 1 }),
+      hit(`spell.Aphelios${label}Q:AttackDamage`, { type: "physical", label: `${label} attack`, crit: `spell.Aphelios${label}Q:AttackDamage*CritDamageModCalc`, onHit: 1 }),
     ],
   }))), reviewed()],
   "526:Q": [hit("Damage"), reviewed("It destroys shields before it deals damage. That is not included.")],

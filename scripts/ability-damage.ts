@@ -267,7 +267,15 @@ export function compileAbilityDamage(fragments: Fragment[], source: AbilitySourc
   });
   const crits = fragments.flatMap((fragment) => fragment.parts ?? []).filter((part) => part.crit);
   if (crits.length) {
-    const maximum = crits.reduce((total, { hits }) => total + (hits?.option ? parameters.find((entry) => entry.id === hits.option)?.max ?? OPEN_CRITS : 1) - (hits?.minus ?? 0), 0);
+    // Only one version of an ability is cast at a time, so the hits of different versions do not add up.
+    const versions = new Map<string, number>();
+    for (const { hits, when } of crits) {
+      const version = (when ?? []).filter((condition) => typeof condition.values[0] === "string").map((condition) => `${condition.parameter}:${condition.values[0]}`).join();
+      versions.set(version, (versions.get(version) ?? 0) + (hits?.option ? parameters.find((entry) => entry.id === hits.option)?.max ?? OPEN_CRITS : 1) - (hits?.minus ?? 0));
+    }
+    const always = versions.get("") ?? 0;
+    versions.delete("");
+    const maximum = always + Math.max(0, ...versions.values());
     parameters.push({ id: "criticalHits", type: "number", label: "Critical hits", min: 0, max: maximum, step: 1, defaultValue: 0, ...(crits.every((part) => part.when?.length && JSON.stringify(part.when) === JSON.stringify(crits[0].when)) ? { when: crits[0].when } : {}) });
   }
   const unique = [...new Map(parameters.map((entry) => {

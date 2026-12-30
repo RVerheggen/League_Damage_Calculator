@@ -651,9 +651,10 @@ export const repeatDealt = (share: string, type: DamageType): PassiveFragment =>
   };
 } });
 
-/** The target falls asleep some time after the hit. The next attack or ability of the champion wakes it and deals its damage again as true damage, up to a limit. */
-export const sleep = (options: { after: Time; lasts: Time; most: string; magicResist: string; reducedFor: Time }): PassiveFragment => ({ build: (context) => {
-  const [delay, most, reduction] = [context.time(options.after), context.value(options.most), context.value(options.magicResist)];
+/** The target falls asleep some time after the hit. The next attack or ability of the champion wakes it and deals its damage again as true damage, up to a limit. That also works for a moment after the sleep. Magic resist is only lower during the sleep. */
+export const sleep = (options: { after: Time; lasts: Time; most: string; magicResist: string; lingers: Time }): PassiveFragment => ({ build: (context) => {
+  const [delay, asleep, most, reduction] = [context.time(options.after), context.time(options.lasts), context.value(options.most), context.value(options.magicResist)];
+  const lowered = (formula: FormulaNode, when: Pick<Extract<EffectOperation, { type: "resistance-modifier" }>, "delay" | "duration">, label: string): EffectOperation => ({ type: "resistance-modifier", key: "sleep", stat: "magicResist", mode: "percent-reduction", formula, ...when, label: `${context.name} ${label}` });
   const text = `the damage of the hit that wakes the target again, up to ${describeFormula(most)}`;
   return {
     summary: `${context.name} Sleep: ${text}. Magic resist lowered by ${describeFormula(reduction, true)}`, template: "mark-and-consume",
@@ -661,14 +662,15 @@ export const sleep = (options: { after: Time; lasts: Time; most: string; magicRe
       // A new bubble starts the wait again.
       ...at(context, "sleep-renewed", [context.key.split(":").at(-1) as Moment], 19, [{ type: "consume-state", key: "asleep", label: `${context.name} Renewed` }], [{ type: "state-active", key: "asleep" }]),
       ...at(context, "sleep-start", [context.key.split(":").at(-1) as Moment], 20, [
-        { type: "set-state", key: "asleep", value: literal(1), duration: sum(delay, context.time(options.lasts)), label: `${context.name} Active` },
-        { type: "resistance-modifier", key: "sleep", stat: "magicResist", mode: "percent-reduction", formula: reduction, delay, duration: context.time(options.reducedFor), label: `${context.name} Magic Resist Reduction` },
+        { type: "set-state", key: "asleep", value: literal(1), duration: sum(delay, asleep, context.time(options.lingers)), label: `${context.name} Active` },
+        lowered(reduction, { delay, duration: asleep }, "Magic Resist Reduction"),
       ]),
       { id: `${context.key}:sleep-wake`, event: "after-damage", priority: 10, conditions: [
         dealing, { type: "hit", value: true }, { type: "event-value", key: "dealt", operator: "eq", value: true }, { type: "state-value", key: "since:asleep", operator: "gte", value: context.number(options.after) },
       ], operations: [
         { type: "schedule-damage", label: `${context.name} Wake-Up`, damageType: "true", formula: { type: "min", nodes: [event("championDamage"), most] }, formulaLabel: text, delay: literal(0), settled: true },
         { type: "consume-state", key: "asleep", label: `${context.name} Over` },
+        lowered(literal(0), { duration: literal(0) }, "Magic Resist Restored"),
       ] },
     ],
   };

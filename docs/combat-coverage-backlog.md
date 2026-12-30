@@ -93,10 +93,6 @@ The runtime supports counters, refresh, consumption, expiry, buffs, debuffs, shi
 
 To check once the wiki can be read again:
 
-- Zed R repeats physical and magic damage from before resistances, items and runes included. True damage is left out.
-- Zoe E lowers magic resist for the 2 seconds in its text, also after the target wakes up. The wake-up damage equals what the hit dealt after resistances, without items and runes.
-- Shaco Q from behind: a critical strike by chance deals its usual damage, and every other attack gets the lower critical strike of Deceive.
-- Aphelios Q: Onslaught, the attack after Duskwave, and the Sentry can strike critically for the usual critical strike damage. The attack after R always deals the damage its text gives for a critical strike, which grows with critical strike chance.
 - How long the empowered attacks of Twisted Fate W, Alistar E, Kassadin W, and Varus W stay ready, and the damage of Briar E without charge. These come from an older list of champion data.
 - Whether attack speed shortens the cooldown of Yone W.
 - The value of later minigun stacks of Jinx Q and the maximum number of feathers of Xayah E.
@@ -109,6 +105,10 @@ To check once the wiki can be read again:
 - Shields and damage reduction that are normally ready at the start of a fight are settings on the target and start on.
 - Every passive that can change a result is modeled. These engine patterns were added for the last ones: kill thresholds, abilities that land twice, fixed damage reduction per hit, a second health bar, and pets that attack on their own.
 - Checked against the wiki and confirmed on patch 16.24:
+  - Zoe's bubble lowers magic resist only while the target sleeps. The wake-up damage equals what the hit dealt after resistances, and stays available for 1 second after the sleep. Damage of items and runes on that hit is not repeated here.
+  - Shaco's attack from behind out of Deceive strikes critically for 160% damage, or for the usual critical strike damage when it was a critical strike anyway.
+  - The attacks of Aphelios's Onslaught can strike critically for the usual damage. The attack after his ultimate only gets its own critical strike damage when it strikes critically. That attack lands 0.3 seconds after the blast in the game, and together with it here.
+  - Zed's Death Mark stores physical and magic damage from before resistances, not true damage, and repeats 25, 40 or 55% of it as physical damage.
   - Rengar's trophies follow the square of their number (1% to 36% bonus attack damage). The game files leave the numbers out, so they come from the table on the wiki.
   - Mel's Overwhelm is reduced by magic resist before it is compared with health and shields.
   - The cast that uses up Pantheon's stacks does not give a new one.

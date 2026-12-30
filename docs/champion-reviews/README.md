@@ -12,7 +12,7 @@ Generated from the machine-readable patch 16.24 review catalog. The catalog cont
 
 - direct-damage: 490
 - timed-stat-modifier: 186
-- limited-attack-state: 78
+- limited-attack-state: 79
 - on-hit: 73
 - shield-with-lockout: 64
 - cooldown-modifier: 51

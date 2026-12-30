@@ -2,7 +2,7 @@
   "schemaVersion": 3,
   "patch": "16.24",
   "gameVersion": "16.24.8469498+branch.releases-16-24.content.release",
-  "generatedAt": "2026-12-30T14:59:39.918Z",
+  "generatedAt": "2026-12-30T15:07:04.377Z",
   "locale": "en_US",
   "championCount": 173,
   "itemCount": 226,
@@ -34,7 +34,7 @@
   "unreviewedChampionSourceCount": 0,
   "reviewDisposition": {
     "out-of-scope": 197,
-    "template": 1112,
+    "template": 1113,
     "custom": 52
   },
   "effectFamilies": {
@@ -45,7 +45,7 @@
     "cooldown-modifier": 51,
     "attack-cycle": 11,
     "conditional-amplifier": 40,
-    "limited-attack-state": 78,
+    "limited-attack-state": 79,
     "stacking-proc": 30,
     "on-hit": 73,
     "scheduled-damage": 17,

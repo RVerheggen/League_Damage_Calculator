@@ -78,6 +78,16 @@ All values come from the patch data.
 
 the attack from behind always strikes critically for 100% + 60% per 100% total critical damage - 60% damage
 
+### Deceive
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: limited-attack-state
+- Reason: All values come from the patch data.
+
+E ends the invisibility, and the stronger attack has to follow within 0.25 seconds
+
 ## W - Jack In The Box
 
 Coverage: modeled

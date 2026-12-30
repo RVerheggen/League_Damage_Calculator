@@ -746,6 +746,10 @@ export const abilityStateCatalog: Record<string, PassiveFragment[]> = {
     gain("armor", (context) => product(context.value("ArmorPerStack"), entered(context, "TrueGrit"))), gain("magicResist", (context) => product(context.value("MRGrant"), entered(context, "TrueGrit"))),
     recharge(["E"], "CooldownPerHit", { times: () => chosen("passiveBulletsThatHit", 1) }),
   ],
+  "106:R": [
+    gain("maxHealth", "HealthAmount", { on: ["cast:R"], within: "TransformDuration", when: (context) => [notPicked(settingId(context, "Stormbringer"))] }),
+    gain("maxHealth", "HealthAmount", { within: "TransformDuration", setting: used }),
+  ],
   "106:Q": [afterCast(beyondAttack("CalculatedDamage"), { type: "physical", within: "Duration" })],
   "107:Q": [
     afterCast(null, { label: "Next Attacks", gives: /next (\d) Attacks/, within: "BuffDuration", attackSpeed: "ASBonus" }),
@@ -1154,6 +1158,13 @@ export const abilityStateCatalog: Record<string, PassiveFragment[]> = {
   "35:E": [aside("The passive part only slows.")],
   "350:Q": [aside("The bonus damage on attacks is for an ally.")],
   "350:R": [aside("The healing and the shield are for allies.")],
+  "36:R": [
+    // The opponent of a duel always counts as the one champion nearby.
+    inWords("a share of missing health, and more at rank 3 because the target is near", gain("maxHealth", (context) => product(
+      sum(context.value("MissingHealthHeal"), { type: "ranked", values: [0, 0, 1, 1, 1].map((near) => near * context.number("BonusPerNearbyChampion")) }), stat("totalMaxHealth"), stat("missingHealthShare"),
+    ), { on: ["cast:R"], within: "Duration", asBase: true })),
+    aside("The rest only restores health and speeds him up."),
+  ],
   "36:W": [aside("The stored damage only restores health.")],
   "36:E": [
     gain("attackDamage", "PassiveBonusAD"),

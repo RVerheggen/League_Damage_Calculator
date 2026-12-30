@@ -2,14 +2,14 @@
   "schemaVersion": 3,
   "patch": "16.24",
   "gameVersion": "16.24.8469498+branch.releases-16-24.content.release",
-  "generatedAt": "2026-12-30T20:58:18.596Z",
+  "generatedAt": "2026-12-30T21:08:21.646Z",
   "locale": "en_US",
   "championCount": 173,
   "itemCount": 226,
   "runeCount": 69,
   "spellCoverage": {
-    "modeled": 615,
-    "out-of-scope": 77
+    "modeled": 616,
+    "out-of-scope": 76
   },
   "unsupportedSpells": [],
   "itemCoverage": {
@@ -22,20 +22,20 @@
     "out-of-scope": 26
   },
   "championSourceCoverage": {
-    "out-of-scope": 130,
-    "modeled": 735
+    "out-of-scope": 129,
+    "modeled": 736
   },
   "reviewedChampionSourceCount": 865,
   "unreviewedChampionSourceCount": 0,
   "reviewDisposition": {
     "out-of-scope": 197,
-    "template": 1137,
+    "template": 1140,
     "custom": 17
   },
   "effectFamilies": {
     "direct-damage": 488,
     "shield-with-lockout": 64,
-    "timed-stat-modifier": 191,
+    "timed-stat-modifier": 194,
     "resistance-modifier": 27,
     "cooldown-modifier": 54,
     "attack-cycle": 11,

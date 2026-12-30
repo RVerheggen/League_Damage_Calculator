@@ -659,13 +659,13 @@ test("Diana Moonsilver Blade stacks, consumes, expires, and triples the level-sc
   const procResult = simulate(proc, champions, new Map(), new Map());
   assert.equal(procResult.steps[2].preMitigation.magic, 70);
   assert.ok(nestedTriggers(procResult.steps[2].triggers).some((trigger) => trigger.label === "Moonsilver Blade Consumed"));
-  assert.ok(Math.abs((procResult.attackerStats.attackSpeed ?? 0) - diana.stats.attackSpeed * 1.15) < 0.00001);
+  assert.ok(Math.abs((procResult.attackerStats.attackSpeed ?? 0) - diana.stats.attackSpeed - diana.stats.attackSpeedRatio! * 0.15) < 0.00001);
 
   const cast = duel(131, 900);
   cast.attacker.abilityRanks.Q = 1;
   cast.combo = [action("q", "ability", "Q")];
   const castResult = simulate(cast, champions, new Map(), new Map());
-  assert.ok(Math.abs((castResult.attackerStats.attackSpeed ?? 0) - diana.stats.attackSpeed * 1.45) < 0.00001);
+  assert.ok(Math.abs((castResult.attackerStats.attackSpeed ?? 0) - diana.stats.attackSpeed - diana.stats.attackSpeedRatio! * 0.45) < 0.00001);
 
   const expired = duel(131, 900);
   expired.combo = [action("one", "attack", "AA"), action("two", "attack", "AA", 0.1), action("wait", "wait", "WAIT", 5), action("three", "attack", "AA")];
@@ -904,7 +904,7 @@ test("Shen Twilight Assault selects normal or champion-collision attacks from ty
   active.attacker.abilityRanks.Q = 1;
   active.combo = [action("q", "ability", "Q", 0, { bladeHitChampion: true })];
   const activeResult = simulate(active, champions, new Map(), new Map());
-  closeTo(activeResult.attackerStats.attackSpeed ?? 0, shen.stats.attackSpeed * 1.5);
+  closeTo(activeResult.attackerStats.attackSpeed ?? 0, shen.stats.attackSpeed + shen.stats.attackSpeedRatio! * 0.5);
 });
 
 test("Malphite Thunderclap separates the armed attack from timed follow-up aftershocks", () => {

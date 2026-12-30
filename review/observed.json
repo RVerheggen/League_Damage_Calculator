@@ -2315,6 +2315,20 @@
         "Cooldown": "9 / 8.25 / 7.5 / 6.75 / 6"
       }
     },
+    "champion:36:R": {
+      "name": "Dr. Mundo R - Maximum Dosage",
+      "binding": "bound",
+      "description": "Dr. Mundo pumps himself with chemicals, gaining % of his missing Health as max Health, % Move Speed, and regenerating % max Health over seconds. At Rank 3, both healing effects are increased by an additional % per nearby enemy champion.",
+      "values": {
+        "Duration": "10",
+        "SpeedBoostAmount": "0.15 / 0.25 / 0.35 / 0.45 / 0.55",
+        "MissingHealthHeal": "0.15 / 0.2 / 0.25 / 0.3 / 0.35",
+        "MaxHealthHoT": "0.2 / 0.4 / 0.6 / 0.8 / 1",
+        "TakedownDurationExtension": "2",
+        "BonusPerNearbyChampion": "0.05",
+        "Cooldown": "120"
+      }
+    },
     "champion:37:P": {
       "name": "Sona P - Power Chord",
       "binding": "bound",

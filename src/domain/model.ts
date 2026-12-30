@@ -143,7 +143,7 @@ export type EffectOperation =
   | { type: "second-health"; label: string; formula: FormulaNode }
   /** Without a duration the shield stays until it is broken. With a damage type it only absorbs that damage. */
   | { type: "shield"; damageType?: DamageType; label: string; formula: FormulaNode; duration?: FormulaNode; /** The shield fades to nothing over its duration, after this many seconds at full strength. */ fadesAfter?: number; lockoutKey?: string; lockoutDuration?: FormulaNode }
-  | { type: "stat-modifier"; key: string; stat: RuntimeStat; mode: "flat" | "percent"; formula: FormulaNode; duration?: FormulaNode; activeWhileState?: string; /** Only while a shield from this source holds, such as "champion:54:P". */ activeWhileShield?: string; /** Reads stats from before any other modifier. */ fromBase?: boolean; /** Changes the stat of the other side instead of the owner's. */ opponent?: boolean; /** Worked out after all other stat changes, because it follows from them. */ last?: boolean; label: string }
+  | { type: "stat-modifier"; key: string; stat: RuntimeStat; mode: "flat" | "percent"; formula: FormulaNode; duration?: FormulaNode; activeWhileState?: string; /** Only while a shield from this source holds, such as "champion:54:P". */ activeWhileShield?: string; /** Reads stats from before any other modifier. */ fromBase?: boolean; /** Extra base health, which does not count as bonus health. */ asBase?: boolean; /** Changes the stat of the other side instead of the owner's. */ opponent?: boolean; /** Worked out after all other stat changes, because it follows from them. */ last?: boolean; label: string }
   /** Changes damage the owner deals, or takes. With `as` the amount is added as a separate damage type. */
   | { type: "damage-amplifier"; key: string; damageType?: DamageType; applies?: "dealt" | "taken"; as?: DamageType; /** Only damage from these sources. "basic" is all basic attack damage. */ from?: Array<DamageSource | "basic">; /** Counts as a critical strike. */ critical?: boolean; /** Worked out again for every hit, for amounts that follow health or time. */ live?: boolean; /** Also adds to damage that other amplifiers leave alone, such as that of summoner spells. */ everything?: boolean; formula: FormulaNode; duration?: FormulaNode; label: string }
   | { type: "resistance-modifier"; key: string; stat: "armor" | "magicResist"; mode: "flat-reduction" | "percent-reduction"; formula: FormulaNode; /** Seconds before it starts. The duration counts from there. */ delay?: FormulaNode; duration?: FormulaNode; label: string }
@@ -322,6 +322,8 @@ export type ChampionStats = {
   attackDamage: number;
   attackDamagePerLevel: number;
   attackSpeed: number;
+  /** What bonus attack speed is a share of. Many champions have another value here than their base attack speed. */
+  attackSpeedRatio?: number;
   /** Critical strike damage as a percentage of the normal hit. */
   critDamage?: number;
   attackSpeedPerLevel: number;
@@ -632,6 +634,7 @@ export type ResolvedStats = {
   critDamage: number;
   baseCritDamage?: number;
   attackSpeed?: number;
+  attackSpeedRatio?: number;
   /** Bonus attack speed from levels and items as a fraction. */
   bonusAttackSpeed?: number;
   bonusHealth?: number;

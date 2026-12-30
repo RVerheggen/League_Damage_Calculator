@@ -19,12 +19,12 @@ Schema 3 contains review records for all 865 primary champion sources:
 - 692 Q, W, E, and R sources
 - 865 reviewed sources
 - 0 unreviewed sources
-- 735 Modeled sources
+- 736 Modeled sources
 - 0 Partially Modeled sources
 - 0 Unsupported sources
-- 130 Out Of Scope sources
+- 129 Out Of Scope sources
 
-Ability-only coverage is 615 Modeled, 0 Partially Modeled, 0 Unsupported, and 77 Out Of Scope. Passive coverage is 120 Modeled, 0 Partially Modeled, 0 Unsupported, and 53 Out Of Scope.
+Ability-only coverage is 616 Modeled, 0 Partially Modeled, 0 Unsupported, and 76 Out Of Scope. Passive coverage is 120 Modeled, 0 Partially Modeled, 0 Unsupported, and 53 Out Of Scope.
 
 Each generated record includes stable source IDs, attacker and defender relevance, template, custom, or out-of-scope disposition, exact retained behavior text, exclusions, a specific coverage reason, patch and source signatures, validation notes, and formula or value bindings where reviewed. A conservative record retains the full remaining behavior as Unsupported when it has not yet been split into executable components. Complete review coverage does not imply complete modeling coverage.
 
@@ -113,6 +113,17 @@ No ability is Partially Modeled anymore. The last five needed a cooldown that fo
 The files mark abilities that ability haste does not shorten: K'Sante Q, Amumu Q, Samira R, Yone Q and W, and a few with a very short cooldown. That mark is used for every champion.
 
 All Out makes K'Sante's Q ready at once when he has 2 stacks, and takes the stacks away. He keeps the shorter cooldown of his bonus resistances during it.
+
+## Sample compared with the wiki
+
+On 30 December 2026 the base stats, cooldowns and damage numbers of 16 random champions were compared with their wiki pages: Zilean, Xerath, Nasus, Dr. Mundo, Zeri, Akali, Ambessa, Twisted Fate, Gragas, Taric, Vi, Samira, Seraphine, Kayn, Anivia and Hwei. Every damage number was the same. The comparison led to four corrections:
+
+- Attack speed counts items and runes. Bonus attack speed is a share of the attack speed ratio, which many champions have next to their base attack speed. Clones and Naafiri's packmates attack at this speed.
+- More max health during a combo raises current health by the same amount.
+- Dr. Mundo R raises his base health by a share of his missing health, which raises the attack damage of his E. The target counts as the nearby champion of rank 3.
+- Volibear R gives bonus health, which raises the damage of his W.
+
+The attack speed cap of 3.003 is not included. It is not in the champion files.
 
 ## Summoner spells
 

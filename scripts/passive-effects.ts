@@ -404,6 +404,8 @@ type GainOptions = When & {
   last?: boolean;
   /** Changes the stat of the other champion. */
   opponent?: boolean;
+  /** Raises base health instead of bonus health. */
+  asBase?: boolean;
 };
 const statNames: Record<RuntimeStat, string> = {
   attackDamage: "attack damage", abilityPower: "ability power", armor: "armor", magicResist: "magic resist", attackSpeed: "attack speed", adaptiveForce: "adaptive force",
@@ -422,7 +424,7 @@ export const gain = (stat: RuntimeStat, text: string | ((context: PassiveContext
   const formula = options.stacks === undefined ? single : product(single, state(id));
   const duration = options.within === undefined ? undefined : context.time(options.within);
   const modifier: EffectOperation = {
-    type: "stat-modifier", key: id, stat, mode, formula, label, ...(options.fromBase ? { fromBase: true } : {}), ...(options.opponent ? { opponent: true } : {}), ...(options.last ? { last: true } : {}),
+    type: "stat-modifier", key: id, stat, mode, formula, label, ...(options.fromBase ? { fromBase: true } : {}), ...(options.asBase ? { asBase: true } : {}), ...(options.opponent ? { opponent: true } : {}), ...(options.last ? { last: true } : {}),
     ...(options.stacks !== undefined ? { activeWhileState: id } : options.longer ? { activeWhileState: options.longer.state } : options.whileState ? { activeWhileState: options.whileState } : {}),
   };
   const { longer } = options;

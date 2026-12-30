@@ -1,5 +1,5 @@
 import {
-  afterCast, afterwards, aside, at, avoid, belowOwnHealth, between, bonus, burn, byRank, cooldown, cooldownOf, cooldownShare, critMultiplier, critShare, custom, during, enter, entered, event, everyHits, finisher, gain, guard, handled, inWords, lateHit, literal, markRefresh, missing, missingHealth, multiplier, notPicked, onTicks, pets, picked, product, recharge, replaceAttack, settingId, shred, soften, stat, state, sum, untouchable,
+  afterCast, afterwards, aside, at, avoid, belowOwnHealth, between, bonus, burn, byRank, cooldown, cooldownOf, cooldownShare, critMultiplier, critShare, custom, during, enter, entered, event, everyHits, finisher, gain, guard, handled, inWords, lateHit, literal, markRefresh, missing, missingHealth, multiplier, notPicked, onTicks, pets, picked, product, recharge, repeatDealt, replaceAttack, settingId, shred, sleep, soften, stat, state, sum, sureCritical, untouchable,
   type PassiveContext, type PassiveFragment,
 } from "./passive-effects.ts";
 import { laterStackShare, secondHalfAfter, trophies, wikiDurations } from "./wiki-values.ts";
@@ -565,7 +565,10 @@ export const abilityStateCatalog: Record<string, PassiveFragment[]> = {
     ...([["armor", "BonusArmorTooltip"], ["magicResist", "BonusMRTooltip"]] as const).flatMap(([key, value]) => [gain(key, value, { within: "BuffDuration", setting: used }), gain(key, value, { on: ["cast:W"], within: "BuffDuration" })]),
   ],
   "33:E": [aside("It only taunts. The damage only counts against monsters.")],
-  "35:Q": [afterCast("TotalDamage", { within: "StealthDuration" }), missing("The attack from behind counts the extra damage of the passive, but the sure critical strike is not included.")],
+  "35:Q": [afterCast("TotalDamage", { within: "StealthDuration", critical: true }), sureCritical("QCritDamageMod", [{ type: "state-active", key: "charges-main" }, picked("passiveFromBehind")], "the attack from behind"),
+    custom((context) => ({ summary: `${context.name}: E ends the invisibility, and the stronger attack has to follow within ${context.number("ExtraAATime")} seconds`, template: "arm-next-hit",
+      triggers: at(context, "revealed", ["cast:E"], 10, [{ type: "increment-state", key: "charges-main", amount: literal(0), duration: context.time("ExtraAATime"), label: `${context.name} Ending` }], [{ type: "state-active", key: "charges-main" }]) })),
+  ],
   "37:Q": [afterCast("TotalOnHitDamage", { label: "Melody", within: "OnHitDuration" })],
   "37:W": [
     guard("TotalShield", { setting: used, lasts: "ShieldDuration" }),
@@ -742,7 +745,7 @@ export const abilityStateCatalog: Record<string, PassiveFragment[]> = {
     })),
   ],
   "141:E": [aside("It only changes move speed and restores health.")],
-  "142:E": [recharge(["E"], cooldownShare("E", "CooldownRefresh"), { on: ["E"], says: "E is ready sooner after a hit" })],
+  "142:E": [recharge(["E"], cooldownShare("E", "CooldownRefresh"), { on: ["E"], says: "E is ready sooner after a hit" }), sleep({ after: "DrowsyDuration", lasts: "SleepDuration", most: "BreakDamageTooltip", magicResist: "PercentPen", lingers: "BrittleLinger" })],
   "145:W": [recharge(["W"], cooldownShare("W", "Effect3Amount"), { on: ["W"], when: [picked("passiveEvolved")], says: "W is ready sooner after a hit once it is evolved" })],
   "145:E": [gain("attackSpeed", "Effect5Amount", { on: ["cast:E"], within: "Effect2Amount" }), recharge(["E"], "Effect4Amount")],
   "145:R": [guard("RCalculatedShieldValue", { setting: used, lasts: "RShieldDuration" })],
@@ -788,6 +791,7 @@ export const abilityStateCatalog: Record<string, PassiveFragment[]> = {
   "235:R": [guard("TotalShield", { setting: used, lasts: "ShieldDuration" })],
   "236:E": [aside("It only dashes. The empowered attack that follows belongs to the passive.")],
   "238:E": [recharge(["W"], "ShadowHitCDR", { on: ["E"] })],
+  "238:R": [repeatDealt("RDamageAmp", "physical")],
   "240:W": [
     gain("attackSpeed", "AttackSpeed", { whileState: "stacks-fourthhit" }),
     everyHits("BaseFlatDamage + PercentDamage%max", { label: "Fourth Hit", need: /for (four) Attacks/, within: "ActiveDuration", fixed: true, cooldown: "WCooldown" }),
@@ -847,6 +851,7 @@ export const abilityStateCatalog: Record<string, PassiveFragment[]> = {
   ],
   "517:R": [handled("Casts the ultimate of the target, or of the champion chosen on the combo step, with the thief's own stats and rank.")],
   "518:W": [everyHits("PassiveBonusDamageCalc", { need: /Every (\d)rd Attack/i }), aside("The clone deals no damage.")],
+  "523:R": [afterCast("CalibrumRMarkBonusDamage", { label: "Stronger Calibrum Mark", type: "physical", within: "spell.ApheliosCalibrumQ:MarkDuration", castWhen: [picked("weapon", "calibrum")], hitWhen: [picked("passiveCalibrumMark")] })],
   "523:E": [aside("It only shows which weapon comes next.")],
   "526:W": [
     afterCast("FlipDamage", { label: "Mount Up", type: "magic", within: "MountUpSpeedDuration", castWhen: [picked("form", "mount")] }),

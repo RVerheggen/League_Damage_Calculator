@@ -381,11 +381,12 @@ function defenderEventContext(
   };
 }
 
-/** What a hit dealt, for effects that wait for one type of damage or for damage of the champion itself. */
-function dealtValues(parts: DamagePart[], hits: DamageVector[], healthAfter: number): Record<string, boolean | number> {
+/** What a hit dealt, for effects that wait for one type of damage or for damage of the champion itself, or that repeat it. `raw` is the damage before any bonus or reduction. */
+function dealtValues(parts: DamagePart[], raw: DamagePart[], hits: DamageVector[], healthAfter: number): Record<string, boolean | number> {
   const has = (type: DamageType, own = false) => parts.some((part) => part.damage[type] > 0 && (!own || (part.from !== "item" && part.from !== "rune")));
   const count = (type: DamageType) => Math.max(has(type) ? 1 : 0, hits.filter((hit) => hit[type] > 0).length);
-  return { dealt: parts.some((part) => part.damage.total > 0), physical: has("physical"), magic: has("magic"), true: has("true"), championMagic: has("magic", true), physicalHits: count("physical"), healthAfter };
+  return { dealt: parts.some((part) => part.damage.total > 0), physical: has("physical"), magic: has("magic"), true: has("true"), championMagic: has("magic", true), physicalHits: count("physical"), healthAfter,
+    rawPhysical: total(raw).physical, rawMagic: total(raw).magic, championDamage: total(parts.filter((part) => part.from !== "item" && part.from !== "rune")).total };
 }
 
 function singleDamageType(damage: DamageVector): DamageType | undefined {
@@ -547,7 +548,7 @@ export function simulate(
       const { absorbed, healthDamage, overkill, nodes } = takeDamage(post, at, attacker, defender, scheduled.id);
       nodes.unshift(...effectNodes);
       if (!scheduled.settled && post.total > 0) {
-        const values = { ranged: Boolean(attacker.ranged), ...(tick?.lands ? tick.values : { later: true }), ...(tick ? { tick: tick.number } : {}), ...dealtValues(parts, [], health / Math.max(1, defender.maxHealth)) };
+        const values = { ranged: Boolean(attacker.ranged), ...(tick?.lands ? tick.values : { later: true }), ...(tick ? { tick: tick.number } : {}), ...dealtValues(parts, [{ damage: raw, from }, ...extra], [], health / Math.max(1, defender.maxHealth)) };
         nodes.push(...executeEffectEvent(attackerPrograms, runtime, eventContext("after-damage", at, tick?.lands ? tick.action : undefined, tick?.sourceId, Boolean(tick?.lands), attacker, defender, health, scenario, values)).nodes);
         if (tick?.lands) nodes.push(...executeEffectEvent(attackerPrograms, runtime, eventContext("action-complete", at, tick.action, tick.sourceId, true, attacker, defender, health, scenario, values)).nodes);
         nodes.push(...executeEffectEvent(defenderPrograms, runtime, defenderEventContext("after-damage", scheduled.executeAt, tick?.lands ? tick.action : undefined, tick?.lands ? tick.sourceId : undefined, Boolean(tick?.lands), defender, attacker, scenario, values, singleDamageType(post), health)).nodes);
@@ -642,9 +643,17 @@ export function simulate(
         } else {
           formula = "One basic attack using current total AD.";
         }
+        const chance = scenario.randomnessMode === "expected" ? Math.max(0, Math.min(100, attacker.critChance)) / 100 : action.outcome === "crit" ? 1 : 0;
+        const sure = actionStart.criticalStrike;
+        if (sure !== undefined) {
+          // A critical strike by chance deals its usual damage. Every other attack gets the sure one.
+          criticalMultiplier = chance * Math.max(sure, attacker.critDamage / 100) + (1 - chance) * sure;
+          attackDamage = attacker.attackDamage * criticalMultiplier;
+          formula = "Total AD of a certain critical strike.";
+        }
         const earlier = pre;
         pre = addDamage(earlier, packet("physical", attackDamage));
-        const critShare = scenario.randomnessMode === "expected" ? Math.max(0, Math.min(100, attacker.critChance)) / 100 : action.outcome === "crit" ? 1 : 0;
+        const critShare = sure === undefined ? chance : 1;
         attackValues = { criticalMultiplier, critShare, criticalDamageShare: 1 - (1 - critShare) / criticalMultiplier };
         let onHitRepeats = 0;
         const land = (event: "basic-attack-hit" | "on-hit") => {
@@ -772,7 +781,7 @@ export function simulate(
     const post = deferDamage(total(blocked.parts), timestamp, action.id);
     const { absorbed, healthDamage, overkill, nodes: damageNodes } = takeDamage(post, timestamp, attacker, defender, action.id);
     resolvedTriggers.push(...blocked.nodes, ...damageNodes);
-    Object.assign(sharedEventValues, attackValues, dealtValues(blocked.parts, hits, health / Math.max(1, defender.maxHealth)));
+    Object.assign(sharedEventValues, attackValues, dealtValues(blocked.parts, [...ownParts, ...effects], hits, health / Math.max(1, defender.maxHealth)));
 
     const after = executeEffectEvent(attackerPrograms, runtime, eventContext("after-damage", timestamp, action, source, connected, attacker, defender, health, scenario, sharedEventValues));
     const defenderAfter = executeEffectEvent(defenderPrograms, runtime, defenderEventContext("after-damage", timestamp, action, source, connected, defender, attacker, scenario, sharedEventValues, incomingType, health));
@@ -797,6 +806,8 @@ export function simulate(
       warnings: stepWarnings,
       formula,
     });
+    // Damage that this step sets off at once.
+    resolveScheduledPackets(timestamp);
   }
 
   while (scenario.settings.resolvePendingDamage && !finished() && runtime.scheduledPackets.length) resolveScheduledPackets(Math.max(...runtime.scheduledPackets.map((scheduled) => scheduled.executeAt)));

@@ -263,6 +263,8 @@ type ChargeOptions = When & {
   attackSpeed?: string | RegExp;
   /** Checked on the cast only, such as the chosen version of the ability. */
   castWhen?: EffectCondition[];
+  /** Checked on the hit only, such as an option of the attack. */
+  hitWhen?: EffectCondition[];
   /** Hits that use a charge. Attacks when left out. */
   usedBy?: Moment[];
   /** Every use restarts the time left for the other charges. */
@@ -312,9 +314,9 @@ export const afterCast = (text: string | ((context: PassiveContext) => FormulaNo
       }], options.castWhen ?? [], options.on ?? ownCast(context)),
       ...(options.endedBy ?? []).flatMap((end, index) => shared.triggers(`${key}-end-${index + 1}`, 5, [{ type: "consume-state", key, label: `${label} Ended` }], [held, ...(end.when ?? [])], [end.on])),
       // The last charge is spent after its damage, which has the higher priority.
-      ...(options.onlyLast ? shared.triggers(`${key}-last`, 19, operations, [held, last], usedBy) : []),
+      ...(options.onlyLast ? shared.triggers(`${key}-last`, 19, operations, [held, last, ...(options.hitWhen ?? [])], usedBy) : []),
       ...(back ? shared.triggers(`${key}-return`, 20, [...operations, { type: "increment-state", key, amount: literal(0), ...(duration ? { duration } : {}), label: `${label} Returned` }], [held, flagged(optionId(back.label), back.startsOn)], usedBy) : []),
-      ...shared.triggers(`${key}-use`, back ? 21 : 20, options.onlyLast ? use : [...operations, ...use], [held, ...(back ? [{ type: "parameter" as const, key: optionId(back.label), operator: back.startsOn ? "eq" as const : "neq" as const, value: !back.startsOn }] : [])], usedBy),
+      ...shared.triggers(`${key}-use`, back ? 21 : 20, options.onlyLast ? use : [...operations, ...use], [held, ...(options.hitWhen ?? []), ...(back ? [{ type: "parameter" as const, key: optionId(back.label), operator: back.startsOn ? "eq" as const : "neq" as const, value: !back.startsOn }] : [])], usedBy),
     ],
   };
 } });
@@ -626,6 +628,61 @@ export const lateHit = (damage: string, after: Time): PassiveFragment => ({ buil
   return {
     summary: `${context.name}: ${text} after ${describeFormula(seconds)} seconds`, template: "scheduled-damage",
     triggers: at(context, "late-hit", ownCast(context), 20, [{ type: "schedule-damage", label: context.name, damageType: typed(context, damage), formula, formulaLabel: text, delay: seconds }], [{ type: "hit", value: true }]),
+  };
+} });
+
+/** Remembers the physical and magic damage dealt since the cast, before resistances, and repeats a share of it when the ability itself lands. */
+export const repeatDealt = (share: string, type: DamageType): PassiveFragment => ({ build: (context) => {
+  const amount = context.value(share);
+  const label = `${context.name} Repeated Damage`;
+  const text = `${describeFormula(amount, true)} of the damage dealt since the cast`;
+  const active: EffectCondition = { type: "state-active", key: "dealt-since" };
+  return {
+    summary: `${label}: ${text}`, template: "mark-and-consume",
+    triggers: [
+      ...at(context, "repeat-start", ownCast(context), 5, [{ type: "set-state", key: "dealt-since", value: literal(0), label: `${context.name} Active` }], [{ type: "hit", value: true }]),
+      { id: `${context.key}:repeat-count`, event: "after-damage", priority: 10, conditions: [dealing, { type: "event-value", key: "dealt", operator: "eq", value: true }, active], operations: [
+        { type: "increment-state", key: "dealt-since", amount: sum(event("rawPhysical"), event("rawMagic")), label: `${context.name} Stored Damage` },
+      ] },
+      ...at(context, "repeat-land", [context.key.split(":").at(-1) as Moment], 20, [
+        { type: "damage", label, damageType: type, formula: product(amount, state("dealt-since")), formulaLabel: text }, { type: "consume-state", key: "dealt-since", label: `${context.name} Used` },
+      ], [active]),
+    ],
+  };
+} });
+
+/** The target falls asleep some time after the hit. The next attack or ability of the champion wakes it and deals its damage again as true damage, up to a limit. That also works for a moment after the sleep. Magic resist is only lower during the sleep. */
+export const sleep = (options: { after: Time; lasts: Time; most: string; magicResist: string; lingers: Time }): PassiveFragment => ({ build: (context) => {
+  const [delay, asleep, most, reduction] = [context.time(options.after), context.time(options.lasts), context.value(options.most), context.value(options.magicResist)];
+  const lowered = (formula: FormulaNode, when: Pick<Extract<EffectOperation, { type: "resistance-modifier" }>, "delay" | "duration">, label: string): EffectOperation => ({ type: "resistance-modifier", key: "sleep", stat: "magicResist", mode: "percent-reduction", formula, ...when, label: `${context.name} ${label}` });
+  const text = `the damage of the hit that wakes the target again, up to ${describeFormula(most)}`;
+  return {
+    summary: `${context.name} Sleep: ${text}. Magic resist lowered by ${describeFormula(reduction, true)}`, template: "mark-and-consume",
+    triggers: [
+      // A new bubble starts the wait again.
+      ...at(context, "sleep-renewed", [context.key.split(":").at(-1) as Moment], 19, [{ type: "consume-state", key: "asleep", label: `${context.name} Renewed` }], [{ type: "state-active", key: "asleep" }]),
+      ...at(context, "sleep-start", [context.key.split(":").at(-1) as Moment], 20, [
+        { type: "set-state", key: "asleep", value: literal(1), duration: sum(delay, asleep, context.time(options.lingers)), label: `${context.name} Active` },
+        lowered(reduction, { delay, duration: asleep }, "Magic Resist Reduction"),
+      ]),
+      { id: `${context.key}:sleep-wake`, event: "after-damage", priority: 10, conditions: [
+        dealing, { type: "hit", value: true }, { type: "event-value", key: "dealt", operator: "eq", value: true }, { type: "state-value", key: "since:asleep", operator: "gte", value: context.number(options.after) },
+      ], operations: [
+        { type: "schedule-damage", label: `${context.name} Wake-Up`, damageType: "true", formula: { type: "min", nodes: [event("championDamage"), most] }, formulaLabel: text, delay: literal(0), settled: true },
+        { type: "consume-state", key: "asleep", label: `${context.name} Over` },
+        lowered(literal(0), { duration: literal(0) }, "Magic Resist Restored"),
+      ] },
+    ],
+  };
+} });
+
+/** An attack that is always a critical strike under these conditions, for a multiple of its damage. */
+export const sureCritical = (damage: string, when: EffectCondition[], says: string): PassiveFragment => ({ build: (context) => {
+  const formula = context.value(damage);
+  const text = describeFormula(formula, true);
+  return {
+    summary: `${context.name} Critical Strike: ${says} always strikes critically for ${text} damage`, template: "arm-next-hit",
+    triggers: at(context, "sure-critical", ["step"], 10, [{ type: "critical-strike", label: `${context.name} Critical Strike`, formula }], [{ type: "action-kind", value: "attack" }, { type: "hit", value: true }, ...when]),
   };
 } });
 

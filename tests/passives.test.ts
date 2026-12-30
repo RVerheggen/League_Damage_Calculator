@@ -16,12 +16,12 @@ const items = new Map(read<ItemDefinition[]>("./fixtures/16.16/items.json").map(
 const closeTo = (actual: number, expected: number) => assert.ok(Math.abs(actual - expected) < 0.01, `${actual} is not close to ${expected}`);
 
 type Step = [key: string, delay?: number, outcome?: "normal" | "miss" | "crit", parameters?: Record<string, boolean | number | string>];
-type Build = { inputs?: Record<string, boolean | number>; targetInputs?: Record<string, boolean | number>; target?: number; items?: number[]; own?: boolean; health?: number; armor?: number; magicResist?: number; ranks?: Partial<Record<"Q" | "W" | "E" | "R", number>> };
+type Build = { inputs?: Record<string, boolean | number>; targetInputs?: Record<string, boolean | number>; target?: number; items?: number[]; own?: boolean; health?: number; armor?: number; magicResist?: number; critChance?: number; ranks?: Partial<Record<"Q" | "W" | "E" | "R", number>> };
 /** Level 1 with 100 attack damage against 1000 health without resistances, so every number can be checked by hand. */
 function run(championId: number, steps: Step[], build: Build = {}) {
   const target = build.target ?? 67;
   const scenario = defaultScenario("16.16");
-  Object.assign(scenario.attacker, { championId, level: 1, itemIds: build.items ?? [], runeIds: [], shardIds: [null, null, null], abilityRanks: { Q: 1, W: 1, E: 1, R: 1, ...build.ranks }, inputs: build.inputs ?? {}, overrides: build.own ? {} : { attackDamage: 100, abilityPower: 0 } });
+  Object.assign(scenario.attacker, { championId, level: 1, itemIds: build.items ?? [], runeIds: [], shardIds: [null, null, null], abilityRanks: { Q: 1, W: 1, E: 1, R: 1, ...build.ranks }, inputs: build.inputs ?? {}, overrides: build.own ? {} : { attackDamage: 100, abilityPower: 0, ...(build.critChance === undefined ? {} : { critChance: build.critChance }) } });
   Object.assign(scenario.defender, { championId: target, level: 1, itemIds: [], runeIds: [], shardIds: [null, null, null], abilityRanks: { Q: 1, W: 1, E: 1, R: 1 }, inputs: build.targetInputs ?? {}, currentHealth: build.health, overrides: { maxHealth: 1000, armor: build.armor ?? 0, magicResist: build.magicResist ?? 0 } });
   scenario.settings.continueAfterLethal = true;
   scenario.combo = steps.map(([key, delay = 0.1, outcome = "normal", parameters = {}], index) => ({ id: `s${index}`, actionId: `unresolved:${key}`, kind: key === "AA" ? "attack" : key === "WAIT" ? "wait" : "ability", key, delay, enabled: true, outcome, parameters }));
@@ -321,4 +321,81 @@ test("a bleed, burn or poison that is still running stops at the kill", () => {
   }
   // Without these the test would prove nothing.
   for (const name of ["Darius AA", "Naafiri Q", "Brand Q", "Teemo AA", "Twitch AA"]) assert.ok(ticking.has(name), name);
+});
+
+test("Zed's Death Mark repeats the damage dealt while the target is marked", () => {
+  const share = 0.25;
+  const steps: Step[] = [["AA"], ["R"], ["AA", 0.5], ["AA", 0.5], ["WAIT", 3], ["AA"]];
+  // The mark goes off after 3 seconds, before the wait ends. Only the two attacks in between count, also when armor reduces them.
+  for (const armor of [0, 100]) closeTo(totals(run(238, steps, { armor }), "physical")[4], 100 + 200 * share);
+  closeTo(totals(run(238, [["R"], ["WAIT", 4]]))[1], 100);
+  // An attack after the mark is not stored for anything.
+  closeTo(totals(run(238, steps)).at(-1)!, 100);
+});
+
+test("Zoe's bubble puts the target to sleep, and the next hit wakes it with true damage", () => {
+  const zoe = (steps: Step[], build: Build = {}) => run(142, steps, build);
+  // Too early: the target is still drowsy, so the hit is normal and a later one wakes it.
+  const early = zoe([["E"], ["AA", 0.5], ["AA", 1.2]]);
+  assert.deepEqual(early.steps.map((step) => step.preMitigation.true > 0), [false, false, false, true]);
+  // The extra damage repeats what the hit dealt after armor, up to the limit of 70.
+  const [, attack, wake] = zoe([["E"], ["AA", 1.5]], { armor: 100 }).steps;
+  closeTo(wake.postMitigation.true, Math.min(70, attack.postMitigation.total));
+  closeTo(zoe([["E"], ["AA", 1.5]]).steps[2].healthDamage, 70);
+  // Asleep, the target has 30% less magic resist.
+  const ratio = (delay: number) => { const { preMitigation, postMitigation } = zoe([["E"], ["Q", delay]], { magicResist: 100 }).steps[1]; return postMitigation.magic / preMitigation.magic; };
+  closeTo(ratio(0.5), 0.5);
+  closeTo(ratio(1.5), 1 / 1.7);
+  closeTo(ratio(4), 0.5);
+  // The hit that wakes the target still profits, and the ones after it do not.
+  const later = zoe([["E"], ["Q", 1.5], ["Q", 0.2]], { magicResist: 100 }).steps.at(-1)!;
+  closeTo(later.postMitigation.magic / later.preMitigation.magic, 0.5);
+  // The sleep ends after 3.65 seconds, but the true damage stays for one more second.
+  assert.equal(zoe([["E"], ["AA", 4.5]]).steps.length, 3);
+  assert.equal(zoe([["E"], ["AA", 5]]).steps.length, 2);
+});
+
+test("Shaco's attack from behind out of Deceive is always a critical strike", () => {
+  const attack = (outcome: "normal" | "crit", behind: boolean, cast = true) => {
+    const result = run(35, [...(cast ? [["Q"] as Step] : []), ["AA", 0.1, outcome, { passiveFromBehind: behind }]]);
+    return { damage: totals(result).at(-1)!, crit: result.openingStats.attacker.critDamage / 100 };
+  };
+  const { crit } = attack("normal", false);
+  const [plain, behind] = [attack("normal", false).damage, attack("normal", true, false).damage];
+  const whole = plain + behind - 100;
+  closeTo(attack("normal", true).damage, whole * (1 + 0.6 * (crit - 1)));
+  // A critical strike by chance keeps its higher damage, and counts for the bonus damage of Deceive too.
+  closeTo(attack("crit", true).damage, whole * crit);
+  closeTo(attack("crit", false).damage, plain * crit);
+  // Two-Shiv Poison breaks the invisibility, and the attack then has to follow within a quarter of a second.
+  const afterPoison = (delay: number) => totals(run(35, [["Q"], ["E"], ["AA", delay]])).at(-1)!;
+  closeTo(afterPoison(0.2), plain);
+  closeTo(afterPoison(0.3), 100);
+});
+
+test("Varus's ultimate adds Blight stacks that a later ability detonates", () => {
+  const magic = (wait: number) => totals(run(110, [["R"], ["WAIT", wait], ["E"]], { ranks: { W: 1 } }), "magic")[2];
+  const [none, one, all] = [magic(0.1), magic(0.6), magic(2)];
+  assert.ok(none < one);
+  closeTo(all - none, 3 * (one - none));
+});
+
+test("Aphelios attacks with his weapons during his abilities", () => {
+  const cast = (key: string, parameters: Record<string, boolean | number | string>) => totals(run(523, [[key, 0.1, "normal", parameters]]))[0];
+  closeTo(cast("Q", { weapon: "infernum" }) - cast("Q", { weapon: "infernum", offHandAttack: false }), 100);
+  const plain = cast("R", { weapon: "severum" });
+  closeTo(plain, cast("R", { weapon: "crescendum" }));
+  // The blast deals 50 plus 25% bonus attack damage more, and the attack 10%.
+  closeTo(cast("R", { weapon: "infernum" }) - plain, 50 + 0.25 * run(523, [["AA"]]).openingStats.attacker.bonusAttackDamage + 10);
+  // A critical strike of that attack deals up to 30% more, following the critical strike chance.
+  const critical = (critChance: number, criticalHits: number) => totals(run(523, [["R", 0.1, "normal", { weapon: "severum", criticalHits }]], { critChance }))[0];
+  closeTo(critical(100, 0), plain);
+  closeTo(critical(0, 1), plain);
+  const bonusCrit = run(523, [["AA"]]).openingStats.attacker.critDamage / 100 - 1;
+  closeTo(critical(50, 1) - plain, 100 * 0.3 * 0.5 * bonusCrit);
+  // The Calibrum mark of the ultimate deals 50 more, once.
+  const marked = totals(run(523, [["R", 0.1, "normal", { weapon: "calibrum" }], ["AA", 0.1, "normal", { passiveCalibrumMark: true }], ["AA", 0.1, "normal", { passiveCalibrumMark: true }]]));
+  closeTo(marked[1] - marked[2], 50);
+  const sentry = (criticalHits: number) => cast("Q", { weapon: "crescendum", sentryAttacks: 2, criticalHits });
+  assert.ok(sentry(1) > sentry(0) && sentry(2) > sentry(1));
 });

@@ -106,7 +106,7 @@ W is ready 3 seconds sooner
 
 ## R - Death Mark
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: eb8b9303b1feb15d7931e68a4a3bd9971a242389b31de77fe75f7d4086727dfa
 
@@ -115,7 +115,7 @@ Description signature: eb8b9303b1feb15d7931e68a4a3bd9971a242389b31de77fe75f7d408
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Every hit of this ability can be chosen. Not included yet: The share of the damage dealt during the mark that it repeats is not included.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. All values come from the patch data.
 
 ### Death Mark Damage
 
@@ -123,16 +123,16 @@ Every hit of this ability can be chosen. Not included yet: The share of the dama
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: Every hit of this ability can be chosen.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
 All damage parts come from the patch data.
 
-### Death Mark Other Effects
+### Death Mark Repeated Damage
 
-- Relevance: attacker
-- Disposition: custom
-- Coverage: unsupported
-- Template or handler: champion:238:R:review-required
-- Reason: Not included yet: The share of the damage dealt during the mark that it repeats is not included.
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: mark-and-consume
+- Reason: All values come from the patch data.
 
-The share of the damage dealt during the mark that it repeats is not included.
+25 / 40 / 55 / 70 / 85% of the damage dealt since the cast

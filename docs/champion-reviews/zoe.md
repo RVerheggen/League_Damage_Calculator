@@ -83,7 +83,7 @@ The copied summoner spell or item is not included.
 
 ## E - Sleepy Trouble Bubble
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: dfc3ec250d381be83f28a0959bdfc77134708bc5a521849412fc7a99cad1a75e
 
@@ -92,7 +92,7 @@ Description signature: dfc3ec250d381be83f28a0959bdfc77134708bc5a521849412fc7a99c
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Every hit of this ability can be chosen. Not included yet: The sleep that follows is not included: less magic resist, and extra true damage on the hit that wakes the target. All values come from the patch data.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. All values come from the patch data.
 
 ### Sleepy Trouble Bubble Damage
 
@@ -100,19 +100,9 @@ Every hit of this ability can be chosen. Not included yet: The sleep that follow
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: Every hit of this ability can be chosen.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
 All damage parts come from the patch data.
-
-### Sleepy Trouble Bubble Other Effects
-
-- Relevance: attacker
-- Disposition: custom
-- Coverage: unsupported
-- Template or handler: champion:142:E:review-required
-- Reason: Not included yet: The sleep that follows is not included: less magic resist, and extra true damage on the hit that wakes the target.
-
-The sleep that follows is not included: less magic resist, and extra true damage on the hit that wakes the target.
 
 ### Sleepy Trouble Bubble Cooldown
 
@@ -123,6 +113,16 @@ The sleep that follows is not included: less magic resist, and extra true damage
 - Reason: All values come from the patch data.
 
 E is ready sooner after a hit
+
+### Sleepy Trouble Bubble Sleep
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: mark-and-consume
+- Reason: All values come from the patch data.
+
+the damage of the hit that wakes the target again, up to 70 / 110 / 150 / 190 / 230 + 45% AP. Magic resist lowered by 30%
 
 ## R - Portal Jump
 

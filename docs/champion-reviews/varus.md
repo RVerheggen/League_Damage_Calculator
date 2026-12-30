@@ -230,7 +230,7 @@ All damage parts come from the patch data.
 
 ## R - Chain of Corruption
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: b160de087eb8d2f3d324fe91e491dc0b7704caea262845942ab6b8a8011d3e8e
 
@@ -239,7 +239,7 @@ Description signature: b160de087eb8d2f3d324fe91e491dc0b7704caea262845942ab6b8a80
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Every hit of this ability can be chosen. Not included yet: The Blight stacks it adds over time are not included.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
 ### Chain of Corruption Damage
 
@@ -247,16 +247,6 @@ Every hit of this ability can be chosen. Not included yet: The Blight stacks it 
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: Every hit of this ability can be chosen.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
 All damage parts come from the patch data.
-
-### Chain of Corruption Other Effects
-
-- Relevance: attacker
-- Disposition: custom
-- Coverage: unsupported
-- Template or handler: champion:110:R:review-required
-- Reason: Not included yet: The Blight stacks it adds over time are not included.
-
-The Blight stacks it adds over time are not included.

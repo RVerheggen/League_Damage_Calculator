@@ -2,14 +2,14 @@
   "schemaVersion": 3,
   "patch": "16.16",
   "gameVersion": "16.16.8049184+branch.releases-16-16.content.release",
-  "generatedAt": "2026-12-30T13:48:40.708Z",
+  "generatedAt": "2026-12-30T15:06:58.932Z",
   "locale": "en_US",
   "championCount": 173,
   "itemCount": 226,
   "runeCount": 69,
   "spellCoverage": {
-    "modeled": 570,
-    "partial": 44,
+    "modeled": 575,
+    "partial": 39,
     "out-of-scope": 78
   },
   "unsupportedSpells": [],
@@ -27,15 +27,15 @@
   },
   "championSourceCoverage": {
     "out-of-scope": 131,
-    "modeled": 690,
-    "partial": 44
+    "modeled": 695,
+    "partial": 39
   },
   "reviewedChampionSourceCount": 865,
   "unreviewedChampionSourceCount": 0,
   "reviewDisposition": {
     "out-of-scope": 197,
-    "template": 1111,
-    "custom": 55
+    "template": 1116,
+    "custom": 50
   },
   "effectFamilies": {
     "direct-damage": 492,
@@ -45,13 +45,13 @@
     "cooldown-modifier": 52,
     "attack-cycle": 11,
     "conditional-amplifier": 40,
-    "limited-attack-state": 76,
+    "limited-attack-state": 79,
     "stacking-proc": 30,
     "on-hit": 73,
     "scheduled-damage": 17,
     "timed-on-hit": 9,
     "arm-next-hit": 18,
-    "mark-and-consume": 12,
+    "mark-and-consume": 14,
     "automatic-attack-sequence": 3,
     "multi-hit-action": 2
   },
@@ -285,6 +285,7 @@
       ]
     }
   ],
+  "notModeled": [],
   "autoUpdated": [
     {
       "id": "champion:3:W",

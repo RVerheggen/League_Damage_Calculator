@@ -77,6 +77,7 @@ The runtime supports counters, refresh, consumption, expiry, buffs, debuffs, shi
 - Shields for one damage type, such as Morgana's, only absorb that type.
 - Abilities that can only help an ally, move, or hide are Out Of Scope with the reason.
 - Sylas R casts the ultimate of the target, or of the champion chosen on the combo step. `src/domain/stolen-ultimate.ts` puts that ultimate in place of his own, with its options and his stats, rank, and cooldown. An ultimate without ability power scaling gets 0.6% ability power per 1% total attack damage and 0.4% per 1% bonus attack damage, from the wiki. What a stolen ultimate changes about later hits is not included, and the step says so.
+- Zed R stores the damage dealt during the mark and repeats a share of it (`repeatDealt`). Zoe E puts the target to sleep after a delay, so a combo needs a pause before the hit that wakes it (`sleep`). Shaco Q makes the attack from behind a certain critical strike (`sureCritical`).
 - Values the game files leave out are listed in `scripts/wiki-values.ts`, with where they come from.
 - Where the wiki and the game files disagree:
   - Warwick W below 25% health: the game text says "increased by 200%", the wiki shows double. Double is used.
@@ -84,7 +85,7 @@ The runtime supports counters, refresh, consumption, expiry, buffs, debuffs, shi
 
 ## Abilities that stay Partially Modeled
 
-42 abilities are left. Each shows its own note in the app and on its review page. The main groups are:
+37 abilities are left. Each shows its own note in the app and on its review page. The main groups are:
 
 - Pets and clones that attack on their own: Shaco R, Ivern R, Yorick R, Zyra R, and the clone of Wukong Q.
 - Cooldowns that depend on another stat: Yasuo Q, Yone Q, Veigar W, K'Sante Q, and Bel'Veth Q and W.
@@ -104,6 +105,10 @@ To check once the wiki can be read again:
 - Shields and damage reduction that are normally ready at the start of a fight are settings on the target and start on.
 - Every passive that can change a result is modeled. These engine patterns were added for the last ones: kill thresholds, abilities that land twice, fixed damage reduction per hit, a second health bar, and pets that attack on their own.
 - Checked against the wiki and confirmed on patch 16.24:
+  - Zoe's bubble lowers magic resist only while the target sleeps. The wake-up damage equals what the hit dealt after resistances, and stays available for 1 second after the sleep. Damage of items and runes on that hit is not repeated here.
+  - Shaco's attack from behind out of Deceive strikes critically for 160% damage, or for the usual critical strike damage when it was a critical strike anyway.
+  - The attacks of Aphelios's Onslaught can strike critically for the usual damage. The attack after his ultimate only gets its own critical strike damage when it strikes critically. That attack lands 0.3 seconds after the blast in the game, and together with it here.
+  - Zed's Death Mark stores physical and magic damage from before resistances, not true damage, and repeats 25, 40 or 55% of it as physical damage.
   - Rengar's trophies follow the square of their number (1% to 36% bonus attack damage). The game files leave the numbers out, so they come from the table on the wiki.
   - Mel's Overwhelm is reduced by magic resist before it is compared with health and shields.
   - The cast that uses up Pantheon's stacks does not give a new one.
@@ -134,7 +139,7 @@ No champion module needs a custom handler.
 - Varus Blighted Quiver: magic on-hit packet, per-target Blight marks, Q, E, and R consumption, Q charge amplification, cooldown reduction, consumption, and expiry.
 - Varus Piercing Arrow: typed charge input with minimum and maximum CommunityDragon damage bindings.
 
-Varus R remains Partially Modeled because the Blight stacks it adds over time are not included.
+Varus R adds its Blight stacks one by one after the hit.
 
 ## Timed on-hit family delivered
 

@@ -103,7 +103,7 @@ The bonus true damage during All Out is not included. Also open: cooldown change
 
 ## E - Footwork
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: 6dd048439905c082a56690b2fcf124b1ccdbcb076c63f3857dbdb26d9702d285
 
@@ -112,17 +112,17 @@ Description signature: 6dd048439905c082a56690b2fcf124b1ccdbcb076c63f3857dbdb26d9
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet.
+Set "Footwork" on the champion. All values come from the patch data.
 
-### Footwork Remaining Combat Behavior
+### Footwork Shield
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
+- Coverage: modeled
 - Template or handler: shield-with-lockout
-- Reason: The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet.
+- Reason: Set "Footwork" on the champion. All values come from the patch data.
 
-K'Sante dashes, gaining Shield for seconds. If dashing to an ally, the distance of the dash is significantly increased and the ally is also Shielded. All Out: Cooldown is decreased by % and dash speed is increased.
+70 / 112.5 / 155 / 197.5 / 240 + 13.5% bonus health
 
 ## R - All Out
 

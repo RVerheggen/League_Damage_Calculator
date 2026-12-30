@@ -60,7 +60,7 @@ Passive: Nilah gains Armor Penetration, and her Attacks against champions restor
 
 ## W - Jubilant Veil
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: 7c8c332306f2e2e97a51198f3d7a4e9004ce431e88c4d7d3e5f32bf45a6cd473
 
@@ -69,17 +69,27 @@ Description signature: 7c8c332306f2e2e97a51198f3d7a4e9004ce431e88c4d7d3e5f32bf45
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Set "Jubilant Veil" on the champion. All values come from the patch data.
 
-### Jubilant Veil Remaining Combat Behavior
+### Jubilant Veil Dodge
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: conditional-amplifier
+- Reason: Set "Jubilant Veil" on the champion. All values come from the patch data.
 
-Nilah envelops herself in mist for seconds, becoming Ghosted, gaining % Move Speed, dodging Attacks, and reducing magic damage taken by %. While active, touching allied champions envelops them in mist, granting the same benefits for seconds.
+attacks deal no damage
+
+### Jubilant Veil
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: conditional-amplifier
+- Reason: Set "Jubilant Veil" on the champion. All values come from the patch data.
+
+25% less from magic damage
 
 ## E - Slipstream
 

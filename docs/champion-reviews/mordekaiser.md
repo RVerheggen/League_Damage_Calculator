@@ -60,7 +60,7 @@ All damage parts come from the patch data.
 
 ## W - Indestructible
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: 54fa0a292fffe09672729b5694ed0263e9036ba73ff428e47ce9515ae207a5ba
 
@@ -69,17 +69,17 @@ Description signature: 54fa0a292fffe09672729b5694ed0263e9036ba73ff428e47ce9515ae
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet.
+Set "Indestructible" on the champion. All values come from the patch data.
 
-### Indestructible Remaining Combat Behavior
+### Indestructible Shield
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
+- Coverage: modeled
 - Template or handler: shield-with-lockout
-- Reason: The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet.
+- Reason: Set "Indestructible" on the champion. All values come from the patch data.
 
-Passive: Mordekaiser stores % of the damage he deals and % of the damage he takes. Active: Mordekaiser gains the stored damage as Shield. He may Recast this Ability to restore % of the remaining Shield as Health. Minimum Shield: Maximum Shield:
+min(30% total health, max(5% total health, number of stored))
 
 ## E - Death's Grasp
 

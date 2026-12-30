@@ -80,7 +80,7 @@ All damage parts come from the patch data.
 
 ## W - Violent Tendencies
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: 51df318310e6b187127c3fbc775a30c9a64bab8fe1d71d415ad5a2dda14c6753
 
@@ -89,31 +89,37 @@ Description signature: 51df318310e6b187127c3fbc775a30c9a64bab8fe1d71d415ad5a2dda
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Violent Tendencies is mapped to the automatic-attack-sequence family. It activates on the first qualifying attack when off cooldown, affects four attacks or four seconds, and gives the fourth attack separate damage and cooldown behavior. That automatic activation shape is not compiled yet.
+All values come from the patch data.
 
-### Violent Tendencies Sequence
+### Violent Tendencies Attack speed
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: automatic-attack-sequence
-- Reason: The generic runtime still needs automatic cooldown-ready activation before this passive sequence can compile.
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: All values come from the patch data.
 
-The first qualifying attack while W is ready automatically starts a four-attack or four-second attack-speed sequence. The fourth hit adds flat and maximum-health physical damage.
+150%
 
-Formula bindings: KledW.PercentDamage
+### Violent Tendencies - Fourth Hit
 
-Value bindings: KledW.WCooldown, KledW.AttackSpeed, KledW.ActiveDuration, KledW.BaseFlatDamage, KledW.ChampCooldownRefund
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: stacking-proc
+- Reason: All values come from the patch data.
 
-### Violent Tendencies Monster Cap
+20 / 30 / 40 / 50 / 60 + (4.5 / 5 / 5.5 / 6 / 6.5% + 2% per 100 bonus AD + 0.4% per 100 bonus health) target max health
 
-- Relevance: neither
-- Disposition: out-of-scope
-- Coverage: out-of-scope
-- Template or handler: none
-- Reason: The supported target is a champion.
+### Violent Tendencies Cooldown
 
-The fourth-hit maximum-health damage is capped against monsters.
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: cooldown-modifier
+- Reason: All values come from the patch data.
+
+attacks bring it back sooner
 
 ## E - Jousting
 

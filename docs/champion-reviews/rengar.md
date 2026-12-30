@@ -37,7 +37,7 @@ Empowered abilities at full Ferocity are chosen on the ability itself.
 
 ## Q - Savagery
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: a80a8731cd16687045f7cdc07cb855a127bdec9f27cadeb26cadc343a971e4c9
 
@@ -46,17 +46,47 @@ Description signature: a80a8731cd16687045f7cdc07cb855a127bdec9f27cadeb26cadc343a
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Two attacks gain attack speed, while only the first receives Savagery damage. The source is assigned to the limited-attack-state family, but a complete reviewed binding has not been compiled yet.
+All values come from the patch data.
 
-### Savagery Remaining Combat Behavior
+### Savagery - Next Attacks attack speed
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
+- Coverage: modeled
 - Template or handler: limited-attack-state
-- Reason: Two attacks gain attack speed, while only the first receives Savagery damage. The source is assigned to the limited-attack-state family, but a complete reviewed binding has not been compiled yet.
+- Reason: All values come from the patch data.
 
-Rengar's next 2 Attacks gain % Attack Speed. The first Attack deals physical damage. Max Ferocity: The first Attack deals physical damage and grants Rengar Attack Speed for seconds.
+40%
+
+### Savagery
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: limited-attack-state
+- Reason: All values come from the patch data.
+
+20 / 55 / 90 / 125 / 160 + 5% total AD
+
+### Savagery - Max Ferocity Attack speed
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: All values come from the patch data.
+
+50% to 101% by level
+
+### Savagery - Max Ferocity
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: limited-attack-state
+- Reason: All values come from the patch data.
+
+35 to 240 by level + 20% total AD
 
 ## W - Battle Roar
 
@@ -69,7 +99,7 @@ Description signature: 39debe94860fa65e4e35cb326721a44292b168b8e4481b5fb5c50d306
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Every hit of this ability can be chosen. Not included yet: Also open: damage reduced or avoided by the caster.
+Every hit of this ability can be chosen. Not included yet: Also open: damage reduced or avoided by the caster. Its numbers were updated for patch 16.24. Written descriptions may still quote earlier values.
 
 ### Battle Roar Damage
 
@@ -102,7 +132,7 @@ Description signature: d7de7ae80ee47b652e7852fc7a33f6ad682ea24522d8013a07e5fe0c1
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Every hit of this ability can be chosen, and nothing else in its text changes the damage.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. Its numbers were updated for patch 16.24. Written descriptions may still quote earlier values.
 
 ### Bola Strike Damage
 

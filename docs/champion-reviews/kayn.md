@@ -83,7 +83,7 @@ Kayn swipes his scythe upward, dealing physical damage and Slowing enemies hit b
 
 ## E - Shadow Step
 
-Coverage: unsupported
+Coverage: out-of-scope
 
 Description signature: e840a510d2528d6c8c493623a833c4996e77cf268c33f86de9d3357dba76c75c
 
@@ -92,17 +92,17 @@ Description signature: e840a510d2528d6c8c493623a833c4996e77cf268c33f86de9d3357db
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the cooldown-modifier family, but a complete reviewed binding has not been compiled yet.
+It only changes move speed and restores health.
 
-### Shadow Step Remaining Combat Behavior
+### Shadow Step
 
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: cooldown-modifier
-- Reason: The full patch description is retained and assigned to the cooldown-modifier family, but a complete reviewed binding has not been compiled yet.
+- Relevance: neither
+- Disposition: out-of-scope
+- Coverage: out-of-scope
+- Template or handler: none
+- Reason: This does not change the damage of a combo.
 
-Kayn gains % Move Speed, becomes Ghosted, and can move through Terrain for seconds. When he first enters terrain, he restores Health. Being Immobilized and spending more than consecutive seconds outside of Terrain ends this Ability early. Shadow Assassin: Gain % Move Speed, Slow immunity, and reduce the Cooldown to seconds.
+It only changes move speed and restores health.
 
 ## R - Umbral Trespass
 

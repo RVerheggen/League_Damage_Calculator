@@ -50,7 +50,7 @@ All damage parts come from the patch data.
 
 ## W - Shapesplitter
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: 12d5682b236fe7318545bd3fb122cb68c923c8af9c51d3220453a7b47fa4df50
 
@@ -59,17 +59,27 @@ Description signature: 12d5682b236fe7318545bd3fb122cb68c923c8af9c51d3220453a7b47
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Basic attacks advance a third-attack bonus-damage cycle. The source is assigned to the attack-cycle family, but a complete reviewed binding has not been compiled yet.
+All values come from the patch data. The clone deals no damage.
 
-### Shapesplitter Remaining Combat Behavior
+### Shapesplitter
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: attack-cycle
-- Reason: Basic attacks advance a third-attack bonus-damage cycle. The source is assigned to the attack-cycle family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: stacking-proc
+- Reason: All values come from the patch data.
 
-Passive: Every 3rd Attack deals an additional bonus magic damage and increases Neeko's Move Speed by % for second. Active: Neeko becomes invisible for seconds and projects a clone that lasts seconds. Neeko and the clone gain % Move Speed for seconds. The clone can be controlled using the Move Pet Click hotkey or by Recasting this Ability. The clone mirrors her spellcasts, emotes, and recall.
+30 / 65 / 100 / 135 / 170 + 60% AP + 30% bonus AD
+
+### Shapesplitter
+
+- Relevance: neither
+- Disposition: out-of-scope
+- Coverage: out-of-scope
+- Template or handler: none
+- Reason: This does not change the damage of a combo.
+
+The clone deals no damage.
 
 ## E - Tangle-Barbs
 

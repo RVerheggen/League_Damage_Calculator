@@ -27,7 +27,7 @@ All values come from the patch data.
 
 ## Q - Ranger's Focus
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: beb9dec6e95c8bbe6b2b8d9eca527aec63a0d5fc15473b5b4724f44b168ed2cd
 
@@ -36,17 +36,27 @@ Description signature: beb9dec6e95c8bbe6b2b8d9eca527aec63a0d5fc15473b5b4724f44b1
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The active duration changes attack speed and each attack's ordered hit structure. The source is assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet.
+All values come from the patch data.
 
-### Ranger's Focus Remaining Combat Behavior
+### Ranger's Focus Attack speed
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: timed-on-hit
-- Reason: The active duration changes attack speed and each attack's ordered hit structure. The source is assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: All values come from the patch data.
 
-Passive: Ashe's Attacks grant a stack for seconds. At stacks, she may activate this Ability. Active: Ashe gains % Attack Speed and her Attacks deal damage instead for seconds.
+20 / 30 / 40 / 50 / 60%
+
+### Ranger's Focus - Flurry replaces the attack
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: attack-cycle
+- Reason: All values come from the patch data.
+
+(1 + (1 + 100% bonus critical damage) x 100% total critical chance) x 100% total AD x 1.1 / 1.15 / 1.2 / 1.25 / 1.3 physical
 
 ## W - Volley
 

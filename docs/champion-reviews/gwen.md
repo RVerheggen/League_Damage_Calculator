@@ -60,7 +60,7 @@ Her passive on each snip is not included. Also open: its passive part.
 
 ## W - Hallowed Mist
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: 69e7c630ed21c2ef030f92869d52f5588eb8b90104d0eb302b12d24c68d88ce0
 
@@ -69,17 +69,27 @@ Description signature: 69e7c630ed21c2ef030f92869d52f5588eb8b90104d0eb302b12d24c6
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the resistance-modifier family, but a complete reviewed binding has not been compiled yet.
+Set "Hallowed Mist" on the champion. All values come from the patch data.
 
-### Hallowed Mist Remaining Combat Behavior
+### Hallowed Mist Armor
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: resistance-modifier
-- Reason: The full patch description is retained and assigned to the resistance-modifier family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: Set "Hallowed Mist" on the champion. All values come from the patch data.
 
-Gwen summons the Hallowed Mist, making her Untargetable to all enemies (except towers) outside the zone for seconds or until she leaves it. While in the Mist, Gwen gains Armor and Magic Resist. Gwen can Recast this Ability once to call the Mist to her. This will automatically Recast the first time Gwen attempts to leave the zone.
+22 / 24 / 26 / 28 / 30 + 7% AP
+
+### Hallowed Mist Magic resist
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: Set "Hallowed Mist" on the champion. All values come from the patch data.
+
+22 / 24 / 26 / 28 / 30 + 7% AP
 
 ## E - Skip 'n Slash
 

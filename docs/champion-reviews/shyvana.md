@@ -37,7 +37,7 @@ All values come from the patch data. All values come from the patch data.
 
 ## Q - Emberstrike
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: 9b149b7ea37f7cce8c034a6da559d34310b1fa08d6572819be39ffb4516d66c7
 
@@ -46,17 +46,47 @@ Description signature: 9b149b7ea37f7cce8c034a6da559d34310b1fa08d6572819be39ffb45
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Human and Dragon forms expose different attack and recast sequences. The source is assigned to the recurring-attack-state family, but a complete reviewed binding has not been compiled yet.
+All values come from the patch data.
 
-### Emberstrike Remaining Combat Behavior
+### Emberstrike - Passive
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: recurring-attack-state
-- Reason: Human and Dragon forms expose different attack and recast sequences. The source is assigned to the recurring-attack-state family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: on-hit
+- Reason: All values come from the patch data.
 
-Passive: Shyvana's Attacks deal max Health magic damage %i:OnHit% On-Hit and reduce this Ability's Cooldown by seconds. Active: Shyvana's next Attack strikes the target and the surrounding area dealing physical damage. This Ability may be Recast after an Attack or short delay within the next seconds. Dragon Form: Shyvana gains an additional Recast, causing her to bite the target of her next Attack dealing true damage.
+(1% + 1.1% per 100 bonus AD) target max health
+
+### Emberstrike Cooldown
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: cooldown-modifier
+- Reason: All values come from the patch data.
+
+Q is ready 0.5 seconds sooner
+
+### Emberstrike
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: limited-attack-state
+- Reason: All values come from the patch data.
+
+10 / 15 / 20 / 25 / 30 + 110% total AD + 30% AP
+
+### Emberstrike - Bite
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: limited-attack-state
+- Reason: All values come from the patch data.
+
+15 / 22.5 / 30 / 37.5 / 45 + 165% total AD + 45% AP
 
 ## W - Inferno Aegis
 

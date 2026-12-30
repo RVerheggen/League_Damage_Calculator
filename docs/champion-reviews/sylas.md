@@ -125,14 +125,14 @@ Description signature: 89917842ea4514ff5a7cdbdb7c95f8dc8910763749e0723a9fa85c461
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the cooldown-modifier family, but a complete reviewed binding has not been compiled yet.
+Not included yet: The damage of the ultimate that is stolen. Compare it by choosing that champion as the attacker.
 
-### Hijack Remaining Combat Behavior
+### Hijack Other Effects
 
-- Relevance: attacker
-- Disposition: template
+- Relevance: both
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: cooldown-modifier
-- Reason: The full patch description is retained and assigned to the cooldown-modifier family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:517:R:review-required
+- Reason: Not included yet: The damage of the ultimate that is stolen. Compare it by choosing that champion as the attacker.
 
-Sylas hijacks an enemy champion, allowing him to cast a copy of their ultimate Ability, based on his Ultimate level and using his stats. Hijacking an enemy places a Cooldown on them for % (modified by Sylas' Ability Haste) of the enemy's ultimate's Cooldown, with a minimum of seconds, during which time Sylas cannot hijack them again.
+The damage of the ultimate that is stolen. Compare it by choosing that champion as the attacker.

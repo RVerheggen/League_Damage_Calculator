@@ -351,7 +351,7 @@ export function simulate(
 
   /** Takes damage off the target, then checks kill thresholds and a second health bar. */
   const takeDamage = (post: DamageVector, at: number, attacker: ResolvedStats, defender: ResolvedStats, id: string) => {
-    const absorbed = absorbRuntimeShield(runtime, "defender", post.total);
+    const absorbed = absorbRuntimeShield(runtime, "defender", post);
     let healthDamage = Math.max(0, post.total - absorbed);
     const healthBefore = health;
     health = Math.max(0, health - healthDamage);

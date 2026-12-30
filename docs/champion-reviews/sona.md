@@ -60,7 +60,7 @@ Sona deals magic damage to the nearest two enemies, prioritizing champions. She 
 
 ## W - Aria of Perseverance
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: 24c144b1cacdf510e9abb1a7dfa2ac90a1f5bb146344d851a29d67f7b58141f3
 
@@ -69,21 +69,41 @@ Description signature: 24c144b1cacdf510e9abb1a7dfa2ac90a1f5bb146344d851a29d67f7b
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet.
+Set "Aria of Perseverance" on the champion. All values come from the patch data. Set "Diminuendo" on the champion. All values come from the patch data.
 
-### Aria of Perseverance Remaining Combat Behavior
+### Aria of Perseverance Shield
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
+- Coverage: modeled
 - Template or handler: shield-with-lockout
-- Reason: The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet.
+- Reason: Set "Aria of Perseverance" on the champion. All values come from the patch data.
 
-Active: Sona restores Health to herself and a nearby allied champion, prioritizing the most wounded. She then begins a new Melody. Melody: Sona gains an aura for seconds, granting allied champions Shield for seconds. Gain a stack of Accelerando whenever you heal another injured ally and every time you protect another ally from at least damage with this shield. Power Chord - Diminuendo: Power Chord also reduces physical and magic damage dealt by the target by for seconds.
+25 / 45 / 65 / 85 / 105 + 25% AP
+
+### Aria of Perseverance - Diminuendo physical
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: conditional-amplifier
+- Reason: Set "Diminuendo" on the champion. All values come from the patch data.
+
+25% + 4% per 100 AP less from physical damage
+
+### Aria of Perseverance - Diminuendo magic
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: conditional-amplifier
+- Reason: Set "Diminuendo" on the champion. All values come from the patch data.
+
+25% + 4% per 100 AP less from magic damage
 
 ## E - Song of Celerity
 
-Coverage: unsupported
+Coverage: out-of-scope
 
 Description signature: 11bec0c5c6abeda57dcb6ab27ad821022b3c40b0b96c14d4a1686d0b40117c09
 
@@ -92,17 +112,17 @@ Description signature: 11bec0c5c6abeda57dcb6ab27ad821022b3c40b0b96c14d4a1686d0b4
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
+It only changes move speed. The Power Chord damage belongs to the passive.
 
-### Song of Celerity Remaining Combat Behavior
+### Song of Celerity
 
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: conditional-amplifier
-- Reason: The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
+- Relevance: neither
+- Disposition: out-of-scope
+- Coverage: out-of-scope
+- Template or handler: none
+- Reason: This does not change the damage of a combo.
 
-Active: She begins a new Melody and grants herself Move Speed for seconds, extended to up to seconds if she doesn't take damage. Melody: Sona gains an aura for seconds that grants allied champions Move Speed for seconds. Power Chord - Tempo: Power Chord also Slows the target by for seconds.
+It only changes move speed. The Power Chord damage belongs to the passive.
 
 ## R - Crescendo
 

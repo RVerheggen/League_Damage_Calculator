@@ -87,7 +87,7 @@ Severum heals and Gravitum slows, and their attacks deal normal damage.
 
 ## Q - Weapon Abilites
 
-Coverage: unsupported
+Coverage: partial
 
 Description signature: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
 
@@ -96,17 +96,27 @@ Description signature: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained, but this behavior needs champion-specific review before it can be expressed safely.
+Every hit of this ability can be chosen. Not included yet: Attacks with the off-hand weapon that follow are added as separate attacks, and the on-hit effects of Onslaught are not included.
 
-### Weapon Abilites Remaining Combat Behavior
+### Weapon Abilites Damage
+
+- Relevance: attacker
+- Disposition: template
+- Coverage: modeled
+- Template or handler: direct-damage
+- Reason: Every hit of this ability can be chosen.
+
+All damage parts come from the patch data.
+
+### Weapon Abilites Other Effects
 
 - Relevance: attacker
 - Disposition: custom
 - Coverage: unsupported
 - Template or handler: champion:523:Q:review-required
-- Reason: The full patch description is retained, but this behavior needs champion-specific review before it can be expressed safely.
+- Reason: Not included yet: Attacks with the off-hand weapon that follow are added as separate attacks, and the on-hit effects of Onslaught are not included.
 
-
+Attacks with the off-hand weapon that follow are added as separate attacks, and the on-hit effects of Onslaught are not included.
 
 ## W - Phase
 
@@ -133,7 +143,7 @@ Swap main-hand and off-hand weapons, equipping Gravitum.
 
 ## E - Weapon Queue System
 
-Coverage: unsupported
+Coverage: out-of-scope
 
 Description signature: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
 
@@ -142,17 +152,17 @@ Description signature: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained, but this behavior needs champion-specific review before it can be expressed safely.
+It only shows which weapon comes next.
 
-### Weapon Queue System Remaining Combat Behavior
+### Weapon Queue System
 
-- Relevance: attacker
-- Disposition: custom
-- Coverage: unsupported
-- Template or handler: champion:523:E:review-required
-- Reason: The full patch description is retained, but this behavior needs champion-specific review before it can be expressed safely.
+- Relevance: neither
+- Disposition: out-of-scope
+- Coverage: out-of-scope
+- Template or handler: none
+- Reason: This does not change the damage of a combo.
 
-
+It only shows which weapon comes next.
 
 ## R - Moonlight Vigil
 

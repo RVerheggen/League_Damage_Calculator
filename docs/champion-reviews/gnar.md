@@ -100,7 +100,7 @@ Also open: cooldown changes.
 
 ## W - Hyper / Wallop
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: 124c0f03004916c43a895cf6c10ffbdabd9ad2e83363060bff5899b528c03301
 
@@ -109,17 +109,27 @@ Description signature: 124c0f03004916c43a895cf6c10ffbdabd9ad2e83363060bff5899b52
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Attacks and abilities share a per-target third-hit threshold. The source is assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. All values come from the patch data.
 
-### Hyper / Wallop Remaining Combat Behavior
+### Hyper / Wallop Damage
 
 - Relevance: attacker
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: stacking-proc
-- Reason: Attacks and abilities share a per-target third-hit threshold. The source is assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: direct-damage
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-Mini Gnar Passive: Every third Attack or Ability on the same enemy deals an additional plus % max Health magic damage and grants % Move Speed decaying over seconds.
+All damage parts come from the patch data.
+
+### Hyper / Wallop - Hyper
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: stacking-proc
+- Reason: All values come from the patch data.
+
+0 / 10 / 20 / 30 / 40 + 100% AP + 6 / 8 / 10 / 12 / 14% target max health
 
 ## E - Hop / Crunch
 

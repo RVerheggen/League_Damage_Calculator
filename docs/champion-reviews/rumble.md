@@ -60,7 +60,7 @@ All damage parts come from the patch data.
 
 ## W - Scrap Shield
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: 0658f5a8a5756f1ea2228e9e1805f3e9b76e62f75497d61b03a8dc8e575a9c87
 
@@ -69,17 +69,27 @@ Description signature: 0658f5a8a5756f1ea2228e9e1805f3e9b76e62f75497d61b03a8dc8e5
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet.
+Set "Scrap Shield" on the champion. All values come from the patch data. Set "Scrap Shield in the Danger Zone" on the champion. All values come from the patch data.
 
-### Scrap Shield Remaining Combat Behavior
+### Scrap Shield
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
+- Coverage: modeled
 - Template or handler: shield-with-lockout
-- Reason: The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet.
+- Reason: Set "Scrap Shield" on the champion. All values come from the patch data.
 
-Rumble tosses up a barrier, gaining Shield for seconds and % Move Speed for second. Danger Zone: The barrier grants Shield and Move Speed instead.
+25 / 55 / 85 / 115 / 145 + 30% AP + 4% total health
+
+### Scrap Shield in the Danger Zone Shield
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: shield-with-lockout
+- Reason: Set "Scrap Shield in the Danger Zone" on the champion. All values come from the patch data.
+
+37.5 / 82.5 / 127.5 / 172.5 / 217.5 + 45% AP + 6% total health
 
 ## E - Electro Harpoon
 

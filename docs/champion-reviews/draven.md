@@ -27,7 +27,7 @@ It only gives gold, experience or vision.
 
 ## Q - Spinning Axe
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: 7d2b02341ac4641cd373b47c526e98ffa164cda4d8ff2ce0ba753e1c435d05b0
 
@@ -36,25 +36,21 @@ Description signature: 7d2b02341ac4641cd373b47c526e98ffa164cda4d8ff2ce0ba753e1c4
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Spinning Axe is mapped to the recurring-attack-state family. A cast can add an axe up to two, each attack consumes one held axe, and a typed catch result must return it after the attack. This recurring weapon state is not compiled yet.
+Set "Catches the axe" on a combo step. All values come from the patch data.
 
-### Spinning Axe Recurrence
+### Spinning Axe
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: recurring-attack-state
-- Reason: The runtime needs a typed per-attack catch result and post-hit axe return timing before this can compile safely.
+- Coverage: modeled
+- Template or handler: limited-attack-state
+- Reason: Set "Catches the axe" on a combo step. All values come from the patch data.
 
-Casting Q readies an axe, a successful attack consumes one held axe for bonus physical damage, and catching it readies another. Draven may hold two axes.
-
-Formula bindings: DravenQ.TotalDamage
-
-Value bindings: DravenQ.AxeDuration, DravenQ.MaxAxes
+40 / 45 / 50 / 55 / 60 + 75 / 85 / 95 / 105 / 115% bonus AD
 
 ## W - Blood Rush
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: f890519e262ea4e52517c3b352b19ec302c09eb9aec0f62b3b2814f798533e7c
 
@@ -63,17 +59,17 @@ Description signature: f890519e262ea4e52517c3b352b19ec302c09eb9aec0f62b3b2814f79
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the timed-stat-modifier family, but a complete reviewed binding has not been compiled yet.
+All values come from the patch data.
 
-### Blood Rush Remaining Combat Behavior
+### Blood Rush Attack speed
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
+- Coverage: modeled
 - Template or handler: timed-stat-modifier
-- Reason: The full patch description is retained and assigned to the timed-stat-modifier family, but a complete reviewed binding has not been compiled yet.
+- Reason: All values come from the patch data.
 
-Draven becomes Ghosted, gains % Move Speed decaying over seconds and % Attack Speed for seconds. When Draven catches a Spinning Axe, this Ability's Cooldown is refreshed.
+20 / 25 / 30 / 35 / 40%
 
 ## E - Stand Aside
 

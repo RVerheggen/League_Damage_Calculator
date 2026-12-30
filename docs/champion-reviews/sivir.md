@@ -50,7 +50,7 @@ All damage parts come from the patch data.
 
 ## W - Ricochet
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: a2b6e289365de9e44ee1125e89d02e19df5121a233fe62644843072a26c246af
 
@@ -59,17 +59,27 @@ Description signature: a2b6e289365de9e44ee1125e89d02e19df5121a233fe62644843072a2
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The timed state grants attack speed and adds secondary bounce packets to attacks. The source is assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet.
+All values come from the patch data. Set "Bounces back to the target" on a combo step. All values come from the patch data.
 
-### Ricochet Remaining Combat Behavior
+### Ricochet Attack speed
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: timed-on-hit
-- Reason: The timed state grants attack speed and adds secondary bounce packets to attacks. The source is assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: All values come from the patch data.
 
-For the next seconds, Sivir gains % Attack Speed and her auto attacks are empowered to bounce to additional surrounding enemies dealing physical damage each bounce for up to bounces. These bounces critically strike if the attack generating them does.
+20 / 25 / 30 / 35 / 40%
+
+### Ricochet - Returning Bounce
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: on-hit
+- Reason: Set "Bounces back to the target" on a combo step. All values come from the patch data.
+
+40 / 42.5 / 45 / 47.5 / 50% total AD
 
 ## E - Spell Shield
 
@@ -96,7 +106,7 @@ Sivir creates a magical barrier for seconds that blocks the next incoming enemy 
 
 ## R - On The Hunt
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: 8f5f73be31fd8d68f3f2edbac92658f53acc0d1a0ab40b020ac77845e0e81dda
 
@@ -105,14 +115,14 @@ Description signature: 8f5f73be31fd8d68f3f2edbac92658f53acc0d1a0ab40b020ac77845e
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
+All values come from the patch data.
 
-### On The Hunt Remaining Combat Behavior
+### On The Hunt Cooldown
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: conditional-amplifier
-- Reason: The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: cooldown-modifier
+- Reason: All values come from the patch data.
 
-Sivir rallies her nearby allies, granting them % Move Speed for seconds. Sivir's attacks against champions while On The Hunt reduce the cooldown of her basic abilities by seconds. Takedowns on recently damaged enemies refreshes the duration of the hunt.
+Q, W, E are ready 0.5 seconds sooner

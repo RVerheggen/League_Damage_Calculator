@@ -60,7 +60,7 @@ Passive: Gain a stack (max ) every seconds and when hitting a Bravado Attack. Ac
 
 ## W - Bastion
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: 86946ff7323fe94277531e3ffc9630bf08fe4ac371018e081f4c667ab3926e49
 
@@ -69,17 +69,27 @@ Description signature: 86946ff7323fe94277531e3ffc9630bf08fe4ac371018e081f4c667ab
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet.
+All values come from the patch data. Set "Bastion" on the champion. All values come from the patch data.
 
-### Bastion Remaining Combat Behavior
+### Bastion Armor
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: shield-with-lockout
-- Reason: The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: All values come from the patch data.
 
-Passive: Taric gains Armor and forms a tether between him and the ally bound by this Ability. As long as they are near each other, the ally gains Armor and Taric casts all his Abilities from both himself and his linked ally. Active: Taric binds to an ally champion, granting a % max Health Shield for seconds.
+6 / 7 / 8 / 9 / 10% total armor
+
+### Bastion Shield
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: shield-with-lockout
+- Reason: Set "Bastion" on the champion. All values come from the patch data.
+
+7 / 8 / 9 / 10 / 11% total health
 
 ## E - Dazzle
 

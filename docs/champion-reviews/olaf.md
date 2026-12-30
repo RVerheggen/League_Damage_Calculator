@@ -60,7 +60,7 @@ Olaf throws an axe, dealing physical damage and Slowing by % for up to seconds (
 
 ## W - Tough It Out
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: 14bbd4b6b007cc71da30658dde3c6d68a0f019b7009ca8510088a1e3cdfdbe06
 
@@ -69,17 +69,27 @@ Description signature: 14bbd4b6b007cc71da30658dde3c6d68a0f019b7009ca8510088a1e3c
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet.
+All values come from the patch data. Set "Tough It Out" on the champion. All values come from the patch data.
 
-### Tough It Out Remaining Combat Behavior
+### Tough It Out Attack speed
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: shield-with-lockout
-- Reason: The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: All values come from the patch data.
 
-Olaf gains % Attack Speed for seconds, and plus % missing Health Shield (up to a maximum of Shield below % Health) for seconds.
+40 / 50 / 60 / 70 / 80%
+
+### Tough It Out Shield
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: shield-with-lockout
+- Reason: Set "Tough It Out" on the champion. All values come from the patch data.
+
+min(10 / 40 / 70 / 100 / 130 + 12.25% total health, 10 / 40 / 70 / 100 / 130 + (100% total health) x 100% missing health share x 0.175)
 
 ## E - Reckless Swing
 

@@ -12,6 +12,8 @@ const OPEN_SECONDS = 15;
 const OPEN_COUNT = 20;
 const perSecond = (value: string) => repeat(value, "Seconds", OPEN_SECONDS, { start: 1 });
 const threshold = (health: string | RegExp, above: string, below: string): Fragment[] => [hit(above, { above: health }), hit(below, { below: health })];
+/** Udyr's stances have a stronger version, cast by awakening the stance he is already in. */
+const stance = (normal: Fragment[], awakened: Fragment[]) => choose("stance", "Stance", [{ value: "normal", label: "Normal", parts: normal }, { value: "awakened", label: "Awakened", parts: awakened, recast: true }]);
 
 export const abilityDamageCatalog: Record<string, Fragment[]> = {
   // Annie, Kayle, Xerath, Shyvana, Ahri, Graves, Fizz, Volibear, Rengar
@@ -19,6 +21,7 @@ export const abilityDamageCatalog: Record<string, Fragment[]> = {
   "10:E": [hit("ActiveTotalExecuteDamage%missing"), gap("The bonus damage on every attack is not included, and the empowered attack is counted when the ability is used.")],
   "101:W": [either("center", "Center hit", "TotalDamage", "SweetSpotTotalDamage")],
   "101:R": [repeatable("TooltipTotalDamage"), stacks("RampDamageCalc", "Earlier hits", "NumberOfShots-1", { label: "Earlier hits" })],
+  "102:Q": [choose("cast", "Attack", [{ value: "first", label: "First", parts: [] }, { value: "second", label: "Second", parts: [], recast: true }, { value: "dragon", label: "Dragon form bite", parts: [], recast: true }])],
   "102:E": [hit("Damage + Calc_Max_Health_Damage%max"), extra("dragon", "Dragon form", "Calc_Dragon_Damage + =Calc_Max_Health_Dragon_Damage%max", false), gap("The burning trail is not included.")],
   "103:Q": [hit("TotalDamage"), extra("returnHit", "Return hit", "TotalDamage", true, { type: "true" })],
   "103:W": [repeat("MultiFireDamage", "Fox-fires", /releases (\w+) fox-fires/, { first: "SingleFireDamage" })],
@@ -29,6 +32,7 @@ export const abilityDamageCatalog: Record<string, Fragment[]> = {
   "106:W": [either("marked", "Marked target", "TotalDamage", "EmpoweredDamage")],
   "106:E": [hit("TotalDamageTooltip + PercentDamage%max")],
   "106:R": [hit("SweetSpotDamageTooltip")],
+  "107:Q": [either("ferocity", "Max Ferocity", [], [])],
   "107:W": [either("ferocity", "Max Ferocity", "TotalDamage", "TotalDamageEmpowered")],
   "107:E": [either("ferocity", "Max Ferocity", "TotalDamage", "TotalEmpoweredDamage")],
 
@@ -65,6 +69,7 @@ export const abilityDamageCatalog: Record<string, Fragment[]> = {
   "147:Q": [byMissingHealth("ExplosionDamage", "TotalEmpoweredDamage", "ExecuteThreshold")],
   "15:Q": [hit("TotalDamage"), extra("returnHit", "Return hit", "TotalDamage", true)],
   "150:Q": [either("mega", "Mega Gnar", "MiniTotalDamage", [hit("MegaTotalDamage", { type: "physical" })])],
+  "150:W": [hit("MegaTotalDamage", { type: "physical" })],
   "150:E": [either("mega", "Mega Gnar", "MiniTotalDamage", [hit("MegaTotalDamage", { type: "physical" })])],
   "150:R": [either("wall", "Hits a wall", "Damage", "WallDamage")],
   "154:Q": [hit("TotalDamage"), extra("secondHit", "Second strike", "TotalDamage", false)],
@@ -95,6 +100,7 @@ export const abilityDamageCatalog: Record<string, Fragment[]> = {
 
   // Tahm Kench, Briar, Viego, Lucian, Jax, Kled, Ekko, Qiyana, Morgana, Vi, Aatrox
   "223:R": [hit("BaseDamage + PercentHPDamage%max")],
+  "233:W": [recast([], [], ["Blood Frenzy", "Snack Attack"])],
   "233:E": [hit("Damage"), extra("wall", "Hits a wall", "WallHitDamage", false), gap("Only the fully charged scream is included.")],
   "234:Q": [hit("TotalDamage"), gap("The bonus damage on attacks is not included.")],
   "234:R": [hit("TotalDamage + TotalPercentHealth%missing")],
@@ -149,6 +155,7 @@ export const abilityDamageCatalog: Record<string, Fragment[]> = {
   "412:E": [hit("TotalDamage"), gap("The bonus damage on attacks is not included.")],
   "42:R": [either("bigMissile", "Third missile", "RSmallMissileDamage", "RBigMissileDamage")],
   "421:E": [either("fury", "Max Fury", "BaseDamageCalculation", "EmpoweredDamageCalculation")],
+  "421:Q": [choose("form", "Form", [{ value: "surface", label: "Unburrowed", parts: [] }, { value: "burrowed", label: "Burrowed", parts: [hit("BurrowDamageTooltip", { type: "magic" })], recast: true }])],
   "429:E": [repeat("AdditionalDamage", "Spears", "MaxSpears", { first: "NormalDamage", start: 1 })],
   "43:W": [hit("InitialDamage"), extra("tether", "Tether completes", "InitialDamage", true)],
   "43:R": [hit("RQImpactDamage"), extra("field", "Field detonation", "RQFieldDamage", true), gap("This is the bonus for an empowered Inner Flame; the other two versions are not included.")],
@@ -164,6 +171,13 @@ export const abilityDamageCatalog: Record<string, Fragment[]> = {
   "516:R": [hit("RDamageCalc"), extra("secondHit", "Redirected hit", "RDamageCalc", true)],
   "517:Q": [hit("Damage"), extra("explosion", "Explosion", "ExplosionDamage", true)],
   "518:Q": [repeat("SecondDamage", "Blooms", 3, { first: "ExplosionDamage" })],
+  "523:Q": [choose("weapon", "Main weapon", [
+    { value: "calibrum", label: "Calibrum", parts: [hit("spell.ApheliosCalibrumQ:SpellDamage", { type: "physical" })] },
+    { value: "severum", label: "Severum", parts: [repeat("spell.ApheliosSeverumQ:{9480e64f}", "Severum attacks", "spell.ApheliosSeverumQ:NumAttacks", { type: "physical", id: "severumAttacks" })] },
+    { value: "gravitum", label: "Gravitum", parts: [hit("spell.ApheliosGravitumQ:Damage", { type: "magic" })] },
+    { value: "infernum", label: "Infernum", parts: [hit("spell.ApheliosInfernumQ:QWaveDamage", { type: "physical" })] },
+    { value: "crescendum", label: "Crescendum", parts: [repeat("spell.ApheliosCrescendumQ:TurretDamage", "Sentry attacks", OPEN_COUNT, { type: "physical", id: "sentryAttacks", start: 1 })] },
+  ]), gap("Attacks with the off-hand weapon that follow are added as separate attacks, and the on-hit effects of Onslaught are not included.")],
   "526:E": [hit("MaxHealthDamageCalc%max")],
   "53:R": [hit("ActiveDamage"), gap("The passive lightning on attacks is not included.")],
   "55:R": [repeat("DamageCalc", "Daggers", "TicksPerSecond*Duration", { label: "Magic" }), repeat("ADDamageCalc", "Daggers", "TicksPerSecond*Duration", { label: "Physical" })],
@@ -193,6 +207,7 @@ export const abilityDamageCatalog: Record<string, Fragment[]> = {
     { value: "E", label: "E", parts: [hit("RE1Damage"), extra("tether", "Chain completes", "RE2Damage", true)] },
   ])],
   "711:R": [recast([hit("RDamageCalc")], [hit("RecastDamageCalc")])],
+  "72:Q": [recast([], [hit("AbilityDamage"), hit("MaxHPPercent%max")], ["Pick up the boulder", "Throw it"])],
   "74:W": [repeat("ExtraHitDamage", "Rockets", "Rockets", { first: "Damage", type: "magic" })],
   "74:R": [choose("upgrade", "Upgraded ability", [
     { value: "W", label: "Rockets (W)", parts: [hit("WUltTotalDamage")] },
@@ -203,6 +218,8 @@ export const abilityDamageCatalog: Record<string, Fragment[]> = {
   "75:R": [perSecond("DamageCalc%max")],
   "76:Q": [charge("HumanMinimumDamage", "HumanMaximumDamage", "Distance"), gap("The cougar form attack is not included.")],
   "76:W": [repeat("DamagePerSecond", "Seconds", "DotDuration"), gap("The cougar form pounce is not included.")],
+  "77:Q": [stance([], [])],
+  "77:R": [stance([repeat("StormDamage", "Seconds in the storm", "BuffDuration")], [repeat("StormDamage", "Seconds in the storm", "BuffDuration"), hit("PercentHPBlast%max", { label: "Awakened storm" })])],
   "777:W": [hit("BaseDamage + MaxHealthDamage%max", { type: "physical" }), hit("BaseDamage + MaxHealthDamage%max", { type: "magic" })],
   "777:R": [hit("TooltipDamage", { type: "physical" }), hit("TooltipDamage", { type: "magic" })],
   "79:Q": [charge("MinDamage", "MaxDamage")],
@@ -227,6 +244,7 @@ export const abilityDamageCatalog: Record<string, Fragment[]> = {
   "83:E": [hit("Calc_HealthDamage%max")],
   "84:E": [recast([hit("E1Damage")], [hit("E2DamageCalc")])],
   "84:R": [recast([hit("Cast1Damage")], [byMissingHealth("Cast2DamageMin", "Cast2DamageMax", "MaxExecuteThreshold")])],
+  "85:W": [hit("TotalDamageActive")],
   "86:E": [repeat("TotalDamage*^NearestEnemyBonus", "Spins", "NumTicks"), gap("Extra spins from attack speed and critical strikes are not included.")],
   "875:W": [hit("DamageCalc"), { options: [{ id: "grit", type: "number", label: "Grit used", min: 0, max: 5000, step: 50, defaultValue: 0 }], parts: [{ value: "DamageConversion", hits: { option: "grit" }, type: "true", label: "Grit" }] }],
   "876:Q": [hit("TotalDamage"), extra("edge", "Outer edge", "BonusTrueDamage", true)],
@@ -251,6 +269,7 @@ export const abilityDamageCatalog: Record<string, Fragment[]> = {
   "901:W": [hit("InitialDamage"), extra("explosion", "Explosion", "ExplosionDamage", true)],
   "901:E": [repeat("DamagePerHit", "Bombs", "NumOfAttacksBase")],
   "901:R": [either("center", "Center hit", "TotalDamage", "TooltipOnly_TotalSweetspotDamage")],
+  "904:Q": [recast([], [], ["First attack", "Recast"])],
   "904:W": [hit("InitialDamage"), extra("pull", "Pull", "SecondaryDamage", true)],
   "904:E": [either("edge", "Edge hit", "BaseDamageCalc", [hit("BonusDamageCalc"), hit("PercentHPDamage%max")])],
   "91:Q": [either("melee", "Melee range", "LeapDamage", "CriticalDamage")],
@@ -261,11 +280,13 @@ export const abilityDamageCatalog: Record<string, Fragment[]> = {
     { value: "QW", label: "Severing Bolt", parts: [either("isolated", "Isolated or immobilized", "Tooltip_QWDamage", [byMissingHealth("Tooltip_QWDamage", "Tooltip_QWBonusDamage")])] },
     { value: "QE", label: "Molten Fissure", parts: [hit("Tooltip_QEDamage"), repeat("Tooltip_QEDamagePerSecond", "Seconds in the lava", OPEN_SECONDS, { min: 0, start: 0, label: "Lava" })] },
   ])],
+  "910:W": [choose("spell", "Spell", [{ value: "WE", label: "Stirring Lights", parts: [] }, { value: "WQ", label: "Fleeting Current", parts: [] }, { value: "WW", label: "Pool of Reflection", parts: [] }])],
   "910:E": [choose("spell", "Spell", [{ value: "EQ", label: "Grim Visage", parts: [hit("Tooltip_EQDamage")] }, { value: "EW", label: "Gaze of the Abyss", parts: [hit("Tooltip_EWDamage")] }, { value: "EE", label: "Crushing Maw", parts: [hit("Tooltip_EEDamage")] }])],
   "910:R": [repeat("DamageOverTime", "Seconds", "Duration", { min: 0, label: "Over time" }), extra("shatter", "Final burst", "Damage", true)],
   "92:Q": [repeatable("FirstSlashDamage")],
   "92:R": [byMissingHealth("MinDamage", "MaxDamage", missingHealthStopsAt["champion:92:R"]), gap("This is the wind slash; the bonus attack damage from the first cast is not included.")],
   "950:Q": [recast([hit("TotalDamageFirstCast"), extra("bleed", "Full bleed", "TotalBleedDamage", true)], [either("bleeding", "Target is bleeding", "TotalDamageFirstCast", [byMissingHealth("TotalMinDamageSecondCast", "TotalMaxDamageSecondCast")], true)]), gap("The recast does not remove bleed damage that the first cast already counted, and packmates are not included.")],
+  "950:R": [hit("spell.NaafiriW:TotalDamage", { type: "physical" }), repeat("spell.NaafiriW:PackmateDamage", "Packmates", "spell.NaafiriP:PackmateCap", { type: "physical", min: 0, id: "packmates", label: "Packmates" })],
   "950:E": [hit("TotalDamageFirstSlash"), extra("secondHit", "Second hit", "TotalDamageSecondSlash", true)],
   "96:R": [byMissingHealth("BaseDamageCalc", "MidDamageCalc", /below (\d+)% Health/, { above: /below (\d+)% Health/ }), hit("MaxDamageCalc", { below: /below (\d+)% Health/ })],
 };

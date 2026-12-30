@@ -60,7 +60,7 @@ Lux fires a ball of light, Rooting the first two enemies for seconds and dealing
 
 ## W - Prismatic Barrier
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: f824e2e14b98829487d1d37c6b35aca1a307426169698892a0533d42183776f7
 
@@ -69,17 +69,27 @@ Description signature: f824e2e14b98829487d1d37c6b35aca1a307426169698892a0533d421
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet.
+Set "Prismatic Barrier" on the champion. All values come from the patch data. Set "Prismatic Barrier Returned" on the champion. All values come from the patch data.
 
-### Prismatic Barrier Remaining Combat Behavior
+### Prismatic Barrier Shield
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
+- Coverage: modeled
 - Template or handler: shield-with-lockout
-- Reason: The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet.
+- Reason: Set "Prismatic Barrier" on the champion. All values come from the patch data.
 
-Lux throws her wand, granting Shield for seconds to allies it passes through. Then it returns, granting the same Shield on its return.
+40 / 55 / 70 / 85 / 100 + 40% AP
+
+### Prismatic Barrier Returned Shield
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: shield-with-lockout
+- Reason: Set "Prismatic Barrier Returned" on the champion. All values come from the patch data.
+
+40 / 55 / 70 / 85 / 100 + 40% AP
 
 ## E - Lucent Singularity
 

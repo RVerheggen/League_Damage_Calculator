@@ -60,7 +60,7 @@ Nautilus hurls his anchor forward. If it hits an enemy, Nautilus drags himself a
 
 ## W - Titan's Wrath
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: 6a05a802b0f5c4b3be133bfe0278713af113a795cb2f3c43fe568b372f817d86
 
@@ -69,17 +69,27 @@ Description signature: 6a05a802b0f5c4b3be133bfe0278713af113a795cb2f3c43fe568b372
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Repeated attack damage is active only while the spell's shield persists. The source is assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet.
+All values come from the patch data. Set "Titan's Wrath" on the champion. All values come from the patch data.
 
-### Titan's Wrath Remaining Combat Behavior
+### Titan's Wrath
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
+- Coverage: modeled
 - Template or handler: timed-on-hit
-- Reason: Repeated attack damage is active only while the spell's shield persists. The source is assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet.
+- Reason: All values come from the patch data.
 
-Nautilus gains a Shield for seconds. While the Shield persists, Nautilus' Attacks deal an additional magic damage over 2 seconds to his target and all surrounding enemies.
+15 / 20 / 25 / 30 / 35 + 20% AP on each attack, and the same again a moment later
+
+### Titan's Wrath Shield
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: shield-with-lockout
+- Reason: Set "Titan's Wrath" on the champion. All values come from the patch data.
+
+50 / 60 / 70 / 80 / 90 + 8 / 9 / 10 / 11 / 12% total health
 
 ## E - Riptide
 

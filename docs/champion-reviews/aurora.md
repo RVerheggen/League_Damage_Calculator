@@ -50,7 +50,7 @@ All damage parts come from the patch data.
 
 ## W - Across the Veil
 
-Coverage: unsupported
+Coverage: out-of-scope
 
 Description signature: 1ada3895057a99c44dc45828b0bbe281d88624b1ab238ad0a5b408c61064535a
 
@@ -59,17 +59,17 @@ Description signature: 1ada3895057a99c44dc45828b0bbe281d88624b1ab238ad0a5b408c61
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the cooldown-modifier family, but a complete reviewed binding has not been compiled yet.
+It only turns invisible and changes move speed.
 
-### Across the Veil Remaining Combat Behavior
+### Across the Veil
 
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: cooldown-modifier
-- Reason: The full patch description is retained and assigned to the cooldown-modifier family, but a complete reviewed binding has not been compiled yet.
+- Relevance: neither
+- Disposition: out-of-scope
+- Coverage: out-of-scope
+- Template or handler: none
+- Reason: This does not change the damage of a combo.
 
-Hop in a direction. Upon landing, enter the spirit realm, becoming Invisible for seconds and entering Realm Hopper, gaining % Move Speed. Scoring a takedown on an enemy champion resets this Ability's Cooldown.
+It only turns invisible and changes move speed.
 
 ## E - The Weirding
 

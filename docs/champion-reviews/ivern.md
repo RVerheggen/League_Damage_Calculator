@@ -60,7 +60,7 @@ Ivern conjures a vine dealing magic damage and Rooting the first enemy hit for s
 
 ## W - Brushmaker
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: 2932bdf96ac17f7ac667f538cdfc63e6e099d8e442cfd0434cb16d9efd5e3ade
 
@@ -69,17 +69,17 @@ Description signature: 2932bdf96ac17f7ac667f538cdfc63e6e099d8e442cfd0434cb16d9ef
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Brush presence controls a repeated magic on-hit state. The source is assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet.
+Set "In brush" on a combo step. All values come from the patch data.
 
-### Brushmaker Remaining Combat Behavior
+### Brushmaker
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: timed-on-hit
-- Reason: Brush presence controls a repeated magic on-hit state. The source is assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: on-hit
+- Reason: Set "In brush" on a combo step. All values come from the patch data.
 
-Passive: While in brush and for seconds after leaving, Ivern's Attacks deal an additional magic damage. Nearby allies will gain this effect for seconds and deal magic damage. Active: Ivern grows a patch of Brush, revealing the area for seconds. The Brush persists until Ivern's team loses vision within it, or up to seconds.
+20 / 30 / 40 / 50 / 60 + 30% AP
 
 ## E - Triggerseed
 

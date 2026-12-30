@@ -19,12 +19,12 @@ Schema 3 contains review records for all 865 primary champion sources:
 - 692 Q, W, E, and R sources
 - 865 reviewed sources
 - 0 unreviewed sources
-- 253 Modeled sources
+- 330 Modeled sources
 - 404 Partially Modeled sources
-- 88 Unsupported sources
-- 120 Out Of Scope sources
+- 1 Unsupported source
+- 130 Out Of Scope sources
 
-Ability-only coverage is 133 Modeled, 404 Partially Modeled, 88 Unsupported, and 67 Out Of Scope. Passive coverage is 120 Modeled, 0 Partially Modeled, 0 Unsupported, and 53 Out Of Scope.
+Ability-only coverage is 210 Modeled, 404 Partially Modeled, 1 Unsupported, and 77 Out Of Scope. Passive coverage is 120 Modeled, 0 Partially Modeled, 0 Unsupported, and 53 Out Of Scope.
 
 Each generated record includes stable source IDs, attacker and defender relevance, template, custom, or out-of-scope disposition, exact retained behavior text, exclusions, a specific coverage reason, patch and source signatures, validation notes, and formula or value bindings where reviewed. A conservative record retains the full remaining behavior as Unsupported when it has not yet been split into executable components. Complete review coverage does not imply complete modeling coverage.
 
@@ -54,11 +54,24 @@ The runtime supports counters, refresh, consumption, expiry, buffs, debuffs, shi
 
 ## Ability damage options delivered
 
-214 abilities list every hit they can deal in `scripts/ability-damage-catalog.ts`: extra hits, repeated hits, charge, recasts, conditional versions, missing health, and mixed damage types. Damage names point to the patch data, so numbers follow each patch.
+227 abilities list every hit they can deal in `scripts/ability-damage-catalog.ts`: extra hits, repeated hits, charge, recasts, conditional versions, missing health, and mixed damage types. Damage names point to the patch data, so numbers follow each patch.
 
 - By default a cast is complete and lands every hit on one enemy at full charge. Bonuses that need earlier setup start off.
 - Damage over time is counted at the moment of the cast.
 - An ability is only Modeled when its text promises nothing else that matters. Shields, damage reduction, resistance changes, attack speed, kill thresholds, cooldown changes, and on-hit effects at reduced strength keep it Partially Modeled.
+
+## Abilities that change other hits delivered
+
+`abilityStateCatalog` in `scripts/passive-catalog.ts` describes the abilities whose effect is not a direct hit: stronger attacks, timed stats, penetration, cooldown refunds, and everything the target can use to take less damage. They use the same blocks as the passives. Only Sylas R is still Unsupported, because it casts the ultimate of another champion.
+
+- An ability the target used before the combo is a setting on the target and starts off. Its duration counts from the start of the combo.
+- An ability cast by the attacker works from that step on, and does nothing while it is not learned.
+- Shields for one damage type, such as Morgana's, only absorb that type.
+- Abilities that can only help an ally, move, or hide are Out Of Scope with the reason.
+- Values the game files leave out come from the wiki and are listed in `scripts/wiki-values.ts`: the five seconds of Xin Zhao Q, and the delay of the second half of Nautilus W.
+- Where the wiki and the game files disagree:
+  - Warwick W below 25% health: the game text says "increased by 200%", the wiki shows double. Double is used.
+  - Fiora E: the game files give 3 seconds, the wiki 4. The files are used.
 
 ## Champion passives delivered
 
@@ -116,7 +129,7 @@ Kog'Maw's bonus range and monster cap, Gwen's dash, range, and attack reset, and
 - Shen Twilight Assault: three attacks, typed Spirit Blade champion collision, normal and empowered damage, eight-second expiry, and conditional attack speed.
 - Malphite Thunderclap: base passive armor, six-second armed attack, first aftershock, and five-second repeated aftershocks.
 
-Malphite W remains Partially Modeled because live Granite Shield loss is not yet linked to the passive armor multiplier. Kled W is now correctly non-castable and assigned to automatic-attack-sequence. Draven Q is assigned to recurring-attack-state. Master Yi P and Sett P are modeled in the passive catalog. Xayah W is also no longer incorrectly Out Of Scope.
+Malphite W remains Partially Modeled because live Granite Shield loss is not yet linked to the passive armor multiplier. Master Yi P and Sett P are modeled in the passive catalog. Kled W, Draven Q, and Xayah W are modeled in `abilityStateCatalog`.
 
 The full patch 16.16 candidate audit and the boundary between these shapes is in [repeated-attack-family-audit.md](./repeated-attack-family-audit.md).
 

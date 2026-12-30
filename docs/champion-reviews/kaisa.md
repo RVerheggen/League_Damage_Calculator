@@ -83,7 +83,7 @@ Kai'Sa fires a void blast that deals magic damage, applies stacks of Plasma, and
 
 ## E - Supercharge
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: cc9fed46a2581ce1832fafc983c2bc1b7247c95cd1fa51ea34bfb1ff84ab877c
 
@@ -92,21 +92,31 @@ Description signature: cc9fed46a2581ce1832fafc983c2bc1b7247c95cd1fa51ea34bfb1ff8
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The cast grants timed attack speed and attacks reduce its cooldown. The source is assigned to the timed-stat-modifier family, but a complete reviewed binding has not been compiled yet.
+All values come from the patch data.
 
-### Supercharge Remaining Combat Behavior
+### Supercharge Attack speed
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
+- Coverage: modeled
 - Template or handler: timed-stat-modifier
-- Reason: The cast grants timed attack speed and attacks reduce its cooldown. The source is assigned to the timed-stat-modifier family, but a complete reviewed binding has not been compiled yet.
+- Reason: All values come from the patch data.
 
-Kai'Sa supercharges her void energy, gaining Move Speed and becoming Ghosted while charging, then gaining % Attack Speed for seconds. Attacks reduce this Ability's Cooldown by seconds. Evolved: Kai'Sa also becomes Invisible for seconds. Current: %/% Bonus Attack Speed
+40 / 50 / 60 / 70 / 80%
+
+### Supercharge Cooldown
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: cooldown-modifier
+- Reason: All values come from the patch data.
+
+E is ready 0.5 seconds sooner
 
 ## R - Killer Instinct
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: 90cfc67ec5098d6fe6b76868cfcf3617bd8f0a111441bda627ed02b0b3304eb7
 
@@ -115,14 +125,14 @@ Description signature: 90cfc67ec5098d6fe6b76868cfcf3617bd8f0a111441bda627ed02b0b
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet.
+Set "Killer Instinct" on the champion. All values come from the patch data.
 
-### Killer Instinct Remaining Combat Behavior
+### Killer Instinct Shield
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
+- Coverage: modeled
 - Template or handler: shield-with-lockout
-- Reason: The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet.
+- Reason: Set "Killer Instinct" on the champion. All values come from the patch data.
 
-Kai'Sa warps near an enemy champion affected by Plasma and gains Shield for seconds.
+100 / 150 / 200 / 250 / 300 + 90 / 135 / 180 / 225 / 270% total AD + 120% AP

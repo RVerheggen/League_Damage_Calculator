@@ -50,7 +50,7 @@ All damage parts come from the patch data.
 
 ## W - Wall of Pain
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: f6206d85ff7efb021c8ae81bfb7ba563626b1b40301b5d0a3e2ecc9a3fafd268
 
@@ -59,17 +59,17 @@ Description signature: f6206d85ff7efb021c8ae81bfb7ba563626b1b40301b5d0a3e2ecc9a3
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the resistance-modifier family, but a complete reviewed binding has not been compiled yet.
+All values come from the patch data.
 
-### Wall of Pain Remaining Combat Behavior
+### Wall of Pain Magic Resist Reduction
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
+- Coverage: modeled
 - Template or handler: resistance-modifier
-- Reason: The full patch description is retained and assigned to the resistance-modifier family, but a complete reviewed binding has not been compiled yet.
+- Reason: All values come from the patch data.
 
-Karthus creates a wall that lasts for seconds. Enemies that pass through lose % Magic Resist for seconds and are Slowed by % decaying over the duration.
+25%
 
 ## E - Defile
 

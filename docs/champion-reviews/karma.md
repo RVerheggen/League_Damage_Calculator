@@ -83,7 +83,7 @@ All damage parts come from the patch data.
 
 ## E - Inspire
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: 1047b2baf957e6c05074672bc306b8b6f975034125db6be1db88fbd9183ddc4f
 
@@ -92,17 +92,17 @@ Description signature: 1047b2baf957e6c05074672bc306b8b6f975034125db6be1db88fbd91
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet.
+Set "Inspire" on the champion. All values come from the patch data.
 
-### Inspire Remaining Combat Behavior
+### Inspire Shield
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
+- Coverage: modeled
 - Template or handler: shield-with-lockout
-- Reason: The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet.
+- Reason: Set "Inspire" on the champion. All values come from the patch data.
 
-Karma grants an allied champion Shield for s and % Move Speed for s.
+80 / 130 / 180 / 230 / 280 + 60% AP
 
 ## R - Mantra
 

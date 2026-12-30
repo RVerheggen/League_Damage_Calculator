@@ -27,7 +27,7 @@ All values come from the patch data.
 
 ## Q - Cultivation of Spirit
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: af22a04bcd29c05d00bf3a394796ec53b26a3060c82cb2e2c1a09cc353d99f89
 
@@ -36,17 +36,57 @@ Description signature: af22a04bcd29c05d00bf3a394796ec53b26a3060c82cb2e2c1a09cc35
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Unleash activates timed attack speed and repeated on-hit damage. The source is assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet.
+All values come from the patch data. The spread only hits other enemies.
 
-### Cultivation of Spirit Remaining Combat Behavior
+### Cultivation of Spirit - Passive
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: timed-on-hit
-- Reason: Unleash activates timed attack speed and repeated on-hit damage. The source is assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: on-hit
+- Reason: All values come from the patch data.
 
-Passive: Yunara deal magic damage %i:OnHit% On-Hit and attacking grants Unleash ( Unleash for champions). Active: Yunara consumes Unleash and for seconds gains Attack Speed and deals an additional magic damage %i:OnHit% On-Hit. During this time, her Attacks spread to nearby enemies dealing them physical damage. Transcendent State: This Ability is instantly activated for seconds.
+3 / 8 / 13 / 18 / 23 + 20% AP
+
+### Cultivation of Spirit Attack speed
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: All values come from the patch data.
+
+20 / 30 / 40 / 50 / 60%
+
+### Cultivation of Spirit Attack speed
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: All values come from the patch data.
+
+20 / 30 / 40 / 50 / 60%
+
+### Cultivation of Spirit - Unleashed
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: on-hit
+- Reason: All values come from the patch data.
+
+3 / 8 / 13 / 18 / 23 + 20% AP
+
+### Cultivation of Spirit
+
+- Relevance: neither
+- Disposition: out-of-scope
+- Coverage: out-of-scope
+- Template or handler: none
+- Reason: This does not change the damage of a combo.
+
+The spread only hits other enemies.
 
 ## W - Arc of Judgment | Arc of Ruin
 

@@ -27,7 +27,7 @@ All values come from the patch data.
 
 ## Q - Bloodlust
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: e5d81fa70ec775d9e04952df37ca2208029bae10f8c5f5bf30286dddaf4f3f13
 
@@ -36,21 +36,31 @@ Description signature: e5d81fa70ec775d9e04952df37ca2208029bae10f8c5f5bf30286ddda
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the timed-stat-modifier family, but a complete reviewed binding has not been compiled yet.
+All values come from the patch data.
 
-### Bloodlust Remaining Combat Behavior
+### Bloodlust Attack damage
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
+- Coverage: modeled
 - Template or handler: timed-stat-modifier
-- Reason: The full patch description is retained and assigned to the timed-stat-modifier family, but a complete reviewed binding has not been compiled yet.
+- Reason: All values come from the patch data.
 
-Passive: Tryndamere thirsts for blood, gaining up to Attack Damage based on his missing Health. Active: Tryndamere consumes his Fury, restoring plus Health per Fury (max: ).
+(min(1, 111.111% missing health share)) x 20 / 35 / 50 / 65 / 80
+
+### Bloodlust - Fury Used Critical strike chance
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: All values come from the patch data.
+
+(0.05 to 0.05 by level) x (number of stacks) x -10%
 
 ## W - Mocking Shout
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: c1c921c3cddd2caae7d95e3404871580654a26d4414c84ef0a3c254a0c1ef13c
 
@@ -59,17 +69,27 @@ Description signature: c1c921c3cddd2caae7d95e3404871580654a26d4414c84ef0a3c254a0
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the timed-stat-modifier family, but a complete reviewed binding has not been compiled yet.
+Set "Mocking Shout" on the champion. All values come from the patch data. As the attacker it only lowers the target's attack damage, and the target does not hit back.
 
-### Mocking Shout Remaining Combat Behavior
+### Mocking Shout Attack damage
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
+- Coverage: modeled
 - Template or handler: timed-stat-modifier
-- Reason: The full patch description is retained and assigned to the timed-stat-modifier family, but a complete reviewed binding has not been compiled yet.
+- Reason: Set "Mocking Shout" on the champion. All values come from the patch data.
 
-Tryndamere hurls insults, reducing champions' Attack Damage by for seconds and Slowing by % while cowering from him for seconds.
+-20 / -35 / -50 / -65 / -80
+
+### Mocking Shout
+
+- Relevance: neither
+- Disposition: out-of-scope
+- Coverage: out-of-scope
+- Template or handler: none
+- Reason: This does not change the damage of a combo.
+
+As the attacker it only lowers the target's attack damage, and the target does not hit back.
 
 ## E - Spinning Slash
 

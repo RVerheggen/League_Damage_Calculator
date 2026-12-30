@@ -937,13 +937,13 @@ test("repeated attack audit keeps automatic, recurring, and cyclic sources visib
   const xayah = snapshotChampion(498);
   const xin = snapshotChampion(5);
   assert.equal(kled.spells.find((spell) => spell.key === "W")?.castable, false);
-  assert.equal(kled.spells.find((spell) => spell.key === "W")?.review?.components[0].template, "automatic-attack-sequence");
-  assert.equal(draven.spells.find((spell) => spell.key === "Q")?.review?.components[0].template, "recurring-attack-state");
+  assert.equal(kled.spells.find((spell) => spell.key === "W")?.review?.components[0].template, "timed-stat-modifier");
+  assert.equal(draven.spells.find((spell) => spell.key === "Q")?.review?.components[0].template, "limited-attack-state");
   assert.equal(yi.passive?.review.components[0].template, "stacking-proc");
   assert.equal(sett.passive?.review.components[0].template, "stacking-proc");
-  assert.equal(xayah.spells.find((spell) => spell.key === "W")?.classification, "unsupported");
+  assert.equal(xayah.spells.find((spell) => spell.key === "W")?.classification, "modeled");
   const xinQ = xin.spells.find((spell) => spell.key === "Q");
-  assert.equal(xinQ?.classification, "unsupported");
+  assert.equal(xinQ?.classification, "modeled");
   assert.equal(xinQ?.primaryCalculation, undefined);
   assert.equal(xinQ?.damageType, null);
   assert.equal(xinQ?.review?.components[0].template, "limited-attack-state");

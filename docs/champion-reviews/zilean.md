@@ -60,7 +60,7 @@ Zilean tosses a time-delayed bomb that sticks to the first unit which comes with
 
 ## W - Rewind
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: bad8b2a06c742b5136906c895c5b23947f24a68182d32401e4d478690511e251
 
@@ -69,17 +69,17 @@ Description signature: bad8b2a06c742b5136906c895c5b23947f24a68182d32401e4d478690
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the cooldown-modifier family, but a complete reviewed binding has not been compiled yet.
+All values come from the patch data.
 
-### Rewind Remaining Combat Behavior
+### Rewind Cooldown
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
+- Coverage: modeled
 - Template or handler: cooldown-modifier
-- Reason: The full patch description is retained and assigned to the cooldown-modifier family, but a complete reviewed binding has not been compiled yet.
+- Reason: All values come from the patch data.
 
-Zilean turns time, reducing his other basic Ability Cooldowns by seconds.
+Q, E are ready 10 seconds sooner
 
 ## E - Time Warp
 

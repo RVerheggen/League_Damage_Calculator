@@ -27,7 +27,7 @@ All values come from the patch data.
 
 ## Q - The Darkin Glaive
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: 8b91d207fc196a37a497e58a84a0248da9f0d94a0bf7befb6de3e9c101abd2cc
 
@@ -36,17 +36,27 @@ Description signature: 8b91d207fc196a37a497e58a84a0248da9f0d94a0bf7befb6de3e9c10
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The first armed attack unlocks a distinct recast attack. The source is assigned to the recurring-attack-state family, but a complete reviewed binding has not been compiled yet.
+All values come from the patch data.
 
-### The Darkin Glaive Remaining Combat Behavior
+### The Darkin Glaive
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: recurring-attack-state
-- Reason: The first armed attack unlocks a distinct recast attack. The source is assigned to the recurring-attack-state family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: limited-attack-state
+- Reason: All values come from the patch data.
 
-Zaahen slashes twice on his next Attack, dealing bonus physical damage and restoring % of his max Health. Recast: Zaahen's next Attack deals bonus physical damage and Knocks the target Up for seconds.
+15 / 30 / 45 / 60 / 75 + 20 / 25 / 30 / 35 / 40% bonus AD
+
+### The Darkin Glaive - Recast
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: limited-attack-state
+- Reason: All values come from the patch data.
+
+30 / 60 / 90 / 120 / 150 + 20 / 25 / 30 / 35 / 40% bonus AD
 
 ## W - Dreaded Return
 

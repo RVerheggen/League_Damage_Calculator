@@ -116,7 +116,7 @@ Camille fires a hookshot that attaches to terrain, pulling her to it for 1 secon
 
 ## R - The Hextech Ultimatum
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: cbf4d4f9667dfb19734ff810eb20685664715df8595a4c88e8e41d82fe8b6e07
 
@@ -125,14 +125,14 @@ Description signature: cbf4d4f9667dfb19734ff810eb20685664715df8595a4c88e8e41d82f
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+All values come from the patch data.
 
-### The Hextech Ultimatum Remaining Combat Behavior
+### The Hextech Ultimatum
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: on-hit
+- Reason: All values come from the patch data.
 
-Camille briefly becomes Untargetable and leaps onto an enemy champion, interrupting channels and locking them into an area they cannot escape by any means for seconds. Other nearby enemies are Knocked Away. Her Attacks against the trapped enemy deal an additional % current Health magic damage.
+4 / 6 / 8 / 10 / 12% target current health

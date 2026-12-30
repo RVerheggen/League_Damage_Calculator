@@ -93,7 +93,7 @@ Nami unleashes a stream of water that bounces between allied and enemy champions
 
 ## E - Tidecaller's Blessing
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: 82d86be4e15f2868a66f139ec22a23d5129d4df133364949fa8a321b38b77e7a
 
@@ -102,17 +102,17 @@ Description signature: 82d86be4e15f2868a66f139ec22a23d5129d4df133364949fa8a321b3
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-A bounded set of charges can be consumed by an allied participant's attacks or abilities. The source is assigned to the limited-attack-state family, but a complete reviewed binding has not been compiled yet.
+All values come from the patch data.
 
-### Tidecaller's Blessing Remaining Combat Behavior
+### Tidecaller's Blessing
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
+- Coverage: modeled
 - Template or handler: limited-attack-state
-- Reason: A bounded set of charges can be consumed by an allied participant's attacks or abilities. The source is assigned to the limited-attack-state family, but a complete reviewed binding has not been compiled yet.
+- Reason: All values come from the patch data.
 
-Nami empowers an allied champion's next Attacks and Abilities for seconds, causing them to Slow their targets by for s and deal an additional magic damage.
+20 / 35 / 50 / 65 / 80 + 20% AP
 
 ## R - Tidal Wave
 

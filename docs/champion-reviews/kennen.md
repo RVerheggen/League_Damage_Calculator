@@ -60,7 +60,7 @@ Kennen throws a shuriken, dealing magic damage to the first enemy hit.
 
 ## W - Electrical Surge
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: b4309cd71d63c91bfd56fe3385efc0e95b44bd6148c41aead8c370e92fa7232f
 
@@ -69,17 +69,27 @@ Description signature: b4309cd71d63c91bfd56fe3385efc0e95b44bd6148c41aead8c370e92
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Basic attacks advance a fifth-attack bonus-damage cycle. The source is assigned to the attack-cycle family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. All values come from the patch data.
 
-### Electrical Surge Remaining Combat Behavior
+### Electrical Surge Damage
 
 - Relevance: attacker
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: attack-cycle
-- Reason: Basic attacks advance a fifth-attack bonus-damage cycle. The source is assigned to the attack-cycle family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: direct-damage
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-Passive: Every 5th Attack deals an additional magic damage %i:OnHit% On-Hit. Active: Kennen sends out a blast of electricity, dealing magic damage to nearby enemies affected by Mark of the Storm.
+All damage parts come from the patch data.
+
+### Electrical Surge
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: stacking-proc
+- Reason: All values come from the patch data.
+
+35 / 45 / 55 / 65 / 75 + 35% AP + 80 / 90 / 100 / 110 / 120% bonus AD to (35 / 45 / 55 / 65 / 75 + 35% AP + 80 / 90 / 100 / 110 / 120% bonus AD) x (1.4 + 40% bonus critical damage) by critical strike
 
 ## E - Lightning Rush
 

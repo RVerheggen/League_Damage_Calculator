@@ -103,7 +103,7 @@ All damage parts come from the patch data.
 
 ## E - Spark Surge
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: fe4379b92b3791f66b3dfb05787e06abdca7495d3f729e911cc256bbe99d6fd1
 
@@ -112,17 +112,27 @@ Description signature: fe4379b92b3791f66b3dfb05787e06abdca7495d3f729e911cc256bbe
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The post-dash state adds repeated magic damage and attack-driven cooldown reduction. The source is assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet.
+All values come from the patch data.
 
-### Spark Surge Remaining Combat Behavior
+### Spark Surge - Lightning Rounds
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: timed-on-hit
-- Reason: The post-dash state adds repeated magic damage and attack-driven cooldown reduction. The source is assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: on-hit
+- Reason: All values come from the patch data.
 
-Zeri dashes a short distance and vaults over any terrain she touches, greatly extending the dash range. For the next seconds, her shots of Burst Fire pierce dealing % damage to enemies after the first and an additional magic damage On-Hit to the first target struck. Hitting an enemy with an Attack reduces this Ability's cooldown by seconds. Critical strikes reduce the cooldown by seconds instead.
+(22 / 24 / 26 / 28 / 30 + 20% AP) x (1 + (100% total critical damage - 1) x 100% total critical chance)
+
+### Spark Surge Cooldown
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: cooldown-modifier
+- Reason: All values come from the patch data.
+
+E is ready 0.5 seconds sooner
 
 ## R - Lightning Crash
 

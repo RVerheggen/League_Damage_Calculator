@@ -83,7 +83,7 @@ Milio creates a hearth that follows ally champions for seconds. Ally champions n
 
 ## E - Warm Hugs
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: 39aa45c156f84173bddc127104aaec7b846633c6917f7dd4e84c8e82be418edc
 
@@ -92,17 +92,27 @@ Description signature: 39aa45c156f84173bddc127104aaec7b846633c6917f7dd4e84c8e82b
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet.
+Set "Warm Hugs" on the champion. All values come from the patch data. Set "Warm Hugs Second Charge" on the champion. All values come from the patch data.
 
-### Warm Hugs Remaining Combat Behavior
+### Warm Hugs Shield
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
+- Coverage: modeled
 - Template or handler: shield-with-lockout
-- Reason: The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet.
+- Reason: Set "Warm Hugs" on the champion. All values come from the patch data.
 
-Milio wraps an ally champion in protective flames, granting Shield and % Move Speed for seconds. This ability has 2 charges and the effects stack on repeat targets.
+45 / 75 / 105 / 135 / 165 + 45% AP
+
+### Warm Hugs Second Charge Shield
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: shield-with-lockout
+- Reason: Set "Warm Hugs Second Charge" on the champion. All values come from the patch data.
+
+45 / 75 / 105 / 135 / 165 + 45% AP
 
 ## R - Breath of Life
 

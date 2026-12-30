@@ -13,6 +13,7 @@ import type {
   ChampionDefinition,
   CombatSourceReview,
   Coverage,
+  EffectKind,
   EffectProgramDefinition,
   EffectTemplateId,
   PassiveDefinition,
@@ -41,7 +42,7 @@ type ChampionLike = Pick<ChampionDefinition, "id" | "alias" | "name" | "title" |
   /** The passive as compiled from the passive catalog. */
   passiveModel?: PassiveModel;
   /** Abilities without a direct hit, compiled from the same blocks. */
-  spellModels?: Record<string, PassiveModel>;
+  spellModels?: Record<string, PassiveModel & { castable?: boolean }>;
 };
 
 type KnownSource = {
@@ -556,38 +557,6 @@ function knownSources(): Map<string, KnownSource> {
     spellPatch: { damageType: null, baseDamage: five(), ratioAD: 0, ratioAP: 0, scalings: [] },
   });
 
-  set(240, "W", {
-    coverage: "unsupported",
-    coverageNote: "Violent Tendencies is mapped to the automatic-attack-sequence family. It activates on the first qualifying attack when off cooldown, affects four attacks or four seconds, and gives the fourth attack separate damage and cooldown behavior. That automatic activation shape is not compiled yet.",
-    castable: false,
-    primaryCalculation: null,
-    spellPatch: { damageType: null, baseDamage: five(), ratioAD: 0, ratioAP: 0, scalings: [] },
-    components: [
-      component("kled-w-sequence", "Violent Tendencies Sequence", "The first qualifying attack while W is ready automatically starts a four-attack or four-second attack-speed sequence. The fourth hit adds flat and maximum-health physical damage.", "unsupported", "automatic-attack-sequence", "The generic runtime still needs automatic cooldown-ready activation before this passive sequence can compile.", { formulaBindings: ["KledW.PercentDamage"], valueBindings: ["KledW.WCooldown", "KledW.AttackSpeed", "KledW.ActiveDuration", "KledW.BaseFlatDamage", "KledW.ChampCooldownRefund"] }),
-      component("kled-w-monsters", "Violent Tendencies Monster Cap", "The fourth-hit maximum-health damage is capped against monsters.", "out-of-scope", null, "The supported target is a champion."),
-    ],
-  });
-
-  set(119, "Q", {
-    coverage: "unsupported",
-    coverageNote: "Spinning Axe is mapped to the recurring-attack-state family. A cast can add an axe up to two, each attack consumes one held axe, and a typed catch result must return it after the attack. This recurring weapon state is not compiled yet.",
-    primaryCalculation: null,
-    spellPatch: { damageType: null, baseDamage: five(), ratioAD: 0, ratioAP: 0, scalings: [] },
-    components: [component("draven-q-axes", "Spinning Axe Recurrence", "Casting Q readies an axe, a successful attack consumes one held axe for bonus physical damage, and catching it readies another. Draven may hold two axes.", "unsupported", "recurring-attack-state", "The runtime needs a typed per-attack catch result and post-hit axe return timing before this can compile safely.", { formulaBindings: ["DravenQ.TotalDamage"], valueBindings: ["DravenQ.AxeDuration", "DravenQ.MaxAxes"] })],
-  });
-
-
-
-  set(498, "W", {
-    coverage: "unsupported",
-    coverageNote: "Deadly Plumage is damage-relevant and mapped to timed-on-hit plus multi-hit-action behavior. Each attack during the buff fires a secondary blade and gains attack speed.",
-    components: [
-      component("xayah-w-blades", "Deadly Plumage Secondary Blades", "For the buff duration, each basic attack fires a secondary blade for a share of attack damage.", "unsupported", "timed-on-hit", "The runtime needs a repeated secondary attack packet with explicit proc policy before this can compile."),
-      component("xayah-w-attack-speed", "Deadly Plumage Attack Speed", "The cast grants timed attack speed.", "unsupported", "timed-stat-modifier", "The attack-speed value and duration still need reviewed patch bindings."),
-      component("xayah-w-movement", "Deadly Plumage Movement", "Hitting a champion grants movement speed.", "out-of-scope", null, "Movement does not change manually selected hit timing or damage."),
-    ],
-  });
-
   const formulaSources: Array<[number, string, string, string]> = [
     [78, "Q", "Hammer Shock", "Each impact adds a share of the target's maximum health. The initial smash and the delayed eruption are separate hits."],
     [78, "E", "Heroic Charge", "Terrain collision repeats the tackle damage."],
@@ -714,46 +683,22 @@ const known = knownSources();
 
 const reviewedFamilyOverrides = new Map<string, { template: EffectTemplateId; reason: string; preserveImmediateDamage?: boolean }>([
   [sourceId(28, "Q"), { template: "mark-and-consume", reason: "The next three attacks or abilities consume a per-target Hate Spike mark.", preserveImmediateDamage: true }],
-  [sourceId(114, "E"), { template: "limited-attack-state", reason: "The next two attacks have distinct first and second outcomes." }],
-  [sourceId(910, "W"), { template: "limited-attack-state", reason: "Stirring Lights grants three charges consumed by later attacks or abilities." }],
   [sourceId(64, "P"), { template: "limited-attack-state", reason: "A spellcast empowers the next two attacks with attack speed and resource restoration." }],
   [sourceId(236, "P"), { template: "limited-attack-state", reason: "The passive combines an armed double shot with a separate two-attack magic-damage state and needs split reviewed components." }],
   [sourceId(267, "E"), { template: "limited-attack-state", reason: "A bounded set of charges can be consumed by an allied participant's attacks or abilities." }],
-  [sourceId(421, "Q"), { template: "limited-attack-state", reason: "The unburrowed form grants three attacks whose duration refreshes on each attack." }],
-  [sourceId(107, "Q"), { template: "limited-attack-state", reason: "Two attacks gain attack speed, while only the first receives Savagery damage." }],
   [sourceId(92, "P"), { template: "limited-attack-state", reason: "Ability casts store bounded Runic Blade charges that later attacks consume." }],
-  [sourceId(72, "Q"), { template: "limited-attack-state", reason: "Three attacks are empowered and the final attack has a separate damage result." }],
   [sourceId(517, "P"), { template: "limited-attack-state", reason: "Spellcasts store Petricite Burst charges that later attacks consume." }],
   [sourceId(44, "P"), { template: "limited-attack-state", reason: "A spellcast empowers two attacks with damage, attack speed, and cooldown changes." }],
   [sourceId(77, "P"), { template: "limited-attack-state", reason: "A stance cast grants attack speed to the next two attacks." }],
-  [sourceId(77, "Q"), { template: "limited-attack-state", reason: "Claw Stance has both a timed repeated on-hit and separate next-two-attacks damage." }],
-  [sourceId(77, "R"), { template: "limited-attack-state", reason: "Storm Stance grants separate damage to the next two attacks." }],
-  [sourceId(5, "Q"), { template: "limited-attack-state", reason: "Three attacks add damage and cooldown reduction, with a separate third-hit result." }],
   [sourceId(498, "P"), { template: "limited-attack-state", reason: "Ability casts grant a bounded set of piercing attacks that leave feathers." }],
-  [sourceId(22, "Q"), { template: "timed-on-hit", reason: "The active duration changes attack speed and each attack's ordered hit structure." }],
-  [sourceId(233, "W"), { template: "timed-on-hit", reason: "Blood Frenzy grants timed attack speed and repeated surrounding attack damage." }],
-  [sourceId(427, "W"), { template: "timed-on-hit", reason: "Brush presence controls a repeated magic on-hit state." }],
-  [sourceId(145, "E"), { template: "timed-stat-modifier", reason: "The cast grants timed attack speed and attacks reduce its cooldown." }],
-  [sourceId(111, "W"), { template: "timed-on-hit", reason: "Repeated attack damage is active only while the spell's shield persists." }],
   [sourceId(20, "P"), { template: "timed-on-hit", reason: "The temporary Call buff changes attack speed and repeated basic-attack damage." }],
-  [sourceId(246, "W"), { template: "timed-on-hit", reason: "The selected weapon enchantment controls a repeated magic on-hit state." }],
   [sourceId(68, "P"), { template: "timed-on-hit", reason: "Overheat temporarily grants attack speed and repeated basic-attack damage." }],
-  [sourceId(15, "W"), { template: "timed-on-hit", reason: "The timed state grants attack speed and adds secondary bounce packets to attacks." }],
-  [sourceId(804, "Q"), { template: "timed-on-hit", reason: "Unleash activates timed attack speed and repeated on-hit damage." }],
   [sourceId(350, "Q"), { template: "timed-on-hit", reason: "The Best Friend branch grants a timed on-hit effect to an allied participant.", preserveImmediateDamage: true }],
-  [sourceId(221, "E"), { template: "timed-on-hit", reason: "The post-dash state adds repeated magic damage and attack-driven cooldown reduction." }],
   [sourceId(523, "P"), { template: "recurring-attack-state", reason: "Weapon, off-hand, ammunition, and rotation state change later attacks and abilities." }],
-  [sourceId(102, "Q"), { template: "recurring-attack-state", reason: "Human and Dragon forms expose different attack and recast sequences." }],
-  [sourceId(904, "Q"), { template: "recurring-attack-state", reason: "The first armed attack unlocks a distinct recast attack." }],
   [sourceId(51, "P"), { template: "attack-cycle", reason: "Basic attacks advance a cycle, while trapped and netted targets create separate ready states." }],
-  [sourceId(150, "W"), { template: "stacking-proc", reason: "Attacks and abilities share a per-target third-hit threshold." }],
   [sourceId(24, "R"), { template: "attack-cycle", reason: "Attacks advance a third-hit cycle whose threshold changes during the active state.", preserveImmediateDamage: true }],
   [sourceId(202, "P"), { template: "attack-cycle", reason: "Ammunition and the fourth shot create a persistent ordered attack cycle." }],
   [sourceId(145, "P"), { template: "stacking-proc", reason: "Basic attacks and allied crowd control build a per-target Plasma threshold." }],
-  [sourceId(85, "W"), { template: "attack-cycle", reason: "Basic attacks advance a fifth-attack bonus-damage cycle." }],
-  [sourceId(203, "E"), { template: "stacking-proc", reason: "The target mark counts attacks and procs on the third attack within its duration." }],
-  [sourceId(518, "W"), { template: "attack-cycle", reason: "Basic attacks advance a third-attack bonus-damage cycle." }],
-  [sourceId(4, "E"), { template: "attack-cycle", reason: "Basic attacks advance a fourth-attack bonus-damage cycle." }],
 ]);
 
 function inferredTemplate(description: string): EffectTemplateId | null {
@@ -802,6 +747,14 @@ function damageComponents(key: string, name: string, remaining: string[]): Revie
     component(`${key}:primary`, `${name} Damage`, "All damage parts come from the patch data.", "modeled", "direct-damage", reason),
     ...(remaining.length ? [component(`${key}:remaining`, `${name} Other Effects`, remaining.join(" "), "unsupported", null, `Not included yet: ${remaining.join(" ")}`, { customHandlerId: `${key}:review-required` })] : []),
   ];
+}
+
+function effectKind({ template, coverage }: ReviewedEffectComponent): EffectKind {
+  if (template === "shield-with-lockout") return "shield";
+  if (template === "timed-stat-modifier") return "stat-buff";
+  if (template === "cooldown-modifier") return "cooldown-modifier";
+  if (template === "resistance-modifier") return "debuff";
+  return coverage === "out-of-scope" ? "utility" : "passive-proc";
 }
 
 function aggregateCoverage(components: ReviewedEffectComponent[]): Coverage {
@@ -1330,6 +1283,25 @@ function review(
   };
 }
 
+/** An ability that changes later hits, next to any damage of its own from the ability damage catalog. */
+function stateSource(source: string, spell: SpellDefinition & { remainingBehavior?: string[] }, compiled: PassiveModel & { castable?: boolean }, laterOptions: PassiveModel["parameters"]): KnownSource {
+  const hits = Boolean(spell.damage?.parts.length);
+  const components = [...(hits || spell.remainingBehavior?.length ? damageComponents(source, spell.name, spell.remainingBehavior ?? []) : []), ...compiled.components];
+  const own = compiled.parameters.filter(({ on }) => on.includes(spell.key)).map(({ definition }) => definition);
+  laterOptions.push(...compiled.parameters.flatMap(({ on, definition }) => {
+    const later = on.filter((key) => key !== spell.key);
+    return later.length ? [{ on: later, definition }] : [];
+  }));
+  return {
+    components, programs: compiled.programs, inputs: compiled.inputs, primaryCalculation: null,
+    parameters: [...(spell.damage ? spell.actionParameters ?? [] : []), ...own],
+    coverage: aggregateCoverage(components), coverageNote: [...new Set(components.map((entry) => entry.coverage === "out-of-scope" ? entry.description : entry.reason))].join(" "),
+    effects: [...(hits ? spell.effects ?? [] : []), ...compiled.components.map((entry) => ({ id: entry.id, label: entry.label, kind: effectKind(entry), coverage: entry.coverage, description: entry.description }))],
+    ...(compiled.castable === false ? { castable: false } : {}),
+    ...(hits ? {} : { spellPatch: { damageType: null, baseDamage: five(), ratioAD: 0, ratioAP: 0, scalings: [] } }),
+  };
+}
+
 export function applyChampionCatalog(champion: ChampionLike, patch: string, sourceHashes: Record<string, string> = {}, binObject: Record<string, any> = {}, bindingErrors = new Map<string, string>()) {
   const programs: EffectProgramDefinition[] = [];
   const inputs: ScenarioInputDefinition[] = [];
@@ -1353,7 +1325,7 @@ export function applyChampionCatalog(champion: ChampionLike, patch: string, sour
       icon: champion.passive.icon,
       classification: knownPassive?.coverage ?? aggregateCoverage(components),
       coverageNote: knownPassive?.coverageNote ?? components.map((entry) => entry.reason).join(" "),
-      effects: knownPassive?.effects ?? components.map((entry) => ({ id: entry.id, label: entry.label, kind: entry.template === "shield-with-lockout" ? "shield" : entry.template === "timed-stat-modifier" ? "stat-buff" : entry.coverage === "out-of-scope" ? "utility" : "passive-proc", coverage: entry.coverage, description: entry.description })),
+      effects: knownPassive?.effects ?? components.map((entry) => ({ id: entry.id, label: entry.label, kind: effectKind(entry), coverage: entry.coverage, description: entry.description })),
       review: review(passiveSource, description, patch, components, sourceHashes),
     };
     programs.push(...structuredClone(knownPassive?.programs ?? []));
@@ -1364,11 +1336,7 @@ export function applyChampionCatalog(champion: ChampionLike, patch: string, sour
   for (const spell of champion.spells) {
     const source = sourceId(champion.id, spell.key);
     const compiled = spellModels[spell.key];
-    const knownSpell: KnownSource | undefined = known.get(source) ?? (compiled && {
-      components: compiled.components, programs: compiled.programs, inputs: compiled.inputs, primaryCalculation: null,
-      coverage: aggregateCoverage(compiled.components), coverageNote: compiled.components.map((entry) => entry.reason).join(" "),
-      spellPatch: { damageType: null, baseDamage: five(), ratioAD: 0, ratioAP: 0, scalings: [] },
-    });
+    const knownSpell: KnownSource | undefined = known.get(source) ?? (compiled && stateSource(source, spell, compiled, passiveOptions));
     if (knownSpell?.effects) spell.effects = structuredClone(knownSpell.effects);
     if (knownSpell?.coverage) spell.classification = knownSpell.coverage;
     if (knownSpell?.coverageNote) spell.coverageNote = knownSpell.coverageNote;

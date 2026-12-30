@@ -93,7 +93,7 @@ Also open: the exact moment of the empowered attack.
 
 ## E - Stacked Deck
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: f223aae7a2bbb21f62b108c4280b9bcf5432159d5f56e7bf70cbb3dd0122b17d
 
@@ -102,17 +102,27 @@ Description signature: f223aae7a2bbb21f62b108c4280b9bcf5432159d5f56e7bf70cbb3dd0
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Basic attacks advance a fourth-attack bonus-damage cycle. The source is assigned to the attack-cycle family, but a complete reviewed binding has not been compiled yet.
+All values come from the patch data.
 
-### Stacked Deck Remaining Combat Behavior
+### Stacked Deck Attack speed
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: attack-cycle
-- Reason: Basic attacks advance a fourth-attack bonus-damage cycle. The source is assigned to the attack-cycle family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: All values come from the patch data.
 
-Passive: Twisted Fate gains % Attack Speed and every 4th Attack deals an additional magic damage.
+15 / 25 / 35 / 45 / 55%
+
+### Stacked Deck
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: stacking-proc
+- Reason: All values come from the patch data.
+
+65 / 90 / 115 / 140 / 165 + 20% bonus AD + 40% AP
 
 ## R - Destiny
 

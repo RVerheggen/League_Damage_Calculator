@@ -106,4 +106,4 @@ Persistent always-on attack modifiers such as Teemo E, Warwick P, and Gwen P are
 
 ## Next implementation boundary
 
-The next reusable runtime shape is automatic-attack-sequence for Kled W. It needs a cooldown-ready condition that can start a passive sequence from a basic attack without exposing a false cast control. After that, recurring-attack-state should add typed post-hit catch results for Draven Q. Fixed-count candidates should then be selected by shared operation needs, with Xin Zhao Q and Taric P grouped around per-hit cooldown changes, and Rek'Sai Q grouped around duration refresh on consumption.
+The candidates above, including Kled W, Draven Q, Xin Zhao Q, Rek'Sai Q, and Xayah W, are modeled in `abilityStateCatalog` in `scripts/passive-catalog.ts` with the same shared blocks as the passives. The next step is the abilities that are only partly modeled.

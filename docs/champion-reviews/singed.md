@@ -106,7 +106,7 @@ Singed flings an enemy over his shoulder, dealing plus % max Health magic damage
 
 ## R - Insanity Potion
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: 944cb98678e1f400dc11702cf4fd62bf081cda54d39e5af75a881a6d0fa1c315
 
@@ -115,14 +115,34 @@ Description signature: 944cb98678e1f400dc11702cf4fd62bf081cda54d39e5af75a881a6d0
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the resistance-modifier family, but a complete reviewed binding has not been compiled yet.
+All values come from the patch data. Set "Insanity Potion" on the champion. All values come from the patch data.
 
-### Insanity Potion Remaining Combat Behavior
+### Insanity Potion Ability power
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: resistance-modifier
-- Reason: The full patch description is retained and assigned to the resistance-modifier family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: All values come from the patch data.
 
-Singed drinks a potent brew of chemicals, granting him Ability Power, Armor, Magic Resist, Move Speed, Health Regen, and Mana Regen for seconds. During this effect, Singed's Poison Trail also applies % Grievous Wounds for second.
+25 / 55 / 85 / 115 / 145
+
+### Insanity Potion Armor
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: Set "Insanity Potion" on the champion. All values come from the patch data.
+
+25 / 55 / 85 / 115 / 145
+
+### Insanity Potion Magic resist
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: Set "Insanity Potion" on the champion. All values come from the patch data.
+
+25 / 55 / 85 / 115 / 145

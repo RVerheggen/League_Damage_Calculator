@@ -50,7 +50,7 @@ Arms the next qualifying hit for 4.5 seconds.
 
 ## W - Courage
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: dd8320f4cf093418b2d8ef5fbf015f258ac0f46d5a0fdee4ee302922d53e61d2
 
@@ -59,17 +59,47 @@ Description signature: dd8320f4cf093418b2d8ef5fbf015f258ac0f46d5a0fdee4ee302922d
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet.
+All values come from the patch data. Set "Courage" on the champion. All values come from the patch data.
 
-### Courage Remaining Combat Behavior
+### Courage Armor
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: shield-with-lockout
-- Reason: The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: All values come from the patch data.
 
-Passive: Garen has bonus Armor and bonus Magic Resist. Killing units permanently grants resists, up to a max of . Active: Garen steels his courage for seconds, reducing incoming damage by %. He also gains Shield and % Tenacity for seconds.
+number of resists
+
+### Courage Magic resist
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: All values come from the patch data.
+
+number of resists
+
+### Courage
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: conditional-amplifier
+- Reason: Set "Courage" on the champion. All values come from the patch data.
+
+25 / 29 / 33 / 37 / 41% less damage
+
+### Courage Shield
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: shield-with-lockout
+- Reason: Set "Courage" on the champion. All values come from the patch data.
+
+65 / 85 / 105 / 125 / 145 + 18% bonus health
 
 ## E - Judgment
 

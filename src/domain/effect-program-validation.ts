@@ -81,6 +81,7 @@ function operationFormulas(operation: EffectOperation) {
   else if (operation.type === "defer-damage") formulas.push(["share", operation.share], ["seconds", operation.seconds]);
   else if (operation.type === "shield-reduction") formulas.push(["formula", operation.formula], ["duration", operation.duration]);
   else if (operation.type === "cooldown-modifier") formulas.push(["formula", operation.formula]);
+  else if (operation.type === "summon") formulas.push(["formula", operation.formula], ["rate", operation.rate], ["delay", operation.delay], ["duration", operation.duration], ["onHit", operation.onHit]);
   else if (operation.type === "schedule-damage") formulas.push(
     ["formula", operation.formula],
     ["delay", operation.delay],

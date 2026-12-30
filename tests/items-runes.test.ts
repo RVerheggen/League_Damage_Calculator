@@ -11,13 +11,13 @@ const { patch } = read<{ patch: string }>("../public/data/current.json");
 const load = (folder: string) => ({
   items: new Map(read<ItemDefinition[]>(`${folder}/items.json`).map((item) => [item.id, item])),
   runes: new Map(read<RuneDefinition[]>(`${folder}/runes.json`).map((rune) => [rune.id, rune])),
-  champions: new Map([67, 81, 86, 103, 157].filter((id) => existsSync(new URL(`${folder}/champions/${id}.json`, import.meta.url))).map((id) => [id, read<ChampionDefinition>(`${folder}/champions/${id}.json`)])),
+  champions: new Map([67, 81, 86, 103, 157, 427].filter((id) => existsSync(new URL(`${folder}/champions/${id}.json`, import.meta.url))).map((id) => [id, read<ChampionDefinition>(`${folder}/champions/${id}.json`)])),
 });
 const pinned = load("./fixtures/16.16");
 const current = load(`../public/data/${patch}`);
 const closeTo = (actual: number, expected: number, label = "") => assert.ok(Math.abs(actual - expected) < 0.01, `${label} ${actual} is not close to ${expected}`);
 
-const [VAYNE, EZREAL, GAREN, AHRI, YASUO] = [67, 81, 86, 103, 157];
+const [VAYNE, EZREAL, GAREN, AHRI, YASUO, IVERN] = [67, 81, 86, 103, 157, 427];
 type Step = [key: string, delay?: number, parameters?: Record<string, boolean | number | string>, outcome?: "normal" | "miss" | "crit"];
 type Build = { items?: number[]; runes?: number[]; shards?: number[]; ad?: number; ap?: number; level?: number; inputs?: Record<string, boolean | number>; ownHealth?: number; derived?: boolean };
 type Target = Omit<Build, "ownHealth"> & { health?: number; maxHealth?: number; armor?: number; magicResist?: number; championId?: number };
@@ -332,6 +332,9 @@ test("Plated Steelcaps lower basic attack damage of abilities, but no other abil
   closeTo(kept(YASUO, [["Q"]]), 0.9);
   closeTo(kept(EZREAL, [["R"]]), 1);
   closeTo(kept(AHRI, [oneOrb]), 1);
+  // Two attacks of Daisy count, and her shockwave does not.
+  const smash = (items: number[]) => run(IVERN, [["R"], ["WAIT", 3.5]], {}, { items }).steps.filter((step) => step.label === "Daisy").map((step) => step.postMitigation.total);
+  assert.deepEqual(smash([3047]).map((value, index) => Number((value / smash([])[index]).toFixed(3))), [0.9, 0.9, 1]);
   // Recurve Bow adds 15 on hit, which the boots leave alone.
   const bow = pinned.items.has(1043) ? [1043] : [];
   const plain = dealt(run(VAYNE, [["AA"]], { items: bow }))[0];

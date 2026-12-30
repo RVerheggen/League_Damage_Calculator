@@ -120,6 +120,7 @@ export const crowdControlWithoutDamage: Readonly<Record<string, { name: string; 
   "champion:58:W": { name: "Ruthless Predator", effect: "attack" },
   "champion:120:E": { name: "Devastating Charge", effect: "attack" },
   "champion:43:R": { name: "Mantra", effect: "later" },
+  "champion:427:R": { name: "Daisy!", effect: "later" },
   "champion:19:E": { name: "Primal Howl", effect: "later" },
   "champion:28:W": { name: "Allure", effect: "later" },
   "champion:51:W": { name: "Yordle Snap Trap", effect: "later" },
@@ -220,6 +221,9 @@ export const basicDamage: Readonly<Record<string, { name: string; cast?: true | 
   "champion:83:Q": { name: "Last Rites", attack: true },
   "champion:221:Q": { name: "Burst Fire", cast: true },
 };
+
+/** Every plant after the first deals this share of its damage to the same target. The game files leave it out. */
+export const laterPlants = { page: "Zyra", share: 0.5 } as const;
 
 /** Timings and amounts of runes that the game files leave out. */
 export const wikiGear = {

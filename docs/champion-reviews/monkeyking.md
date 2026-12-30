@@ -27,7 +27,7 @@ All values come from the patch data.
 
 ## Q - Crushing Blow
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 386ebf216d8e3f4d2cee100d5dc535e2391e49bb9d1a9b7f52e3d0f5d09a4130
 
@@ -36,7 +36,7 @@ Description signature: 386ebf216d8e3f4d2cee100d5dc535e2391e49bb9d1a9b7f52e3d0f5d
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-All values come from the patch data. Not included yet: The hits of the clone are not included.
+All values come from the patch data.
 
 ### Crushing Blow Armor Reduction
 
@@ -68,19 +68,29 @@ All values come from the patch data. Not included yet: The hits of the clone are
 
 Q is ready 0.5 seconds sooner
 
-### Crushing Blow Other Effects
+### Crushing Blow Armor Reduction
 
 - Relevance: both
-- Disposition: custom
-- Coverage: unsupported
-- Template or handler: champion:62:Q:review-required
-- Reason: Not included yet: The hits of the clone are not included.
+- Disposition: template
+- Coverage: modeled
+- Template or handler: resistance-modifier
+- Reason: All values come from the patch data.
 
-The hits of the clone are not included.
+10 / 15 / 20 / 25 / 30%
+
+### Clone
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: limited-attack-state
+- Reason: All values come from the patch data.
+
+(number of stacks) x (20 / 45 / 70 / 95 / 120 + 50% bonus AD)
 
 ## W - Warrior Trickster
 
-Coverage: out-of-scope
+Coverage: modeled
 
 Description signature: f464ce76fd8d80689f218c8544ab9f2dcf4475935f108b63786e9a3301ee236d
 
@@ -89,17 +99,17 @@ Description signature: f464ce76fd8d80689f218c8544ab9f2dcf4475935f108b63786e9a330
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+Set "Clone Attacks" on a combo step. All values come from the patch data.
 
-### Warrior Trickster
+### Clone
 
-- Relevance: neither
-- Disposition: out-of-scope
-- Coverage: out-of-scope
-- Template or handler: none
-- Reason: The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: automatic-attack-sequence
+- Reason: Set "Clone Attacks" on a combo step. All values come from the patch data.
 
-Wukong dashes and becomes Invisible for second, leaving behind a stationary Clone for seconds. The Clone Attacks nearby enemies Wukong has recently damaged and will mimic his ultimate, each dealing % of normal damage.
+35 / 40 / 45 / 50 / 55% total AD per hit, attacking on its own until the last step
 
 ## E - Nimbus Strike
 
@@ -145,7 +155,7 @@ Description signature: 6edeb38c640e05e0748abb0d0b342b60a574fa0e0fa3e6f4b1a2d94e8
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Every hit of this ability can be chosen, and nothing else in its text changes the damage. Besides the damage it only knocks up and changes move speed.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. All values come from the patch data. Besides the damage it only knocks up and changes move speed.
 
 ### Cyclone Damage
 
@@ -156,6 +166,16 @@ Every hit of this ability can be chosen, and nothing else in its text changes th
 - Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
 All damage parts come from the patch data.
+
+### Clone
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: limited-attack-state
+- Reason: All values come from the patch data.
+
+(number of stacks) x (275% total AD + 8 / 12 / 16 / 20 / 24% target max health)
 
 ### Cyclone
 

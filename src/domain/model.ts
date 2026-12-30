@@ -40,6 +40,8 @@ export type EffectEvent =
   | "incoming-damage"
   | "action-complete"
   | "time-advanced"
+  /** A pet or clone of the owner hits with an attack of its own. */
+  | "summon-hit"
   | "expiry"
   /** A second health bar ran out and the champion fights on with the first. */
   | "health-bar-lost"
@@ -158,6 +160,23 @@ export type EffectOperation =
       /** The amount follows from damage that was already reduced, so it is not reduced again. */
       settled?: boolean;
     }
+  /** Something that fights along at its own pace until the last step of the combo. The first attack comes one full attack after the delay. */
+  | {
+      type: "summon"; key: string; label: string; damageType: DamageType; formula: FormulaNode; formulaLabel: string;
+      /** Attacks per second, read again for every attack. */
+      rate: FormulaNode;
+      delay?: FormulaNode; duration?: FormulaNode;
+      /** The share of on-hit damage it applies. Runes never count. Without it there are no on-hit effects. */
+      onHit?: FormulaNode;
+      /** It copies the attacks of the owner: basic attack damage that can strike critically. */
+      copies?: boolean;
+      /** The game treats its hits as basic attack damage. */
+      basic?: boolean;
+      /** It waits while this state of the owner lasts. */
+      pausedBy?: string;
+    }
+  /** That summon attacks right away instead of waiting for its next attack. */
+  | { type: "hurry-summon"; key: string; label: string }
   | { type: "trace"; label: string; description: string };
 
 export type EffectTriggerDefinition = {

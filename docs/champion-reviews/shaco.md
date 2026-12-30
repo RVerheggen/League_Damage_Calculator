@@ -156,7 +156,7 @@ The passive part only slows.
 
 ## R - Hallucinate
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 4e61bc27256587c7bba102d21c4fbdd42842eeb0c5941341d1bda5bfe238c21e
 
@@ -165,7 +165,7 @@ Description signature: 4e61bc27256587c7bba102d21c4fbdd42842eeb0c5941341d1bda5bfe
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Every hit of this ability can be chosen. Not included yet: The attacks of the clone and the damage of its three boxes are not included.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. Set "Clone Attacks" on a combo step. All values come from the patch data. Set "Boxes that hit" on a combo step. All values come from the patch data.
 
 ### Hallucinate Damage
 
@@ -173,16 +173,26 @@ Every hit of this ability can be chosen. Not included yet: The attacks of the cl
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: Every hit of this ability can be chosen.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
 All damage parts come from the patch data.
 
-### Hallucinate Other Effects
+### Clone
 
-- Relevance: attacker
-- Disposition: custom
-- Coverage: unsupported
-- Template or handler: champion:35:R:review-required
-- Reason: Not included yet: The attacks of the clone and the damage of its three boxes are not included.
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: automatic-attack-sequence
+- Reason: Set "Clone Attacks" on a combo step. All values come from the patch data.
 
-The attacks of the clone and the damage of its three boxes are not included.
+60% total AD per hit, attacking on its own until the last step
+
+### Mini Boxes
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: automatic-attack-sequence
+- Reason: Set "Boxes that hit" on a combo step. All values come from the patch data.
+
+25 / 50 / 75 / 100 / 125 + 15% AP per hit, attacking on its own until the last step

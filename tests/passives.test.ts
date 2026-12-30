@@ -147,7 +147,73 @@ test("pets attack on their own between steps", () => {
   const helped = totals(run(83, [["AA"], ["AA", 2]], { inputs: { "champion:83:P:MistWalkers": 2 } }));
   closeTo(helped[0], alone[0]);
   assert.ok(helped[1] > alone[1]);
-  sameAs(totals(run(143, [["AA"], ["AA", 2]], { inputs: { "champion:143:P:Plants": 2 } }), "magic"), [0, 30]);
+  sameAs(totals(run(143, [["AA"], ["AA", 2]], { inputs: { "champion:143:P:Plants": 1 } }), "magic"), [0, 15]);
+  // Every plant after the first deals half damage, and inside the thicket they all deal 150%.
+  sameAs(totals(run(143, [["AA"], ["AA", 2]], { inputs: { "champion:143:P:Plants": 3 } }), "magic"), [0, 30]);
+  sameAs(totals(run(143, [["AA"], ["R"], ["AA", 2]], { inputs: { "champion:143:P:Plants": 1 } }), "magic"), [0, 200, 22.5]);
+});
+
+const summoned = (result: ReturnType<typeof run>, label: string) => result.steps.filter((step) => step.label === label).map((step) => step.preMitigation.total);
+
+test("Daisy attacks after her cast, and every third attack is a shockwave", () => {
+  const daisy = (delay: number, build: Build = {}, on = true) => summoned(run(427, [["R", 0, "normal", { passiveDaisyAttacks: on }], ["WAIT", delay]], build), "Daisy");
+  // 0.975 attacks per second.
+  sameAs(daisy(7.5), [70, 70, 90, 70, 70, 90, 70]);
+  sameAs(daisy(1), []);
+  sameAs(daisy(7.5, {}, false), []);
+  // Recurve Bow adds 15 on hit to her attacks, but not to the shockwave.
+  sameAs(daisy(3.5, { items: [1043] }), [85, 85, 90]);
+  // She stops with the last step, and the attack knows which cast it belongs to.
+  const result = run(427, [["R"], ["AA", 2]]);
+  assert.equal(summoned(result, "Daisy").length, 1);
+  assert.equal(result.steps.find((step) => step.label === "Daisy")!.causedBy, "s0");
+});
+
+test("the Maiden marks the target for the next attack or Mourning Mist", () => {
+  const steps: Step[] = [["R"], ["WAIT", 2.2], ["AA"], ["AA", 0.1]];
+  const magic = (result: ReturnType<typeof run>) => result.steps.filter((step) => step.label === "Basic Attack").map((step) => step.preMitigation.magic);
+  // 2% of 1000 health, once per mark.
+  sameAs(magic(run(83, steps)), [20, 0]);
+  sameAs(magic(run(83, [["R", 0, "normal", { passiveMaidenOfTheMistAttacks: false }], ...steps.slice(1)])), [0, 0]);
+  const mist = (delay: number) => run(83, [["R"], ["E", delay]]).steps.at(-1)!.preMitigation.magic;
+  closeTo(mist(2.2) - mist(0.5), 20);
+  // The two Mist Walkers she brings count without the setting, and never more than four.
+  const walkers = (count: number, attacks: boolean) => run(83, [["R", 0, "normal", { passiveMaidenOfTheMistAttacks: attacks }], ["WAIT", 2.2]], { inputs: { "champion:83:P:MistWalkers": count } }).steps.at(-1)!.preMitigation.physical;
+  assert.ok(walkers(0, false) > 0);
+  closeTo(walkers(0, false), walkers(0, true));
+  closeTo(walkers(2, true), 2 * walkers(0, true));
+  closeTo(walkers(4, true), walkers(2, true));
+});
+
+test("Shaco's clone fights until it explodes, and then its boxes do", () => {
+  const steps = (seconds: number, wait: number): Step[] => [["R", 0, "normal", { seconds }], ["WAIT", wait]];
+  sameAs(summoned(run(35, steps(4, 4)), "Clone"), [60, 60]);
+  sameAs(summoned(run(35, steps(4, 4), { items: [1043] }), "Clone").slice(0, 1), [60 + 0.6 * 15]);
+  sameAs(summoned(run(35, steps(4, 4)), "Hallucinate"), [0, 150]);
+  // Without a wait it explodes at once. The three boxes deal 25 each.
+  const now = run(35, steps(0, 0.8));
+  sameAs(summoned(now, "Hallucinate"), [150]);
+  sameAs(summoned(now, "Clone"), []);
+  sameAs(summoned(now, "Mini Boxes"), [75]);
+  sameAs(summoned(run(35, [["R", 0, "normal", { passiveBoxesThatHit: 1 }], ["WAIT", 0.8]]), "Mini Boxes"), [25]);
+  // They are gone after six seconds.
+  assert.equal(summoned(run(35, steps(0, 20)), "Mini Boxes").length, 8);
+});
+
+test("Wukong's clone attacks, copies Crushing Blow and spins along", () => {
+  sameAs(summoned(run(62, [["W"], ["WAIT", 20]]), "Clone"), [40, 40]);
+  // Crushing Blow makes it attack at once, with 40% of the bonus damage, and lowers the armor for later hits.
+  const bonus = run(62, [["Q"], ["AA"]]).steps.at(-1)!.preMitigation.total - 100;
+  const blow = run(62, [["W"], ["Q", 0.1]], { armor: 100 });
+  sameAs(summoned(blow, "Clone"), [40 + 0.4 * bonus]);
+  const attack = (steps: Step[]) => run(62, steps, { armor: 100 }).steps.find((step) => step.label === "Basic Attack")!.postMitigation.total;
+  closeTo(attack([["W"], ["AA", 0.1]]), 50);
+  assert.ok(attack([["W"], ["Q", 0.1], ["AA", 0.1]]) > 50 + bonus / 2);
+  // Both spin, and the clone does not attack meanwhile.
+  const spin = run(62, [["W"], ["R", 0.1], ["WAIT", 1.9]]);
+  const [own, copy] = ["Cyclone ", "Cyclone - Clone"].map((name) => spin.steps.filter((step) => step.label.startsWith(name) && step.label.includes("/") && (name.includes("-") || !step.label.includes("-"))).reduce((sum, step) => sum + step.preMitigation.total, 0));
+  closeTo(copy, 0.4 * own);
+  sameAs(summoned(spin, "Clone"), []);
 });
 
 test("Fizz takes a fixed amount off every separate hit", () => {

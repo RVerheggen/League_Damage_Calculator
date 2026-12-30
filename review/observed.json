@@ -3710,6 +3710,20 @@
         "Cooldown": "8 / 7.5 / 7 / 6.5 / 6"
       }
     },
+    "champion:62:W": {
+      "name": "Wukong W - Warrior Trickster",
+      "binding": "bound",
+      "description": "Wukong dashes and becomes Invisible for second, leaving behind a stationary Clone for seconds. The Clone Attacks nearby enemies Wukong has recently damaged and will mimic his ultimate, each dealing % of normal damage.",
+      "values": {
+        "CloneDamageMod": "0.35 / 0.4 / 0.45 / 0.5 / 0.55",
+        "StealthDuration": "1",
+        "CloneDuration": "4",
+        "DashSpeed": "900",
+        "RangeClamp": "300",
+        "MinRange": "100",
+        "Cooldown": "22 / 21 / 20 / 19 / 18"
+      }
+    },
     "champion:62:E": {
       "name": "Wukong E - Nimbus Strike",
       "binding": "bound",

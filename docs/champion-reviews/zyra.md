@@ -23,7 +23,7 @@ Set "Plants" on the champion. All values come from the patch data.
 - Template or handler: automatic-attack-sequence
 - Reason: Set "Plants" on the champion. All values come from the patch data.
 
-15 to 75 by level + 20% AP per hit, attacking on their own
+15 to 75 by level + 20% AP per hit, more after an ability, attacking on their own
 
 ## Q - Deadly Spines
 
@@ -96,7 +96,7 @@ All damage parts come from the patch data.
 
 ## R - Stranglethorns
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 70a52b05883ad43e034a9d0436de64f2acc21994c7ad5bc7893aaae4066fc303
 
@@ -105,7 +105,7 @@ Description signature: 70a52b05883ad43e034a9d0436de64f2acc21994c7ad5bc7893aaae40
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Every hit of this ability can be chosen. Not included yet: The bonus damage of plants inside the thicket is not included.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
 ### Stranglethorns Damage
 
@@ -113,16 +113,6 @@ Every hit of this ability can be chosen. Not included yet: The bonus damage of p
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: Every hit of this ability can be chosen.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
 All damage parts come from the patch data.
-
-### Stranglethorns Other Effects
-
-- Relevance: attacker
-- Disposition: custom
-- Coverage: unsupported
-- Template or handler: champion:143:R:review-required
-- Reason: Not included yet: The bonus damage of plants inside the thicket is not included.
-
-The bonus damage of plants inside the thicket is not included.

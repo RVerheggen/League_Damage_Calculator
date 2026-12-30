@@ -116,7 +116,7 @@ All damage parts come from the patch data.
 
 ## R - Eulogy of the Isles
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 24cf86d230a9ef08c925b758d6577e20f8bef98f9627036b1f5ee3b62df4496f
 
@@ -125,24 +125,34 @@ Description signature: 24cf86d230a9ef08c925b758d6577e20f8bef98f9627036b1f5ee3b62
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Set "Marked by the Maiden" on a combo step. All values come from the patch data. Not included yet: The own attacks of the Maiden are not included.
+Set "Maiden of the Mist Attacks" on a combo step. All values come from the patch data. All values come from the patch data.
 
-### Eulogy of the Isles
+### Maiden of the Mist
 
 - Relevance: both
 - Disposition: template
 - Coverage: modeled
-- Template or handler: on-hit
-- Reason: Set "Marked by the Maiden" on a combo step. All values come from the patch data.
+- Template or handler: automatic-attack-sequence
+- Reason: Set "Maiden of the Mist Attacks" on a combo step. All values come from the patch data.
 
-2 / 2.5 / 3 / 3.5 / 4% target max health
+50 / 75 / 100 / 125 / 150 + 30% bonus AD per hit, attacking on its own until the last step
 
-### Eulogy of the Isles Other Effects
+### Mist Walkers
 
 - Relevance: both
-- Disposition: custom
-- Coverage: unsupported
-- Template or handler: champion:83:R:review-required
-- Reason: Not included yet: The own attacks of the Maiden are not included.
+- Disposition: template
+- Coverage: modeled
+- Template or handler: automatic-attack-sequence
+- Reason: All values come from the patch data.
 
-The own attacks of the Maiden are not included.
+2 / 3 / 4 / 5 / 6 more
+
+### Eulogy of the Isles - Touch of the Maiden
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: mark-and-consume
+- Reason: All values come from the patch data.
+
+2 / 2.5 / 3 / 3.5 / 4% target max health

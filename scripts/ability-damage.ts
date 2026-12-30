@@ -1,4 +1,4 @@
-import type { AbilityDamageDefinition, AbilityDamagePart, ActionParameterDefinition, DamageCondition, DamageType } from "../src/domain/model.ts";
+import type { AbilityDamageDefinition, AbilityDamagePart, ActionParameterDefinition, DamageCondition, DamageOverTime, DamageType } from "../src/domain/model.ts";
 import type { FormulaNode } from "../src/domain/formula.ts";
 
 /**
@@ -15,6 +15,29 @@ import type { FormulaNode } from "../src/domain/formula.ts";
  *   "#bonusAttackSpeed/ASPerTick"      a stat of the champion, or any other value, divided by a fixed value
  */
 type Count = string | RegExp | number;
+/**
+ * When damage lands that takes time. Seconds and tick counts are names from the patch data or read from the text.
+ * With a control for the number of hits every hit is one tick, unless each of those hits stands for a second (`perSecond`).
+ */
+export type Over = {
+  /** The full duration. */
+  lasts?: Count;
+  /** Seconds between two ticks, or ticks per second. Without either, `UNKNOWN_TICK` is used. */
+  every?: Count; rate?: Count;
+  /** The number of ticks that share the damage of one hit. */
+  ticks?: Count;
+  perSecond?: boolean;
+  /** The first tick comes at the start. */
+  now?: boolean;
+  /** Starts this much later. With `afterInput` it waits for the seconds chosen on the combo step. */
+  after?: Count; afterInput?: string;
+  /** Waits this long at full charge, and shorter with less. */
+  charged?: Count;
+  /** This share lands with the cast. */
+  upfront?: string;
+};
+/** Seconds between two ticks for abilities that do not have it in the game files. Most of the others use this value. */
+export const UNKNOWN_TICK = 0.5;
 type PartOptions = {
   type?: DamageType; label?: string; when?: DamageCondition[]; atLeast?: string;
   /** What a critical strike deals instead. Adds a control for the number of critical hits. */
@@ -25,6 +48,8 @@ type PartOptions = {
   rank?: { key: string; ranks: number; free?: number };
   /** The share of the damage that is left without any charge. */
   uncharged?: number;
+  /** Damage over time, or a hit that lands later. Without it the damage lands with the cast. */
+  over?: Over;
 };
 type HealthBand = { above?: string | RegExp; below?: string | RegExp };
 type PartSource = PartOptions & HealthBand & {
@@ -36,7 +61,7 @@ type PartSource = PartOptions & HealthBand & {
   grows?: string;
   fades?: string;
 };
-type OptionSource = Omit<ActionParameterDefinition, "defaultValue" | "max"> & { defaultValue?: boolean | number | string; max?: Count };
+type OptionSource = Omit<ActionParameterDefinition, "defaultValue" | "min" | "max"> & { min?: Count; defaultValue?: boolean | number | string; max?: Count };
 export type Fragment = { options?: OptionSource[]; parts?: PartSource[]; recast?: DamageCondition[]; gap?: string; covered?: string };
 
 /** Stands for every behavior that the text of an ability can mention. */
@@ -66,7 +91,8 @@ export const repeat = (value: string, label: string, max: Count, options: PartOp
   return {
     options: [{ id, type: "number", label, min, max, step: 1, ...(start === undefined ? {} : { defaultValue: start }) }],
     parts: [
-      ...(first ? [{ value: first, ...rest }] : []),
+      // The first hit lands with the cast, and only the ones after it take time.
+      ...(first ? [{ value: first, ...rest, over: undefined }] : []),
       { value, ...(to ? { to, by: {} } : {}), hits: { option: id, minus: first ? 1 : 0 }, ...rest },
     ],
   };
@@ -102,6 +128,10 @@ export const repeatable = (value: string): Fragment => ({
 });
 /** A control that only matters for a later step, such as an attack that this ability empowers. */
 export const option = (id: string, label: string, defaultValue: boolean): Fragment => ({ options: [{ id, type: "boolean", label, defaultValue }] });
+/** How long an ability waits when the player can also set it off early. Hits use it with `afterInput: "seconds"`. */
+export const seconds = (max: Count, min: Count = 0, label = "Seconds until it goes off"): Fragment => ({ options: [{ id: "seconds", type: "number", label, min, max, step: 0.25 }] });
+/** One hit that waits for those seconds. */
+export const fused = (value: string, max: Count, min: Count = 0): Fragment[] => [seconds(max, min), hit(value, { over: { afterInput: "seconds" } })];
 /** Something the options above still leave out, which keeps the ability marked as partly modeled. */
 export const gap = (text: string): Fragment => ({ gap: text });
 /** A behavior the text mentions that the passive catalog already includes, named as in `otherEffects`. */
@@ -212,7 +242,11 @@ export function compileAbilityDamage(fragments: Fragment[], source: AbilitySourc
     return (parts as number[]).reduce((total, entry) => node.type === "sum" ? total + entry : total * entry, node.type === "sum" ? 0 : 1);
   };
   const limits = new Map<string, FormulaNode>();
-  const parameters = fragments.flatMap((fragment) => fragment.options ?? []).map(({ max, defaultValue, ...option }): ActionParameterDefinition => {
+  const amountOf = (from: Count) => typeof from === "number" ? from : typeof from === "string" ? from.split(" + ").reduce((total, name) => total + constant(name), 0) : constant(from);
+  const parameters = fragments.flatMap((fragment) => fragment.options ?? []).map(({ max, defaultValue, ...rest }): ActionParameterDefinition => {
+    const { min } = rest;
+    // Setting it on top keeps the fields in their order, so a new patch only shows real changes.
+    const option = { ...rest, ...(min === undefined ? {} : { min: amountOf(min) }) } as Omit<ActionParameterDefinition, "defaultValue">;
     if (max === undefined) return { ...option, defaultValue: defaultValue ?? false };
     let maximum: number;
     if (typeof max === "number") maximum = max;
@@ -227,7 +261,9 @@ export function compileAbilityDamage(fragments: Fragment[], source: AbilitySourc
       maximum = max.endsWith("-1") ? amount - 1 : amount;
     } else maximum = constant(max);
     if (!Number.isFinite(maximum) || maximum < (option.min ?? 0)) throw new Error(`${option.label} has no usable maximum`);
-    return { ...option, max: Math.floor(maximum), defaultValue: defaultValue ?? Math.floor(maximum) };
+    const step = option.step ?? 1;
+    const highest = Math.floor(maximum / step + 1e-6) * step;
+    return { ...option, max: highest, defaultValue: defaultValue ?? highest };
   });
   const crits = fragments.flatMap((fragment) => fragment.parts ?? []).filter((part) => part.crit);
   if (crits.length) {
@@ -240,6 +276,24 @@ export function compileAbilityDamage(fragments: Fragment[], source: AbilitySourc
     // An option used by several versions of the ability always stays visible.
     return [entry.id, when && shared.every((other) => JSON.stringify(other.when) === JSON.stringify(when)) ? entry : rest];
   })).values()];
+  const timing = (from: Over, counted: FormulaNode | undefined, most: FormulaNode | number | undefined): DamageOverTime => {
+    const every = from.every !== undefined ? amountOf(from.every) : from.rate !== undefined ? 1 / amountOf(from.rate) : undefined;
+    const shared = { delay: from.after === undefined ? 0 : amountOf(from.after), ...(from.afterInput ? { delayInput: from.afterInput } : {}), ...(from.charged === undefined ? {} : { delayInput: "chargePercent", delayScale: amountOf(from.charged) / 100 }), ...(from.now ? { now: true } : {}), ...(from.upfront ? { upfront: amountOf(from.upfront) } : {}) };
+    const checked = (over: DamageOverTime) => {
+      if ([over.every, over.lasts, over.ticks].some((entry) => entry !== undefined && !(entry > 0))) throw new Error("The time between two ticks cannot be read");
+      return over;
+    };
+    if (from.perSecond) return checked({ ...shared, every: every ?? UNKNOWN_TICK, ticks: Math.round(1 / (every ?? UNKNOWN_TICK)) });
+    // Only a delay: the whole hit lands at the end of it.
+    if (from.lasts === undefined && every === undefined) return { ...shared, every: 0, now: true };
+    if (counted) {
+      if (every !== undefined) return checked({ ...shared, every });
+      const lasts = amountOf(from.lasts!);
+      return checked(typeof most === "number" ? { ...shared, every: lasts / most } : { ...shared, lasts, most });
+    }
+    const ticks = from.ticks !== undefined ? amountOf(from.ticks) : Math.max(1, Math.round(amountOf(from.lasts!) / (every ?? UNKNOWN_TICK)));
+    return checked({ ...shared, ticks, every: every ?? amountOf(from.lasts!) / (from.now ? ticks - 1 : ticks) });
+  };
   const parts = fragments.flatMap((fragment) => fragment.parts ?? []).map((part): AbilityDamagePart => {
     const { value, typeOf } = part.rank ? valueReader({ ...source, ranks: part.rank.ranks }) : reader;
     let formula = value(part.value);
@@ -262,6 +316,8 @@ export function compileAbilityDamage(fragments: Fragment[], source: AbilitySourc
     const change = part.grows ?? part.fades;
     // Hits that change by a fixed step are worth the average of the first and the last one.
     if (change && counted) formula = product(formula, sum(literal(1), product(literal(part.grows ? 0.5 : -0.5), value(change), sum(counted, literal(-1)))));
+    const over = part.over && timing(part.over, counted, part.hits?.option ? limits.get(part.hits.option) ?? parameters.find((entry) => entry.id === part.hits!.option)?.max : undefined);
+    if (over && change) over.change = product(literal(part.grows ? 1 : -1), value(change));
     const share = (text: string | number): FormulaNode | undefined => typeof text === "number" ? literal(text)
       : !text.endsWith("?") ? value(text) : source.data(text.slice(0, -1)) ? value(text.slice(0, -1)) : undefined;
     const onHit = part.onHit === undefined ? undefined : share(part.onHit);
@@ -273,6 +329,7 @@ export function compileAbilityDamage(fragments: Fragment[], source: AbilitySourc
       ...(onHit ? { onHit: part.onHitTo && position ? { type: "between", from: onHit, to: value(part.onHitTo), position, scale: "target missing health" } as FormulaNode : onHit } : {}),
       ...(part.rank ? { rankOf: part.rank.key, ...(part.rank.free ? { freeRanks: part.rank.free } : {}) } : {}),
       ...(counted ? { hits: part.hits?.minus ? sum(counted, literal(-part.hits.minus)) : counted } : {}),
+      ...(over ? { over } : {}),
       ...(part.when?.length ? { when: part.when } : {}),
       ...(part.above ? { aboveHealth: health(part.above) } : {}),
       ...(part.below ? { belowHealth: health(part.below) } : {}),

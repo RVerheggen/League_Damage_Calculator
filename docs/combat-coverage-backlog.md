@@ -57,7 +57,14 @@ The runtime supports counters, refresh, consumption, expiry, buffs, debuffs, shi
 491 abilities have their damage described in `scripts/ability-damage-catalog.ts`: extra hits, repeated hits, charge, recasts, conditional versions, missing health, and mixed damage types. Damage names point to the patch data, so numbers follow each patch.
 
 - By default a cast is complete and lands every hit on one enemy at full charge. Bonuses that need earlier setup start off.
-- Damage over time is counted at the moment of the cast.
+- Damage over time and delayed hits land after the cast (`over` in the catalog), with the duration and rate from the patch data. Every tick uses the health and resistances of its own moment. Known limits:
+  - An ability that can be set off early (`fused`) has a control for the seconds until it goes off. It starts at the full time.
+  - An ability that only reaches the target later sets off items, runes and marks when it lands, and a spell shield can stop it there.
+  - Travel time, cast time and the time to charge an ability (Varus Q, Sion Q) are not counted. Neither are delays the patch data does not name: Caitlyn R, Vel'Koz W and Rek'Sai R.
+  - Without a tick rate in the patch data, an ability ticks every half second.
+  - Ticks go on when the next step of the combo starts, also for channels that the step would interrupt.
+  - Casting again does not refresh or replace damage that is still running.
+  - Ticks do not refresh burns of items such as Liandry's Torment.
 - An ability is only Modeled when its text promises nothing else that matters. Anything that is missing keeps it Partially Modeled, with a note that names exactly what is missing.
 - Abilities whose whole effect is one hit are listed in `singleHits`. They are in the review ledger, so a changed text asks for a new review.
 

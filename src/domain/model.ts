@@ -286,6 +286,29 @@ export type ChampionStats = {
 
 export type DamageCondition = { parameter: string; values: Array<boolean | number | string> };
 
+/** When damage lands that does not come with the cast itself. All times are in seconds. */
+export type DamageOverTime = {
+  /** Time before it starts, on top of the cast. */
+  delay: number;
+  /** The same for a hit that waits for seconds the player chose, such as a channel that ends with a burst. */
+  delayInput?: string;
+  /** Seconds for every unit of that choice, such as a charge in percent. Without it the choice is in seconds. */
+  delayScale?: number;
+  /** Time between two ticks. */
+  every?: number;
+  /** Used instead when the number of hits depends on stats: the full duration and the full number of hits. */
+  lasts?: number;
+  most?: FormulaNode;
+  /** Ticks that share the damage of one hit. */
+  ticks?: number;
+  /** The first tick comes at the start instead of after one interval. */
+  now?: boolean;
+  /** This share lands with the cast. */
+  upfront?: number;
+  /** Every tick deals this share of the first one more or less than the one before it. */
+  change?: FormulaNode;
+};
+
 export type AbilityDamagePart = {
   label?: string;
   damageType: DamageType;
@@ -300,6 +323,7 @@ export type AbilityDamagePart = {
   freeRanks?: number;
   /** How often this part lands. Absent means once. */
   hits?: FormulaNode;
+  over?: DamageOverTime;
   /** Every condition must match the options chosen on the combo step. */
   when?: DamageCondition[];
   /** Shares of the target's max health, for damage that changes at a health threshold. */
@@ -558,6 +582,8 @@ export type SimulationResultNode = StepTrigger;
 
 export type SimulationStep = {
   id: string;
+  /** The combo step that caused this one, for damage that lands later. */
+  causedBy?: string;
   timestamp: number;
   label: string;
   preMitigation: DamageVector;

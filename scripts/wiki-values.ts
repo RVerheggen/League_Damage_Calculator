@@ -49,7 +49,6 @@ export const petsAtOwnSpeed = { 950: { page: "Naafiri" } } as const;
  */
 export const abilitiesApplyingOnHit: Readonly<Record<string, string>> = {
   "champion:19:Q": "Jaws of the Beast",
-  "champion:19:R": "Infinite Duress",
   "champion:28:E": "Whiplash",
   "champion:39:Q": "Bladesurge",
   "champion:41:Q": "Parrrley",

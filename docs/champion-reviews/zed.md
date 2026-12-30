@@ -115,7 +115,7 @@ Description signature: eb8b9303b1feb15d7931e68a4a3bd9971a242389b31de77fe75f7d408
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Every hit of this ability can be chosen. Not included yet: The share of the damage dealt during the mark that it repeats is not included. Its own damage counts right away instead of at the end of the mark.
+Every hit of this ability can be chosen. Not included yet: The share of the damage dealt during the mark that it repeats is not included.
 
 ### Death Mark Damage
 
@@ -133,6 +133,6 @@ All damage parts come from the patch data.
 - Disposition: custom
 - Coverage: unsupported
 - Template or handler: champion:238:R:review-required
-- Reason: Not included yet: The share of the damage dealt during the mark that it repeats is not included. Its own damage counts right away instead of at the end of the mark.
+- Reason: Not included yet: The share of the damage dealt during the mark that it repeats is not included.
 
-The share of the damage dealt during the mark that it repeats is not included. Its own damage counts right away instead of at the end of the mark.
+The share of the damage dealt during the mark that it repeats is not included.

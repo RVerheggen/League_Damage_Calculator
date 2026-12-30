@@ -1,6 +1,6 @@
 "use client";
 
-import type { ComboAction, SimulationResult } from "@/src/domain/model";
+import { addDamage, type ComboAction, type SimulationResult } from "@/src/domain/model";
 
 const rounded = (value: number) => Math.round(value).toLocaleString();
 const damageTypes = ["physical", "magic", "true"] as const;
@@ -22,6 +22,16 @@ export function Verdict({ result, combo, attackerName, attackerLevel, targetName
   const hits = result.steps
     .map((step) => ({ step, taken: Math.max(0, step.healthDamage - step.overkill) }))
     .filter((hit) => hit.taken > 0);
+  // Ticks of one ability that follow each other are one piece of the bar.
+  const pieces: Array<{ id: string; label: string; key?: string; taken: number; damage: SimulationResult["steps"][number]["postMitigation"] }> = [];
+  for (const { step, taken: amount } of hits) {
+    const owner = step.causedBy ?? step.id;
+    const last = pieces.at(-1);
+    if (last && step.causedBy && last.id === owner) {
+      last.taken += amount;
+      last.damage = addDamage(last.damage, step.postMitigation);
+    } else pieces.push({ id: owner, label: result.steps.find((entry) => entry.id === owner)?.label ?? step.label, key: keys.get(owner), taken: amount, damage: step.postMitigation });
+  }
   const taken = hits.reduce((total, hit) => total + hit.taken, 0);
   const left = result.steps.at(-1)?.targetHealth ?? result.openingStats.defender.currentHealth;
   const start = left + taken;
@@ -41,13 +51,13 @@ export function Verdict({ result, combo, attackerName, attackerLevel, targetName
   return (
     <section className="verdict" data-lethal={Boolean(result.lethalStepId)}>
       <div aria-live="polite" aria-atomic="true"><h1>{headline}</h1><p className="verdict-line">{line}</p></div>
-      <p className="health-caption">{targetName}&apos;s health bar. Each colored piece is one hit, starting on the right.</p>
-      <div className="health-bar" role="img" aria-label={`${rounded(left)} of ${rounded(full)} health left. ${hits.map((hit) => `${hit.step.label} takes ${rounded(hit.taken)}`).join(", ")}`}>
+      <p className="health-caption">{targetName}&apos;s health bar. Each colored piece is one hit or one run of ticks, starting on the right.</p>
+      <div className="health-bar" role="img" aria-label={`${rounded(left)} of ${rounded(full)} health left. ${pieces.map((piece) => `${piece.label} takes ${rounded(piece.taken)}`).join(", ")}`}>
         <span className="health-left" style={{ flexGrow: left }}><b>{rounded(left)} left</b></span>
-        {hits.slice().reverse().map(({ step, taken: amount }) => (
-          <span key={step.id} className="health-hit" style={{ flexGrow: amount }}>
-            {damageTypes.map((type) => step.postMitigation[type] > 0 && <i key={type} data-type={type} style={{ flexGrow: step.postMitigation[type] }} />)}
-            {keys.has(step.id) && <b>{keys.get(step.id)}</b>}
+        {pieces.map((piece, index) => ({ ...piece, index })).reverse().map(({ id, key, taken: amount, damage, index }) => (
+          <span key={`${id}-${index}`} className="health-hit" style={{ flexGrow: amount }}>
+            {damageTypes.map((type) => damage[type] > 0 && <i key={type} data-type={type} style={{ flexGrow: damage[type] }} />)}
+            {key && <b>{key}</b>}
           </span>
         ))}
         {full - start >= 1 && <span className="health-missing" style={{ flexGrow: full - start }} />}

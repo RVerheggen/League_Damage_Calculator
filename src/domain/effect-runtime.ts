@@ -85,6 +85,19 @@ export type ScheduledRuntimePacket = {
   from?: DamageSource;
   /** Damage that was already reduced once and is only paid later. */
   settled?: boolean;
+  /** One tick of an ability. The amount is worked out when it lands, because it can depend on the target's health. */
+  tick?: {
+    number: number;
+    /** The cast itself dealt nothing, so this is the first hit the target feels. */
+    first: boolean;
+    amount: (targetHealth: number) => DamageVector;
+    onHits: Array<(targetHealth: number) => number>;
+    action: ComboAction;
+    sourceId: string;
+    values: Record<string, boolean | number | string>;
+    /** What hitting the target sets off, for an ability that only reaches it now and not when it was cast. */
+    lands?: EffectEvent[];
+  };
   note: string;
 };
 

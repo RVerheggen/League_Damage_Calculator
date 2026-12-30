@@ -13,14 +13,14 @@ Generated from the machine-readable patch 16.24 review catalog. The catalog cont
 - direct-damage: 490
 - timed-stat-modifier: 186
 - limited-attack-state: 76
-- on-hit: 75
+- on-hit: 73
 - shield-with-lockout: 64
 - cooldown-modifier: 51
 - conditional-amplifier: 40
 - stacking-proc: 30
 - resistance-modifier: 26
 - arm-next-hit: 18
-- scheduled-damage: 16
+- scheduled-damage: 17
 - mark-and-consume: 12
 - attack-cycle: 11
 - timed-on-hit: 9

@@ -79,17 +79,17 @@ Description signature: e360cdf9583274ce8a9f24059de4ffa14ad8be9c205b28fbc780e0519
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Bellows Breath is a direct damage formula built from the patch data. The full breath deals a share of the target's maximum health.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Bellows Breath
+### Bellows Breath Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: Compiled as one structured formula for the generic direct-damage evaluator.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The full breath deals a share of the target's maximum health.
+All damage parts come from the patch data.
 
 ## E - Searing Charge
 

@@ -15,15 +15,15 @@ Validation: Reviewed against pinned CommunityDragon champion detail and BIN sour
 
 All values come from the patch data. Set "Reaches the center" on a combo step. All values come from the patch data.
 
-### Cosmic Creator - Stardust
+### Cosmic Creator Stardust
 
 - Relevance: both
 - Disposition: template
 - Coverage: modeled
-- Template or handler: on-hit
+- Template or handler: scheduled-damage
 - Reason: All values come from the patch data.
 
-(number of stacks) x (number of hits) x 100% target max health x 0.00031
+extra magic damage with every burst
 
 ### Cosmic Creator - Singularity
 

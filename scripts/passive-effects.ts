@@ -600,6 +600,14 @@ export const afterwards = (fragment: PassiveFragment): PassiveFragment => "build
   }) };
 } } : fragment;
 
+/** Another part that follows the ticks of the ability itself: every tick, or from the given one on. It counts after that tick. */
+export const onTicks = (fragment: PassiveFragment, from = 1): PassiveFragment => "build" in fragment ? { ...fragment, build: (context) => {
+  const part = fragment.build(context);
+  return { ...part, triggers: part.triggers.map((trigger) => trigger.event === "ability-hit" || trigger.event === "cast" ? {
+    ...trigger, event: "after-damage" as const, conditions: [{ type: "source-id", value: context.key }, { type: "event-value", key: "tick", operator: "gte", value: from }],
+  } : trigger) };
+} } : fragment;
+
 /** The champion takes no damage at all for a time, such as while invulnerable. */
 export const untouchable = (lasts: Time, setting: NonNullable<When["setting"]>): PassiveFragment => ({ build: (context) => {
   const shared = gate(context, { setting: { ...setting, defensive: true } });

@@ -1,5 +1,5 @@
 import {
-  afterCast, afterwards, aside, at, avoid, belowOwnHealth, between, bonus, burn, byRank, cooldown, cooldownOf, cooldownShare, critMultiplier, critShare, custom, during, enter, entered, event, everyHits, finisher, gain, guard, handled, inWords, lateHit, literal, markRefresh, missing, missingHealth, multiplier, notPicked, pets, picked, product, recharge, replaceAttack, settingId, shred, soften, stat, state, sum, untouchable,
+  afterCast, afterwards, aside, at, avoid, belowOwnHealth, between, bonus, burn, byRank, cooldown, cooldownOf, cooldownShare, critMultiplier, critShare, custom, during, enter, entered, event, everyHits, finisher, gain, guard, handled, inWords, lateHit, literal, markRefresh, missing, missingHealth, multiplier, notPicked, onTicks, pets, picked, product, recharge, replaceAttack, settingId, shred, soften, stat, state, sum, untouchable,
   type PassiveContext, type PassiveFragment,
 } from "./passive-effects.ts";
 import { laterStackShare, secondHalfAfter, trophies, wikiDurations } from "./wiki-values.ts";
@@ -215,7 +215,14 @@ export const passiveCatalog: Record<string, PassiveFragment[]> = {
   ],
   133: [bonus("BonusDamage", { option: "Marked by Valor", on: ["onHit"] })],
   134: [gain("abilityPower", "CapstoneAPPerc", { mode: "percent", setting: { label: "All Splinters collected", description: "Has every Splinter of Wrath." } }), aside("Upgraded abilities are described on the ability itself.")],
-  136: [enter("Stardust", "Stardust collected during the game."), bonus((context) => product(context.value("QPassiveScaling%max"), chosen("hits", 1)), { type: "magic", on: ["Q"], label: "Stardust" }), finisher((context) => product(context.value("spell.AurelionSolE:CurrentExecutionThreshold"), literal(0.01), targetMaxHealth), { label: "Singularity", on: ["E"], option: "Reaches the center" })],
+  136: [enter("Stardust", "Stardust collected during the game."), custom((context) => {
+    // Comes with every burst of the breath, so once per full second.
+    const formula = product(context.value("QPassiveScaling%max"), chosen("hits", 1));
+    const every = literal(context.number("spell.AurelionSolQ:BurstAfter"));
+    return { summary: `${context.name} Stardust: extra magic damage with every burst`, template: "scheduled-damage", triggers: at(context, "stardust", ["Q"], 20, [
+      { type: "schedule-damage", label: "Stardust", damageType: "magic", formula, formulaLabel: "Stardust damage per full second", delay: every, tickCount: chosen("hits", 1), tickInterval: every },
+    ]) };
+  }), finisher((context) => product(context.value("spell.AurelionSolE:CurrentExecutionThreshold"), literal(0.01), targetMaxHealth), { label: "Singularity", on: ["E"], lasts: "spell.AurelionSolE:Duration", option: "Reaches the center" })],
   141: [
     custom((context) => ({ summary: `${context.name} Renewed: Umbral Trespass starts the bonus damage of the Shadow Assassin again`, template: "conditional-amplifier",
       triggers: at(context, "renew", ["R"], 30, [{ type: "consume-state", key: "multiplier-held", scope: "participant", label: `${context.name} Ready Again` }], [picked(settingId(context, "Shadow Assassin"))]) })),
@@ -523,10 +530,6 @@ export const abilityStateCatalog: Record<string, PassiveFragment[]> = {
     }),
   ],
   "19:E": [multiplier("DRAmount", { applies: "taken", reduces: true, within: "DRDuration", setting: used })],
-  "19:R": [custom((context) => {
-    const more = context.number(/attacks that champion (\d) times/) - 1;
-    return { summary: `${context.name} Attacks: on-hit effects apply ${more} more times`, template: "on-hit", triggers: at(context, "attacks", ["R"], 20, Array.from({ length: more }, () => ({ type: "repeat-on-hit" as const, label: `${context.name} Attack` }))) };
-  })],
   "21:W": [gain("attackSpeed", "ActiveAS", { on: ["cast:W"], within: "ActiveDuration" }), aside("The passive part only changes move speed.")],
   "22:Q": [
     gain("attackSpeed", "BonusAS", { on: ["cast:Q"], within: "BuffDuration" }),
@@ -582,7 +585,7 @@ export const abilityStateCatalog: Record<string, PassiveFragment[]> = {
       { id: `${context.key}:keg-over`, event: "action-complete", priority: 10, conditions: [active("keg")], operations: [{ type: "consume-state", key: "keg", label: `${context.name} Exploded` }] },
     ],
   }))],
-  "42:E": [...(["armor", "magicResist"] as const).map((key) => afterwards(shred(key, "ShredMax", "ShredDuration", { on: ["E"], flat: true })))],
+  "42:E": [...(["armor", "magicResist"] as const).map((key) => onTicks(shred(key, (context) => product(context.value("ShredMax"), literal(1 / context.number("ShredCap")), { type: "min", nodes: [{ type: "event", key: "tick", fallback: 0 }, literal(context.number("ShredCap"))] }), "ShredDuration", { on: ["E"], flat: true })))],
   "43:E": [guard("TotalShield", { setting: used, lasts: "ShieldDuration" })],
   "44:W": [gain("armor", "BonusArmor", { fromBase: true }), guard((context) => product(context.value("ShieldHPRatio"), ownMaxHealth), { setting: used, lasts: "ShieldDuration" })],
   "48:Q": [
@@ -1046,7 +1049,7 @@ export const abilityStateCatalog: Record<string, PassiveFragment[]> = {
     const label = (key: string) => `${context.name} Stolen ${key === "armor" ? "Armor" : "Magic Resist"}`;
     const share = context.value("ArmorMRShred");
     const upfront = context.number("PercentOfDamageAndShredUpfront");
-    const passed = sum(state("drained"), literal(-1));
+    const passed = state("since:drained");
     const steal = (amount: FormulaNode, duration: FormulaNode) => resists.map((key) => ({ type: "resistance-modifier" as const, key: `drain-${key}`, stat: key, mode: "percent-reduction" as const, formula: amount, duration, label: label(key) }));
     const setting = `${context.key}:drained`;
     const drained = { key: "drained", label: `${context.name} Active` };
@@ -1055,10 +1058,9 @@ export const abilityStateCatalog: Record<string, PassiveFragment[]> = {
       inputs: [{ id: setting, type: "boolean", label: context.name, description: "Has drained the attacker just before the combo starts, and holds the stolen armor and magic resist.", defaultValue: false, side: "defender" }],
       triggers: [
         ...at(context, "drain", ["cast:R"], 10, [{ type: "set-state", ...drained, value: literal(1), duration: context.time("ShredDuration") }, ...steal(product(share, literal(upfront)), context.time("ShredDuration"))], [{ type: "hit", value: true }]),
-        { id: `${context.key}:draining`, event: "time-advanced", priority: 10, conditions: [active("drained")], operations: [
-          { type: "increment-state", ...drained, amount: event("elapsed"), keepDuration: true },
-          ...steal(product(share, between(literal(upfront), literal(1), product(passed, per(context, "DurationOfDrainForTooltip")), "time")), sum(context.time("ShredDuration"), product(passed, literal(-1)))),
-        ] },
+        ...(["time-advanced", "after-damage"] as const).map((moment) => ({ id: `${context.key}:draining-${moment}`, event: moment, priority: 10, conditions: [active("drained")], operations:
+          steal(product(share, between(literal(upfront), literal(1), product(passed, per(context, "DurationOfDrainForTooltip")), "time")), sum(context.time("ShredDuration"), product(passed, literal(-1)))),
+        })),
         { id: `${context.key}:held`, event: "scenario-start", priority: 10, conditions: [picked(setting)], operations: resists.flatMap((key) => [
           { type: "set-state" as const, key: `stolen-${key}`, value: product(share, { type: "target-stat", key }), duration: context.time("ShredDuration"), label: label(key) },
           { type: "stat-modifier" as const, key: `stolen-${key}`, stat: key, mode: "flat" as const, formula: state(`stolen-${key}`), activeWhileState: `stolen-${key}`, label: label(key) },
@@ -1137,7 +1139,7 @@ export const abilityStateCatalog: Record<string, PassiveFragment[]> = {
   "83:E": [shred("armor", "ArmorShred", "MarkDuration")],
   "84:R": [aside("Besides the damage it only moves her.")],
   "86:E": [custom((context) => {
-    const reduction = shred("armor", "ShredAmount", "ShredDuration", { after: true, when: Array.from({ length: context.number("StacksToShred") }, (_, hits) => notPicked("hits", hits)) });
+    const reduction = onTicks(shred("armor", "ShredAmount", "ShredDuration"), context.number("StacksToShred"));
     if (!("build" in reduction)) throw new Error("The armor reduction has no effect.");
     return reduction.build(context);
   })],

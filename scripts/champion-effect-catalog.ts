@@ -562,10 +562,8 @@ function knownSources(): Map<string, KnownSource> {
     [78, "Q", "Hammer Shock", "Each impact adds a share of the target's maximum health. The initial smash and the delayed eruption are separate hits."],
     [78, "E", "Heroic Charge", "Terrain collision repeats the tackle damage."],
     [78, "R", "Keeper's Verdict", "Charge percentage scales the damage between the snap cast and a full charge."],
-    [44, "E", "Dazzle", "The structured formula combines AP and bonus armor."],
     [36, "Q", "Infected Bonesaw", "Damage uses the target's current health with a rank-based minimum."],
     [86, "R", "Demacian Justice", "True damage grows with the target's missing health."],
-    [516, "W", "Bellows Breath", "The full breath deals a share of the target's maximum health."],
   ];
   for (const [championId, key, label, description] of formulaSources) {
     set(championId, key, {
@@ -1231,8 +1229,6 @@ function bindCompiledProgramData(champion: ChampionLike, binObject: Record<strin
     setPrimary("R", product(calculationFormula(champion, "R", "Damage"), sum(literal(snap), input("chargePercent", (1 - snap) / 100, 0))));
   });
 
-  bind(44, "E", () => setPrimary("E", calculationFormula(champion, "E", "TotalDamage")));
-
   bind(36, "Q", () => {
     const q = spellWith("Infected Bonesaw", "CurrentHealthDamage", "MinimumDamage");
     setPrimary("Q", { type: "max", nodes: [ranked(rankedDataValues(q, "MinimumDamage")), product(targetHealth("currentHealth"), ranked(rankedDataValues(q, "CurrentHealthDamage")))] });
@@ -1241,12 +1237,6 @@ function bindCompiledProgramData(champion: ChampionLike, binObject: Record<strin
   bind(86, "R", () => {
     const r = spellWith("Demacian Justice", "BaseDamage", "ExecuteDamage");
     setPrimary("R", sum(ranked(rankedDataValues(r, "BaseDamage", 3)), product(targetHealth("missingHealth"), ranked(rankedDataValues(r, "ExecuteDamage", 3)))));
-  });
-
-  bind(516, "W", () => {
-    const w = spellWith("Bellows Breath", "PercentHPPerTick", "NumberOfTicks");
-    const ticks = dataValue(w, "NumberOfTicks");
-    setPrimary("W", product(targetHealth("maxHealth"), ranked(rankedDataValues(w, "PercentHPPerTick").map((value) => value * ticks))));
   });
 
   const calculationBindings: Record<string, [string, string, boolean]> = {
@@ -1431,10 +1421,10 @@ export const stableChampionSourceId = sourceId;
  * A new module is treated as hand-typed until it is listed here.
  */
 const boundSourceIds = new Set([
-  sourceId(2, "R"), sourceId(11, "E"), sourceId(24, "W"), sourceId(31, "E"), sourceId(36, "Q"), sourceId(44, "E"), sourceId(53, "E"), sourceId(54, "W"),
+  sourceId(2, "R"), sourceId(11, "E"), sourceId(24, "W"), sourceId(31, "E"), sourceId(36, "Q"), sourceId(53, "E"), sourceId(54, "W"),
   sourceId(67, "Q"), sourceId(67, "W"), sourceId(67, "E"), sourceId(67, "R"), sourceId(78, "Q"), sourceId(78, "E"), sourceId(78, "R"),
   sourceId(86, "Q"), sourceId(86, "R"), sourceId(89, "Q"), sourceId(96, "W"), sourceId(98, "Q"), sourceId(105, "W"), sourceId(110, "Q"), sourceId(110, "W"),
-  sourceId(122, "W"), sourceId(131, "P"), sourceId(166, "P"), sourceId(166, "Q"), sourceId(516, "W"), sourceId(875, "Q"), sourceId(887, "E"),
+  sourceId(122, "W"), sourceId(131, "P"), sourceId(166, "P"), sourceId(166, "Q"), sourceId(875, "Q"), sourceId(887, "E"),
 ]);
 
 /** Every hand-written module that produces results and must be checked against new patches. */

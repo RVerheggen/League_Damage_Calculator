@@ -3,7 +3,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import test from "node:test";
 import { charge, compileAbilityDamage, extra, hit, remainingBehavior, repeat, type AbilitySource } from "../scripts/ability-damage";
 import type { FormulaNode } from "../src/domain/formula";
-import type { ChampionDefinition, ItemDefinition } from "../src/domain/model";
+import { addDamage, emptyDamage, type ChampionDefinition, type ItemDefinition } from "../src/domain/model";
 import { simulate } from "../src/domain/simulate";
 import { defaultScenario } from "../src/features/calculator/defaults";
 import { isParameterRelevant, sanitizeComboForChampion } from "../src/features/calculator/action-controls";
@@ -26,7 +26,9 @@ function cast(championId: number, key: string, steps: Array<Options | undefined>
   scenario.settings.continueAfterLethal = true;
   scenario.combo = steps.map((parameters, index) => ({ id: `s${index}`, actionId: `champion:${championId}:${key}:cast`, kind: "ability" as const, key, delay: index ? delay : 0, enabled: true, outcome: "normal" as const, parameters: parameters ?? {} }));
   const result = simulate(scenario, champions, items, new Map());
-  return { steps: result.steps, damage: result.steps[0].preMitigation, stats: result.attackerStats, base };
+  // Everything the first cast deals, also when it lands later.
+  const damage = result.steps.filter((step) => step.id === "s0" || step.causedBy === "s0").reduce((total, step) => addDamage(total, step.preMitigation), emptyDamage());
+  return { steps: result.steps, damage, lethalStepId: result.lethalStepId, stats: result.attackerStats, base };
 }
 
 test("a repeated hit counts every hit by default and can be lowered", () => {

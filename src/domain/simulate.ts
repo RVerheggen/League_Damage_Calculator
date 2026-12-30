@@ -7,6 +7,7 @@ import {
   type ActionParameterDefinition,
   type ChampionDefinition,
   type DamageCondition,
+  type DamageOverTime,
   type DamageSource,
   type DamageType,
   type DamageVector,
@@ -99,7 +100,9 @@ function matchesCondition(condition: DamageCondition, parameters: Record<string,
   return condition.values.some((expected) => expected === value);
 }
 
-/** Adds up every part of an ability that the chosen options switch on. */
+type AbilityTick = { at: number; /** The ability only reaches the target after a delay. */ waits: boolean; label?: string; amount: (targetHealth: number) => DamageVector; onHits: Array<(targetHealth: number) => number> };
+
+/** Adds up every part of an ability that the chosen options switch on. Parts that take time become ticks. */
 function combinedAbilityDamage(
   damage: AbilityDamageDefinition,
   context: FormulaContext,
@@ -115,6 +118,7 @@ function combinedAbilityDamage(
   const terms: string[] = [];
   const instances: DamageVector[] = [];
   const onHits: Array<{ strength: number; dealt: DamageVector }> = [];
+  const ticks = new Map<number, AbilityTick>();
   const active = damage.parts.filter((part) => !part.when?.some((condition) => !matchesCondition(condition, parameters, definitions))
     && !(part.belowHealth !== undefined && healthShare >= part.belowHealth) && !(part.aboveHealth !== undefined && healthShare < part.aboveHealth))
     .map((part) => {
@@ -123,19 +127,56 @@ function combinedAbilityDamage(
     });
   const canCrit = active.reduce((count, { part, hits }) => count + (part.crit ? hits : 0), 0);
   const critShare = critChance ?? Math.min(1, Math.max(0, Number(inputs.criticalHits ?? 0)) / Math.max(1, canCrit));
+  const delayOf = (over: DamageOverTime) => over.delay + (over.delayInput ? Math.max(0, Number(inputs[over.delayInput] ?? 0)) * (over.delayScale ?? 1) : 0);
   for (const { part, own, hits } of active) {
-    const normal = evaluateFormula(part.formula, own);
-    const amount = (part.crit ? normal + (evaluateFormula(part.crit, own) - normal) * critShare : normal) * hits;
+    const perHit = (at: FormulaContext) => {
+      const normal = evaluateFormula(part.formula, at);
+      return part.crit ? normal + (evaluateFormula(part.crit, at) - normal) * critShare : normal;
+    };
+    const amount = perHit(own) * hits;
     if (!hits || !Number.isFinite(amount)) continue;
+    const text = `${part.label ? `${part.label}: ` : ""}${describeFormula(part.formula)} ${part.damageType}${hits > 1 ? ` x ${hits}` : ""}`;
+    // A delay of zero seconds, such as an ability that is set off at once, is a normal hit.
+    if (part.over && !(part.over.every === 0 && delayOf(part.over) <= 0)) {
+      const { over } = part;
+      const count = hits * (over.ticks ?? 1);
+      const every = over.every ?? (over.lasts ?? 0) / Math.max(1, over.most ? Math.floor(evaluateFormula(over.most, own) + 1e-6) : hits);
+      const delay = delayOf(over);
+      const upfront = over.upfront ?? 0;
+      const change = over.change ? evaluateFormula(over.change, own) : 0;
+      const maxHealth = own.targetStats?.maxHealth ?? 0;
+      const atHealth = (health: number): FormulaContext => ({ ...own, targetStats: {
+        ...own.targetStats, currentHealth: health, missingHealth: Math.max(0, maxHealth - health), missingHealthShare: maxHealth > 0 ? Math.max(0, 1 - health / maxHealth) : 0,
+      } });
+      if (upfront > 0) {
+        total = addDamage(total, packet(part.damageType, amount * upfront));
+        instances.push(packet(part.damageType, amount * upfront));
+      }
+      for (let index = 0; index < count; index += 1) {
+        const at = Number((delay + every * (index + (over.now ? 0 : 1))).toFixed(4));
+        const share = (1 - upfront) * hits / count * (1 + change * index) / (1 + change * (count - 1) / 2);
+        const earlier = ticks.get(at);
+        ticks.set(at, {
+          at,
+          waits: delay > 0,
+          label: earlier ? earlier.label : part.label,
+          amount: (health) => addDamage(earlier?.amount(health) ?? emptyDamage(), packet(part.damageType, perHit(atHealth(health)) * share)),
+          onHits: [...(earlier?.onHits ?? []), ...(part.onHit ? [(health: number) => evaluateFormula(part.onHit!, atHealth(health))] : [])],
+        });
+      }
+      const end = delay + every * (count - (over.now ? 1 : 0));
+      terms.push(`${text} ${count > 1 ? `in ${count} ticks until` : "after"} ${Number(end.toFixed(2))} seconds`);
+      continue;
+    }
     if (part.onHit) {
       const strength = evaluateFormula(part.onHit, own);
       for (let hit = 1; hit <= hits; hit += 1) onHits.push({ strength, dealt: addDamage(total, packet(part.damageType, amount * hit / hits)) });
     }
     total = addDamage(total, packet(part.damageType, amount));
     for (let hit = 0; hit < hits; hit += 1) instances.push(packet(part.damageType, amount / hits));
-    terms.push(`${part.label ? `${part.label}: ` : ""}${describeFormula(part.formula)} ${part.damageType}${hits > 1 ? ` x ${hits}` : ""}`);
+    terms.push(text);
   }
-  return { damage: total, instances, onHits, formula: terms.join("; ") || "No damage with the chosen options." };
+  return { damage: total, instances, onHits, ticks: [...ticks.values()].sort((left, right) => left.at - right.at), formula: terms.join("; ") || "No damage with the chosen options." };
 }
 
 function genericAbilityDamage(
@@ -175,7 +216,7 @@ function genericAbilityDamage(
     };
     if (spell.damage) return combinedAbilityDamage(spell.damage, context, parameters, spell.actionParameters ?? [], defender.maxHealth > 0 ? targetCurrentHealth / defender.maxHealth : 0, critChance, ranks);
     const amount = evaluateFormula(primaryCalculation!.formula, context);
-    if (Number.isFinite(amount)) return { damage: packet(spell.damageType, amount * hitCount), instances: Array.from({ length: hitCount }, () => packet(spell.damageType, amount)), onHits: [], formula: `${describeFormula(primaryCalculation!.formula)}${hitCount > 1 ? ` x ${hitCount} hits` : ""}` };
+    if (Number.isFinite(amount)) return { damage: packet(spell.damageType, amount * hitCount), instances: Array.from({ length: hitCount }, () => packet(spell.damageType, amount)), onHits: [], ticks: [], formula: `${describeFormula(primaryCalculation!.formula)}${hitCount > 1 ? ` x ${hitCount} hits` : ""}` };
   }
   const base = rankValue(spell.baseDamage, rank);
   let amount = base;
@@ -190,7 +231,7 @@ function genericAbilityDamage(
   } else {
     amount += attacker.attackDamage * spell.ratioAD + attacker.abilityPower * spell.ratioAP + attacker.armor * spell.ratioArmor + attacker.magicResist * spell.ratioMagicResist;
   }
-  return { damage: packet(spell.damageType, amount * hitCount), instances: Array.from({ length: hitCount }, () => packet(spell.damageType, amount)), onHits: [], formula: `${hitCount > 1 ? `${hitCount} x (` : ""}${terms.join(" + ")}${hitCount > 1 ? ")" : ""}` };
+  return { damage: packet(spell.damageType, amount * hitCount), instances: Array.from({ length: hitCount }, () => packet(spell.damageType, amount)), onHits: [], ticks: [], formula: `${hitCount > 1 ? `${hitCount} x (` : ""}${terms.join(" + ")}${hitCount > 1 ? ")" : ""}` };
 }
 
 function programsFor(champion: ChampionDefinition, items: ItemDefinition[], runes: RuneDefinition[]) {
@@ -467,18 +508,53 @@ export function simulate(
       const scheduled = runtime.scheduledPackets.filter((entry) => entry.executeAt <= until).sort((left, right) => left.executeAt - right.executeAt)[0];
       if (!scheduled) break;
       runtime.scheduledPackets = runtime.scheduledPackets.filter((entry) => entry !== scheduled);
-      const attacker = applyRuntimeStatModifiers(baseAttacker, runtime, "attacker", scheduled.executeAt);
-      const defender = applyRuntimeResistanceModifiers(applyRuntimeStatModifiers(baseDefender, runtime, "defender", scheduled.executeAt), runtime, "defender", scheduled.executeAt);
-      const pre = scheduled.settled ? scheduled.raw : applyMultipliers(scheduled.raw, runtime, scheduled.executeAt, scheduled.from);
-      const post = scheduled.settled ? pre : deferDamage(mitigate(applyRuntimeFlatReduction(pre, runtime, "defender"), attacker, defender, runtime, scheduled.executeAt, scheduled.from), scheduled.executeAt, scheduled.id);
-      const { absorbed, healthDamage, overkill, nodes } = takeDamage(post, scheduled.executeAt, attacker, defender, scheduled.id);
+      let attacker = applyRuntimeStatModifiers(baseAttacker, runtime, "attacker", scheduled.executeAt);
+      let defender = applyRuntimeResistanceModifiers(applyRuntimeStatModifiers(baseDefender, runtime, "defender", scheduled.executeAt), runtime, "defender", scheduled.executeAt);
+      const at = scheduled.executeAt;
+      const { tick } = scheduled;
+      const from = scheduled.from ?? "item";
+      const raw = tick ? tick.amount(health) : scheduled.raw;
+      const reduced = (damage: DamageVector, source?: DamageSource) => mitigate(applyRuntimeFlatReduction(applyMultipliers(damage, runtime, at, source), runtime, "defender"), attacker, defender, runtime, at, source);
+      const landed: StepTrigger[] = [];
+      const run = (event: EffectEvent) => {
+        const effects = executeEffectEvent(attackerPrograms, runtime, eventContext(event, at, tick!.action, tick!.sourceId, true, attacker, defender, health, scenario, tick!.values));
+        landed.push(...effects.nodes);
+        return effects.onHitRepeats;
+      };
+      if (tick?.lands) {
+        for (const event of tick.lands) for (let repeats = run(event); repeats > 0; repeats -= 1) run("on-hit");
+        run("before-damage");
+        landed.push(...executeEffectEvent(defenderPrograms, runtime, defenderEventContext("before-damage", at, tick.action, tick.sourceId, true, defender, attacker, scenario, tick.values, singleDamageType(raw), health)).nodes);
+        attacker = applyRuntimeStatModifiers(baseAttacker, runtime, "attacker", at);
+        defender = applyRuntimeResistanceModifiers(applyRuntimeStatModifiers(baseDefender, runtime, "defender", at), runtime, "defender", at);
+        // A target that blocks the ability when it lands is spared from the rest of it too.
+        if (reduced(raw, scheduled.from).total <= 0) runtime.scheduledPackets = runtime.scheduledPackets.filter((entry) => entry.tick?.action.id !== tick.action.id);
+      }
+      for (const strength of tick?.onHits ?? []) {
+        const left = Math.max(0, health - reduced(raw, scheduled.from).total);
+        landed.push(...executeEffectEvent(attackerPrograms, runtime, eventContext("on-hit", at, tick!.action, tick!.sourceId, true, attacker, defender, left, scenario, { ...tick!.values, onHitStrength: strength(health) })).nodes);
+      }
+      const extra = damageLeaves(landed);
+      const pre = scheduled.settled ? raw : total([{ damage: raw, from: scheduled.from }, ...extra].map((part) => ({ from, damage: applyMultipliers(part.damage, runtime, at, part.from) })));
+      let parts: DamagePart[] = scheduled.settled ? [{ damage: pre, from }] : [{ damage: reduced(raw, scheduled.from), from }, ...extra.map((part) => ({ ...part, damage: reduced(part.damage, part.from) }))];
+      const effectNodes = landed.map((node) => resolveNodeMitigation(node, attacker, defender, runtime, at));
+      if (tick?.first) {
+        const blocked = afterBlocks(parts, runtime, at);
+        parts = blocked.parts;
+        effectNodes.push(...blocked.nodes);
+      }
+      const post = scheduled.settled ? pre : deferDamage(total(parts), at, scheduled.id);
+      const { absorbed, healthDamage, overkill, nodes } = takeDamage(post, at, attacker, defender, scheduled.id);
+      nodes.unshift(...effectNodes);
       if (!scheduled.settled && post.total > 0) {
-        const values = { ranged: Boolean(attacker.ranged), later: true, ...dealtValues([{ damage: post, from: scheduled.from ?? "item" }], [], health / Math.max(1, defender.maxHealth)) };
-        nodes.push(...executeEffectEvent(attackerPrograms, runtime, eventContext("after-damage", scheduled.executeAt, undefined, undefined, false, attacker, defender, health, scenario, values)).nodes);
-        nodes.push(...executeEffectEvent(defenderPrograms, runtime, defenderEventContext("after-damage", scheduled.executeAt, undefined, undefined, false, defender, attacker, scenario, values, singleDamageType(post), health)).nodes);
+        const values = { ranged: Boolean(attacker.ranged), ...(tick?.lands ? tick.values : { later: true }), ...(tick ? { tick: tick.number } : {}), ...dealtValues(parts, [], health / Math.max(1, defender.maxHealth)) };
+        nodes.push(...executeEffectEvent(attackerPrograms, runtime, eventContext("after-damage", at, tick?.lands ? tick.action : undefined, tick?.sourceId, Boolean(tick?.lands), attacker, defender, health, scenario, values)).nodes);
+        if (tick?.lands) nodes.push(...executeEffectEvent(attackerPrograms, runtime, eventContext("action-complete", at, tick.action, tick.sourceId, true, attacker, defender, health, scenario, values)).nodes);
+        nodes.push(...executeEffectEvent(defenderPrograms, runtime, defenderEventContext("after-damage", scheduled.executeAt, tick?.lands ? tick.action : undefined, tick?.lands ? tick.sourceId : undefined, Boolean(tick?.lands), defender, attacker, scenario, values, singleDamageType(post), health)).nodes);
       }
       steps.push({
         id: scheduled.id,
+        ...(tick ? { causedBy: tick.action.id } : {}),
         timestamp: scheduled.executeAt,
         label: scheduled.label,
         preMitigation: pre,
@@ -487,7 +563,7 @@ export function simulate(
         healthDamage,
         targetHealth: health,
         overkill,
-        triggers: [{ source: scheduled.source, label: scheduled.label, kind: "damage", preMitigation: pre, postMitigation: post, note: scheduled.note }, ...nodes],
+        triggers: [{ source: scheduled.source, label: scheduled.label, kind: "damage", preMitigation: tick ? applyMultipliers(raw, runtime, at, scheduled.from) : pre, postMitigation: tick ? parts[0].damage : post, note: scheduled.note }, ...nodes],
         warnings: [],
         formula: scheduled.note,
       });
@@ -513,6 +589,9 @@ export function simulate(
     let definition: ActionDefinition | undefined;
     let criticalMultiplier = 1;
     let hits: DamageVector[] = [];
+    let ticks: AbilityTick[] = [];
+    /** Set when the ability only reaches the target later, and then sets off its effects there. */
+    let lands: EffectEvent[] | undefined;
     let onHits: Array<{ strength: number; dealt: DamageVector }> = [];
     let attackValues: Record<string, number> = {};
     const sharedEventValues: Record<string, boolean | number | string> = {
@@ -618,6 +697,7 @@ export function simulate(
           const critChance = scenario.randomnessMode === "expected" ? Math.max(0, Math.min(100, attacker.critChance)) / 100 : null;
           const direct = genericAbilityDamage(spell, rank, attacker, defender, health, scenario.attacker.level, Math.max(1, Number(action.parameters.hitCount ?? 1)), scenario.attacker.inputs, action.parameters, critChance, scenario.attacker.abilityRanks);
           onHits = direct.onHits;
+          ticks = direct.ticks;
           pre = addDamage(pre, direct.damage);
           hits = [...direct.instances];
           formula = direct.formula;
@@ -628,12 +708,13 @@ export function simulate(
             hits.push(...again.instances);
             formula += `; cast again: ${again.formula}`;
           }
-          connectedAbility = direct.damage.total > 0;
+          if (direct.damage.total <= 0 && ticks[0]?.waits) lands = spell.appliesOnHit ? ["ability-hit", "on-hit"] : ["ability-hit"];
+          connectedAbility = !lands && (direct.damage.total > 0 || ticks.length > 0);
           if (spell.classification !== "modeled") stepWarnings.push(spell.coverageNote);
         }
         const hitEvents: EffectEvent[] = connectedAbility
           ? spell.appliesOnHit ? ["ability-hit", "on-hit"] : ["ability-hit"]
-          : spell.appliesCrowdControl && action.outcome !== "miss" ? ["crowd-control-hit"] : [];
+          : !lands && spell.appliesCrowdControl && action.outcome !== "miss" ? ["crowd-control-hit"] : [];
         for (const event of hitEvents) {
           const land = (landed: EffectEvent) => {
             const hit = executeEffectEvent(attackerPrograms, runtime, eventContext(landed, timestamp, action, source, true, attacker, defender, health, scenario, { ...sharedEventValues, criticalMultiplier }));
@@ -672,6 +753,16 @@ export function simulate(
     const effects = damageLeaves(triggers);
     const own = minus(pre, total(effects));
     const ownSource: DamageSource = action.kind === "ability" && source ? sourceKey(source) as DamageSource : "attack";
+    // A cast that the target blocks leaves nothing behind. Anything else lands in its own time.
+    if (ticks.length && source && (lands || mitigate(ticks[0].amount(health), attacker, defender, runtime, timestamp, ownSource).total > 0)) {
+      const name = definition?.label ?? action.key;
+      const cast = { action, sourceId: source, values: sharedEventValues };
+      runtime.scheduledPackets.push(...ticks.map((tick, index) => ({
+        id: `${action.id}:tick:${index + 1}`, executeAt: timestamp + tick.at, raw: emptyDamage(), source: "champion" as const, from: ownSource, note: formula,
+        label: ticks.length > 1 ? `${name} ${index + 1}/${ticks.length}` : tick.label ? `${name}: ${tick.label}` : name,
+        tick: { ...cast, number: index + 1, first: index === 0 && own.total <= 0.0001, amount: tick.amount, onHits: tick.onHits, ...(index === 0 && lands ? { lands } : {}) },
+      })));
+    }
     const ownParts = own.total <= 0.0001 ? [] : (runtime.flatReductions.size && hits.length ? hits : [own]).map((damage): DamagePart => ({ damage, from: ownSource }));
     const dealt = [...ownParts, ...effects].map((part): DamagePart => ({ ...part, damage: applyMultipliers(part.damage, runtime, timestamp, part.from) }));
     pre = total(dealt);

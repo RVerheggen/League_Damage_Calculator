@@ -160,7 +160,7 @@ test("Rengar's trophies raise attack damage by their square", () => {
 
 test("kill thresholds finish a target that is low enough", () => {
   const center: Step = ["E", 0, "normal", { passiveReachesTheCenter: true }];
-  assert.equal(run(136, [center], { health: 60 }).lethalStepId, "s0");
+  assert.match(run(136, [center], { health: 60 }).lethalStepId ?? "", /^s0:tick:/);
   assert.ok(!run(136, [["E"]], { health: 60 }).lethalStepId);
   assert.ok(!run(136, [center], { health: 150 }).lethalStepId);
   assert.equal(run(221, [["AA"]], { health: 75 }).lethalStepId, "s0");
@@ -278,7 +278,7 @@ test("magic resist can be lowered by a share, but not by a cast that misses", ()
 });
 
 test("a cooldown refund makes the other ability ready again", () => {
-  const early = (steps: Step[]) => run(26, steps).steps.at(-1)!.warnings.some((warning) => /before its modeled cooldown/.test(warning));
+  const early = (steps: Step[]) => run(26, steps).steps.some((step) => step.id === `s${steps.length - 1}` && step.warnings.some((warning) => /before its modeled cooldown/.test(warning)));
   assert.equal(early([["Q"], ["Q"]]), true);
   assert.equal(early([["Q"], ["W"], ["Q"]]), false);
 });

@@ -105,7 +105,7 @@ Description signature: 29767383900ef3e9aa904d9213d82e30764b07674fc26cee702c11634
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Every hit of this ability can be chosen, and nothing else in its text changes the damage. All values come from the patch data.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
 ### Infinite Duress Damage
 
@@ -116,13 +116,3 @@ Every hit of this ability can be chosen, and nothing else in its text changes th
 - Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
 All damage parts come from the patch data.
-
-### Infinite Duress Attacks
-
-- Relevance: both
-- Disposition: template
-- Coverage: modeled
-- Template or handler: on-hit
-- Reason: All values come from the patch data.
-
-on-hit effects apply 2 more times

@@ -101,9 +101,11 @@ test("collected stacks decide who gets executed", () => {
 });
 
 test("an armor reduction that needs several hits does not help those hits", () => {
-  const spin = (hits: number) => run(86, [["E", { hits }], ["AA"]], { resists: 100 });
+  // Seven spins in three seconds. The sixth one breaks the armor, so only the last one profits.
+  const spin = (hits: number) => run(86, [["E", { hits }], ["AA", {}, 3.1]], { resists: 100 });
   const full = spin(7);
-  closeTo(full.at(0).postMitigation.total, full.at(0).preMitigation.total / 2);
+  const kept = full.steps.filter((step) => step.causedBy === "s0").map((step) => step.postMitigation.total / step.preMitigation.total);
+  sameAs(kept, [...Array(6).fill(1 / 2), 1 / 1.75]);
   closeTo(full.at(1).postMitigation.total, 169 / 1.75);
   closeTo(spin(5).at(1).postMitigation.total, 169 / 2);
 });

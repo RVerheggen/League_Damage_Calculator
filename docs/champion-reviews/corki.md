@@ -82,7 +82,7 @@ Description signature: 6f97ba0c89b499dd925f8c6f92f9c3c37485af4b3e9d41884e5e6a0bb
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Every hit of this ability can be chosen. Not included yet: The whole damage lands at once here, so the lower resistances only count for later hits. All values come from the patch data.
+Every hit of this ability can be chosen. Not included yet: It is not certain how fast the lower resistances build up. Here each of the first hits adds a part, and it counts after that hit. All values come from the patch data.
 
 ### Gatling Gun Damage
 
@@ -100,9 +100,9 @@ All damage parts come from the patch data.
 - Disposition: custom
 - Coverage: unsupported
 - Template or handler: champion:42:E:review-required
-- Reason: Not included yet: The whole damage lands at once here, so the lower resistances only count for later hits.
+- Reason: Not included yet: It is not certain how fast the lower resistances build up. Here each of the first hits adds a part, and it counts after that hit.
 
-The whole damage lands at once here, so the lower resistances only count for later hits.
+It is not certain how fast the lower resistances build up. Here each of the first hits adds a part, and it counts after that hit.
 
 ### Gatling Gun Armor Reduction
 
@@ -112,7 +112,7 @@ The whole damage lands at once here, so the lower resistances only count for lat
 - Template or handler: resistance-modifier
 - Reason: All values come from the patch data.
 
-12 / 14 / 16 / 18 / 20
+Structured patch formula
 
 ### Gatling Gun Magic Resist Reduction
 
@@ -122,7 +122,7 @@ The whole damage lands at once here, so the lower resistances only count for lat
 - Template or handler: resistance-modifier
 - Reason: All values come from the patch data.
 
-12 / 14 / 16 / 18 / 20
+Structured patch formula
 
 ## R - Missile Barrage
 

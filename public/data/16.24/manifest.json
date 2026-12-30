@@ -2,47 +2,44 @@
   "schemaVersion": 3,
   "patch": "16.24",
   "gameVersion": "16.24.8469498+branch.releases-16-24.content.release",
-  "generatedAt": "2026-12-30T16:09:40.775Z",
+  "generatedAt": "2026-12-30T16:53:38.096Z",
   "locale": "en_US",
   "championCount": 173,
   "itemCount": 226,
   "runeCount": 69,
   "spellCoverage": {
-    "modeled": 590,
-    "partial": 24,
+    "modeled": 592,
+    "partial": 22,
     "out-of-scope": 78
   },
   "unsupportedSpells": [],
   "itemCoverage": {
-    "modeled": 111,
-    "stat-only": 100,
-    "partial": 13,
-    "unsupported": 2
+    "modeled": 126,
+    "stat-only": 100
   },
   "runeCoverage": {
     "stat-only": 5,
-    "modeled": 33,
-    "out-of-scope": 26,
-    "partial": 5
+    "modeled": 38,
+    "out-of-scope": 26
   },
   "championSourceCoverage": {
     "out-of-scope": 131,
-    "modeled": 710,
-    "partial": 24
+    "modeled": 712,
+    "partial": 22
   },
   "reviewedChampionSourceCount": 865,
   "unreviewedChampionSourceCount": 0,
   "reviewDisposition": {
     "out-of-scope": 198,
-    "template": 1115,
-    "custom": 39
+    "template": 1116,
+    "custom": 37
   },
   "effectFamilies": {
     "direct-damage": 488,
     "shield-with-lockout": 64,
     "timed-stat-modifier": 187,
     "resistance-modifier": 26,
-    "cooldown-modifier": 51,
+    "cooldown-modifier": 52,
     "attack-cycle": 11,
     "conditional-amplifier": 41,
     "limited-attack-state": 81,
@@ -68,6 +65,10 @@
     {
       "id": "champion:107:E",
       "name": "Rengar E - Bola Strike"
+    },
+    {
+      "id": "item:2525",
+      "name": "Protoplasm Harness"
     }
   ],
   "unknownCalculationExamples": {

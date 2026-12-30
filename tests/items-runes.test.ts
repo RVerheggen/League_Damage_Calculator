@@ -11,13 +11,13 @@ const { patch } = read<{ patch: string }>("../public/data/current.json");
 const load = (folder: string) => ({
   items: new Map(read<ItemDefinition[]>(`${folder}/items.json`).map((item) => [item.id, item])),
   runes: new Map(read<RuneDefinition[]>(`${folder}/runes.json`).map((rune) => [rune.id, rune])),
-  champions: new Map([67, 86, 103].filter((id) => existsSync(new URL(`${folder}/champions/${id}.json`, import.meta.url))).map((id) => [id, read<ChampionDefinition>(`${folder}/champions/${id}.json`)])),
+  champions: new Map([67, 81, 86, 103, 157].filter((id) => existsSync(new URL(`${folder}/champions/${id}.json`, import.meta.url))).map((id) => [id, read<ChampionDefinition>(`${folder}/champions/${id}.json`)])),
 });
 const pinned = load("./fixtures/16.16");
 const current = load(`../public/data/${patch}`);
 const closeTo = (actual: number, expected: number, label = "") => assert.ok(Math.abs(actual - expected) < 0.01, `${label} ${actual} is not close to ${expected}`);
 
-const [VAYNE, GAREN, AHRI] = [67, 86, 103];
+const [VAYNE, EZREAL, GAREN, AHRI, YASUO] = [67, 81, 86, 103, 157];
 type Step = [key: string, delay?: number, parameters?: Record<string, boolean | number | string>, outcome?: "normal" | "miss" | "crit"];
 type Build = { items?: number[]; runes?: number[]; shards?: number[]; ad?: number; ap?: number; level?: number; inputs?: Record<string, boolean | number>; ownHealth?: number; derived?: boolean };
 type Target = Omit<Build, "ownHealth"> & { health?: number; maxHealth?: number; armor?: number; magicResist?: number; championId?: number };
@@ -256,4 +256,138 @@ test("damage that is still ticking stops at the kill, unless the combo goes on",
   // Arcane Comet is still in the air when the orb kills.
   const comet = (goesOn: boolean) => run(AHRI, [oneOrb], { runes: [8229] }, { health: 10 }, pinned, goesOn).steps.length;
   assert.deepEqual([comet(false), comet(true)], [1, 2]);
+});
+
+test("a spell shield also stops the burn, the stacks and the comet of the ability it blocks", () => {
+  const build = { items: [2503, 8010], runes: [8229] };
+  const blocked = run(AHRI, [oneOrb, ["WAIT", 5]], build, { items: [3102] });
+  assert.equal(total(blocked), 0);
+  assert.equal(blocked.steps.length, 2);
+  // The next ability starts from nothing, as if the first was never cast.
+  const later = run(AHRI, [oneOrb, ["Q", 5, { returnHit: false }]], build, { items: [3102], magicResist: 50 });
+  const fresh = run(AHRI, [oneOrb], build, { magicResist: 50 });
+  closeTo(total(later), total(fresh));
+  // Without the shield ready, or with a miss, nothing is used up.
+  assert.ok(total(run(AHRI, [oneOrb], build, { items: [3102], inputs: { "item:3102:SpellShieldReady": false } })) > 35);
+  same(dealt(run(AHRI, [["Q", 0, { returnHit: false }, "miss"], ["Q", 10, { returnHit: false }]], {}, { items: [3102] })), [0, 0]);
+});
+
+test("Bloodletter's Curse gives at most one stack every 0.3 seconds", () => {
+  const second = (delay: number) => dealt(run(AHRI, [oneOrb, ["Q", delay, { returnHit: false }], ["Q", 1, { returnHit: false }]], { items: [8010] }, { magicResist: 100 }));
+  const after = (stacks: number) => 35 * 100 / (200 - 7.5 * stacks);
+  same(second(0.5), [0, 1, 2].map(after));
+  same(second(0.1), [0, 1, 1].map(after));
+});
+
+test("Flesheater counts every attack, but one ability only once a second", () => {
+  const after = (raw: number, stacks: number) => raw * 100 / (200 - 3 * stacks);
+  same(dealt(run(VAYNE, attacks(3, 0.1), { items: [667112] }, { armor: 100 })), [0, 1, 2].map((stacks) => after(100, stacks)));
+  const orbs = (delay: number) => dealt(run(AHRI, [oneOrb, ["Q", delay, { returnHit: false }], ["Q", 0.1, { returnHit: false }]], { items: [667112] }, { magicResist: 100 }));
+  same(orbs(0.5), [0, 1, 1].map((stacks) => after(35, stacks)));
+  same(orbs(1.1), [0, 1, 2].map((stacks) => after(35, stacks)));
+});
+
+test("Guardian's Horn blocks 15 of a hit and a quarter of that from damage over time", () => {
+  closeTo(dealt(run(VAYNE, [["AA"]], {}, { items: [2051] }))[0], 85);
+  const burn = (items: number[]) => run(AHRI, [oneOrb], { items: [6653] }, { items, maxHealth: 2000 }).steps.at(-1)!.healthDamage;
+  closeTo(burn([]) - burn([2051]), 15 / 4);
+});
+
+test("Randuin's Omen also softens critical strikes of abilities", () => {
+  const spin = (items: number[], criticalHits: number) => total(run(GAREN, [["E", 0, { criticalHits }], ["WAIT", 4]], {}, { items }));
+  closeTo(spin([3143], 0), spin([], 0));
+  // Every spin strikes critically, or only some of them.
+  closeTo(spin([3143], 50), spin([], 50) * 0.7);
+  const extra = spin([], 3) - spin([], 0);
+  assert.ok(extra > 0);
+  const share = (spin([], 3) - spin([3143], 3)) / 0.3;
+  assert.ok(share > extra && share < spin([], 3), `${share}`);
+});
+
+test("Immortal Path and Revitalize strengthen shields once health is low", () => {
+  // Revitalize adds 5% heal and shield power, and 10% more below 40% health. Immortal Path starts below half.
+  const shield = (items: number[], runes: number[], health = 700) => run(VAYNE, [["AA"], ["AA", 0.1]], { ad: 9000 }, { items: [3053, ...items], runes, health }).steps[0].shieldAbsorbed;
+  const plain = shield([], []);
+  assert.ok(plain > 0);
+  closeTo(shield([3168], []), plain * 1.12);
+  closeTo(shield([], [8453]), plain * 1.05 * 1.1);
+  closeTo(shield([3168], [], 1100), plain);
+  closeTo(shield([], [8453], 900), plain * 1.05);
+});
+
+test("Imperial Mandate shortens only the cooldown of a cast that immobilizes", () => {
+  const seconds = (parameters: Record<string, boolean>) => Number(run(AHRI, [["E", 0, parameters], ["E"]], { items: [4005] }).steps[1].warnings.join().match(/used ([\d.]+) seconds/)![1]);
+  const haste = 100 * (seconds({}) / seconds({ passiveImmobilizes: true }) - 1) * (1 + (pinned.items.get(4005)!.stats.abilityHaste ?? 0) / 100);
+  assert.ok(Math.abs(haste - 20) < 0.2, `${haste}`);
+});
+
+test("an attack reset gives Hail of Blades one more attack", () => {
+  const strong = (parameters: Record<string, boolean>) => dealt(run(VAYNE, [["AA"], ["Q", 0.1, parameters], ...attacks(4)], { runes: [9923] })).filter((amount, index) => index !== 1 && amount % 100 > 0.01).length;
+  assert.deepEqual([strong({}), strong({ passiveResetsTheAttack: true })], [3, 4]);
+});
+
+test("Plated Steelcaps lower basic attack damage of abilities, but no other ability, on-hit or true damage", () => {
+  const kept = (champion: number, steps: Step[], build: Build = {}) => total(run(champion, steps, build, { items: [3047] })) / total(run(champion, steps, build));
+  closeTo(kept(EZREAL, [["Q"]]), 0.9);
+  closeTo(kept(YASUO, [["Q"]]), 0.9);
+  closeTo(kept(EZREAL, [["R"]]), 1);
+  closeTo(kept(AHRI, [oneOrb]), 1);
+  // Recurve Bow adds 15 on hit, which the boots leave alone.
+  const bow = pinned.items.has(1043) ? [1043] : [];
+  const plain = dealt(run(VAYNE, [["AA"]], { items: bow }))[0];
+  closeTo(dealt(run(VAYNE, [["AA"]], { items: bow }, { items: [3047] }))[0], plain - 10);
+  // The bonus damage of Decisive Strike is part of the attack.
+  closeTo(kept(GAREN, [["Q"], ["AA", 0.1]]), 0.9);
+});
+
+test("Warden's Mail blocks once per cast, for the first hit only", () => {
+  const blocked = (champion: number, steps: Step[], build: Build = {}) => total(run(champion, steps, build)) - total(run(champion, steps, build, { items: [3082] }));
+  closeTo(blocked(EZREAL, [["Q"]]), 15);
+  closeTo(blocked(EZREAL, [["R"]]), 0);
+  closeTo(blocked(VAYNE, attacks(3)), 45);
+});
+
+test("Randuin's Omen makes the bonus of Shadowflame smaller", () => {
+  closeTo(dealt(run(AHRI, [oneOrb], { items: [4645] }, { health: 700, items: [3143] }))[0], 35 * (1 + 0.2 * 0.7));
+});
+
+test("Protoplasm Harness gives health before the damage lands and heals over five seconds", () => {
+  // Level 1: 100 health and 100 healing, plus 175% of the bonus armor and magic resist, which are zero here.
+  const left = (steps: Step[], health = 700) => run(VAYNE, steps, { ad: 200 }, { items: [2525], health }).steps.at(-1)!.targetHealth;
+  closeTo(left([["AA"]]), 700 + 100 - 200);
+  closeTo(left([["AA"], ["WAIT", 2.5]]), 600 + 50);
+  // The extra max health is gone after five seconds, but health below the maximum stays.
+  closeTo(left([["AA"], ["WAIT", 10]]), 600 + 100);
+  // It only works once, and not above 30% health.
+  closeTo(left([["AA"], ["AA", 6]]), 700 - 200);
+  closeTo(left([["AA"]], 900), 700);
+  // It saves a target that the hit would have killed.
+  assert.equal(run(VAYNE, [["AA"]], { ad: 200 }, { items: [2525], health: 150 }).lethalStepId, null);
+});
+
+test("Sword of the Divine adds the chosen part of half the critical strike chance", () => {
+  const crit = (roll?: number) => dealt(run(VAYNE, [["AA", 0, {}, "crit"]], { items: [663060], inputs: roll === undefined ? {} : { "excoriate:roll": roll } }))[0];
+  // 50% critical strike chance gives up to 25% more critical strike damage.
+  closeTo(crit(0), 200);
+  closeTo(crit(100), 225);
+  closeTo(crit(), 212.5);
+});
+
+test("Aery needs the entered time to come back, and ticks of an ability send her out too", () => {
+  const sent = (steps: Step[], back = 0) => run(VAYNE, steps, { runes: [8214], inputs: { "rune:8214:AeryReturn": back } }).steps.filter((step) => /Aery/.test(step.label)).length;
+  assert.deepEqual([sent([["AA"], ["AA", 2.5]]), sent([["AA"], ["AA", 2.5]], 1), sent([["AA"], ["AA", 3.5]], 1)], [2, 1, 2]);
+  const spin = run(GAREN, [["E"]], { runes: [8214] }).steps.filter((step) => /Aery/.test(step.label));
+  assert.equal(spin.length, 2);
+});
+
+test("Jack Of All Trades counts the attack damage of Sterak's Gage as a stat of the item", () => {
+  const haste = (items: number[]) => run(VAYNE, [], { items, runes: [8316], derived: true }).attackerStats.abilityHaste ?? 0;
+  // Health, tenacity and attack damage.
+  closeTo(haste([3053]), 3);
+});
+
+test("bonus attack speed shortens the cooldown of Steel Tempest instead of haste", () => {
+  const ready = (delay: number, items: number[]) => run(YASUO, [["Q"], ["Q", delay]], { items, derived: true }).steps[1].warnings.every((warning) => !/cooldown/.test(warning));
+  assert.deepEqual([ready(3.9, []), ready(4.05, [])], [false, true]);
+  assert.ok(ready(3.7, [1043]) && !ready(3, [1043]));
 });

@@ -57,7 +57,7 @@ max(0, 100 per 100% total critical chance - 50)
 
 ## Q - Steel Tempest
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: c06d5e1e72a3757928185f96493306c48ab4f1933d0a0f475fd28eec76fd06c1
 
@@ -66,7 +66,7 @@ Description signature: c06d5e1e72a3757928185f96493306c48ab4f1933d0a0f475fd28eec7
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Every hit of this ability can be chosen. Not included yet: The cooldown gets shorter with attack speed. That is not included.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
 ### Steel Tempest Damage
 
@@ -74,19 +74,9 @@ Every hit of this ability can be chosen. Not included yet: The cooldown gets sho
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: Every hit of this ability can be chosen.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
 All damage parts come from the patch data.
-
-### Steel Tempest Other Effects
-
-- Relevance: attacker
-- Disposition: custom
-- Coverage: unsupported
-- Template or handler: champion:157:Q:review-required
-- Reason: Not included yet: The cooldown gets shorter with attack speed. That is not included.
-
-The cooldown gets shorter with attack speed. That is not included.
 
 ## W - Wind Wall
 

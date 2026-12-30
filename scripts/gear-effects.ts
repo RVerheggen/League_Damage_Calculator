@@ -98,12 +98,18 @@ export const activate = (lasts: string, cooldown: string): PassiveFragment => cu
     triggers: at(context, "use", ["step"], 3, running, [picked(optionId(option)), { type: "state-inactive", key: "used-cooldown" }]),
   };
 });
+/** Extra ability haste for abilities that immobilize, chosen on the combo step. */
+export const immobilizingHaste = (haste: string): PassiveFragment => custom((context) => ({
+  summary: `${context.name}: ${describeFormula(context.value(haste))} more ability haste for abilities that immobilize`, template: "cooldown-modifier",
+  triggers: at(context, "immobilizing-haste", ["cast"], 15, [{ type: "cooldown-modifier", sourceId: "this-ability", mode: "haste", formula: context.value(haste), label: `${context.name} Haste` }], [picked(optionId(IMMOBILIZES))]),
+}));
 /** Damage an item deals when the player uses it. */
 export const strike = (text: string, options: { type: DamageType; cooldown: string; after?: RegExp }): PassiveFragment => bonus(text, { on: ["step"], option: "Use {name}", ...options });
 
 /** Options that several items and runes share, so one switch covers all of them. */
 export const IMMOBILIZES = "Immobilizes";
 export const ENERGIZED = "Energized";
+export const RESETS = "Resets the Attack";
 
 /** Mana collected during the game. */
 export const manaflow: PassiveFragment[] = [
@@ -203,9 +209,9 @@ export const softerCrits = (share: string): PassiveFragment => custom((context) 
   const amount = context.value(share);
   return {
     summary: `${context.name}: critical strikes deal ${describeFormula(amount, true)} less damage`, template: "conditional-amplifier",
-    triggers: [{ id: `${context.key}:softer-crits`, event: "before-damage", priority: 10, conditions: [{ type: "action-kind", value: "attack" }], operations: [
-      { type: "damage-amplifier", key: "softer-crits", applies: "taken", from: ["attack"], formula: product(amount, event("criticalDamageShare"), literal(-1)), label: context.name },
-    ] }],
+    triggers: [opening(context, "soften-critical", [{ type: "soften-critical", label: context.name, formula: amount }], []), ...(["attack", "Q", "W", "E", "R"] as const).map((from): EffectTriggerDefinition => ({ id: `${context.key}:softer-crits-${from.toLowerCase()}`, event: "before-damage", priority: 10, conditions: [from === "attack" ? { type: "action-kind", value: "attack" } : { type: "ability-key", value: from }], operations: [
+      { type: "damage-amplifier", key: `softer-crits-${from.toLowerCase()}`, applies: "taken", from: [from], formula: product(amount, event("criticalDamageShare"), literal(-1)), label: context.name },
+    ] }))],
   };
 });
 

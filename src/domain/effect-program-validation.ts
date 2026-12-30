@@ -73,6 +73,9 @@ function operationFormulas(operation: EffectOperation) {
   else if (operation.type === "critical-strike") formulas.push(["formula", operation.formula]);
   else if (operation.type === "execute") formulas.push(["formula", operation.formula], ["duration", operation.duration]);
   else if (operation.type === "flat-reduction") formulas.push(["formula", operation.formula], ["duration", operation.duration]);
+  else if (operation.type === "gain-health") formulas.push(["formula", operation.formula], ["heals", operation.heals], ["duration", operation.duration]);
+  else if (operation.type === "soften-critical") formulas.push(["formula", operation.formula]);
+  else if (operation.type === "shield-boost") formulas.push(["formula", operation.formula]);
   else if (operation.type === "second-health") formulas.push(["formula", operation.formula]);
   else if (operation.type === "block") formulas.push(["formula", operation.formula], ["charges", operation.charges], ["duration", operation.duration]);
   else if (operation.type === "defer-damage") formulas.push(["share", operation.share], ["seconds", operation.seconds]);
@@ -103,7 +106,7 @@ export function validateEffectPrograms(programs: EffectProgramDefinition[], know
         if (condition.type === "source-id" && knownSourceIds && !knownSourceIds.has(condition.value)) errors.push(`Effect trigger ${trigger.id} references unknown source ID ${condition.value}.`);
       }
       trigger.operations.forEach((operation, operationIndex) => {
-        if (operation.type === "cooldown-modifier" && operation.sourceId !== "basic-abilities" && operation.sourceId !== "ultimate" && knownSourceIds && !knownSourceIds.has(operation.sourceId)) errors.push(`Effect trigger ${trigger.id} references unknown cooldown source ID ${operation.sourceId}.`);
+        if (operation.type === "cooldown-modifier" && operation.sourceId !== "basic-abilities" && operation.sourceId !== "ultimate" && operation.sourceId !== "this-ability" && knownSourceIds && !knownSourceIds.has(operation.sourceId)) errors.push(`Effect trigger ${trigger.id} references unknown cooldown source ID ${operation.sourceId}.`);
         if (operation.type === "schedule-damage") {
           const location = `${program.id}.${trigger.id}.operations[${operationIndex}]`;
           if (Boolean(operation.tickCount) !== Boolean(operation.tickInterval)) errors.push(`${location} must declare tickCount and tickInterval together.`);

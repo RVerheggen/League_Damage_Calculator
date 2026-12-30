@@ -32,7 +32,7 @@ export const secondHalfAfter = { "champion:111:W": { page: "Nautilus", seconds: 
 /** The share of on-hit damage an ability applies, from the page "On-hit effect". Other abilities have it in the game files. */
 export const onHitShares = { "champion:523:Q": { page: "Aphelios", share: 0.25 }, "champion:60:Q": { page: "Elise", share: 1 } } as const;
 
-/** The share of the full damage an uncharged cast deals. From an older list of champion data (patch 15.15), to check on the wiki. The game text only says "up to". */
+/** The share of the full damage an uncharged cast deals. The game text only says "up to". */
 export const chargeStartsAt = { "champion:233:E": { page: "Briar", share: 0.025 } } as const;
 
 /** What each attack speed stack after the first is worth. The game text only gives the total of all stacks. */
@@ -148,11 +148,84 @@ export const missingHealthStopsAt: Record<string, number> = {
   "champion:92:R": 0.25,
 };
 
+/** Cooldowns that bonus attack speed shortens: the share per 100% bonus attack speed, and the largest share. The page gives 1% per 1.67%, at most 67% at 111.1%. */
+export const cooldownsByAttackSpeed: Readonly<Record<string, { page: string; share: number; most: number }>> = {
+  "champion:157:Q": { page: "Yasuo", share: 0.6, most: 2 / 3 },
+};
+
+/** Seconds Radiant Barrage gets back when it hits a champion, at level 1 and level 18. */
+export const melRefund = { page: "Mel", first: 0.5, last: 1 } as const;
+
+/** Stats from the effect of an item that Jack Of All Trades counts as stats of the item. Other effects do not count. Source: the page "Jack of All Trades". */
+export const innateStatKinds: Readonly<Record<number, string[]>> = {
+  3053: ["Attack Damage"],
+  3032: ["% Critical Strike Chance"],
+};
+
+/**
+ * Abilities and passives whose damage the game treats as basic attack damage, from the list on the page
+ * "Plated Steelcaps". `cast` is the damage of the ability itself. `attack` is what it adds to an attack:
+ * all of it, or the part with this label. Abilities that replace the attack need no entry. Left out because
+ * only a part counts that is not separate here: the follow-up attacks of Moonlight Vigil, the empowered
+ * Shield Vault, the attacks of Tibbers and Daisy, and the flurry of Daredevil Impulse.
+ */
+export const basicDamage: Readonly<Record<string, { name: string; cast?: true | { parameter: string; values: string[] }; attack?: true | string }>> = {
+  "champion:166:P": { name: "Dirty Fighting", attack: "Second Shot" },
+  "champion:166:E": { name: "Heroic Swing", cast: true },
+  "champion:523:P": { name: "The Hitman and the Seer", attack: true },
+  "champion:523:Q": { name: "Weapon Abilites", cast: { parameter: "weapon", values: ["severum", "infernum"] } },
+  "champion:523:R": { name: "Moonlight Vigil", attack: true },
+  "champion:200:Q": { name: "Void Surge", cast: true },
+  "champion:200:E": { name: "Royal Maelstrom", cast: true },
+  "champion:53:E": { name: "Power Fist", attack: true },
+  "champion:51:P": { name: "Headshot", attack: "^Headshot$|Net Headshot" },
+  "champion:42:P": { name: "Hextech Munitions", attack: true },
+  "champion:122:W": { name: "Crippling Strike", attack: true },
+  "champion:36:E": { name: "Blunt Force Trauma", attack: true },
+  "champion:119:Q": { name: "Spinning Axe", attack: true },
+  "champion:81:Q": { name: "Mystic Shot", cast: true },
+  "champion:114:Q": { name: "Lunge", cast: true },
+  "champion:41:Q": { name: "Parrrley", cast: true },
+  "champion:86:Q": { name: "Decisive Strike", attack: true },
+  "champion:39:Q": { name: "Bladesurge", cast: true },
+  "champion:240:W": { name: "Violent Tendencies", attack: true },
+  "champion:236:P": { name: "Lightslinger", attack: "Second Shot" },
+  "champion:54:W": { name: "Thunderclap", attack: "First Attack" },
+  "champion:90:W": { name: "Void Swarm", cast: true },
+  "champion:11:P": { name: "Double Strike", attack: true },
+  "champion:21:Q": { name: "Double Up", cast: true },
+  "champion:75:Q": { name: "Siphoning Strike", attack: true },
+  "champion:111:P": { name: "Staggering Blow", attack: true },
+  "champion:133:P": { name: "Harrier", attack: true },
+  "champion:421:Q": { name: "Queen's Wrath / Prey Seeker", attack: true },
+  "champion:107:Q": { name: "Savagery", attack: true },
+  "champion:235:Q": { name: "Piercing Darkness", cast: true },
+  "champion:875:P": { name: "Pit Grit", attack: true },
+  "champion:875:Q": { name: "Knuckle Down", attack: true },
+  "champion:35:P": { name: "Backstab", attack: "^Backstab$" },
+  "champion:35:Q": { name: "Deceive", attack: true },
+  "champion:48:Q": { name: "Chomp", attack: true },
+  "champion:6:W": { name: "Purge", cast: true },
+  "champion:254:E": { name: "Relentless Force", attack: true },
+  "champion:234:Q": { name: "Blade of the Ruined King", attack: "Second Strike" },
+  "champion:234:R": { name: "Heartbreaker", cast: true },
+  "champion:106:Q": { name: "Thundering Smash", attack: true },
+  "champion:106:W": { name: "Frenzied Maul", cast: true },
+  "champion:19:Q": { name: "Jaws of the Beast", cast: true },
+  "champion:19:R": { name: "Infinite Duress", cast: true },
+  "champion:498:W": { name: "Deadly Plumage", attack: true },
+  "champion:5:Q": { name: "Three Talon Strike", attack: true },
+  "champion:157:Q": { name: "Steel Tempest", cast: true },
+  "champion:777:Q": { name: "Mortal Steel", cast: true },
+  "champion:83:Q": { name: "Last Rites", attack: true },
+  "champion:221:Q": { name: "Burst Fire", cast: true },
+};
+
 /** Timings and amounts of runes that the game files leave out. */
 export const wikiGear = {
   cometFlight: { page: "Arcane Comet", seconds: 0.825 },
   aeryFlight: { page: "Summon Aery", seconds: 0.45 },
-  /** Flying there and staying 2 seconds. The page gives no time for the way back. */
+  /** Flying there and staying 2 seconds. The page gives no time for the way back, so the player enters it. */
   aeryAway: { page: "Summon Aery", seconds: 2.45 },
   /** 25 ability power, or 15 attack damage. */
   elixirOfForce: { page: "Triple Tonic", adaptiveForce: 25 },

@@ -2,7 +2,6 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import { compileAbilityDamage, gap } from "../scripts/ability-damage";
-import { abilityStateCatalog } from "../scripts/passive-catalog";
 import type { ChampionDefinition, ItemDefinition } from "../src/domain/model";
 import { simulate } from "../src/domain/simulate";
 import { defaultScenario } from "../src/features/calculator/defaults";
@@ -156,7 +155,6 @@ test("an ability whose damage cannot be read is not called complete", () => {
   const volley = champion(800).spells.find((spell) => spell.key === "Q")!;
   assert.equal(volley.classification, "partial");
   closeTo(volley.baseDamage[0], 60);
-  assert.equal(abilityStateCatalog["800:Q"], undefined);
   const compiled = compileAbilityDamage([gap("Something is missing.")], { ranks: 5, description: "", calculation: () => null, data: () => null });
   assert.equal(compiled.gap, "Something is missing.");
 });

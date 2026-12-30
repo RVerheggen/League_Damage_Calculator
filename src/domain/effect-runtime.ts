@@ -4,6 +4,7 @@ import {
   damageVector,
   emptyDamage,
   type ComboAction,
+  type DamageOrigin,
   type DamageSource,
   type DamageType,
   type DamageVector,
@@ -57,7 +58,8 @@ type RuntimeAmplifier = {
   damageType?: DamageType;
   applies: "dealt" | "taken";
   as?: DamageType;
-  from?: DamageSource[];
+  from?: Array<DamageSource | "basic">;
+  critical?: boolean;
   amount: number;
   /** Replaces the fixed amount when it follows health or time. */
   amountAt?: (timestamp: number) => number;
@@ -83,7 +85,9 @@ export type ScheduledRuntimePacket = {
   label: string;
   raw: DamageVector;
   source: StepTrigger["source"];
-  from?: DamageSource;
+  from?: DamageOrigin;
+  /** One of several ticks. */
+  overTime?: boolean;
   /** Damage that was already reduced once and is only paid later. */
   settled?: boolean;
   /** One tick of an ability. The amount is worked out when it lands, because it can depend on the target's health. */
@@ -115,10 +119,17 @@ export type EffectRuntimeState = {
   /** The target's health right now, for amounts that are worked out at every hit. */
   targetHealth: { current: number; max: number; bonus: number };
   damageLog: Array<{ at: number; amount: number }>;
-  blocks: Map<string, { side: RuntimeSide; label: string; source: StepTrigger["source"]; amount: number; maximumShare: number; from?: DamageSource[]; charges: number; expiresAt: number }>;
+  blocks: Map<string, { side: RuntimeSide; label: string; source: StepTrigger["source"]; amount: number; maximumShare: number; from?: Array<DamageSource | "basic">; firstHit?: boolean; charges: number; expiresAt: number }>;
   deferrals: Map<string, { side: RuntimeSide; label: string; source: StepTrigger["source"]; share: number; seconds: number }>;
   shieldReductions: Partial<Record<RuntimeSide, { share: number; expiresAt: number }>>;
-  flatReductions: Map<string, { side: RuntimeSide; amount: number; maximumShare: number; damageType?: DamageType; expiresAt: number | null }>;
+  /** Health a side gained for a while, and healing that is still coming in. */
+  healthGains: Array<{ side: RuntimeSide; amount: number; heals: number; given: number; from: number; seconds: number }>;
+  /** How much weaker effects that count as critical strikes are against a side. */
+  softenedCriticals: Partial<Record<RuntimeSide, number>>;
+  /** Ready to stop the next ability. */
+  spellShields: Partial<Record<RuntimeSide, { label: string; source: StepTrigger["source"] }>>;
+  shieldBoosts: Map<string, { side: RuntimeSide; below: number; share: number }>;
+  flatReductions: Map<string, { side: RuntimeSide; amount: number; maximumShare: number; overTimeShare?: number; damageType?: DamageType; expiresAt: number | null }>;
   secondHealth: Partial<Record<RuntimeSide, { label: string; amount: number }>>;
   shields: Record<RuntimeSide, number>;
   /** Shields for one damage type are kept here only, because the totals above absorb everything. */
@@ -174,6 +185,10 @@ export function createEffectRuntimeState(startingAttackerShield = 0, startingDef
     blocks: new Map(),
     deferrals: new Map(),
     shieldReductions: {},
+    healthGains: [],
+    softenedCriticals: {},
+    spellShields: {},
+    shieldBoosts: new Map(),
     flatReductions: new Map(),
     secondHealth: {},
     shields: {
@@ -235,6 +250,11 @@ function triggerSource(program: EffectProgramDefinition): StepTrigger["source"] 
   if (program.owner === "rune") return "rune";
   return program.sourceId.endsWith(":P") ? "passive" : "champion";
 }
+
+const isBasic = (from: DamageOrigin) => from === "attack" || from.startsWith("basic ");
+/** Whether damage comes from one of these sources. */
+export const comesFrom = (sources: Array<DamageSource | "basic"> | undefined, from: DamageOrigin | undefined) => !sources
+  || (from !== undefined && (sources.includes(from.replace("basic ", "") as DamageSource) || (sources.includes("basic") && isBasic(from))));
 
 function damageSource(program: EffectProgramDefinition): DamageSource {
   if (program.owner !== "champion") return program.owner;
@@ -452,7 +472,7 @@ function executeOperation(
     if (operation.critical === "attack") amount *= Number(context.eventValues?.criticalMultiplier ?? 1);
     amount *= onHitStrength(context);
     const raw = packet(resolveDamageType(operation, context.attacker), Math.max(0, amount));
-    nodes.push({ source, label: operation.label, kind: "damage", ...(context.side === "attacker" ? { from: damageSource(program) } : {}), preMitigation: raw, postMitigation: emptyDamage(), note: operation.formulaLabel });
+    nodes.push({ source, label: operation.label, kind: "damage", ...(context.side === "attacker" ? { from: operation.basic ? `basic ${damageSource(program)}` as const : damageSource(program) } : {}), preMitigation: raw, postMitigation: emptyDamage(), note: operation.formulaLabel });
     return raw;
   }
   if (operation.type === "replace-attack") {
@@ -510,16 +530,40 @@ function executeOperation(
     nodes.push(stateNode(source, operation.label, `Kills the target below ${Number(amount.toFixed(1))} health${operation.damageType ? `, less its reduction of ${operation.damageType} damage` : ""}.`));
     return emptyDamage();
   }
+  if (operation.type === "gain-health") {
+    const amount = Math.max(0, evaluate(operation.formula, state, program, context));
+    const heals = Math.max(0, evaluate(operation.heals, state, program, context));
+    const seconds = Math.max(0.01, evaluate(operation.duration, state, program, context));
+    state.healthGains.push({ side: context.side, amount, heals, given: 0, from: context.timestamp, seconds });
+    state.statModifiers.set(`${context.side}:${program.sourceId}:gained-health`, {
+      key: "gained-health", side: context.side, sourceId: program.sourceId, stat: "maxHealth", mode: "flat", formula: { type: "literal", value: amount },
+      rank: rankFor(program, context), level: context.level, expiresAt: context.timestamp + seconds, inputs: context.inputs, label: operation.label,
+    });
+    nodes.push(stateNode(source, operation.label, `Gained ${amount.toFixed(0)} health and heals ${heals.toFixed(0)} over ${Number(seconds.toFixed(2))} seconds.`));
+    return emptyDamage();
+  }
+  if (operation.type === "soften-critical") {
+    state.softenedCriticals[context.side] = Math.max(0, Math.min(1, evaluate(operation.formula, state, program, context)));
+    return emptyDamage();
+  }
+  if (operation.type === "spell-shield") {
+    state.spellShields[context.side] = { label: operation.label, source };
+    return emptyDamage();
+  }
+  if (operation.type === "shield-boost") {
+    state.shieldBoosts.set(`${context.side}:${program.sourceId}`, { side: context.side, below: operation.below, share: Math.max(0, evaluate(operation.formula, state, program, context)) });
+    return emptyDamage();
+  }
   if (operation.type === "flat-reduction") {
     const amount = Math.max(0, evaluate(operation.formula, state, program, context));
-    state.flatReductions.set(`${context.side}:${program.sourceId}`, { side: context.side, amount, maximumShare: operation.maximumShare, damageType: operation.damageType, expiresAt: durationExpiry(operation.duration, state, program, context) });
+    state.flatReductions.set(`${context.side}:${program.sourceId}`, { side: context.side, amount, maximumShare: operation.maximumShare, overTimeShare: operation.overTimeShare, damageType: operation.damageType, expiresAt: durationExpiry(operation.duration, state, program, context) });
     nodes.push(stateNode(source, operation.label, `Every ${operation.damageType ? `${operation.damageType} ` : ""}hit is reduced by ${Number(amount.toFixed(2))}.`));
     return emptyDamage();
   }
   if (operation.type === "block") {
     const amount = Math.max(0, evaluate(operation.formula, state, program, context));
     state.blocks.set(`${context.side}:${program.sourceId}:${operation.key}`, {
-      side: context.side, label: operation.label, source, amount, maximumShare: operation.maximumShare ?? 1, from: operation.from,
+      side: context.side, label: operation.label, source, amount, maximumShare: operation.maximumShare ?? 1, from: operation.from, firstHit: operation.firstHit,
       charges: operation.charges ? evaluate(operation.charges, state, program, context) : Number.POSITIVE_INFINITY,
       expiresAt: durationExpiry(operation.duration, state, program, context) ?? Number.POSITIVE_INFINITY,
     });
@@ -548,7 +592,9 @@ function executeOperation(
     const lockout = operation.lockoutKey ? getStateValue(state, program, context, operation.lockoutKey, "participant") : undefined;
     if (lockout) return emptyDamage();
     const weakened = operation.damageType === "magic" ? undefined : state.shieldReductions[context.side];
-    const amount = Math.max(0, evaluate(operation.formula, state, program, context)) * (context.attacker.shieldStrength ?? 1) * (weakened && context.timestamp < weakened.expiresAt ? 1 - weakened.share : 1);
+    const healthShare = context.ownHealthShare ?? context.attacker.currentHealth / Math.max(1, context.attacker.maxHealth);
+    const boost = [...state.shieldBoosts.values()].reduce((total, entry) => entry.side === context.side && healthShare < entry.below ? total * (1 + entry.share) : total, 1);
+    const amount = Math.max(0, evaluate(operation.formula, state, program, context)) * (context.attacker.shieldStrength ?? 1) * boost * (weakened && context.timestamp < weakened.expiresAt ? 1 - weakened.share : 1);
     if (!operation.damageType) state.shields[context.side] += amount;
     const shieldKey = `${context.side}:${program.id}:${operation.label}`;
     const previousShield = state.shieldEntries.get(shieldKey);
@@ -608,6 +654,7 @@ function executeOperation(
       applies: operation.applies ?? "dealt",
       as: operation.as,
       from: operation.from,
+      critical: operation.critical,
       amount,
       ...(operation.live ? { amountAt: (timestamp: number) => evaluate(operation.formula, state, program, {
         ...context, timestamp, ...(context.side === "attacker" ? { targetCurrentHealth: state.targetHealth.current, defender: { ...context.defender, maxHealth: state.targetHealth.max, bonusHealth: state.targetHealth.bonus } } : {}),
@@ -647,19 +694,22 @@ function executeOperation(
       if (waiting.length) nodes.push(stateNode(source, operation.label, `${waiting.map((key) => key.split(":").at(-1)).join(", ")} will be ready sooner.`));
       return emptyDamage();
     }
-    const current = state.cooldownReadyAt[operation.sourceId] ?? context.timestamp;
-    if (operation.mode === "set-total") state.cooldownReadyAt[operation.sourceId] = context.timestamp + Math.max(0, amount);
-    else if (operation.mode === "at-most") state.cooldownReadyAt[operation.sourceId] = Math.min(current, context.timestamp + Math.max(0, amount));
+    // A second part of the same cast does not start a cooldown of its own.
+    if (operation.sourceId === "this-ability" && (!context.sourceId || context.eventValues?.startsCooldown === false)) return emptyDamage();
+    const target = operation.sourceId === "this-ability" ? context.sourceId! : operation.sourceId;
+    const current = state.cooldownReadyAt[target] ?? context.timestamp;
+    if (operation.mode === "set-total") state.cooldownReadyAt[target] = context.timestamp + Math.max(0, amount);
+    else if (operation.mode === "at-most") state.cooldownReadyAt[target] = Math.min(current, context.timestamp + Math.max(0, amount));
     else if (operation.mode === "haste") {
       // The cooldown is already shortened by all other haste, and haste from every source adds up.
-      const key = operation.sourceId.split(":").at(-1);
+      const key = target.split(":").at(-1);
       const total = Number(context.eventValues?.[`cooldown:${key}`] ?? 0);
       const unhasted = Number(context.eventValues?.[`base-cooldown:${key}`] ?? total);
-      if (total > 0 && unhasted > 0) state.cooldownReadyAt[operation.sourceId] = context.timestamp + total / (1 + Math.max(0, amount) * total / (100 * unhasted));
-    } else if (operation.mode === "remaining-percent") state.cooldownReadyAt[operation.sourceId] = context.timestamp + Math.max(0, current - context.timestamp) * Math.max(0, 1 - amount);
-    else if (operation.mode === "remaining-flat") state.cooldownReadyAt[operation.sourceId] = Math.max(context.timestamp, current - amount);
-    else state.cooldownReadyAt[operation.sourceId] = context.timestamp + Math.max(0, amount);
-    nodes.push(stateNode(source, operation.label, `${operation.sourceId} cooldown now ends at ${state.cooldownReadyAt[operation.sourceId].toFixed(2)} seconds.`));
+      if (total > 0 && unhasted > 0) state.cooldownReadyAt[target] = context.timestamp + total / (1 + Math.max(0, amount) * total / (100 * unhasted));
+    } else if (operation.mode === "remaining-percent") state.cooldownReadyAt[target] = context.timestamp + Math.max(0, current - context.timestamp) * Math.max(0, 1 - amount);
+    else if (operation.mode === "remaining-flat") state.cooldownReadyAt[target] = Math.max(context.timestamp, current - amount);
+    else state.cooldownReadyAt[target] = context.timestamp + Math.max(0, amount);
+    nodes.push(stateNode(source, operation.label, `${target} cooldown now ends at ${state.cooldownReadyAt[target].toFixed(2)} seconds.`));
     return emptyDamage();
   }
   if (operation.type === "schedule-damage") {
@@ -689,6 +739,7 @@ function executeOperation(
         source,
         ...(context.side === "attacker" ? { from: damageSource(program) } : {}),
         ...(operation.settled ? { settled: true } : {}),
+        ...(ticks > 1 ? { overTime: true } : {}),
         note: operation.formulaLabel,
       });
     }
@@ -849,27 +900,28 @@ export function applyRuntimeStatModifiers(base: ResolvedStats, state: EffectRunt
   return next;
 }
 
-function runtimeDamageMultiplier(state: EffectRuntimeState, applies: "dealt" | "taken", side: RuntimeSide, type: DamageType, timestamp: number, from?: DamageSource) {
+function runtimeDamageMultiplier(state: EffectRuntimeState, applies: "dealt" | "taken", side: RuntimeSide, type: DamageType, timestamp: number, from?: DamageOrigin) {
   let multiplier = 1;
+  const softened = applies === "dealt" ? state.softenedCriticals[side === "attacker" ? "defender" : "attacker"] ?? 0 : 0;
   for (const entry of state.amplifiers.values()) {
     if (entry.applies !== applies || entry.side !== side || entry.as || (entry.expiresAt !== null && timestamp >= entry.expiresAt)) continue;
-    if (entry.from && (!from || !entry.from.includes(from))) continue;
-    if (!entry.damageType || entry.damageType === type) multiplier *= 1 + (entry.amountAt?.(timestamp) ?? entry.amount);
+    if (!comesFrom(entry.from, from)) continue;
+    if (!entry.damageType || entry.damageType === type) multiplier *= 1 + (entry.amountAt?.(timestamp) ?? entry.amount) * (entry.critical ? 1 - softened : 1);
   }
   return multiplier;
 }
 
-const multiplied = (damage: DamageVector, state: EffectRuntimeState, applies: "dealt" | "taken", side: RuntimeSide, timestamp: number, from?: DamageSource) => damageVector(
+const multiplied = (damage: DamageVector, state: EffectRuntimeState, applies: "dealt" | "taken", side: RuntimeSide, timestamp: number, from?: DamageOrigin) => damageVector(
   damage.physical * runtimeDamageMultiplier(state, applies, side, "physical", timestamp, from),
   damage.magic * runtimeDamageMultiplier(state, applies, side, "magic", timestamp, from),
   damage.true * runtimeDamageMultiplier(state, applies, side, "true", timestamp, from),
 );
 
 /** Changes to the damage a side receives. They belong to mitigation, like armor. */
-export const applyRuntimeDamageTaken = (damage: DamageVector, state: EffectRuntimeState, side: RuntimeSide, timestamp: number, from?: DamageSource) => multiplied(damage, state, "taken", side, timestamp, from);
+export const applyRuntimeDamageTaken = (damage: DamageVector, state: EffectRuntimeState, side: RuntimeSide, timestamp: number, from?: DamageOrigin) => multiplied(damage, state, "taken", side, timestamp, from);
 
 /** Applies every multiplier on dealt damage, then adds damage that repeats a share of the hit as another type. */
-export function applyRuntimeDamageModifiers(damage: DamageVector, state: EffectRuntimeState, side: RuntimeSide, timestamp: number, from?: DamageSource) {
+export function applyRuntimeDamageModifiers(damage: DamageVector, state: EffectRuntimeState, side: RuntimeSide, timestamp: number, from?: DamageOrigin) {
   let total = multiplied(damage, state, "dealt", side, timestamp, from);
   for (const entry of state.amplifiers.values()) {
     if (!entry.as || entry.side !== side || (entry.expiresAt !== null && timestamp >= entry.expiresAt)) continue;
@@ -879,15 +931,17 @@ export function applyRuntimeDamageModifiers(damage: DamageVector, state: EffectR
 }
 
 /** What is left of one hit after fixed reductions. One without a damage type is spread evenly over the types of the hit. */
-export function applyRuntimeFlatReduction(incoming: DamageVector, state: EffectRuntimeState, side: RuntimeSide) {
+export function applyRuntimeFlatReduction(incoming: DamageVector, state: EffectRuntimeState, side: RuntimeSide, overTime = false) {
   let damage = incoming;
-  for (const { side: owner, damageType: type, amount, maximumShare } of state.flatReductions.values()) {
+  const amountOf = (entry: { amount: number; overTimeShare?: number }) => entry.amount * (overTime ? entry.overTimeShare ?? 1 : 1);
+  for (const entry of state.flatReductions.values()) {
+    const { side: owner, damageType: type, maximumShare } = entry;
     if (owner !== side || !type) continue;
-    const kept = { ...damage, [type]: damage[type] - Math.min(amount, damage[type] * maximumShare) };
+    const kept = { ...damage, [type]: damage[type] - Math.min(amountOf(entry), damage[type] * maximumShare) };
     damage = damageVector(kept.physical, kept.magic, kept.true);
   }
   let left = damage.total;
-  for (const entry of state.flatReductions.values()) if (entry.side === side && !entry.damageType) left -= Math.min(entry.amount, damage.total * entry.maximumShare);
+  for (const entry of state.flatReductions.values()) if (entry.side === side && !entry.damageType) left -= Math.min(amountOf(entry), damage.total * entry.maximumShare);
   const share = damage.total > 0 ? Math.max(0, left) / damage.total : 1;
   return share === 1 ? damage : damageVector(damage.physical * share, damage.magic * share, damage.true * share);
 }

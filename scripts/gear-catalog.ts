@@ -1,10 +1,12 @@
+import { describeFormula } from "../src/domain/describe-formula.ts";
 import type { FormulaNode } from "../src/domain/formula.ts";
+import type { EffectTriggerDefinition } from "../src/domain/model.ts";
 import {
-  afterCast, aside, avoid, bonus, burn, custom, enter, entered, everyHits, finisher, gain, guard, inWords, literal, missing, missingHealth, multiplier, product, pulse, ramp, shared, stat, state, sum, wear,
-  at, between, critShare, dealing, notPicked, opening, taking, optionId, type PassiveContext, type PassiveFragment,
+  afterCast, aside, bonus, burn, custom, enter, entered, everyHits, finisher, gain, guard, inWords, literal, lowHealthShields, missingHealth, multiplier, product, pulse, ramp, shared, spellShield, stat, state, sum, wear,
+  at, between, critShare, dealing, notPicked, opening, picked, taking, optionId, type PassiveContext, type PassiveFragment,
 } from "./passive-effects.ts";
 import {
-  abilities, afterAbility, afterCombat, alternate, burst, byRange, distance, ENERGIZED, firstHits, fixed, growingAbilities, IMMOBILIZES, lifeline, lowest, manaflow, mark, percent, phantomHit, quicken, reached, softerCrits, stepNumber,
+  abilities, afterAbility, afterCombat, alternate, burst, byRange, distance, ENERGIZED, firstHits, fixed, growingAbilities, IMMOBILIZES, immobilizingHaste, lifeline, lowest, manaflow, mark, percent, phantomHit, quicken, reached, RESETS, softerCrits, stepNumber,
   spellblade, strike, sureCrit, targetBelow, activate, withParameter, type GearPart,
 } from "./gear-effects.ts";
 import { wikiGear } from "./wiki-values.ts";
@@ -18,18 +20,14 @@ const allies = aside("This only helps allies.");
 const reflects = aside("Its damage goes back to the attacker. Only damage to the target is counted.");
 const slows = aside("Slows do not change the damage of a combo.");
 const gold = aside("Gold does not change the damage of a combo.");
-const plainAttackOnly = missing("Extra damage of an empowered attack may be lowered as well. Only the attack itself is lowered here");
 
 const inRange = (label: string) => ({ label, description: "The opponent stays within range.", offensive: true });
 const active = (description: string) => ({ label: "Use {name}", description, defensive: true });
 /** Two values under separate names, one for melee and one for ranged champions. */
 const either = (melee: string, ranged: string) => (context: PassiveContext) => byRange(context.value(melee), context.value(ranged));
 
-const plating = (share: string | RegExp) => shared("Plating", multiplier((context) => literal(share instanceof RegExp ? context.number(share) / 100 : context.number(share)), { applies: "taken", reduces: true, from: ["attack"], label: "Plating" }));
-const annul: GearPart[] = [
-  shared("Annul", avoid("first ability", null, { label: "Spell Shield Ready", description: "Blocks the first ability that hits.", startsOn: true })),
-  missing("Burns and stacks that the blocked ability would start still count"),
-];
+const plating = (share: string | RegExp): GearPart[] => (["physical", "magic"] as const).map((damage) => shared("Plating", multiplier((context) => literal(share instanceof RegExp ? context.number(share) / 100 : context.number(share)), { applies: "taken", reduces: true, from: ["basic"], damage, label: "Plating" })));
+const annul: GearPart[] = [shared("Annul", spellShield({ label: "Spell Shield Ready", description: "Blocks the first ability that hits.", startsOn: true }))];
 const immolate = shared("Immolate", pulse("DamagePerTick", { every: "TicksPerSecond", type: "magic", setting: inRange("Immolate Reaches Target") }));
 const cleave = aside("The sweep of each attack only hits enemies around the target.");
 const energized = (text: string | ((context: PassiveContext) => FormulaNode), type: "physical" | "magic", options: Parameters<typeof bonus>[1] = {}) => bonus(text, { on: ["onHit"], option: ENERGIZED, type, ...options });
@@ -151,7 +149,7 @@ export const itemParts: ReadonlyMap<number, GearPart[]> = new Map<number, GearPa
   [6692, [everyHits("MaxHealthDamageCalc%max", { on: ["attack", "ability"], need: /with (\d+) separate/i, within: "WindowDuration", cooldown: "Cooldown", type: "physical" }), aside("The shield protects the attacker, who takes no damage here.")]],
   [3161, [gain("basicHaste", "AHBase"), growingAbilities((context) => byRange(context.value("SpellDamageIncrease"), context.value("SpellDamageIncrease*RangedMod")), "StackCount", "StackDuration")]],
   [4628, [multiplier("DamageAmp", { on: ["ability"], option: "From Long Range", within: "BuffDuration" })]],
-  [4005, [mark("DamageAmp", { after: "ability", within: "DamageAmpDuration", option: IMMOBILIZES }), missing("The extra haste for abilities that immobilize is not in the cooldowns")]],
+  [4005, [mark("DamageAmp", { after: "ability", within: "DamageAmpDuration", option: IMMOBILIZES }), immobilizingHaste("ImmobilizingAbilityAH")]],
   [2522, [
     activate("Duration", "Cooldown"),
     custom((context) => ({
@@ -168,13 +166,13 @@ export const itemParts: ReadonlyMap<number, GearPart[]> = new Map<number, GearPa
 
   // Damage by health, penetration and kill thresholds
   [3036, [inWords("more damage by the target's bonus health", multiplier((context) => product(context.value("MaxBonusDamagePercent"), lowest(literal(1), { type: "target-stat", key: "bonusHealth", coefficient: 1 / context.number("MaxBonusHealth") })), { live: true }))]],
-  [4645, (["magic", "true"] as const).map((damage) => inWords(`more ${damage} damage once the target's health is low`, multiplier((context) => product(context.value("SpellItemDamageAmp"), targetBelow(context.number("HealthThreshold"))), { live: true, damage, label: "Cinderbloom" })))],
+  [4645, (["magic", "true"] as const).map((damage) => inWords(`more ${damage} damage once the target's health is low`, multiplier((context) => product(context.value("SpellItemDamageAmp"), targetBelow(context.number("HealthThreshold"))), { live: true, critical: true, damage, label: "Cinderbloom" })))],
   [6676, [finisher((context) => product(context.value("ExecuteThreshold"), { type: "target-stat", key: "maxHealth" }), { on: ["step"], stays: true, label: "Death" }), gold]],
   [3071, [wear("armor", "ShredPerStack", { by: "physical", stacks: "MaxStacks", within: "DebuffDuration" }), movement]],
-  [8010, [wear("magicResist", "ShredPerStack", { by: "championMagic", stacks: "MaxStacks", within: "DebuffDuration" }), missing("An ability that hits several times gives one stack instead of one per hit")]],
+  [8010, [wear("magicResist", "ShredPerStack", { by: "championMagic", stacks: "MaxStacks", within: "DebuffDuration", again: "InternalCD" })]],
   [667112, [
-    wear("armor", "Shred", { by: "dealt", mode: "flat-reduction", stacks: "MaxStacks", within: "ShredStackTime" }), wear("magicResist", "Shred", { by: "dealt", mode: "flat-reduction", stacks: "MaxStacks", within: "ShredStackTime" }),
-    missing("Stats taken from champions after a takedown"),
+    ...(["armor", "magicResist"] as const).map((key) => wear(key, "Shred", { by: "dealt", mode: "flat-reduction", stacks: "MaxStacks", within: "ShredStackTime", again: "ShredInternalCD", perAbility: true })),
+    aside("The stolen stats need a takedown."),
   ]],
   [6695, [custom((context) => {
     const share = percent(byRange(context.value("ShieldShred"), context.value("ShieldShredRange")));
@@ -186,7 +184,7 @@ export const itemParts: ReadonlyMap<number, GearPart[]> = new Map<number, GearPa
       ], [{ type: "state-inactive", key: "shield-reaver" }]),
     };
   })]],
-  [3168, [multiplier("DamageMod", { when: [{ type: "own-health", operator: "gte", value: 0.5 }] }), missing("Stronger shields below half health"), healing]],
+  [3168, [multiplier("DamageMod", { when: [{ type: "own-health", operator: "gte", value: 0.5 }] }), lowHealthShields((context) => context.number("HealingMod"), () => 0.5), healing]],
 
   // Stats that grow or follow other stats
   [3070, [...manaflow, minions]],
@@ -222,7 +220,10 @@ export const itemParts: ReadonlyMap<number, GearPart[]> = new Map<number, GearPa
     ...(["maxHealth", "armor", "magicResist", "attackDamage", "abilityPower", "attackSpeed"] as const).map((key) => gain(key, (context) => crown(context), { mode: "percent", label: "Supremacy" })),
     gain("abilityHaste", (context) => product(stat("abilityHaste"), crown(context)), { fromBase: true, label: "Supremacy" }),
   ]],
-  [663060, [missing("The random extra critical strike damage. The game text does not say how it is spread")]],
+  [663060, [
+    { build: () => ({ summary: "", template: "timed-stat-modifier", triggers: [], inputs: [{ id: "excoriate:roll", type: "number", label: "Excoriate Roll", description: "The random part of the extra critical strike damage, in percent. It changes every quarter of a second and is 50 on average.", min: 0, max: 100, step: 5, defaultValue: 50 }] }) },
+    inWords("a random part of half the critical strike chance", gain("critDamage", (context) => product({ type: "input", key: "excoriate:roll", coefficient: 0.01, fallback: 50 }, literal(context.number("CritChanceToDamage")), stat("uncappedCritChance")))),
+  ]],
   [2138, [shared("Elixir", gain("maxHealth", (context) => literal(context.number(/Grants (\d+) Health/)))), movement]],
   [2139, [
     shared("Elixir", gain("abilityPower", (context) => literal(context.number(/Grants (\d+) Ability Power/)))),
@@ -231,11 +232,11 @@ export const itemParts: ReadonlyMap<number, GearPart[]> = new Map<number, GearPa
   [2140, [shared("Elixir", gain("attackDamage", (context) => literal(context.number(/Grants (\d+) Attack Damage/)))), healing]],
 
   // The side that takes the damage
-  [3047, [plating(/by (\d+)%/), plainAttackOnly]],
-  [3174, [plating("DamageReduction"), plainAttackOnly, guard("ShieldAmountCalc", { after: { physical: true }, against: "physical", lasts: "ShieldDuration", cooldown: "Cooldown" })]],
+  [3047, plating(/by (\d+)%/)],
+  [3174, [...plating("DamageReduction"), guard("ShieldAmountCalc", { after: { physical: true }, against: "physical", lasts: "ShieldDuration", cooldown: "Cooldown" })]],
   [3173, [guard("ShieldAmountCalc", { after: { magic: true }, against: "magic", lasts: "ShieldDuration", cooldown: "Cooldown" })]],
-  [3082, [custom((context) => ({ summary: `Rock Solid: attacks deal ${context.number("BlockBase")} less damage, at most ${context.number("WardenDamageMax") * 100}% of the attack`, template: "conditional-amplifier", triggers: [opening(context, "rock-solid", [{ type: "block", key: "rock-solid", label: "Rock Solid", from: ["attack"], formula: context.value("BlockBase"), maximumShare: context.number("WardenDamageMax") }], [])] })), plainAttackOnly]],
-  [3143, [softerCrits("PercentCritDamageReduction"), missing("Critical strikes of abilities"), slows]],
+  [3082, [custom((context) => ({ summary: `Rock Solid: attacks deal ${context.number("BlockBase")} less damage, at most ${context.number("WardenDamageMax") * 100}% of the hit`, template: "conditional-amplifier", triggers: [opening(context, "rock-solid", [{ type: "block", key: "rock-solid", label: "Rock Solid", from: ["basic"], firstHit: true, formula: context.value("BlockBase"), maximumShare: context.number("WardenDamageMax") }], [])] }))]],
+  [3143, [softerCrits("PercentCritDamageReduction"), slows]],
   [3157, [stasis("Time Stop")]],
   [2420, [stasis("Time Stop")]],
   [3102, annul], [3814, annul], [4632, annul],
@@ -243,7 +244,13 @@ export const itemParts: ReadonlyMap<number, GearPart[]> = new Map<number, GearPa
   [6673, [shared("Lifeline", lifeline("ShieldAmount", { below: "HealthThreshold", lasts: "ShieldDuration" }))]],
   [3156, [shared("Lifeline", lifeline(either("MeleeItemCalcValue", "RangedItemCalcValue"), { below: "LowHealthThreshold", lasts: "ShieldDuration", against: "magic" })), healing]],
   [3155, [shared("Lifeline", lifeline(either("MeleeItemCalcValue", "RangedItemCalcValue"), { below: "LowHealthThreshold", lasts: "ShieldLifetime", against: "magic" }))]],
-  [2525, [missing("Max health and healing over 5 seconds once health gets low")]],
+  [2525, [shared("Lifeline", custom((context) => ({
+    summary: `Lifeline: ${describeFormula(context.value("MaxHealthGain"))} health and ${describeFormula(context.value("TotalHealthRegen"))} healing over ${context.number("Duration")} seconds below ${context.number("LowHealthThreshold") * 100}% health`, template: "shield-with-lockout",
+    triggers: [{ id: `${context.key}:lifeline`, event: "incoming-damage", priority: 10, conditions: [{ type: "event-value", key: "healthAfter", operator: "lt", value: context.number("LowHealthThreshold") }, { type: "state-inactive", key: "lifeline-cooldown" }], operations: [
+      { type: "gain-health", label: "Lifeline", formula: context.value("MaxHealthGain"), heals: context.value("TotalHealthRegen"), duration: context.time("Duration") },
+      { type: "set-state", key: "lifeline-cooldown", value: literal(1), duration: context.cooldown("Cooldown"), label: "Lifeline Cooldown" },
+    ] }],
+  }))), movement]],
   [2504, [guard("ShieldCalc", { against: "magic", setting: { label: "Magebane Shield", description: "The shield is ready because no magic damage was taken recently.", startsOn: true } })]],
   [3072, [guard("OvershieldCalc", { setting: { label: "Full Ichorshield", description: "Earlier healing filled the shield." } }), healing]],
   [3190, [guard("ShieldAmount", { lasts: "ShieldDuration", fadesAfter: 0, setting: active("The target uses it at the start of the fight.") })]],
@@ -268,8 +275,12 @@ export const itemParts: ReadonlyMap<number, GearPart[]> = new Map<number, GearPa
     ],
   })), movement]],
   [663059, [gain("magicResist", "MRMod", { mode: "percent" }), multiplier((context) => lowest(context.value("DRMax"), context.value("{d6e744d1}")), { applies: "taken", reduces: true, from: [...abilities, "item", "rune"] })]],
-  [663058, [gain("armor", "ARMod", { mode: "percent" }), missing("The chance to block. The game text does not say what a block does")]],
-  [2051, [custom((context) => ({ summary: `Undaunted: every hit deals ${context.number(/Blocks (\d+) damage/)} less damage`, template: "conditional-amplifier", triggers: [opening(context, "undaunted", [{ type: "flat-reduction", label: "Undaunted", formula: literal(context.number(/Blocks (\d+) damage/)), maximumShare: 1 }], [])] })), missing("Damage over time is lowered by the full amount instead of a quarter")]],
+  [663058, [gain("armor", "ARMod", { mode: "percent" }), custom((context) => {
+    const chance = lowest(context.value("MaxBlock"), context.value("{7d38e7d6}"));
+    const block = (id: string, event: "before-damage" | "after-damage", formula: FormulaNode): EffectTriggerDefinition => ({ id: `${context.key}:${id}`, event, priority: 5, conditions: [taking, { type: "action-kind", value: "attack" }, { type: "event-value", key: "averaged", operator: "eq", value: true }], operations: [{ type: "damage-amplifier", key: "block-chance", applies: "taken", formula, label: "Block Chance" }] });
+    return { summary: `Block Chance: ${describeFormula(chance, true)} of attacks deal no damage on average`, template: "conditional-amplifier", triggers: [block("block", "before-damage", product(chance, literal(-1))), block("block-over", "after-damage", literal(0))] };
+  }), aside("With single results, set an attack to miss to have it blocked.")]],
+  [2051, [custom((context) => ({ summary: `Undaunted: every hit deals ${context.number(/Blocks (\d+) damage/)} less damage, and damage over time ${context.number(/(\d+)% effectiveness/)}% of that`, template: "conditional-amplifier", triggers: [opening(context, "undaunted", [{ type: "flat-reduction", label: "Undaunted", formula: literal(context.number(/Blocks (\d+) damage/)), maximumShare: 1, overTimeShare: context.number(/(\d+)% effectiveness/) / 100 }], [])] })), healing]],
   [667101, [enter("Double Down Stacks", "Takedowns since the last death. Each one raises the damage taken.", { id: "DoubleDownStack", max: "MaxStacks", defensive: true }), multiplier((context) => product(literal(context.number(/take (\d+)% increased damage/i) / 100), entered(context, "DoubleDownStack")), { applies: "taken" }), gold]],
   [6660, [immolate]],
   [3068, [immolate]],
@@ -309,8 +320,10 @@ export const runeParts: ReadonlyMap<number, GearPart[]> = new Map<number, GearPa
   }))]],
   [8229, [withParameter(inWords("adaptive damage, more over a longer distance", bonus((context) => product(context.value("DamageCalc"), sum(literal(1), product(context.value("MaxDamageAmp"), distance(context, "MaxRange", []).share))), {
     on: ["ability"], cooldown: "CooldownCalc", after: wikiGear.cometFlight.seconds, type: "adaptive", weighs: { attackDamage: "ADRatio", abilityPower: "APRatio" },
-  })), (context) => distance(context, "MaxRange", ["Q", "W", "E", "R"]).parameter), missing("Ability hits that shorten its cooldown")]],
-  [8214, [bonus("DamageCalc", { on: ["attack", "ability"], cooldown: wikiGear.aeryAway.seconds, after: wikiGear.aeryFlight.seconds, type: "adaptive", weighs: { attackDamage: "DamageADRatio", abilityPower: "DamageAPRatio" } }), missing("The time Aery needs to fly back, so she may be ready too early")]],
+  })), (context) => distance(context, "MaxRange", ["Q", "W", "E", "R"]).parameter)]],
+  [8214, [
+    enter("Aery Return Time", "Seconds Aery needs to fly back after staying with the target. Less when you walk toward her.", { id: "AeryReturn", step: 0.5 }),
+    bonus("DamageCalc", { on: ["attack", "ability"], onTicks: true, cooldown: wikiGear.aeryAway.seconds, extraWait: (context) => entered(context, "AeryReturn"), after: wikiGear.aeryFlight.seconds, type: "adaptive", weighs: { attackDamage: "DamageADRatio", abilityPower: "DamageAPRatio" } })]],
   [8992, [withParameter(custom((context) => {
     const chosen: FormulaNode = { type: "input", key: optionId("Deathfire Seconds") + context.number("Duration"), fallback: context.number("Duration") };
     const rate = context.number("TicksPerSecond");
@@ -359,8 +372,11 @@ export const runeParts: ReadonlyMap<number, GearPart[]> = new Map<number, GearPa
         { type: "set-state", key: "hail-cooldown", value: literal(1), duration: context.cooldown("Cooldown"), label: "Hail of Blades Cooldown" },
       ], [{ type: "state-inactive", key: "hail-cooldown" }]),
       ...at(context, "hail-hit", ["attack"], 20, [context.hit("Hail of Blades", "true", context.value("BonusDamage")), { type: "decrement-state", key: "hail", amount: literal(1), refreshDuration: context.time("Duration"), label: "Hail of Blades Attack Used" }], [{ type: "state-active", key: "hail" }]),
+      ...at(context, "hail-reset", ["cast"], 15, [{ type: "increment-state", key: "hail", amount: literal(context.number(/limit by (\d+)/)), keepDuration: true, label: "Hail of Blades Extra Attack" }], [{ type: "state-active", key: "hail" }, picked(optionId(RESETS))]),
     ],
-  })), missing("The extra attack after an attack reset")]],
+    // Every reset while the effect runs gives one more attack.
+    parameters: [{ on: ["Q", "W", "E", "R"], definition: { id: optionId(RESETS), type: "boolean", label: RESETS, defaultValue: false } }],
+  }))]],
   [8439, [bonus("DamageCalc", {
     on: ["ability", "disable"], option: IMMOBILIZES, cooldown: "Cooldown", after: "DelayBeforeBurst", type: "magic",
     also: (context) => ([["armor", "ArmorBuff"], ["magicResist", "MagicResistBuff"]] as const).map(([key, name]) => ({ type: "stat-modifier" as const, key: `aftershock-${key}`, stat: key, mode: "flat" as const, fromBase: true, formula: lowest(context.value(name), context.value("MaxResistCalc")), duration: context.time("DelayBeforeBurst"), label: "Aftershock Resistances" })),
@@ -378,7 +394,7 @@ export const runeParts: ReadonlyMap<number, GearPart[]> = new Map<number, GearPa
     inWords("two steps by the number of different stats", gain("adaptiveForce", (context) => {
       const [low, high] = [context.value("{1b48f5ea}"), context.value("{55d14eea}")];
       return sum(product(low, reached(stat("itemStatKinds"), context.number(/at (\d+) and/))), product(sum(high, product(low, literal(-1))), reached(stat("itemStatKinds"), context.number(/and (\d+) stacks/))));
-    })), missing("Stats that only come from an item's effect"),
+    })),
   ]],
   [9104, [legendStacks, gain("attackSpeed", legend("AttackSpeedPerStack", "AttackSpeedBase"))]],
   [9105, [legendStacks, gain("basicHaste", legend("HastePerStack", "HasteBase"))]],
@@ -411,5 +427,5 @@ export const runeParts: ReadonlyMap<number, GearPart[]> = new Map<number, GearPa
     };
   })]],
   [8242, (["armor", "magicResist"] as const).map((key) => gain(key, "ResistMin", { setting: { label: "Crowd Controlled", description: "The champion is under crowd control during the combo." } }))],
-  [8453, [fixed("heal and shield power", (source) => ({ stat: "healShieldPower", mode: "flat", values: [source.value("HealShieldPower")] })), missing("Shields that come below 40% health are another 10% stronger")]],
+  [8453, [fixed("heal and shield power", (source) => ({ stat: "healShieldPower", mode: "flat", values: [source.value("HealShieldPower")] })), lowHealthShields((context) => context.number(/(\d+)% stronger/) / 100, (context) => context.number(/below (\d+)% health/) / 100), healing]],
 ]);

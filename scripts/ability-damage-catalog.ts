@@ -18,7 +18,6 @@ const threshold = (health: string | RegExp, above: string, below: string): Fragm
 const stance = (normal: Fragment[], awakened: Fragment[]) => choose("stance", "Stance", [{ value: "normal", label: "Normal", parts: normal }, { value: "awakened", label: "Awakened", parts: awakened, recast: true }]);
 
 /** Used where the text names the damage first and the lower resistance after it, without saying which counts first. */
-const attackSpeedCooldown = "The cooldown gets shorter with attack speed. That is not included.";
 /** From the wiki page of Xayah: the tenth part of the damage that is always left is reached at this feather. */
 const FEATHERS = 19;
 
@@ -253,7 +252,7 @@ export const abilityDamageCatalog: Record<string, Fragment[]> = {
   "154:Q": [hit("TotalDamage")],
   "154:W": [hit("BaseDamage + DisplayPercentDamage%max")],
   "154:R": [repeat("DamagePerSubsequentBounce", "Bounces", "Bounces", { first: "DamagePerBounce", over: { every: "TimeBetweenBounces" } })],
-  "157:Q": [hit("TotalDamage", { crit: "TotalDamageCrit" }), reviewed(attackSpeedCooldown)],
+  "157:Q": [hit("TotalDamage", { crit: "TotalDamageCrit" }), reviewed()],
   "157:E": [hit("TotalDamage"), stacks("BonusDamagePerStack", "Earlier dashes", "MaxStacks", { label: "Earlier dashes" })],
   "157:R": [hit("Damage"), reviewed("Critical strikes that ignore part of the target's bonus armor afterwards are not included.")],
   "16:E": [hit("TotalDamage"), extra("secondHit", "Second hit", "TotalDamage", true, { over: { after: "RootDelay" } }), reviewed()],
@@ -499,7 +498,7 @@ export const abilityDamageCatalog: Record<string, Fragment[]> = {
   "80:R": [hit("DamageCalc"), extra("spear", "Spear hit", "spell.PantheonQ:HoldDamageCalc", false)],
 
   // Mel, Yunara, Locke, Mordekaiser, Yorick, Akali, Garen, Sett, Lillia, Gwen, Aurora, Nilah, K'Sante, Fiddlesticks
-  "800:Q": [repeat("{1baafc99}", "Explosions", "Count", { first: "InitialDamage", type: "magic" }), gap("Hitting a champion shortens the cooldown by 0.5 to 1 second, but the game files do not give that number for each level.")],
+  "800:Q": [repeat("{1baafc99}", "Explosions", "Count", { first: "InitialDamage", type: "magic" }), reviewed()],
   "800:W": [either("reflects", "Reflects projectiles", [], [hit("InitialDamage"), repeat("{1baafc99}", "Further reflections", "MaxRetaliation-1", { type: "magic", min: 0, start: 0, id: "reflections" })]), gap("When the target uses it, the projectiles it stops still deal damage here.")],
   "800:E": [hit("Damage"), repeat("AreaDamagePerSecond", "Seconds in the area", OPEN_SECONDS, { min: 0, start: 0, label: "Area", over: { perSecond: true, rate: "AreaTicksPerSecond" } })],
   "800:R": [hit("UltFlatDamage"), stacks("UltStackDamage", "Overwhelm stacks", 100, { min: 1, label: "Overwhelm" })],

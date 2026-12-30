@@ -2,40 +2,38 @@
   "schemaVersion": 3,
   "patch": "16.16",
   "gameVersion": "16.16.8049184+branch.releases-16-16.content.release",
-  "generatedAt": "2026-12-30T16:09:34.333Z",
+  "generatedAt": "2026-12-30T16:53:31.245Z",
   "locale": "en_US",
   "championCount": 173,
   "itemCount": 226,
   "runeCount": 69,
   "spellCoverage": {
-    "modeled": 588,
-    "partial": 26,
+    "modeled": 589,
+    "partial": 25,
     "out-of-scope": 78
   },
   "unsupportedSpells": [],
   "itemCoverage": {
-    "modeled": 109,
+    "modeled": 124,
     "stat-only": 100,
-    "partial": 13,
-    "unsupported": 4
+    "unsupported": 2
   },
   "runeCoverage": {
     "stat-only": 5,
-    "modeled": 33,
-    "out-of-scope": 26,
-    "partial": 5
+    "modeled": 38,
+    "out-of-scope": 26
   },
   "championSourceCoverage": {
     "out-of-scope": 131,
-    "modeled": 708,
-    "partial": 26
+    "modeled": 709,
+    "partial": 25
   },
   "reviewedChampionSourceCount": 865,
   "unreviewedChampionSourceCount": 0,
   "reviewDisposition": {
     "out-of-scope": 198,
     "template": 1118,
-    "custom": 37
+    "custom": 36
   },
   "effectFamilies": {
     "direct-damage": 490,
@@ -762,6 +760,10 @@
     {
       "id": "item:6664",
       "name": "Hollow Radiance"
+    },
+    {
+      "id": "item:2525",
+      "name": "Protoplasm Harness"
     },
     {
       "id": "item:3068",

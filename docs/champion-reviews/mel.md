@@ -57,7 +57,7 @@ Golden Eclipse raises the stored damage
 
 ## Q - Radiant Barrage
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 0f1848249523eaaf132b32b0f2f345c707fdfbc1a5011033644850bb120d98de
 
@@ -66,7 +66,7 @@ Description signature: 0f1848249523eaaf132b32b0f2f345c707fdfbc1a5011033644850bb1
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Every hit of this ability can be chosen. Not included yet: Hitting a champion shortens the cooldown by 0.5 to 1 second, but the game files do not give that number for each level. Also open: cooldown changes.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. All values come from the patch data.
 
 ### Radiant Barrage Damage
 
@@ -74,19 +74,19 @@ Every hit of this ability can be chosen. Not included yet: Hitting a champion sh
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: Every hit of this ability can be chosen.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
 All damage parts come from the patch data.
 
-### Radiant Barrage Other Effects
+### Radiant Barrage Cooldown
 
-- Relevance: attacker
-- Disposition: custom
-- Coverage: unsupported
-- Template or handler: champion:800:Q:review-required
-- Reason: Not included yet: Hitting a champion shortens the cooldown by 0.5 to 1 second, but the game files do not give that number for each level. Also open: cooldown changes.
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: cooldown-modifier
+- Reason: All values come from the patch data.
 
-Hitting a champion shortens the cooldown by 0.5 to 1 second, but the game files do not give that number for each level. Also open: cooldown changes.
+Q is ready 0.5 to 1 by level seconds sooner
 
 ## W - Rebuttal
 

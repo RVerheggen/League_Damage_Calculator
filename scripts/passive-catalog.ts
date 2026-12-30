@@ -2,7 +2,7 @@ import {
   afterCast, afterwards, aside, at, avoid, belowOwnHealth, between, bonus, burn, byRank, cooldown, cooldownOf, cooldownShare, critMultiplier, critShare, custom, during, enter, entered, event, everyHits, finisher, gain, guard, handled, inWords, lateHit, remember, literal, markRefresh, missing, opening, missingHealth, multiplier, notPicked, onTicks, pets, picked, product, recharge, repeatDealt, replaceAttack, settingId, shred, sleep, soften, stat, state, sum, sureCritical, untouchable,
   type PassiveContext, type PassiveFragment,
 } from "./passive-effects.ts";
-import { laterStackShare, secondHalfAfter, trophies, wikiDurations } from "./wiki-values.ts";
+import { laterStackShare, melRefund, secondHalfAfter, trophies, wikiDurations } from "./wiki-values.ts";
 import type { EffectCondition } from "../src/domain/model.ts";
 import type { FormulaNode } from "../src/domain/formula.ts";
 
@@ -885,6 +885,7 @@ export const abilityStateCatalog: Record<string, PassiveFragment[]> = {
   }, { on: ["R"] }))],
   "711:W": [guard("ShieldCalc", { setting: used, lasts: "ShieldDuration" })],
   "799:R": [gain("percentArmorPen", "Armor_Penetration")],
+  "800:Q": [recharge(["Q"], () => ({ type: "level-interpolation", start: melRefund.first, end: melRefund.last }), { on: ["Q"] })],
   "800:W": [guard("TotalShield", { setting: used, lasts: "BuffDuration" })],
   "804:Q": [
     bonus("Calc_Passive_Damage", { on: ["onHit"], label: "Passive" }),

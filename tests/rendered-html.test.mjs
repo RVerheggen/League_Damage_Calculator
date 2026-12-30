@@ -71,7 +71,7 @@ test("combat-relevant effects are never mislabeled as irrelevant", async () => {
   ]);
   assert.equal(items.find((item) => item.id === 8020)?.classification, "modeled");
   assert.equal(runes.find((rune) => rune.id === 8010)?.classification, "modeled");
-  assert.equal(runes.find((rune) => rune.id === 9923)?.classification, "partial");
+  assert.equal(runes.find((rune) => rune.id === 9923)?.classification, "modeled");
   assert.equal(runes.find((rune) => rune.id === 8299)?.classification, "modeled");
   assert.equal(runes.find((rune) => rune.id === 8473)?.classification, "modeled");
   assert.equal(runes.find((rune) => rune.id === 8224)?.classification, "modeled");

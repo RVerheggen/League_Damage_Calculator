@@ -61,6 +61,7 @@ export function resolveStats(
       const kind = line.replace(/[\d.]+/, "").trim();
       if (kind !== "Adaptive Force") statKinds.add(kind);
     }
+    for (const kind of item.innateStatKinds ?? []) statKinds.add(kind);
     abilityHaste += stats.abilityHaste ?? 0;
     healShieldPower += (stats.healShieldPowerPercent ?? 0) / 100;
     manaRegenPercent += stats.manaRegenPercent ?? 0;
@@ -134,10 +135,10 @@ export function resolveStats(
     abilityPower: overrides.abilityPower ?? abilityPower * abilityPowerMultiplier,
     abilityPowerMultiplier,
     baseArmor,
-    bonusArmor: armor - baseArmor,
+    bonusArmor: Math.max(0, armor - baseArmor),
     armor,
     baseMagicResist,
-    bonusMagicResist: magicResist - baseMagicResist,
+    bonusMagicResist: Math.max(0, magicResist - baseMagicResist),
     magicResist,
     lethality: overrides.lethality ?? lethality,
     percentArmorPen: overrides.percentArmorPen ?? percentArmorPen,

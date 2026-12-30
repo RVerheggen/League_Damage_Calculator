@@ -220,19 +220,21 @@ These are component assignments, not counts of fully modeled sources.
 
 ## Items and runes delivered
 
-`scripts/gear-catalog.ts` describes every item and rune that changes more than its listed stats, with the shared blocks from `scripts/passive-effects.ts` and `scripts/gear-effects.ts`. In patch 16.24, 111 items are Modeled, 13 Partially Modeled, 100 Stat-Only and 2 Unsupported. For runes that is 33 Modeled, 5 Partially Modeled, 5 Stat-Only and 26 Out Of Scope.
+`scripts/gear-catalog.ts` describes every item and rune that changes more than its listed stats, with the shared blocks from `scripts/passive-effects.ts` and `scripts/gear-effects.ts`. In patch 16.24, 126 items are Modeled and 100 Stat-Only. For runes that is 38 Modeled, 5 Stat-Only and 26 Out Of Scope. None is partly covered.
 
 - Effects with the same name, such as Spellblade or Lifeline, work once.
 - Something the player uses, or that needs a position, is an option on the combo step. Stacks collected during the game are a setting. Both start off or at zero.
 - Protection that is normally ready at the start of a fight, such as a spell shield or Bone Plating, is a setting on the target and starts on.
 - Ability haste and item haste shorten cooldowns.
+- A spell shield stops the first ability that reaches the target, with every burn, stack and mark it would have started. An ability that only readies the next attack does not use it up.
+- Randuin's Omen lowers every critical strike, also those of abilities. The text makes no difference between them.
 - Abilities that apply on-hit effects at a part of their strength start on-hit items at that same part, once per hit.
 - Where the text and the game files disagree: Lethal Tempo gives ranged champions 4% attack speed per stack in its text and 4.8% in the files. The files are used.
 
-Still open:
+Rules taken from the wiki, in `scripts/wiki-values.ts`:
 
-- Empowered attacks against Plated Steelcaps, Armored Advance, and Warden's Mail.
-- Burns and stacks started by an ability that a spell shield blocked.
-- Bloodletter's Curse stacks per hit, and critical strikes of abilities against Randuin's Omen.
-- Protoplasm Harness and Sword of the Divine.
-- The return times of Arcane Comet and Summon Aery.
+- Plated Steelcaps, Armored Advance and Warden's Mail work on all basic attack damage. That includes abilities the game treats as attacks, such as Mystic Shot, but not on-hit effects or true damage. Warden's Mail blocks once per cast.
+- Left out of that list, because only a part of their damage counts: the follow-up attacks of Moonlight Vigil, the empowered Shield Vault, the attacks of Tibbers and Daisy, and the flurry of Daredevil Impulse.
+- The way back of Summon Aery has no fixed time, so the player enters it.
+- Shield of Molten Stone: the files give 5% + 2% block chance per 100 armor, the page 5% per 200 armor. The files are used.
+- Protoplasm Harness: the page gives no healing interval, so the healing comes in evenly.

@@ -18,6 +18,7 @@ const statLabels: Record<string, string> = {
 const plainStats: Record<string, string> = {
   itemHealth: "health from items",
   itemStatKinds: "different item stats",
+  uncappedCritChance: "critical chance",
   healShieldPower: "heal and shield power",
   manaRegenPercent: "base mana regen",
 };

@@ -13538,7 +13538,9 @@
         "MSAmount": "0.1",
         "TenacityAmount": "0.25",
         "Cooldown": "90",
-        "SizeIncrease": "0.15"
+        "SizeIncrease": "0.15",
+        "formula:MaxHealthGain": "sum({\"type\":\"level-interpolation\",\"start\":100,\"end\":300})",
+        "formula:TotalHealthRegen": "sum({\"type\":\"level-interpolation\",\"start\":100,\"end\":400},{\"type\":\"stat\",\"key\":\"bonusArmor\",\"coefficient\":1.75},{\"type\":\"stat\",\"key\":\"bonusMagicResist\",\"coefficient\":1.75})"
       }
     },
     "item:3089": {

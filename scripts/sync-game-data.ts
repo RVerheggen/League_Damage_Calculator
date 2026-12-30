@@ -11,7 +11,7 @@ import { describeFormula } from "../src/domain/describe-formula.ts";
 import { evaluateFormula } from "../src/domain/formula.ts";
 import type { DamageType, ItemDefinition, RuneDefinition } from "../src/domain/model.ts";
 import { itemModules, runeModules, type PatchSource } from "./global-effect-catalog.ts";
-import { abilitiesApplyingOnHit, copiedUltimates, crowdControlWithoutDamage } from "./wiki-values.ts";
+import { abilitiesApplyingOnHit, basicDamage, cooldownsByAttackSpeed, copiedUltimates, crowdControlWithoutDamage, innateStatKinds } from "./wiki-values.ts";
 import { validateReviewCatalog } from "./catalog-validation.ts";
 import { compareEvidence, spellValues, type EvidenceFile, type Ledger, type SourceEvidence } from "./review-ledger.ts";
 import { buildPatchReport, type ReviewedSource, type Snapshot } from "./patch-report.ts";
@@ -905,7 +905,9 @@ async function main() {
       for (const [spellIndex, spell] of normalizedSpells.entries()) {
         const named = (ending: string) => binSpells[spellIndex]?.DataValues?.find((entry: any) => entry.name === `${spell.key}AttackSpeedCD${ending}`)?.values?.[1];
         const [share, most] = [named("Percent"), named("Max")];
+        const known = cooldownsByAttackSpeed[`champion:${summary.id}:${spell.key}`];
         if (share > 0 && most > 0) spell.cooldownByAttackSpeed = { share, most };
+        else if (known) spell.cooldownByAttackSpeed = { share: known.share, most: known.most };
       }
       const critDamage = Number(binRecord?.critDamageMultiplier) * 100;
       if (!Number.isFinite(critDamage)) throw new Error(`Missing critical strike damage for ${summary.name}.`);
@@ -940,6 +942,18 @@ async function main() {
           spell.coverageNote = `${champion.name} is new. ${spell.classification === "unsupported" ? "This ability is not included yet." : "Only the main damage of this ability is included so far."}`;
         }
         if (champion.passive && champion.passive.classification !== "out-of-scope") champion.passive.coverageNote = `${champion.name} is new. This passive is not included yet.`;
+      }
+      for (const entry of [champion.passive, ...champion.spells]) {
+        const id = entry && `champion:${summary.id}:${entry === champion.passive ? "P" : entry.key}`;
+        const known = id ? basicDamage[id] : undefined;
+        if (!known) continue;
+        if (known.name !== entry!.name) { console.warn(`${id}: ${known.name} is now ${entry!.name}, so check its basic attack damage`); continue; }
+        if (known.cast) (entry as { basicDamage?: unknown }).basicDamage = known.cast;
+        if (!known.attack) continue;
+        const operations = champion.effectPrograms.filter((program) => program.sourceId === id).flatMap((program) => program.triggers).flatMap((trigger) => trigger.operations)
+          .filter((operation) => operation.type === "damage" && (known.attack === true || new RegExp(known.attack!).test(operation.label)));
+        if (!operations.length) console.warn(`${id}: no damage found for the basic attack damage of ${known.name}`);
+        for (const operation of operations) Object.assign(operation, { basic: true });
       }
       // Runs after the catalog, which moves the damage of some abilities to a later attack.
       for (const [spellIndex, spell] of champion.spells.entries()) {
@@ -1095,6 +1109,7 @@ async function main() {
   /** Runs a module and derives its coverage from what it built, so a label can never outrun the code. */
   const applyModule = <T extends ItemDefinition | RuneDefinition>(kind: "item" | "rune", entry: T, module: ((entry: T, source: PatchSource) => T["classification"] | void) | undefined, values: Array<[string, unknown]>, calculations?: Record<string, unknown>) => {
     if (!module) return;
+    if (kind === "item" && innateStatKinds[entry.id]) (entry as { innateStatKinds?: string[] }).innateStatKinds = innateStatKinds[entry.id];
     const patchData = patchSource(values, calculations, ("effectText" in entry && entry.effectText) || entry.description);
     let bindingError: string | undefined;
     try {

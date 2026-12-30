@@ -54,6 +54,8 @@ export type RuntimeStat = "attackDamage" | "abilityPower" | "armor" | "magicResi
 
 /** What a damage packet comes from: the plain attack, a champion ability or passive, or gear. */
 export type DamageSource = "attack" | "Q" | "W" | "E" | "R" | "P" | "item" | "rune";
+/** Damage of an ability or passive that the game treats as basic attack damage keeps its own source. */
+export type DamageOrigin = DamageSource | `basic ${DamageSource}`;
 
 export type EffectCondition =
   | { type: "action-kind"; value: ComboAction["kind"] }
@@ -92,6 +94,8 @@ export type EffectOperation =
       formula: FormulaNode;
       formulaLabel: string;
       critical?: "never" | "attack";
+      /** The game treats this as basic attack damage. */
+      basic?: boolean;
       /** Weighs AD against AP by these ratios instead of comparing the stats themselves. */
       adaptive?: { attackDamage: number; abilityPower: number; tie: "physical" | "magic" };
     }
@@ -108,9 +112,17 @@ export type EffectOperation =
   /** Kills a target whose health is below the amount after this hit, or after any damage while it lasts. With a damage type the amount is reduced by resistances first. */
   | { type: "execute"; key: string; label: string; formula: FormulaNode; damageType?: DamageType; countShields?: boolean; duration?: FormulaNode; /** Counts for all later damage. */ stays?: boolean }
   /** Takes a fixed amount off every separate hit before resistances, up to a share of that hit. */
-  | { type: "flat-reduction"; label: string; formula: FormulaNode; maximumShare: number; /** Only this type is reduced. Every type when left out. */ damageType?: DamageType; duration?: FormulaNode }
+  /** This side gains max health together with that much health, and heals over the same time. */
+  | { type: "gain-health"; label: string; formula: FormulaNode; heals: FormulaNode; duration: FormulaNode }
+  /** The bonus damage of effects that count as critical strikes is this much smaller against this side. */
+  | { type: "soften-critical"; label: string; formula: FormulaNode }
+  /** Stops the first ability that reaches this side, with everything it would have started. */
+  | { type: "spell-shield"; label: string }
+  /** Shields this side gets while its health is below a share are stronger. */
+  | { type: "shield-boost"; label: string; below: number; formula: FormulaNode }
+  | { type: "flat-reduction"; label: string; formula: FormulaNode; maximumShare: number; /** Damage over time is only lowered by this share of the amount. */ overTimeShare?: number; /** Only this type is reduced. Every type when left out. */ damageType?: DamageType; duration?: FormulaNode }
   /** Takes a fixed amount off the damage of a step after resistances. Each step uses one charge. */
-  | { type: "block"; key: string; label: string; formula: FormulaNode; maximumShare?: number; from?: DamageSource[]; charges?: FormulaNode; duration?: FormulaNode }
+  | { type: "block"; key: string; label: string; formula: FormulaNode; maximumShare?: number; /** "basic" is all basic attack damage. */ from?: Array<DamageSource | "basic">; /** Counts once per cast, for its first hit. */ firstHit?: boolean; charges?: FormulaNode; duration?: FormulaNode }
   /** A share of the physical and magic damage taken comes later as true damage instead. */
   | { type: "defer-damage"; label: string; share: FormulaNode; seconds: FormulaNode }
   /** Lowers the shields the other side has now and gains while it lasts. Shields against magic damage only are left alone. */
@@ -121,11 +133,11 @@ export type EffectOperation =
   | { type: "shield"; damageType?: DamageType; label: string; formula: FormulaNode; duration?: FormulaNode; /** The shield fades to nothing over its duration, after this many seconds at full strength. */ fadesAfter?: number; lockoutKey?: string; lockoutDuration?: FormulaNode }
   | { type: "stat-modifier"; key: string; stat: RuntimeStat; mode: "flat" | "percent"; formula: FormulaNode; duration?: FormulaNode; activeWhileState?: string; /** Only while a shield from this source holds, such as "champion:54:P". */ activeWhileShield?: string; /** Reads stats from before any other modifier. */ fromBase?: boolean; /** Changes the stat of the other side instead of the owner's. */ opponent?: boolean; label: string }
   /** Changes damage the owner deals, or takes. With `as` the amount is added as a separate damage type. */
-  | { type: "damage-amplifier"; key: string; damageType?: DamageType; applies?: "dealt" | "taken"; as?: DamageType; /** Only damage from these sources. */ from?: DamageSource[]; /** Worked out again for every hit, for amounts that follow health or time. */ live?: boolean; formula: FormulaNode; duration?: FormulaNode; label: string }
+  | { type: "damage-amplifier"; key: string; damageType?: DamageType; applies?: "dealt" | "taken"; as?: DamageType; /** Only damage from these sources. "basic" is all basic attack damage. */ from?: Array<DamageSource | "basic">; /** Counts as a critical strike. */ critical?: boolean; /** Worked out again for every hit, for amounts that follow health or time. */ live?: boolean; formula: FormulaNode; duration?: FormulaNode; label: string }
   | { type: "resistance-modifier"; key: string; stat: "armor" | "magicResist"; mode: "flat-reduction" | "percent-reduction"; formula: FormulaNode; /** Seconds before it starts. The duration counts from there. */ delay?: FormulaNode; duration?: FormulaNode; label: string }
   /** The attack of this step is a critical strike, for this multiple of its damage unless its own critical strike deals more. */
   | { type: "critical-strike"; label: string; formula: FormulaNode }
-  /** "basic-abilities" and "ultimate" stand for the abilities of whoever owns the effect. */
+  /** "basic-abilities" and "ultimate" stand for the abilities of whoever owns the effect, and "this-ability" for the one of the current step. */
   | { type: "cooldown-modifier"; sourceId: string; mode: "remaining-flat" | "remaining-percent" | "total-percent" | "set-total" | /** Ready after this many seconds at the latest. */ "at-most" | /** Extra haste for this ability alone, right after its cast. */ "haste"; formula: FormulaNode; label: string }
   | {
       type: "schedule-damage";
@@ -355,6 +367,8 @@ export type SpellDefinition = {
   cooldown: number[];
   /** Bonus attack speed shortens this cooldown instead of ability haste: the share per 100% bonus attack speed, and the largest share. */
   cooldownByAttackSpeed?: { share: number; most: number };
+  /** The damage of the cast is basic attack damage: always, or with one of these options. */
+  basicDamage?: true | { parameter: string; values: string[] };
   classification: Coverage;
   coverageNote: string;
   castable?: boolean;
@@ -438,6 +452,8 @@ export type ItemDefinition = {
   /** Options these effects add to combo steps while the attacker has the item. */
   actionParameters?: Array<{ on: string[]; definition: ActionParameterDefinition }>;
   /** Multiplies a finished total, such as 0.3 for 30% more ability power. */
+  /** Stats from its own effect that count as stats of the item. */
+  innateStatKinds?: string[];
   staticModifiers?: Array<{ stat: "abilityPower" | "shieldsReceived"; mode: "total-percent"; value: number }>;
   effectPrograms?: EffectProgramDefinition[];
   reviewStatus?: ReviewStatus;
@@ -580,7 +596,7 @@ export type StepTrigger = {
   note?: string;
   kind?: "damage" | "state";
   /** Set on damage, for effects that change damage from some sources only. */
-  from?: DamageSource;
+  from?: DamageOrigin;
   children?: StepTrigger[];
 };
 

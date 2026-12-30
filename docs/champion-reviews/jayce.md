@@ -106,7 +106,7 @@ All damage parts come from the patch data.
 
 ## R - Mercury Cannon / Mercury Hammer
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 870753385b26f5a0c4f23c81f440aa1fc8d9d155b290458ace47d03c71e2c3e0
 
@@ -115,27 +115,7 @@ Description signature: 870753385b26f5a0c4f23c81f440aa1fc8d9d155b290458ace47d03c7
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Every hit of this ability can be chosen. Not included yet: It is not certain whether the lower resistances of Cannon Stance already count for the attack that causes them. They count after it. All values come from the patch data. Set "Hammer Stance" on the champion. All values come from the patch data.
-
-### Mercury Cannon / Mercury Hammer Damage
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: modeled
-- Template or handler: direct-damage
-- Reason: Every hit of this ability can be chosen.
-
-All damage parts come from the patch data.
-
-### Mercury Cannon / Mercury Hammer Other Effects
-
-- Relevance: attacker
-- Disposition: custom
-- Coverage: unsupported
-- Template or handler: champion:126:R:review-required
-- Reason: Not included yet: It is not certain whether the lower resistances of Cannon Stance already count for the attack that causes them. They count after it.
-
-It is not certain whether the lower resistances of Cannon Stance already count for the attack that causes them. They count after it.
+All values come from the patch data. Set "Hammer Stance" on the champion. All values come from the patch data.
 
 ### Mercury Cannon / Mercury Hammer Resistance Reduction
 

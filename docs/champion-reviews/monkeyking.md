@@ -36,7 +36,7 @@ Description signature: 386ebf216d8e3f4d2cee100d5dc535e2391e49bb9d1a9b7f52e3d0f5d
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-All values come from the patch data. Not included yet: The hits of the clone are not included. It is not certain whether the lower armor already counts for the hit that causes it. It counts after it.
+All values come from the patch data. Not included yet: The hits of the clone are not included.
 
 ### Crushing Blow Armor Reduction
 
@@ -74,9 +74,9 @@ Q is ready 0.5 seconds sooner
 - Disposition: custom
 - Coverage: unsupported
 - Template or handler: champion:62:Q:review-required
-- Reason: Not included yet: The hits of the clone are not included. It is not certain whether the lower armor already counts for the hit that causes it. It counts after it.
+- Reason: Not included yet: The hits of the clone are not included.
 
-The hits of the clone are not included. It is not certain whether the lower armor already counts for the hit that causes it. It counts after it.
+The hits of the clone are not included.
 
 ## W - Warrior Trickster
 

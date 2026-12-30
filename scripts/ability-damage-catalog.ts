@@ -18,7 +18,6 @@ const threshold = (health: string | RegExp, above: string, below: string): Fragm
 const stance = (normal: Fragment[], awakened: Fragment[]) => choose("stance", "Stance", [{ value: "normal", label: "Normal", parts: normal }, { value: "awakened", label: "Awakened", parts: awakened, recast: true }]);
 
 /** Used where the text names the damage first and the lower resistance after it, without saying which counts first. */
-const orderUnknown = "It is not certain whether the lower resistance already counts for this hit. It counts after it.";
 const attackSpeedCooldown = "The cooldown gets shorter with attack speed. That is not included.";
 /** From the wiki page of Xayah: the tenth part of the damage that is always left is reached at this feather. */
 const FEATHERS = 19;
@@ -161,7 +160,7 @@ export const abilityDamageCatalog: Record<string, Fragment[]> = {
   "1:E": [extra("struck", "The target hits the shield", "DamageReturn", false)],
   // Annie, Kayle, Xerath, Shyvana, Ahri, Graves, Fizz, Volibear, Rengar
   "1:R": [hit("InitialBurstDamage"), repeat("TibbersAuraDamage", "Tibbers aura seconds", "TibbersLifetime", { min: 0, start: 0, label: "Tibbers aura", over: EACH_SECOND }), repeat("TibbersAADamage", "Tibbers attacks", OPEN_COUNT, { id: "tibbersAttacks", min: 0, start: 0, label: "Tibbers attack", type: "magic" })],
-  "10:Q": [hit("TotalDamage"), reviewed(orderUnknown)],
+  "10:Q": [hit("TotalDamage"), reviewed()],
   "10:R": [hit("TotalDamage", { over: { after: "InvulnDuration" } })],
   "101:W": [either("center", "Center hit", "TotalDamage", "SweetSpotTotalDamage")],
   "101:R": [repeatable("TooltipTotalDamage"), stacks("RampDamageCalc", "Earlier hits", "NumberOfShots-1", { label: "Earlier hits" })],
@@ -192,7 +191,7 @@ export const abilityDamageCatalog: Record<string, Fragment[]> = {
   ],
   "110:R": [hit("TotalDamage"), reviewed()],
   "111:E": [repeat("DamageCalc*MultiHitReduction", "Waves", /creates (\w+) exploding/, { first: "DamageCalc", type: "magic" })],
-  "112:Q": [hit("TotalMissileDamage"), reviewed("It is not certain whether the empowered attack can critically strike. It is counted without.")],
+  "112:Q": [hit("TotalMissileDamage"), reviewed()],
   "112:E": [hit("LaserDamage"), extra("aftershock", "Aftershock upgrade", "AftershockDamage", false, { over: { after: "Delay" } })],
   "112:R": [hit("InitialBurstDamage"), repeat("SubsequentBurstDamage", "Storm ticks", "MaxTicks", { min: 0, label: "Storm", over: { every: "TickCadence" } })],
   "113:W": [hit("FirstHitDamageTooltip"), extra("secondHit", "Second hit", "SecondHitDamageTooltip", true)],
@@ -207,7 +206,7 @@ export const abilityDamageCatalog: Record<string, Fragment[]> = {
   "12:E": [hit("TotalDamage", { over: { lasts: "Duration" } }), option("fullStacks", "Reaches full stacks", true)],
   "120:Q": [hit("Damage"), stacks("Damage*RampageBonusDamagePerc", "Rampage stacks", "MaxStacks", { label: "Rampage" })],
   "120:W": [hit("TotalDamage", { over: { lasts: "BuffDuration", every: "TickTime" } })],
-  "120:E": [charge("MinDamage", "MaxDamage", "Distance"), gap("It is not certain whether this damage replaces the attack or is added to it. Here it is added when the ability is used.")],
+  "120:E": [{ options: charge("MinDamage", "MaxDamage", "Distance").options, parts: [] }, reviewed()],
   "121:Q": [either("isolated", "Isolated target", "BaseDamage", "IsoDamage")],
   "122:Q": [either("handle", "Handle hit", "BladeDamage", "HandleDamage")],
   "122:R": [hit("Damage"), stacks("Damage*RDamagePercentPerHemoStack", "Hemorrhage stacks", 5, { label: "Hemorrhage" })],
@@ -217,7 +216,7 @@ export const abilityDamageCatalog: Record<string, Fragment[]> = {
   ]), reviewed()],
   "126:W": [choose("form", "Form", [{ value: "hammer", label: "Hammer", parts: [hit("Damage", { type: "magic", over: { lasts: "Duration" } })] }, { value: "cannon", label: "Cannon", parts: [], recast: true }])],
   "126:E": [hit("FlatDamage + PercHPDamage%max"), reviewed()],
-  "126:R": [choose("form", "Changes to", [{ value: "hammer", label: "Hammer", parts: [] }, { value: "cannon", label: "Cannon", parts: [] }]), gap("It is not certain whether the lower resistances of Cannon Stance already count for the attack that causes them. They count after it.")],
+  "126:R": [choose("form", "Changes to", [{ value: "hammer", label: "Hammer", parts: [] }, { value: "cannon", label: "Cannon", parts: [] }]), reviewed()],
   "127:R": [hit("CalculatedDamage")],
   "13:Q": [hit("QDamageCalc")],
 
@@ -235,7 +234,7 @@ export const abilityDamageCatalog: Record<string, Fragment[]> = {
   ]), reviewed()],
   "14:Q": [charge("MinDamageTotal", "MaxDamageTotal")],
   "14:W": [hit("TotalDamage + MaxHPDamageRatio%max", { over: { after: "DetonateRecastCooldown" } })],
-  "14:E": [hit("TotalDamage"), reviewed(orderUnknown)],
+  "14:E": [hit("TotalDamage"), reviewed()],
   "14:R": [charge("MinDamageTotal", "MaxDamageTotal", "Distance")],
   "141:Q": [either("darkin", "Rhaast form", [repeat("TotalDamage", "Hits", 2)], [repeat("DarkinFlatDamage + DarkinPercentDamage%max", "Hits", 2)])],
   "141:R": [either("darkin", "Rhaast form", [hit("Damage", { over: { afterInput: "seconds" } })], [hit("SlayerDamage%max", { over: { afterInput: "seconds" } })]), seconds("InfestDuration", "MinimumInfestTime")],
@@ -273,12 +272,12 @@ export const abilityDamageCatalog: Record<string, Fragment[]> = {
   "18:E": [...fused("ActiveDamage", "ActiveDuration"), stacks("ActiveDamage*ActivePerStackAmp", "Bomb stacks", "ActiveMaxStacks", { label: "Bomb stacks", over: { afterInput: "seconds" } })],
   "19:Q": [hit("BaseBiteDamage + TargetPercentHPDamage%max"), reviewed()],
   "19:R": [hit("DamageCumulative", { onHit: 1, over: { lasts: "RDuration", ticks: /attacks that champion (\d) times/ } }), reviewed()],
-  "2:Q": [hit("TotalDamage"), reviewed(`${orderUnknown} The shorter cooldown after picking up the axe is not included.`)],
+  "2:Q": [hit("TotalDamage"), reviewed("The shorter cooldown after picking up the axe is not included.")],
   "2:E": [hit("TotalDamage")],
   "20:W": [charge("NoImpactSnowballDamage", "MaximumSnowballDamage")],
   "20:E": [repeat("TotalSnowballDamage", "Snowballs", 9), extra("root", "Final root", "TotalRootDamage", true, { over: { after: "TotalSpellDuration" } })],
   "20:R": [charge("MinDamage", "MaximumDamage", "Charge", { type: "magic", over: { charged: "ChannelDuration" } })],
-  "200:Q": [hit("BaseDamage"), reviewed("The separate cooldown of each direction and the on-hit effects at reduced strength are not included. It is not certain whether it can critically strike.")],
+  "200:Q": [hit("BaseDamage", { crit: "BaseDamage*#totalCritDamage" }), reviewed("The separate cooldown of each direction is not included.")],
   "200:W": [hit("Damage"), reviewed("It makes one direction of Void Surge ready again. The separate cooldowns of those directions are not included.")],
   "200:E": [repeat("DamagePerStrike", "Strikes", "TotalStrikes", { to: "MaxDamagePerStrikeTooltip", onHit: "OnHitRatio", onHitTo: "OnHitRatio*^MissingHealthMult", over: { lasts: "TotalDuration" } })],
   "200:R": [hit("TotalExplosionDamage + MissingHealthDamage%missing")],
@@ -374,7 +373,7 @@ export const abilityDamageCatalog: Record<string, Fragment[]> = {
   ],
   "412:Q": [hit("TotalDamage")],
   "412:E": [hit("TotalDamage")],
-  "42:E": [hit("TotalDamage", { over: { lasts: "SprayDuration", rate: "TicksPerSecond" } }), gap("It is not certain how fast the lower resistances build up. Here each of the first hits adds a part, and it counts after that hit.")],
+  "42:E": [hit("TotalDamage", { over: { lasts: "SprayDuration", rate: "TicksPerSecond" } }), reviewed()],
   "42:R": [either("bigMissile", "Third missile", "RSmallMissileDamage", "RBigMissileDamage")],
   "421:E": [either("fury", "Max Fury", "BaseDamageCalculation", "EmpoweredDamageCalculation")],
   "421:Q": [choose("form", "Form", [{ value: "surface", label: "Unburrowed", parts: [] }, { value: "burrowed", label: "Burrowed", parts: [hit("BurrowDamageTooltip", { type: "magic" })], recast: true }])],
@@ -391,7 +390,7 @@ export const abilityDamageCatalog: Record<string, Fragment[]> = {
   "498:Q": [repeat("TotalDamage", "Daggers", /throws (\w+) daggers/)],
   "498:E": [repeat("FeatherDamage", "Feathers", FEATHERS, { start: 1, fades: "FeatherFalloff" }), reviewed()],
   "5:W": [hit("SlashDamage"), extra("thrust", "Thrust", "ThrustDamage", true)],
-  "5:E": [hit("ChargeDamage"), gap("The extra attack speed from ability power is not included, because the patch data does not show how it adds up.")],
+  "5:E": [hit("ChargeDamage"), reviewed()],
   "5:R": [hit("TotalDamage + PercentCurrentHealthDamage%current")],
   "50:Q": [repeat("ExtraBoltDamage", "Bolts", /unleashes (\d+) eldritch bolts/, { first: "InitialDamage" })],
   "50:R": [perSecond("DamageCalc", { every: "TimeBetweenTicks" }), extra("demonflare", "Demonflare", "DemonflareDamageTotal", false, { over: { afterInput: "hits" } })],
@@ -479,7 +478,7 @@ export const abilityDamageCatalog: Record<string, Fragment[]> = {
   ])],
   "77:Q": [stance([], [])],
   "77:R": [stance([repeat("StormDamage", "Seconds in the storm", "BuffDuration", { over: EACH_SECOND })], [repeat("StormDamage", "Seconds in the storm", "BuffDuration", { over: EACH_SECOND }), hit("PercentHPBlast%max", { label: "Awakened storm" })])],
-  "777:Q": [hit("QDamage", { crit: "TotalDamageCrit" }), reviewed(attackSpeedCooldown)],
+  "777:Q": [hit("QDamage", { crit: "TotalDamageCrit" }), reviewed()],
   "777:W": [hit("BaseDamage + MaxHealthDamage%max", { type: "physical" }), hit("BaseDamage + MaxHealthDamage%max", { type: "magic" })],
   "777:R": [hit("TooltipDamage", { type: "physical" }), hit("TooltipDamage", { type: "magic" })],
   "78:W": [extra("dash", "Stops a dash", "InterruptDamage", false)],
@@ -500,7 +499,7 @@ export const abilityDamageCatalog: Record<string, Fragment[]> = {
   "80:R": [hit("DamageCalc"), extra("spear", "Spear hit", "spell.PantheonQ:HoldDamageCalc", false)],
 
   // Mel, Yunara, Locke, Mordekaiser, Yorick, Akali, Garen, Sett, Lillia, Gwen, Aurora, Nilah, K'Sante, Fiddlesticks
-  "800:Q": [repeat("{1baafc99}", "Explosions", "Count", { first: "InitialDamage", type: "magic" }), gap("Hitting a champion shortens the cooldown, but the game files name that number without giving it.")],
+  "800:Q": [repeat("{1baafc99}", "Explosions", "Count", { first: "InitialDamage", type: "magic" }), gap("Hitting a champion shortens the cooldown by 0.5 to 1 second, but the game files do not give that number for each level.")],
   "800:W": [either("reflects", "Reflects projectiles", [], [hit("InitialDamage"), repeat("{1baafc99}", "Further reflections", "MaxRetaliation-1", { type: "magic", min: 0, start: 0, id: "reflections" })]), gap("When the target uses it, the projectiles it stops still deal damage here.")],
   "800:E": [hit("Damage"), repeat("AreaDamagePerSecond", "Seconds in the area", OPEN_SECONDS, { min: 0, start: 0, label: "Area", over: { perSecond: true, rate: "AreaTicksPerSecond" } })],
   "800:R": [hit("UltFlatDamage"), stacks("UltStackDamage", "Overwhelm stacks", 100, { min: 1, label: "Overwhelm" })],
@@ -577,6 +576,6 @@ export const abilityDamageCatalog: Record<string, Fragment[]> = {
   "950:Q": [recast([hit("TotalDamageFirstCast")], [either("bleeding", "Target is bleeding", "TotalDamageFirstCast", [byMissingHealth("TotalMinDamageSecondCast", "TotalMaxDamageSecondCast")], true)])],
   "950:R": [hit("spell.NaafiriW:TotalDamage", { type: "physical" }), repeat("spell.NaafiriW:PackmateDamage", "Packmates", "spell.NaafiriP:PackmateCap", { type: "physical", min: 0, id: "packmates", label: "Packmates" })],
   "950:E": [hit("TotalDamageFirstSlash"), extra("secondHit", "Second hit", "TotalDamageSecondSlash", true)],
-  "96:Q": [hit("TotalDamage"), reviewed(orderUnknown)],
+  "96:Q": [hit("TotalDamage"), reviewed()],
   "96:R": [byMissingHealth("BaseDamageCalc", "MidDamageCalc", /below (\d+)% Health/, { above: /below (\d+)% Health/ }), hit("MaxDamageCalc", { below: /below (\d+)% Health/ })],
 };

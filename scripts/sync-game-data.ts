@@ -901,6 +901,12 @@ async function main() {
           spell.cooldown = spell.cooldown.map((cooldown: number, rank: number) => Math.max(cooldown, recharge[rank] ?? 0));
         }
       }
+      // Some cooldowns follow attack speed instead of ability haste.
+      for (const [spellIndex, spell] of normalizedSpells.entries()) {
+        const named = (ending: string) => binSpells[spellIndex]?.DataValues?.find((entry: any) => entry.name === `${spell.key}AttackSpeedCD${ending}`)?.values?.[1];
+        const [share, most] = [named("Percent"), named("Max")];
+        if (share > 0 && most > 0) spell.cooldownByAttackSpeed = { share, most };
+      }
       const critDamage = Number(binRecord?.critDamageMultiplier) * 100;
       if (!Number.isFinite(critDamage)) throw new Error(`Missing critical strike damage for ${summary.name}.`);
       const adaptiveType = Number(binRecord?.mAdaptiveForceToAbilityPowerWeight ?? 0) > 0 ? "magic" as const : "physical" as const;

@@ -46,7 +46,7 @@ Description signature: 0552469c361dbaa08e2baf6c64fa93142a5fec720460a60855e3a2c3e
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Every hit of this ability can be chosen. Not included yet: The separate cooldown of each direction and the on-hit effects at reduced strength are not included. It is not certain whether it can critically strike.
+Every hit of this ability can be chosen. Not included yet: The separate cooldown of each direction is not included.
 
 ### Void Surge Damage
 
@@ -64,9 +64,9 @@ All damage parts come from the patch data.
 - Disposition: custom
 - Coverage: unsupported
 - Template or handler: champion:200:Q:review-required
-- Reason: Not included yet: The separate cooldown of each direction and the on-hit effects at reduced strength are not included. It is not certain whether it can critically strike.
+- Reason: Not included yet: The separate cooldown of each direction is not included.
 
-The separate cooldown of each direction and the on-hit effects at reduced strength are not included. It is not certain whether it can critically strike.
+The separate cooldown of each direction is not included.
 
 ## W - Above and Below
 

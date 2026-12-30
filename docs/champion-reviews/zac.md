@@ -27,7 +27,7 @@ It only restores health or mana.
 
 ## Q - Stretching Strikes
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 0e69e4154685351d8d766e7faf8882db8e0d263491d7588b5e68aab8c50da6d7
 
@@ -36,7 +36,7 @@ Description signature: 0e69e4154685351d8d766e7faf8882db8e0d263491d7588b5e68aab8c
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Every hit of this ability can be chosen, and nothing else in its text changes the damage. All values come from the patch data. The slam needs a second enemy. Not included yet: It is not certain whether the second strike replaces the damage of the attack. Here it does.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. All values come from the patch data. The slam needs a second enemy.
 
 ### Stretching Strikes Damage
 
@@ -67,16 +67,6 @@ All damage parts come from the patch data.
 - Reason: This does not change the damage of a combo.
 
 The slam needs a second enemy.
-
-### Stretching Strikes Other Effects
-
-- Relevance: both
-- Disposition: custom
-- Coverage: unsupported
-- Template or handler: champion:154:Q:review-required
-- Reason: Not included yet: It is not certain whether the second strike replaces the damage of the attack. Here it does.
-
-It is not certain whether the second strike replaces the damage of the attack. Here it does.
 
 ## W - Unstable Matter
 

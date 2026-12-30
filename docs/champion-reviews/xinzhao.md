@@ -83,7 +83,7 @@ All damage parts come from the patch data.
 
 ## E - Audacious Charge
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: d0ca3407aa8ddbd24387ec348b8b72be68ce0388c7e85a3580616f2ee3a3a4d2
 
@@ -92,7 +92,7 @@ Description signature: d0ca3407aa8ddbd24387ec348b8b72be68ce0388c7e85a3580616f2ee
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Every hit of this ability can be chosen. Not included yet: The extra attack speed from ability power is not included, because the patch data does not show how it adds up. All values come from the patch data.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. All values come from the patch data.
 
 ### Audacious Charge Damage
 
@@ -100,19 +100,19 @@ Every hit of this ability can be chosen. Not included yet: The extra attack spee
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: Every hit of this ability can be chosen.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
 All damage parts come from the patch data.
 
-### Audacious Charge Other Effects
+### Own Attack Speed
 
-- Relevance: attacker
-- Disposition: custom
-- Coverage: unsupported
-- Template or handler: champion:5:E:review-required
-- Reason: Not included yet: The extra attack speed from ability power is not included, because the patch data does not show how it adds up.
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: All values come from the patch data.
 
-The extra attack speed from ability power is not included, because the patch data does not show how it adds up.
+bonus attack speed from before the combo is remembered
 
 ### Audacious Charge Attack speed
 
@@ -122,7 +122,7 @@ The extra attack speed from ability power is not included, because the patch dat
 - Template or handler: timed-stat-modifier
 - Reason: All values come from the patch data.
 
-38 / 46 / 54 / 62 / 70%
+grows with rank, ability power, and the attack speed from before the combo
 
 ## R - Crescent Guard
 

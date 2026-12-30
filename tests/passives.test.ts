@@ -399,3 +399,91 @@ test("Aphelios attacks with his weapons during his abilities", () => {
   const sentry = (criticalHits: number) => cast("Q", { weapon: "crescendum", sentryAttacks: 2, criticalHits });
   assert.ok(sentry(1) > sentry(0) && sentry(2) > sentry(1));
 });
+
+test("Hecarim's charge replaces the attack and grows with the chosen distance", () => {
+  const charge = (distance: number, outcome: "normal" | "crit" = "normal", wait = 0.1) => {
+    const result = run(120, [["E", 0.1, "normal", { chargePercent: distance }], ["AA", wait, outcome], ["AA"]]);
+    return { damage: totals(result), stats: result.openingStats.attacker };
+  };
+  const { damage: near, stats } = charge(0);
+  const least = 30 + 0.5 * stats.bonusAttackDamage;
+  sameAs(near, [0, least, 100]);
+  sameAs(charge(50).damage, [0, least * 1.5, 100]);
+  sameAs(charge(100).damage, [0, least * 2, 100]);
+  // A critical strike adds what it adds to a plain attack.
+  closeTo(charge(0, "crit").damage[1], least + 100 * (stats.critDamage / 100 - 1));
+  // The charge is gone after four seconds.
+  sameAs(charge(100, "normal", 4.1).damage, [0, 100, 100]);
+});
+
+test("Zac's second strike replaces the attack without on-hit effects or critical strikes", () => {
+  const recurveBow = 1043;
+  const plain = totals(run(154, [["AA"]], { items: [recurveBow] }))[0];
+  assert.ok(plain > 100, "the item adds on-hit damage");
+  for (const outcome of ["normal", "crit"] as const) {
+    const [first, second, after] = totals(run(154, [["Q"], ["AA", 0.1, outcome], ["AA"]], { items: [recurveBow] }));
+    closeTo(first, second);
+    closeTo(after, plain);
+  }
+  // The next attack of another champion's empowered attack still applies them.
+  assert.ok(totals(run(120, [["E"], ["AA"]], { items: [recurveBow] }))[1] > totals(run(120, [["E"], ["AA"]]))[1]);
+});
+
+test("Hemoplague raises its own damage at the end but no true damage", () => {
+  const result = run(8, [["R"], ["AA"], ["WAIT", 5]]);
+  closeTo(result.steps.flatMap((step) => step.postMitigation.magic).reduce((sum, value) => sum + value, 0), 165 + 0.77 * result.openingStats.attacker.abilityPower);
+  closeTo(result.steps[1].postMitigation.physical, 110);
+});
+
+test("Void Surge strikes critically and applies on-hit effects", () => {
+  const recurveBow = 1043;
+  const surge = (criticalHits: number, itemIds: number[] = []) => run(200, [["Q", 0.1, "normal", { criticalHits }]], { items: itemIds });
+  const plain = surge(0);
+  closeTo(totals(plain)[0], 12 + 105);
+  closeTo(totals(surge(1))[0], 117 * plain.openingStats.attacker.critDamage / 100);
+  const bow = totals(run(200, [["AA"]], { items: [recurveBow] }))[0] - 100;
+  assert.ok(bow > 0);
+  closeTo(totals(surge(0, [recurveBow]))[0], 117 + bow);
+});
+
+test("critical strikes of Vi's and Viktor's empowered attacks", () => {
+  const vi = (outcome: "normal" | "crit") => run(254, [["E"], ["AA", 0.1, outcome]]);
+  closeTo(totals(vi("normal"))[1], 10 + 110);
+  closeTo(totals(vi("crit"))[1], 120 + 100 * (vi("crit").openingStats.attacker.critDamage / 100 - 1));
+  const viktor = (outcome: "normal" | "crit") => totals(run(112, [["Q"], ["AA", 0.1, outcome]]), "magic")[1];
+  closeTo(viktor("normal"), 120);
+  closeTo(viktor("crit"), 120);
+});
+
+test("Gatling Gun reaches its full resistance reduction after four ticks", () => {
+  const share = (wait: number) => { const { preMitigation, postMitigation } = run(42, [["E"], ["AA", wait]], { armor: 100 }).steps.find((step) => step.label === "Basic Attack")!; return postMitigation.physical / preMitigation.physical; };
+  assert.ok(share(0.3) < share(0.8));
+  closeTo(share(1.1), 100 / 188);
+});
+
+test("attack speed shortens Yone's cooldowns down to their limit, and ability haste does not", () => {
+  const recurveBow = 1043;
+  /** Seconds until the ability is ready, read from the warning of a second cast right away. */
+  const cooldown = (key: string, itemIds: number[]) => {
+    const result = run(777, [[key], [key, 0]], { items: itemIds });
+    const early = result.steps.at(-1)!.warnings.map((text) => /used ([\d.]+) seconds before/.exec(text)).find(Boolean);
+    return { seconds: Number(early![1]), speed: result.openingStats.attacker.bonusAttackSpeed! };
+  };
+  const { seconds, speed } = cooldown("W", [recurveBow]);
+  assert.ok(speed > 0 && speed < 0.9);
+  closeTo(seconds, 14 * (1 - 0.6 * speed));
+  const fast = Array.from({ length: 6 }, () => 3085);
+  assert.ok(cooldown("W", fast).speed > 1.2);
+  closeTo(cooldown("W", fast).seconds, 6);
+  closeTo(cooldown("Q", fast).seconds, 4 / 3);
+});
+
+test("Xin Zhao's charge gives attack speed that grows with his other attack speed", () => {
+  const speed = (steps: Step[], itemIds: number[] = []) => run(5, steps, { items: itemIds });
+  for (const itemIds of [[], [1043, 1058]]) {
+    const before = speed([["E"]], itemIds).openingStats.attacker;
+    // Patch 16.16 gives 1% per 5% bonus attack speed, and patch 16.24 per 4%.
+    const gained = speed([["E"]], itemIds).attackerStats.bonusAttackSpeed! - before.bonusAttackSpeed!;
+    closeTo(gained, 0.38 + 0.001 * before.abilityPower + before.bonusAttackSpeed! / 5);
+  }
+});

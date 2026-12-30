@@ -57,7 +57,7 @@ max(0, 100 per 100% total critical chance - 50)
 
 ## Q - Mortal Steel
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 4c02d1172227c6e2cc319ca930d02af3ab27b7923cae4c5f50c9861e56449fdc
 
@@ -66,7 +66,7 @@ Description signature: 4c02d1172227c6e2cc319ca930d02af3ab27b7923cae4c5f50c9861e5
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Every hit of this ability can be chosen. Not included yet: The cooldown gets shorter with attack speed. That is not included.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
 ### Mortal Steel Damage
 
@@ -74,19 +74,9 @@ Every hit of this ability can be chosen. Not included yet: The cooldown gets sho
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: Every hit of this ability can be chosen.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
 All damage parts come from the patch data.
-
-### Mortal Steel Other Effects
-
-- Relevance: attacker
-- Disposition: custom
-- Coverage: unsupported
-- Template or handler: champion:777:Q:review-required
-- Reason: Not included yet: The cooldown gets shorter with attack speed. That is not included.
-
-The cooldown gets shorter with attack speed. That is not included.
 
 ## W - Spirit Cleave
 

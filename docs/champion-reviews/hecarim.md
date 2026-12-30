@@ -103,7 +103,7 @@ All damage parts come from the patch data.
 
 ## E - Devastating Charge
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 1c9b918c32b5acc65444f0aa0b0b6675b989e323355c0599b04e5af839058c55
 
@@ -112,27 +112,27 @@ Description signature: 1c9b918c32b5acc65444f0aa0b0b6675b989e323355c0599b04e5af83
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Every hit of this ability can be chosen. Not included yet: It is not certain whether this damage replaces the attack or is added to it. Here it is added when the ability is used. Also open: the exact moment of the empowered attack.
+All values come from the patch data.
 
-### Devastating Charge Damage
+### Distance
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
 - Coverage: modeled
-- Template or handler: direct-damage
-- Reason: Every hit of this ability can be chosen.
+- Template or handler: limited-attack-state
+- Reason: All values come from the patch data.
 
-All damage parts come from the patch data.
+chosen on the cast, and counts for the attack after it
 
-### Devastating Charge Other Effects
+### Devastating Charge
 
-- Relevance: attacker
-- Disposition: custom
-- Coverage: unsupported
-- Template or handler: champion:120:E:review-required
-- Reason: Not included yet: It is not certain whether this damage replaces the attack or is added to it. Here it is added when the ability is used. Also open: the exact moment of the empowered attack.
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: limited-attack-state
+- Reason: All values come from the patch data.
 
-It is not certain whether this damage replaces the attack or is added to it. Here it is added when the ability is used. Also open: the exact moment of the empowered attack.
+30 / 45 / 60 / 75 / 90 + 50% bonus AD to 60 / 90 / 120 / 150 / 180 + 100% bonus AD by distance + (critical strike multiplier - 1) x 100% total AD
 
 ## R - Onslaught of Shadows
 

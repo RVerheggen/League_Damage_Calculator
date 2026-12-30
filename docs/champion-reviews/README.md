@@ -4,19 +4,19 @@ Generated from the machine-readable patch 16.24 review catalog. The catalog cont
 
 ## Coverage
 
-- modeled: 697
+- modeled: 710
 - out-of-scope: 131
-- partial: 37
+- partial: 24
 
 ## Effect families
 
-- direct-damage: 490
-- timed-stat-modifier: 186
-- limited-attack-state: 79
+- direct-damage: 488
+- timed-stat-modifier: 187
+- limited-attack-state: 81
 - on-hit: 73
 - shield-with-lockout: 64
 - cooldown-modifier: 51
-- conditional-amplifier: 40
+- conditional-amplifier: 41
 - stacking-proc: 30
 - resistance-modifier: 26
 - arm-next-hit: 18

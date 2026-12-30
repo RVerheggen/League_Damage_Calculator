@@ -251,6 +251,8 @@ type ChargeOptions = When & {
   critical?: boolean;
   /** The damage takes the place of the attack instead of adding to it. */
   replaces?: boolean;
+  /** The attack that takes its place does not apply on-hit effects. */
+  withoutOnHit?: boolean;
   /** The same, for an attack that deals several damage types. */
   parts?: (context: PassiveContext) => Array<{ damageType: DamageType; formula: FormulaNode; critical?: boolean }>;
   /** The attack takes away the shields of the target first. */
@@ -288,7 +290,7 @@ export const afterCast = (text: string | ((context: PassiveContext) => FormulaNo
   const parts = options.parts?.(context);
   const operations: EffectOperation[] = parts ? [{ type: "replace-attack", label, formulaLabel: parts.map((part) => `${describeFormula(part.formula)} ${part.damageType}`).join(" + "), parts: parts.map(({ critical, ...part }) => ({ ...part, ...(critical ? { critical: "attack" as const } : {}) })) }]
     : !formula || !damageType ? [] : options.replaces
-    ? [{ type: "replace-attack", label, formulaLabel: describeFormula(formula), parts: [{ damageType, formula, ...(options.critical ? { critical: "attack" as const } : {}) }] }]
+    ? [{ type: "replace-attack", label, formulaLabel: describeFormula(formula), parts: [{ damageType, formula, ...(options.critical ? { critical: "attack" as const } : {}) }], ...(options.withoutOnHit ? { withoutOnHit: true } : {}) }]
     : [context.hit(label, damageType, formula, options.critical)];
   const usedBy = options.usedBy ?? ["attack"];
   const duration = options.within === undefined ? undefined : context.time(options.within);
@@ -630,6 +632,12 @@ export const lateHit = (damage: string, after: Time): PassiveFragment => ({ buil
     triggers: at(context, "late-hit", ownCast(context), 20, [{ type: "schedule-damage", label: context.name, damageType: typed(context, damage), formula, formulaLabel: text, delay: seconds }], [{ type: "hit", value: true }]),
   };
 } });
+
+/** Keeps a number chosen on the cast for the attack that comes later. */
+export const remember = (option: string, key: string, label: string): PassiveFragment => custom((context) => ({
+  summary: `${label}: chosen on the cast, and counts for the attack after it`, template: "arm-next-hit",
+  triggers: at(context, `${key}-chosen`, ownCast(context), 9, [{ type: "set-state", key, value: { type: "input", key: option, fallback: 100 }, label: `${context.name} ${label}` }]),
+}));
 
 /** Remembers the physical and magic damage dealt since the cast, before resistances, and repeats a share of it when the ability itself lands. */
 export const repeatDealt = (share: string, type: DamageType): PassiveFragment => ({ build: (context) => {

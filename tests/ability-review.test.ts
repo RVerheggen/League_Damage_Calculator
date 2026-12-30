@@ -110,7 +110,7 @@ test("a lower resistance starts after the hit that causes it", () => {
 });
 
 test("Hemoplague raises damage for its duration and lands at the end", () => {
-  sameAs(before(run(8, [["R"], ["Q"], ["Q", 5]])), [0, 88, 150, 80]);
+  sameAs(before(run(8, [["R"], ["Q"], ["Q", 5]])), [0, 88, 165, 80]);
 });
 
 test("cooldowns that an ability shortens or resets are used", () => {

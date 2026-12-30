@@ -1103,6 +1103,10 @@ async function main() {
 
   const itemRecords = Object.values<any>(itemBinResult.data);
   const cdragonItems = new Map(itemsResult.data.map((item) => [String(item.id), item]));
+  /** The game limits some groups of items, such as boots, to one per champion. */
+  const limitedGroups = (id: number) => (itemRecords.find((entry) => entry?.itemID === id)?.mItemGroups ?? [])
+    .filter((group: string) => itemBinResult.data[group]?.mMaxGroupOwnable === 1)
+    .map((group: string) => group.split("/").at(-1)!);
   /** Items such as Muramana cannot be bought, but another item in the shop turns into them. */
   const grown = (id: string, item: any) => {
     const before = ddragonItems.data.data?.[String(item.specialRecipe)];
@@ -1126,6 +1130,7 @@ async function main() {
         ...sections,
         icon: cdragon ? assetUrl(cdragon.iconPath) : `${CDRAGON}/${resolvedAssetPatch}/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/${id}.png`,
         price: Number(item.gold.total),
+        onlyOneOf: limitedGroups(Number(id)),
         stats,
         classification,
         coverageNote: missingStats.length ? `These stats are not applied yet: ${missingStats.join(", ")}.` : itemCoverageNote(classification),

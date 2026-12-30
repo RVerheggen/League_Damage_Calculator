@@ -6,7 +6,7 @@ import { coverageLabel } from "./coverage";
 
 export function PassiveDetailsTooltipContent({ passive }: { passive: PassiveDefinition }) {
   return (
-    <TooltipContent side="top" sideOffset={10} className="grid w-[23rem] max-w-[calc(100vw-2rem)] gap-0 overflow-hidden rounded-xl border border-border/90 bg-popover p-0 text-popover-foreground shadow-lg shadow-black/40">
+    <TooltipContent side="top" sideOffset={10} className="grid w-[23rem] max-w-[calc(100vw-2rem)] gap-0 max-h-[min(var(--available-height),70dvh)] overflow-y-auto overscroll-contain rounded-xl border border-border/90 bg-popover p-0 text-popover-foreground shadow-lg shadow-black/40">
       <div className="flex items-center gap-3 border-b border-border/70 bg-background/35 p-3">
         <span className="relative size-12 shrink-0 overflow-hidden border border-primary/30 bg-muted p-0.5"><img src={passive.icon} alt="" className="size-full object-cover" /><span className="absolute bottom-0 right-0 grid size-4 place-items-center bg-background/90 text-xs font-bold text-primary">P</span></span>
         <span className="min-w-0 flex-1"><strong className="block truncate text-sm text-foreground">{passive.name}</strong><span className="mt-1 block text-xs text-muted-foreground">Champion Passive</span></span>

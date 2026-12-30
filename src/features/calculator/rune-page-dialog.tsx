@@ -11,10 +11,11 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
+import { TooltipContent } from "@/components/ui/tooltip";
 import type { RuneDefinition, RuneStyleDefinition } from "@/src/domain/model";
 import { cn } from "@/lib/utils";
 import { coverageLabel } from "./coverage";
+import { DetailsTooltip } from "./details-tooltip";
 
 const styleAccents: Record<number, string> = {
   8000: "#f2c14e",
@@ -36,22 +37,17 @@ function RuneOption({
   accent: string;
 }) {
   return (
-    <Tooltip>
-      <TooltipTrigger
+    <DetailsTooltip
         type="button"
         aria-label={`${rune.name}, ${coverageLabel[rune.classification].toLowerCase()}`}
         aria-pressed={selected}
         onClick={onSelect}
         className={cn("rune-option", selected && "is-selected")}
         style={{ "--rune-accent": accent } as CSSProperties}
-      >
-        <img src={rune.icon} alt="" />
-        <span className="rune-check" aria-hidden="true"><CheckIcon /></span>
-      </TooltipTrigger>
-      <TooltipContent
+        content={<TooltipContent
         side="top"
         sideOffset={10}
-        className="grid w-80 max-w-[calc(100vw-2rem)] items-stretch gap-0 overflow-hidden rounded-xl border border-border/90 bg-popover p-0 text-popover-foreground shadow-lg shadow-black/40"
+        className="grid w-80 max-w-[calc(100vw-2rem)] items-stretch gap-0 max-h-[min(var(--available-height),70dvh)] overflow-y-auto overscroll-contain rounded-xl border border-border/90 bg-popover p-0 text-popover-foreground shadow-lg shadow-black/40"
         arrowClassName="bg-popover fill-popover"
       >
         <div className="flex min-w-0 items-center gap-3 border-b border-border/70 bg-background/35 p-3">
@@ -68,8 +64,11 @@ function RuneOption({
           <p className="text-xs leading-5 text-muted-foreground [overflow-wrap:anywhere]">{rune.description}</p>
           <p className="border-t border-border/70 pt-2 text-xs leading-4 text-muted-foreground">{rune.coverageNote}</p>
         </div>
-      </TooltipContent>
-    </Tooltip>
+      </TooltipContent>}
+    >
+      <span className="rune-icon"><img src={rune.icon} alt="" /><span className="rune-check" aria-hidden="true"><CheckIcon /></span></span>
+      <span className="rune-name">{rune.name}</span>
+    </DetailsTooltip>
   );
 }
 
@@ -89,7 +88,7 @@ function StyleSelector({
   return (
     <div>
       <p className="mb-2 text-xs text-muted-foreground">{label}</p>
-      <div className="flex flex-wrap gap-2" role="radiogroup" aria-label={label}>
+      <div className="rune-options" role="radiogroup" aria-label={label}>
         {styles.map((style) => {
           const selected = selectedId === style.id;
           const disabled = disabledId === style.id;
@@ -101,13 +100,13 @@ function StyleSelector({
               role="radio"
               aria-checked={selected}
               disabled={disabled}
-              title={disabled ? `${style.name} is already the primary path` : style.name}
+              title={disabled ? `${style.name} is already the primary path` : undefined}
               onClick={() => onSelect(style.id)}
-              className={cn("rune-style-option", selected && "is-selected")}
+              className={cn("rune-option rune-path", selected && "is-selected")}
               style={{ "--rune-accent": accent } as CSSProperties}
             >
-              <img src={style.icon} alt="" />
-              <span>{style.name}</span>
+              <span className="rune-icon"><img src={style.icon} alt="" /></span>
+              <span className="rune-name">{style.name}</span>
             </button>
           );
         })}
@@ -288,7 +287,7 @@ export function RunePageDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="rune-page-dialog w-[min(97vw,88rem)] max-w-[88rem] gap-0 overflow-hidden border border-border bg-popover p-0 shadow-lg shadow-black/40 sm:max-w-[88rem]">
+      <DialogContent className="rune-page-dialog max-h-[calc(100dvh-1.5rem)] grid-rows-[auto_minmax(0,1fr)_auto] w-[min(97vw,88rem)] max-w-[88rem] gap-0 overflow-hidden border border-border bg-popover p-0 shadow-lg shadow-black/40 sm:max-w-[88rem]">
         <DialogHeader className="border-b border-border px-5 py-4 pr-14">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
@@ -301,7 +300,7 @@ export function RunePageDialog({
           </div>
         </DialogHeader>
 
-        <ScrollArea className="max-h-[78vh]">
+        <ScrollArea className="min-h-0">
           <div className="space-y-5 p-4 sm:p-5">
             <div className="grid gap-4 lg:grid-cols-2">
               <StyleSelector label="Primary Path" styles={orderedStyles} selectedId={primaryStyleId} onSelect={setPrimaryStyle} />

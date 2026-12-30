@@ -1,5 +1,6 @@
 "use client";
 
+import type { ReactNode } from "react";
 import { TooltipContent } from "@/components/ui/tooltip";
 import { whole } from "@/src/domain/format";
 import type { ItemDefinition } from "@/src/domain/model";
@@ -37,9 +38,12 @@ function fallbackStats(item: ItemDefinition) {
 export function ItemDetailsTooltipContent({
   item,
   side = "top",
+  action,
 }: {
   item: ItemDefinition;
   side?: TooltipSide;
+  /** Shown below the details, for people who cannot click the item itself. */
+  action?: ReactNode;
 }) {
   const stats = item.statsText?.length ? item.statsText : fallbackStats(item);
   const effectText = item.effectText === undefined ? item.description : item.effectText.trim();
@@ -48,7 +52,7 @@ export function ItemDetailsTooltipContent({
     <TooltipContent
       side={side}
       sideOffset={10}
-      className="grid w-[22rem] max-w-[calc(100vw-2rem)] items-stretch gap-0 overflow-hidden rounded-xl border border-border/90 bg-popover p-0 text-popover-foreground shadow-lg shadow-black/40"
+      className="grid w-[22rem] max-w-[calc(100vw-2rem)] items-stretch gap-0 max-h-[min(var(--available-height),70dvh)] overflow-y-auto overscroll-contain rounded-xl border border-border/90 bg-popover p-0 text-popover-foreground shadow-lg shadow-black/40"
       arrowClassName="bg-popover fill-popover"
     >
       <div className="flex min-w-0 items-center gap-3 border-b border-border/70 bg-background/35 p-3">
@@ -92,6 +96,7 @@ export function ItemDetailsTooltipContent({
         <p className="border-t border-border/70 pt-2 text-xs leading-4 text-muted-foreground">
           {item.coverageNote}
         </p>
+        {action && <div className="sticky bottom-0 -mx-3 -mb-3 border-t border-border/70 bg-popover p-3">{action}</div>}
       </div>
     </TooltipContent>
   );

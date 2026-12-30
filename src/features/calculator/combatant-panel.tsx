@@ -21,10 +21,12 @@ import type {
 } from "@/src/domain/model";
 import type { ChampionSummary } from "./use-game-data";
 import { whole } from "@/src/domain/format";
+import { buildProblems, canOwnBoth } from "@/src/domain/item-limits";
 import { ranksForLevel, skillOrder, spentPoints } from "@/src/domain/scenario";
 import { clientIcon } from "./client-icons";
 import { coverageLabel } from "./coverage";
 import { AbilityDetailsTooltipContent } from "./ability-details-tooltip";
+import { DetailsTooltip } from "./details-tooltip";
 import { PassiveDetailsTooltipContent } from "./passive-details-tooltip";
 import { PickerDialog } from "./picker-dialog";
 import { ItemDetailsTooltipContent } from "./item-details-tooltip";
@@ -71,6 +73,7 @@ export function CombatantPanel({
   const [pickerList, setPickerList] = useState<"champion" | "item">("champion");
   const openPicker = (list: "champion" | "item") => { setPickerList(list); setPicker(list); };
   const [itemSlot, setItemSlot] = useState(0);
+  const chooseItem = (slot: number) => { setItemSlot(slot); openPicker("item"); };
   // Low levels make ranks equal, so the order is kept for when the level goes up again.
   const skillPriority = useRef<readonly string[]>(["Q", "W", "E"]);
   const itemSlots = useMemo(() => Array.from({ length: 6 }, (_, index) => items.find((item) => item.id === config.itemIds[index])), [config.itemIds, items]);
@@ -96,11 +99,14 @@ export function CombatantPanel({
     onChange({ ...config, overrides });
   };
 
+  /** The item in another slot that the game does not allow together with this one. */
+  const clashWith = (item: ItemDefinition) => itemSlots.find((other, slot) => other && slot !== itemSlot && !canOwnBoth(item, other))?.name;
+
   const pickerEntities = pickerList === "champion"
     ? [...champions]
       .sort((left, right) => left.name.localeCompare(right.name, "en", { sensitivity: "base" }))
       .map((entry) => ({ id: entry.id, name: entry.name, icon: entry.icon, subtitle: entry.title, badge: entry.roles[0], categories: entry.roles }))
-    : items.map((item) => ({ id: item.id, name: item.name, icon: item.icon, subtitle: `${whole(item.price)} Gold`, badge: coverageLabel[item.classification], item }));
+    : items.map((item) => ({ id: item.id, name: item.name, icon: item.icon, subtitle: `${whole(item.price)} Gold`, conflict: clashWith(item), badge: coverageLabel[item.classification], item }));
 
   const points = spentPoints(config.abilityRanks);
   const setLevel = (level: number) => {
@@ -170,26 +176,23 @@ export function CombatantPanel({
           <div>
             <h3 className="mb-2 text-sm text-muted-foreground">Ability ranks</h3>
             {champion.passive && (
-              <Tooltip>
-                <TooltipTrigger render={<button type="button" className="mb-2 flex w-full items-center gap-2.5 rounded-md p-1 text-left text-sm hover:bg-muted" aria-label={`View ${champion.passive.name} Details`} />}>
+              <DetailsTooltip type="button" className="mb-2 flex w-full items-center gap-2.5 rounded-md p-1 text-left text-sm hover:bg-muted" aria-label={`View ${champion.passive.name} Details`} content={<PassiveDetailsTooltipContent passive={champion.passive} />}>
                   <img src={champion.passive.icon} alt="" className="size-9 rounded-md" />
                   <span className="min-w-0 flex-1"><strong className="block truncate font-medium text-foreground">{champion.passive.name}</strong><span className="text-muted-foreground">Passive, {({ modeled: "included", partial: "partly included", unsupported: "not included yet", "out-of-scope": "does not affect damage" } as Record<string, string>)[champion.passive.classification]}</span></span>
-                </TooltipTrigger>
-                <PassiveDetailsTooltipContent passive={champion.passive} />
-              </Tooltip>
+              </DetailsTooltip>
             )}
             <div className="grid grid-cols-4 gap-2">
               {champion.spells.slice(0, 4).map((spell) => (
                 <div key={spell.key} className="ability-rank-control">
-                  <Tooltip>
-                    <TooltipTrigger
-                      render={<button type="button" className="ability-rank-icon cursor-help transition-colors hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40" aria-label={`View ${spell.name} Details`} />}
-                    >
-                      <img src={spell.icon} alt="" />
-                      <span>{spell.key}</span>
-                    </TooltipTrigger>
-                    <AbilityDetailsTooltipContent spell={spell} rank={config.abilityRanks[spell.key] ?? 0} />
-                  </Tooltip>
+                  <DetailsTooltip
+                    type="button"
+                    className="ability-rank-icon cursor-help transition-colors hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
+                    aria-label={`View ${spell.name} Details`}
+                    content={<AbilityDetailsTooltipContent spell={spell} rank={config.abilityRanks[spell.key] ?? 0} />}
+                  >
+                    <img src={spell.icon} alt="" />
+                    <span>{spell.key}</span>
+                  </DetailsTooltip>
                   <Input
                     id={`${side}-${spell.key}-rank`}
                     aria-label={`${spell.name} Rank`}
@@ -214,16 +217,23 @@ export function CombatantPanel({
               const item = itemSlots[index];
               return (
                 <div key={index} className="group/item relative min-w-0">
-                  <Tooltip>
-                    <TooltipTrigger
+                  {item ? (
+                    <DetailsTooltip
+                      type="button"
                       className="item-slot relative w-full overflow-hidden"
-                      onClick={() => { setItemSlot(index); openPicker("item"); }}
-                      aria-label={item ? `Replace ${item.name}` : `Add Item ${index + 1}`}
+                      onClick={() => chooseItem(index)}
+                      tapOpensOnly
+                      aria-label={`Replace ${item.name}`}
+                      content={({ byTouch, close }) => <ItemDetailsTooltipContent item={item} action={byTouch && <Button variant="outline" className="w-full" onClick={() => { close(); chooseItem(index); }}>Choose another item</Button>} />}
                     >
-                      {item ? <img src={item.icon} alt="" className="size-full object-cover" /> : <PlusIcon className="size-4" />}
-                    </TooltipTrigger>
-                    {item ? <ItemDetailsTooltipContent item={item} /> : <TooltipContent>Add Item</TooltipContent>}
-                  </Tooltip>
+                      <img src={item.icon} alt="" className="size-full object-cover" />
+                    </DetailsTooltip>
+                  ) : (
+                    <Tooltip>
+                      <TooltipTrigger className="item-slot relative w-full overflow-hidden" onClick={() => chooseItem(index)} aria-label={`Add Item ${index + 1}`}><PlusIcon className="size-4" /></TooltipTrigger>
+                      <TooltipContent>Add Item</TooltipContent>
+                    </Tooltip>
+                  )}
                   {item && (
                     <button
                       type="button"
@@ -243,6 +253,7 @@ export function CombatantPanel({
               );
             })}
           </div>
+          {buildProblems(selectedItems).map((problem) => <p key={problem} className="mt-2 text-sm text-warning">{problem} All of them count here.</p>)}
           {selectedItems.length > 0 && (
             <div className="mt-2 flex justify-end"><Button variant="ghost" size="xs" onClick={() => onChange({ ...config, itemIds: [] })}><ArrowUturnLeftIcon /> Clear Build</Button></div>
           )}

@@ -18,6 +18,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { InformationCircleIcon } from "@heroicons/react/16/solid";
 import { Tooltip, TooltipTrigger } from "@/components/ui/tooltip";
 import type { ItemDefinition } from "@/src/domain/model";
 import { ItemDetailsTooltipContent } from "./item-details-tooltip";
@@ -27,6 +28,8 @@ export type PickerEntity = {
   name: string;
   icon: string;
   subtitle?: string;
+  /** Something already chosen that does not go together with this. */
+  conflict?: string;
   badge?: string;
   categories?: string[];
   item?: ItemDefinition;
@@ -45,6 +48,7 @@ function PickerOption({
   selected: boolean;
   onSelect: () => void;
 }) {
+  const [detailsOpen, setDetailsOpen] = useState(false);
   const displayedBadges = entity.categories?.length ? [...new Set(entity.categories)] : entity.badge ? [entity.badge] : [];
   const option = (
     <CommandItem
@@ -57,6 +61,7 @@ function PickerOption({
       <span className="min-w-0 flex-1">
         <span className="block truncate font-medium">{entity.name}</span>
         {entity.subtitle && <span className="block truncate text-xs text-muted-foreground">{entity.subtitle}</span>}
+        {entity.conflict && <span className="block text-xs text-warning">Not together with {entity.conflict}</span>}
       </span>
       {displayedBadges.length > 0 && (
         <span className="ml-auto flex shrink-0 flex-wrap justify-end gap-1">
@@ -65,13 +70,24 @@ function PickerOption({
           ))}
         </span>
       )}
+      {entity.item && (
+        <button
+          type="button"
+          tabIndex={-1}
+          aria-label={`View ${entity.name} Details`}
+          className="hidden size-11 shrink-0 place-items-center rounded-md text-muted-foreground pointer-coarse:grid"
+          onClick={(event) => { event.stopPropagation(); setDetailsOpen(true); }}
+        >
+          <InformationCircleIcon className="size-4" />
+        </button>
+      )}
     </CommandItem>
   );
 
   if (!entity.item) return option;
 
   return (
-    <Tooltip>
+    <Tooltip open={detailsOpen} onOpenChange={setDetailsOpen}>
       <TooltipTrigger render={option} />
       <ItemDetailsTooltipContent item={entity.item} side="right" />
     </Tooltip>

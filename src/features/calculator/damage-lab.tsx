@@ -12,6 +12,7 @@ import { Switch } from "@/components/ui/switch";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import type { ChampionDefinition, ScenarioV2, SimulationResult } from "@/src/domain/model";
 import { decodeScenario, encodeScenario, hasIncompatibleScenario } from "@/src/domain/scenario";
+import { suggestCombo } from "@/src/domain/suggest-combo";
 import { simulate } from "@/src/domain/simulate";
 import { resolveStats } from "@/src/domain/stats";
 import { stolenFrom, stolenUltimateInput, withStolenUltimate } from "@/src/domain/stolen-ultimate";
@@ -161,6 +162,23 @@ export function DamageLab() {
     window.setTimeout(() => setShared(false), 1800);
   };
 
+  /** Looks for a combo that suits the attacker. A combo the visitor made is only replaced when they ask for it. */
+  const suggest = async (attacker: ScenarioV2["attacker"], asked: boolean) => {
+    if (!defenderChampion) return;
+    if (asked) edit((current) => current);
+    try {
+      const champion = await loadChampion(attacker.championId);
+      const ownerId = stolenFrom(champion, attacker.inputs, scenario.defender.championId);
+      const complete = ownerId === null ? champion : withStolenUltimate(champion, await loadChampion(ownerId));
+      const combo = suggestCombo({ ...scenario, patch: dataPatch ?? scenario.patch, attacker }, complete, new Map([[defenderChampion.id, defenderChampion]]), itemIndex, runeIndex);
+      setScenario((current) => current.attacker.championId === attacker.championId && (asked || current.comboFor !== undefined) ? { ...current, combo, comboFor: attacker.championId } : current);
+    } catch { /* The champion that did not load already shows its own error. */ }
+  };
+  const changeAttacker = (attacker: ScenarioV2["attacker"]) => {
+    edit((current) => ({ ...current, attacker }));
+    if (attacker.championId !== scenario.attacker.championId && scenario.comboFor !== undefined) void suggest(attacker, false);
+  };
+
   const settings = (
     <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-muted-foreground">
       <Select value={scenario.randomnessMode} onValueChange={(randomnessMode) => edit((current) => ({ ...current, randomnessMode: randomnessMode as ScenarioV2["randomnessMode"] }))}>
@@ -173,7 +191,7 @@ export function DamageLab() {
     </div>
   );
   const attackerPanel = (
-    <CombatantPanel side="attacker" config={scenario.attacker} champion={attackerChampion} champions={data.champions} items={data.items} runes={data.runes} runeStyles={data.runeStyles} patch={data.patch} stats={attackerStats} onChange={(attacker) => edit((current) => ({ ...current, attacker }))} />
+    <CombatantPanel side="attacker" config={scenario.attacker} champion={attackerChampion} champions={data.champions} items={data.items} runes={data.runes} runeStyles={data.runeStyles} patch={data.patch} stats={attackerStats} onChange={changeAttacker} />
   );
   const targetPanel = (
     <CombatantPanel side="target" config={scenario.defender} champion={defenderChampion} champions={data.champions} items={data.items} runes={data.runes} runeStyles={data.runeStyles} patch={data.patch} stats={defenderStats} onChange={(defender) => edit((current) => ({ ...current, defender }))} />
@@ -191,7 +209,7 @@ export function DamageLab() {
       onSelect={chooseUltimate}
     />
   );
-  const comboPanel = <ComboBuilder combo={activeScenario.combo} champion={comboChampion} summonerSpells={data.summonerSpells} result={calculation.result} settings={settings} ultimatePicker={ultimatePicker} onChange={(combo) => edit((current) => ({ ...current, combo }))} />;
+  const comboPanel = <ComboBuilder combo={activeScenario.combo} champion={comboChampion} summonerSpells={data.summonerSpells} result={calculation.result} settings={settings} ultimatePicker={ultimatePicker} onSuggest={scenario.comboFor === scenario.attacker.championId ? undefined : () => void suggest(scenario.attacker, true)} onChange={(combo) => edit((current) => ({ ...current, combo, comboFor: undefined }))} />;
   const resultsPanel = <ResultsPanel result={calculation.result} error={calculation.error ?? championError ?? data.error} />;
 
   return (

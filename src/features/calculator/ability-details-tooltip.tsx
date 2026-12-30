@@ -45,7 +45,7 @@ export function AbilityDetailsTooltipContent({
     <TooltipContent
       side={side}
       sideOffset={10}
-      className="grid w-[23rem] max-w-[calc(100vw-2rem)] items-stretch gap-0 overflow-hidden rounded-xl border border-border/90 bg-popover p-0 text-popover-foreground shadow-lg shadow-black/40"
+      className="grid w-[23rem] max-w-[calc(100vw-2rem)] items-stretch gap-0 max-h-[min(var(--available-height),70dvh)] overflow-y-auto overscroll-contain rounded-xl border border-border/90 bg-popover p-0 text-popover-foreground shadow-lg shadow-black/40"
       arrowClassName="bg-popover fill-popover"
     >
       <div className="flex min-w-0 items-center gap-3 border-b border-border/70 bg-background/35 p-3">

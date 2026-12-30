@@ -509,10 +509,10 @@ function patchValues(ownRecord: any, binObject: Record<string, any>) {
       return parseBinCalculation(own, record) as ReturnType<AbilitySource["calculation"]>;
     },
     data: (name: string) => {
-      const pet = name.match(/^pet\.(\w+):AttackSpeed$/i);
+      const pet = name.match(/^pet\.(\w+):AttackSpeed(Ratio)?$/i);
       if (pet) {
         const record = binObject[Object.keys(binObject).find((entry) => entry.toLowerCase() === `characters/${pet[1].toLowerCase()}/characterrecords/root`) ?? ""];
-        const speed = record?.attackSpeedModifiable?.baseValue ?? record?.attackSpeed;
+        const speed = pet[2] ? record?.attackSpeedRatioModifiable?.baseValue ?? record?.attackSpeedRatio : record?.attackSpeedModifiable?.baseValue ?? record?.attackSpeed;
         return typeof speed === "number" ? five().map(() => speed) : null;
       }
       const [record, own] = recordFor(name);
@@ -913,6 +913,7 @@ async function main() {
       if (!Number.isFinite(critDamage)) throw new Error(`Missing critical strike damage for ${summary.name}.`);
       const adaptiveType = Number(binRecord?.mAdaptiveForceToAbilityPowerWeight ?? 0) > 0 ? "magic" as const : "physical" as const;
       for (const spell of normalizedSpells) if (abilitiesApplyingOnHit[`champion:${summary.id}:${spell.key}`] === spell.name) spell.appliesOnHit = true;
+      for (const spell of normalizedSpells) if (/treated as an attack/i.test(spell.description)) spell.countsAsAttack = true;
       for (const [spellIndex, spell] of normalizedSpells.entries()) applyAbilityDamage(`${summary.id}:${spell.key}`, spell, detailSpells[spellIndex], binSpells[spellIndex], binObject, bindingErrors);
       const passiveSpell = binObject[binRecord?.mCharacterPassiveSpell ?? ""]?.mSpell;
       const champion = applyChampionCatalog({

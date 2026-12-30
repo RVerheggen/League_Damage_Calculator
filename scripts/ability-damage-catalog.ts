@@ -17,6 +17,10 @@ const threshold = (health: string | RegExp, above: string, below: string): Fragm
 /** Udyr's stances have a stronger version, cast by awakening the stance he is already in. */
 const stance = (normal: Fragment[], awakened: Fragment[]) => choose("stance", "Stance", [{ value: "normal", label: "Normal", parts: normal }, { value: "awakened", label: "Awakened", parts: awakened, recast: true }]);
 
+/** The second weapon Aphelios holds. Gravitum adds no damage, so it is what the choice starts with. */
+const offHand = (id: string, weapons: string[]): Fragment => choose(id, "Off-hand weapon", weapons.map((value) => ({ value, label: value.replace(/^\w/, (letter) => letter.toUpperCase()), parts: [] })), "gravitum");
+const INFERNUM = "spell.ApheliosInfernumQ:InfernumDamageMultiplier";
+
 /** Used where the text names the damage first and the lower resistance after it, without saying which counts first. */
 /** From the wiki page of Xayah: the tenth part of the damage that is always left is reached at this feather. */
 const FEATHERS = 19;
@@ -254,7 +258,7 @@ export const abilityDamageCatalog: Record<string, Fragment[]> = {
   "154:R": [repeat("DamagePerSubsequentBounce", "Bounces", "Bounces", { first: "DamagePerBounce", over: { every: "TimeBetweenBounces" } })],
   "157:Q": [hit("TotalDamage", { crit: "TotalDamageCrit" }), reviewed()],
   "157:E": [hit("TotalDamage"), stacks("BonusDamagePerStack", "Earlier dashes", "MaxStacks", { label: "Earlier dashes" })],
-  "157:R": [hit("Damage"), reviewed("Critical strikes that ignore part of the target's bonus armor afterwards are not included.")],
+  "157:R": [hit("Damage"), reviewed()],
   "16:E": [hit("TotalDamage"), extra("secondHit", "Second hit", "TotalDamage", true, { over: { after: "RootDelay" } }), reviewed()],
 
   // Vel'Koz, Taliyah, Camille, Akshan, Tristana, Nunu, Bel'Veth, Jhin, Kindred, Miss Fortune, Zeri, Jinx
@@ -285,9 +289,9 @@ export const abilityDamageCatalog: Record<string, Fragment[]> = {
   "203:W": [repeat("BaseWolfDamage + PercentWolfDamage%current", "Bites", OPEN_COUNT, { start: 1 })],
   "21:E": [hit("TotalDamage", { over: { lasts: "BaseDuration", rate: "TicksPerSecond" } })],
   "21:R": [repeat("PhysicalDamagePerWave", "Waves", "BaseWaves", { crit: "CritDamagePerWave", over: { lasts: "BaseChannelDuration" } })],
-  "221:Q": [hit("ActiveDamageThatCanCrit", { crit: "ActiveDamageThatCanCrit*CurrentCritDamage" }), reviewed("It counts as an attack in the game, but here it only starts on-hit effects. The attack damage from attack speed above the cap is not included.")],
+  "221:Q": [hit("ActiveDamageThatCanCrit", { crit: "ActiveDamageThatCanCrit*CurrentCritDamage" }), reviewed()],
   "221:W": [either("wall", "Through a wall", "TotalDamage", "WallDamage")],
-  "221:R": [hit("TotalActiveDamage"), gap("Hits that make the attack speed last longer are not included.")],
+  "221:R": [hit("TotalActiveDamage"), reviewed()],
   "222:R": [charge("DamageFloor", "DamageMax", "Distance"), hit("PercentDamage%missing")],
   "223:W": [hit("TotalDamage", { over: { after: "AoEDelayFromChannelStart" } })],
 
@@ -297,7 +301,7 @@ export const abilityDamageCatalog: Record<string, Fragment[]> = {
   "233:Q": [hit("TotalDamage")],
   "233:W": [recast([], [], ["Blood Frenzy", "Snack Attack"])],
   "233:E": [charge("Damage", "Damage", "Charge", { uncharged: chargeStartsAt["champion:233:E"].share }), extra("wall", "Hits a wall", "WallHitDamage", false, { when: [{ parameter: "chargePercent", values: [100] }] })],
-  "233:R": [hit("Damage"), gap("The Blood Frenzy it starts is not included, such as its attack speed.")],
+  "233:R": [hit("Damage"), reviewed()],
   "234:Q": [hit("TotalDamage")],
   "234:R": [hit("TotalDamage + TotalPercentHealth%missing")],
   "235:Q": [hit("TotalDamage")],
@@ -397,23 +401,36 @@ export const abilityDamageCatalog: Record<string, Fragment[]> = {
   "516:R": [hit("RDamageCalc"), extra("secondHit", "Redirected hit", "RDamageCalc", true)],
   "517:Q": [hit("Damage"), extra("explosion", "Explosion", "ExplosionDamage", true, { over: { after: "DetonationDelay" } })],
   "518:Q": [repeat("SecondDamage", "Blooms", 3, { first: "ExplosionDamage", over: { every: "RepeatDelay" } })],
+  // The game says that attacks with Infernum in the off hand deal more. Onslaught starts with the off-hand weapon and takes turns.
   "523:Q": [choose("weapon", "Main weapon", [
     { value: "calibrum", label: "Calibrum", parts: [hit("spell.ApheliosCalibrumQ:SpellDamage", { type: "physical" })] },
-    { value: "severum", label: "Severum", parts: [repeat("spell.ApheliosSeverumQ:{9480e64f}", "Severum attacks", "spell.ApheliosSeverumQ:NumAttacks", { type: "physical", id: "severumAttacks", crit: "spell.ApheliosSeverumQ:{9480e64f}*#totalCritDamage", onHit: onHitShares["champion:523:Q"].share })] },
+    { value: "severum", label: "Severum", parts: [
+      offHand("severumOffHand", ["calibrum", "gravitum", "infernum", "crescendum"]),
+      repeat("spell.ApheliosSeverumQ:{9480e64f}", "Severum attacks", "spell.ApheliosSeverumQ:NumAttacks", { type: "physical", id: "severumAttacks", crit: "spell.ApheliosSeverumQ:{9480e64f}*#totalCritDamage", onHit: onHitShares["champion:523:Q"].share, when: [{ parameter: "severumOffHand", values: ["calibrum", "gravitum", "crescendum"] }] }),
+      { parts: (["first", "second"] as const).map((half) => {
+        const value = `spell.ApheliosSeverumQ:{9480e64f}${half === "first" ? `*${INFERNUM}` : ""}`;
+        return { value, type: "physical" as const, crit: `${value}*#totalCritDamage`, onHit: onHitShares["champion:523:Q"].share, hits: { option: "severumAttacks", half }, when: [{ parameter: "severumOffHand", values: ["infernum"] }] };
+      }) },
+    ] },
     { value: "gravitum", label: "Gravitum", parts: [hit("spell.ApheliosGravitumQ:Damage", { type: "magic" })] },
     { value: "infernum", label: "Infernum", parts: [
+      offHand("infernumOffHand", ["calibrum", "severum", "gravitum", "crescendum"]),
       hit("spell.ApheliosInfernumQ:QWaveDamage", { type: "physical" }),
       extra("offHandAttack", "Off-hand attack follows", "spell.ApheliosCalibrumQ:AttackDamage", true, { type: "physical", crit: "spell.ApheliosCalibrumQ:AttackDamage*#totalCritDamage", onHit: 1 }),
     ] },
-    { value: "crescendum", label: "Crescendum", parts: [repeat("spell.ApheliosCrescendumQ:TurretDamage", "Sentry attacks", OPEN_COUNT, { type: "physical", id: "sentryAttacks", start: 1, crit: "spell.ApheliosCrescendumQ:TurretDamage*#totalCritDamage" })] },
-  ]), gap("What Infernum, Calibrum or Crescendum adds as the off-hand weapon is not included.")],
+    { value: "crescendum", label: "Crescendum", parts: [
+      offHand("sentryOffHand", ["calibrum", "severum", "gravitum", "infernum"]),
+      repeat("spell.ApheliosCrescendumQ:TurretDamage", "Sentry attacks", OPEN_COUNT, { type: "physical", id: "sentryAttacks", start: 1, crit: "spell.ApheliosCrescendumQ:TurretDamage*#totalCritDamage", when: [{ parameter: "sentryOffHand", values: ["calibrum", "severum", "gravitum"] }] }),
+      { parts: [{ value: `spell.ApheliosCrescendumQ:TurretDamage*${INFERNUM}`, type: "physical", crit: `spell.ApheliosCrescendumQ:TurretDamage*${INFERNUM}*#totalCritDamage`, hits: { option: "sentryAttacks" }, when: [{ parameter: "sentryOffHand", values: ["infernum"] }] }] },
+    ] },
+  ]), reviewed()],
   "523:R": [hit("MaxDamage"), choose("weapon", "Main weapon", [["calibrum", "Calibrum"], ["severum", "Severum"], ["gravitum", "Gravitum"], ["infernum", "Infernum"], ["crescendum", "Crescendum"]].map(([value, label]) => ({
     value, label, parts: [
       ...(value === "infernum" ? [hit("InfernumRBonusDamage", { type: "physical", label: "Infernum" })] : []),
       hit(`spell.Aphelios${label}Q:AttackDamage`, { type: "physical", label: `${label} attack`, crit: `spell.Aphelios${label}Q:AttackDamage*CritDamageModCalc`, onHit: 1 }),
     ],
   }))), reviewed()],
-  "526:Q": [hit("Damage"), reviewed("It destroys shields before it deals damage. That is not included.")],
+  "526:Q": [hit("Damage"), reviewed()],
   "526:W": [choose("form", "Cast", [{ value: "crash", label: "Crash Down", parts: [hit("DismountDamage")] }, { value: "mount", label: "Mount Up", parts: [], recast: true }])],
   "53:R": [hit("ActiveDamage")],
   "54:E": [hit("EDamageCalc")],
@@ -498,7 +515,7 @@ export const abilityDamageCatalog: Record<string, Fragment[]> = {
 
   // Mel, Yunara, Locke, Mordekaiser, Yorick, Akali, Garen, Sett, Lillia, Gwen, Aurora, Nilah, K'Sante, Fiddlesticks
   "800:Q": [repeat("{1baafc99}", "Explosions", "Count", { first: "InitialDamage", type: "magic" }), reviewed()],
-  "800:W": [either("reflects", "Reflects projectiles", [], [hit("InitialDamage"), repeat("{1baafc99}", "Further reflections", "MaxRetaliation-1", { type: "magic", min: 0, start: 0, id: "reflections" })]), gap("When the target uses it, the projectiles it stops still deal damage here.")],
+  "800:W": [either("reflects", "Reflects projectiles", [], [hit("InitialDamage"), repeat("{1baafc99}", "Further reflections", "MaxRetaliation-1", { type: "magic", min: 0, start: 0, id: "reflections" })]), reviewed()],
   "800:E": [hit("Damage"), repeat("AreaDamagePerSecond", "Seconds in the area", OPEN_SECONDS, { min: 0, start: 0, label: "Area", over: { perSecond: true, rate: "AreaTicksPerSecond" } })],
   "800:R": [hit("UltFlatDamage"), stacks("UltStackDamage", "Overwhelm stacks", 100, { min: 1, label: "Overwhelm" })],
   "804:W": [either("transcendent", "Transcendent State", [hit("Calc_Damage_Initial"), repeat("Calc_Damage_Per_Second", "Seconds in the bead", OPEN_SECONDS, { min: 0, start: 1, label: "Bead", over: EACH_SECOND })], [hit("spell.YunaraR:Calc_RW_Damage", { type: "magic", label: "Laser", rank: { key: "R", ranks: 3 } })])],
@@ -512,7 +529,7 @@ export const abilityDamageCatalog: Record<string, Fragment[]> = {
   "84:E": [recast([hit("E1Damage")], [hit("E2DamageCalc")])],
   "84:R": [recast([hit("Cast1Damage")], [byMissingHealth("Cast2DamageMin", "Cast2DamageMax", "MaxExecuteThreshold")])],
   "85:W": [hit("TotalDamageActive")],
-  "85:E": [hit("TotalDamage"), gap("Critical strikes that make the attack speed last longer are not included.")],
+  "85:E": [hit("TotalDamage"), reviewed()],
   "85:R": [repeat("PerTickDamageCalculated", "Strikes", "KennenRDuration/KennenRTickRate", { grows: "DamageAmp", over: { every: "KennenRTickRate" } })],
   "86:E": [repeat("TotalDamage*^NearestEnemyBonus", "Spins", "NumTicks + #bonusAttackSpeed/ASPerTick", { crit: "CriticalDamage*^NearestEnemyBonus", over: { lasts: "Duration" } })],
   "875:W": [
@@ -549,7 +566,7 @@ export const abilityDamageCatalog: Record<string, Fragment[]> = {
 
   // Malzahar, Smolder, Zaahen, Talon, Hwei, Riven, Naafiri, Kog'Maw, Illaoi, Zyra-style summons stay out
   "90:W": [repeat("VoidlingBonusDamageTooltip", "Voidling attacks", OPEN_COUNT, { start: 1 })],
-  "90:E": [hit("TotalDamage", { over: { lasts: "Duration", every: "SecondsPerTick" } }), reviewed("Refreshing it with other abilities is not included.")],
+  "90:E": [hit("TotalDamage", { over: { lasts: "Duration", every: "SecondsPerTick" } }), reviewed()],
   "90:R": [hit("TotalDamageTooltip", { over: { lasts: "SuppressDuration", ticks: "BeamDamageTicks" } }), extra("zone", "Full time in the zone", "ZoneDamageTooltip%max", true, { over: { lasts: "ZoneDuration" } })],
   "901:W": [hit("InitialDamage"), extra("explosion", "Explosion", "ExplosionDamage", true)],
   "901:E": [repeat("DamagePerHit", "Bombs", "NumOfAttacksBase", { over: { lasts: "Duration" } })],

@@ -90,7 +90,7 @@ Q is ready 0.5 to 1 by level seconds sooner
 
 ## W - Rebuttal
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 620637a9a285bb189933413f9c192d0eedadff6b06d7ba413a19b5577bd34463
 
@@ -99,7 +99,7 @@ Description signature: 620637a9a285bb189933413f9c192d0eedadff6b06d7ba413a19b5577
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Every hit of this ability can be chosen. Not included yet: When the target uses it, the projectiles it stops still deal damage here. Set "Rebuttal" on the champion. All values come from the patch data.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. Set "Rebuttal" on the champion. All values come from the patch data. When Mel is the target, set the steps whose projectile she stops to a miss.
 
 ### Rebuttal Damage
 
@@ -107,19 +107,9 @@ Every hit of this ability can be chosen. Not included yet: When the target uses 
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: Every hit of this ability can be chosen.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
 All damage parts come from the patch data.
-
-### Rebuttal Other Effects
-
-- Relevance: attacker
-- Disposition: custom
-- Coverage: unsupported
-- Template or handler: champion:800:W:review-required
-- Reason: Not included yet: When the target uses it, the projectiles it stops still deal damage here.
-
-When the target uses it, the projectiles it stops still deal damage here.
 
 ### Rebuttal Shield
 
@@ -130,6 +120,16 @@ When the target uses it, the projectiles it stops still deal damage here.
 - Reason: Set "Rebuttal" on the champion. All values come from the patch data.
 
 50 / 90 / 130 / 170 / 210 + 50% AP
+
+### Rebuttal
+
+- Relevance: both
+- Disposition: custom
+- Coverage: modeled
+- Template or handler: none
+- Reason: When Mel is the target, set the steps whose projectile she stops to a miss.
+
+When Mel is the target, set the steps whose projectile she stops to a miss.
 
 ## E - Solar Snare
 

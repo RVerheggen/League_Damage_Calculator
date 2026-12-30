@@ -6,7 +6,8 @@ import { isModeled } from "../scripts/champion-effect-catalog";
 import { bonus, compilePassive } from "../scripts/passive-effects";
 import { defaultScenario } from "../src/features/calculator/defaults";
 import { evaluateFormula } from "../src/domain/formula";
-import type { ChampionDefinition, ItemDefinition } from "../src/domain/model";
+import { applyRuntimeStatModifiers, createEffectRuntimeState, executeEffectEvent, expireRuntimeState } from "../src/domain/effect-runtime";
+import type { ChampionDefinition, EffectEvent, ItemDefinition } from "../src/domain/model";
 import { simulate } from "../src/domain/simulate";
 
 const read = <T,>(path: string) => JSON.parse(readFileSync(new URL(path, import.meta.url), "utf8")) as T;
@@ -459,11 +460,144 @@ test("Aphelios attacks with his weapons during his abilities", () => {
   closeTo(critical(0, 1), plain);
   const bonusCrit = run(523, [["AA"]]).openingStats.attacker.critDamage / 100 - 1;
   closeTo(critical(50, 1) - plain, 100 * 0.3 * 0.5 * bonusCrit);
-  // The Calibrum mark of the ultimate deals 50 more, once.
-  const marked = totals(run(523, [["R", 0.1, "normal", { weapon: "calibrum" }], ["AA", 0.1, "normal", { passiveCalibrumMark: true }], ["AA", 0.1, "normal", { passiveCalibrumMark: true }]]));
-  closeTo(marked[1] - marked[2], 50);
+  // The mark of Calibrum adds 15 plus 15% bonus attack damage to the next attack, and 50 more after the ultimate.
+  const perMark = 15 + 0.15 * run(523, [["AA"]]).openingStats.attacker.bonusAttackDamage;
+  const after = (key: string, parameters: Record<string, boolean | number | string>) => totals(run(523, [[key, 0.1, "normal", parameters], ["AA"], ["AA"]])).slice(1);
+  sameAs(after("R", { weapon: "calibrum" }), [100 + perMark + 50, 100]);
+  sameAs(after("Q", { weapon: "calibrum" }), [100 + perMark, 100]);
   const sentry = (criticalHits: number) => cast("Q", { weapon: "crescendum", sentryAttacks: 2, criticalHits });
   assert.ok(sentry(1) > sentry(0) && sentry(2) > sentry(1));
+});
+
+test("Aphelios's off-hand weapon joins his abilities", () => {
+  const cast = (parameters: Record<string, boolean | number | string>) => run(523, [["Q", 0.1, "normal", parameters], ["AA"]]);
+  const perMark = 15 + 0.15 * run(523, [["AA"]]).openingStats.attacker.bonusAttackDamage;
+  // Onslaught starts with the off-hand weapon, so two of three attacks are Infernum's or Calibrum's.
+  const onslaught = (severumOffHand: string) => totals(cast({ weapon: "severum", severumAttacks: 3, severumOffHand }));
+  closeTo(onslaught("infernum")[0] / onslaught("gravitum")[0], (2 * 1.1 + 1) / 3);
+  sameAs([onslaught("gravitum")[1], onslaught("calibrum")[1]], [100, 100 + 2 * perMark]);
+  const sentry = (sentryOffHand: string) => totals(cast({ weapon: "crescendum", sentryAttacks: 2, sentryOffHand }));
+  closeTo(sentry("infernum")[0] / sentry("severum")[0], 1.1);
+  closeTo(sentry("calibrum")[1], 100 + 2 * perMark);
+  closeTo(totals(cast({ weapon: "infernum", infernumOffHand: "calibrum" }))[1], 100 + perMark);
+  closeTo(totals(cast({ weapon: "infernum", infernumOffHand: "calibrum", offHandAttack: false }))[1], 100);
+});
+
+test("Yasuo's critical strikes ignore bonus armor after his ultimate", () => {
+  // Vayne has 23 armor of her own at level 1, so 100 of the 123 is bonus armor.
+  const own = run(157, [["AA"]]).openingStats.defender.baseArmor!;
+  const { steps } = run(157, [["AA", 0.1, "crit"], ["R"], ["AA", 0.1, "crit"], ["AA"], ["Q", 0.1, "normal", { criticalHits: 1 }], ["AA", 15, "crit"]], { armor: own + 100 });
+  const taken = (index: number) => steps[index].postMitigation.physical / steps[index].preMitigation.physical;
+  const [full, pierced] = [100 / (200 + own), 100 / (100 + own + 40)];
+  closeTo(taken(0), full);
+  closeTo(taken(2), pierced);
+  closeTo(taken(3), full);
+  closeTo(taken(4), pierced);
+  closeTo(taken(5), full);
+});
+
+test("Rell's lance destroys shields before it deals damage", () => {
+  // Malphite starts with his shield.
+  const shielded = { target: 54 };
+  assert.ok(run(526, [["AA"]], shielded).steps[0].shieldAbsorbed > 0);
+  assert.equal(run(526, [["Q"]], shielded).steps[0].shieldAbsorbed, 0);
+  assert.ok(run(526, [["Q", 0.1, "miss"], ["AA"]], shielded).steps[1].shieldAbsorbed > 0);
+});
+
+test("Azir's soldiers add up and weaken on-hit effects", () => {
+  const stab = (sandSoldiers: number, items: number[] = []) => totals(run(268, [["AA", 0.1, "normal", { passiveSandSoldierAttacks: true, sandSoldiers }]], { items }))[0];
+  // Every soldier after the first deals 25%.
+  sameAs([stab(1), stab(2), stab(3)], [50, 62.5, 75]);
+  // On-hit effects deal half their damage in this patch, and so do items that work with attacks.
+  const extra = (item: number, soldier: boolean) => {
+    const hit = (items: number[]) => totals(run(268, [["AA", 0.1, "normal", { passiveSandSoldierAttacks: soldier, passiveMomentum: 100 }]], { items }))[0];
+    return hit([item]) - hit([]);
+  };
+  for (const item of [1043, 3742]) {
+    assert.ok(extra(item, false) > 0);
+    closeTo(extra(item, true), extra(item, false) * 0.5);
+  }
+});
+
+/** Bonus attack speed at the end of these casts and hits, without that of levels. */
+function speedAfter(championId: number, events: Array<[at: number, event: "cast" | "ability-hit" | "basic-attack-hit", key: string, parameters?: Record<string, boolean | string>, values?: Record<string, number>]>, until: number) {
+  const { attacker, defender } = run(championId, [["AA"]]).openingStats;
+  const state = createEffectRuntimeState();
+  const fire = (event: EffectEvent, timestamp: number, key?: string, parameters = {}, eventValues = {}) => executeEffectEvent(champion(championId).effectPrograms, state, {
+    event, timestamp, side: "attacker", sourceId: key && `champion:${championId}:${key}`, hit: true, attacker, defender, targetCurrentHealth: 1000, targetId: 67, ranks: { Q: 1, W: 1, E: 1, R: 1 }, level: 1, inputs: {}, eventValues,
+    action: { id: "s", actionId: "s", kind: key === "AA" ? "attack" : "ability", key: key ?? "", delay: 0, enabled: true, outcome: "normal", parameters },
+  });
+  fire("scenario-start", 0);
+  for (const [at, event, key, parameters, values] of events) {
+    expireRuntimeState(state, at);
+    fire(event, at, key, parameters, values);
+  }
+  expireRuntimeState(state, until);
+  return applyRuntimeStatModifiers(attacker, state, "attacker", until).bonusAttackSpeed! - attacker.bonusAttackSpeed!;
+}
+
+test("Briar's ultimate starts a Blood Frenzy that does not end", () => {
+  closeTo(speedAfter(233, [[0, "cast", "W"]], 4.9), 0.55);
+  closeTo(speedAfter(233, [[0, "cast", "W"]], 5.1), 0);
+  closeTo(speedAfter(233, [[0, "cast", "R"]], 60), 0.55);
+  // They are the same frenzy, so they never add up and W does not cut it short.
+  closeTo(speedAfter(233, [[0, "cast", "W"], [1, "cast", "R"]], 2), 0.55);
+  closeTo(speedAfter(233, [[0, "cast", "R"], [1, "cast", "W"]], 20), 0.55);
+});
+
+test("hits make the attack speed of Kennen and Zeri last longer", () => {
+  const crit = (at: number, critShare: number): [number, "basic-attack-hit", string, Record<string, never>, Record<string, number>] => [at, "basic-attack-hit", "AA", {}, { critShare }];
+  closeTo(speedAfter(85, [[0, "cast", "E"], crit(3, 0)], 4.5), 0);
+  closeTo(speedAfter(85, [[0, "cast", "E"], crit(3, 1)], 4.9), 0.4);
+  closeTo(speedAfter(85, [[0, "cast", "E"], crit(3, 1)], 5.1), 0);
+  // It never has more left than the full four seconds.
+  closeTo(speedAfter(85, [[0, "cast", "E"], crit(0.5, 1), crit(0.5, 1)], 4.6), 0);
+  closeTo(speedAfter(221, [[0, "ability-hit", "R"]], 5.1), 0);
+  closeTo(speedAfter(221, [[0, "ability-hit", "R"], [4, "ability-hit", "Q"]], 7.4), 0.3);
+  closeTo(speedAfter(221, [[0, "ability-hit", "R"], [4, "ability-hit", "Q"]], 7.6), 0);
+  closeTo(speedAfter(221, [[0, "ability-hit", "R"], [4, "basic-attack-hit", "AA"]], 5.1), 0);
+  closeTo(speedAfter(221, [[0, "ability-hit", "R"], [4, "basic-attack-hit", "AA", { passiveFullyCharged: true }]], 7.4), 0.3);
+});
+
+test("Zeri turns attack speed above the cap into attack damage", () => {
+  const { attacker } = run(221, [["AA"]], { own: true, items: [3046, 3046, 3046] }).openingStats;
+  const excess = attacker.bonusAttackSpeed! - (1.5 - 0.658) / 0.625;
+  assert.ok(excess > 0);
+  const plain = run(221, [["AA"]], { own: true }).openingStats.attacker.attackDamage;
+  closeTo(attacker.attackDamage - plain, 60 * excess);
+  // Her ultimate raises the attack speed and the cap, and leaves the attack damage as it is.
+  const burst = totals(run(221, [["Q"], ["R"], ["Q"]], { own: true, items: [3046, 3046, 3046] }));
+  closeTo(burst[0], burst[2]);
+});
+
+test("items respond to Zeri's Q as they do to an attack", () => {
+  const labels = (key: string, item: number) => JSON.stringify(run(221, [[key], ["AA"]], { items: [item] }).steps.map((step) => step.triggers.filter((trigger) => trigger.source === "item" && trigger.preMitigation.total > 0).length));
+  // Q does not ready Sheen, W does.
+  assert.equal(labels("Q", 3057), "[0,0]");
+  assert.notEqual(labels("W", 3057), "[0,0]");
+  // Luden's Echo waits for an ability.
+  const ludens = (key: string) => run(221, [[key], ["WAIT", 3]], { items: [6655] }).steps.some((step) => /Luden|Echo/i.test(JSON.stringify(step.triggers)));
+  assert.ok(ludens("W") && !ludens("Q"));
+  // Lightning Rounds, one of her own effects, still answers to the ability.
+  assert.ok(totals(run(221, [["E"], ["Q"]]))[1] > totals(run(221, [["Q"]]))[0]);
+});
+
+test("Malzahar's Q and R keep his visions going", () => {
+  const ticks = (steps: Step[]) => run(90, steps).steps.filter((step) => step.label.startsWith("Malefic Visions") || (step as { causedBy?: string }).causedBy === "s0");
+  const [alone, refreshed] = [ticks([["E"]]), ticks([["E"], ["Q", 2]])];
+  assert.equal(alone.filter((step) => step.preMitigation.total > 0).length, 16);
+  assert.equal(refreshed.filter((step) => step.preMitigation.total > 0).length, 24);
+  assert.equal(new Set(refreshed.map((step) => step.id)).size, refreshed.length);
+  closeTo(refreshed.at(-1)!.timestamp, 6.1);
+  closeTo(refreshed.at(-1)!.preMitigation.magic, 5);
+  // Visions that already ended stay gone.
+  assert.equal(ticks([["E"], ["Q", 5]]).filter((step) => step.preMitigation.total > 0).length, 16);
+});
+
+test("Lillia's lullaby only adds damage once the target sleeps", () => {
+  // Drowsy for 1.5 seconds first, then asleep.
+  sameAs(totals(run(876, [["R"], ["AA", 1], ["AA", 0.6], ["AA", 0.1]]), "magic"), [0, 0, 100, 0]);
+  sameAs(totals(run(876, [["R"], ["AA", 4]]), "magic"), [0, 0]);
 });
 
 test("Hecarim's charge replaces the attack and grows with the chosen distance", () => {

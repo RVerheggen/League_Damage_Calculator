@@ -83,7 +83,7 @@ Set how many times the Voidlings attack on the combo step.
 
 ## E - Malefic Visions
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 49c3673b8d3fef88967515b39793ccf86cb82a297d0e8a4b1cb6abd09b4bf23d
 
@@ -92,7 +92,7 @@ Description signature: 49c3673b8d3fef88967515b39793ccf86cb82a297d0e8a4b1cb6abd09
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Every hit of this ability can be chosen. Not included yet: Refreshing it with other abilities is not included.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. All values come from the patch data.
 
 ### Malefic Visions Damage
 
@@ -100,19 +100,19 @@ Every hit of this ability can be chosen. Not included yet: Refreshing it with ot
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: Every hit of this ability can be chosen.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
 All damage parts come from the patch data.
 
-### Malefic Visions Other Effects
+### Malefic Visions
 
-- Relevance: attacker
-- Disposition: custom
-- Coverage: unsupported
-- Template or handler: champion:90:E:review-required
-- Reason: Not included yet: Refreshing it with other abilities is not included.
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: scheduled-damage
+- Reason: All values come from the patch data.
 
-Refreshing it with other abilities is not included.
+Q and R make it last its full time again
 
 ## R - Nether Grasp
 

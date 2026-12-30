@@ -19,12 +19,12 @@ Schema 3 contains review records for all 865 primary champion sources:
 - 692 Q, W, E, and R sources
 - 865 reviewed sources
 - 0 unreviewed sources
-- 718 Modeled sources
-- 17 Partially Modeled sources
+- 729 Modeled sources
+- 6 Partially Modeled sources
 - 0 Unsupported sources
 - 130 Out Of Scope sources
 
-Ability-only coverage is 598 Modeled, 17 Partially Modeled, 0 Unsupported, and 77 Out Of Scope. Passive coverage is 120 Modeled, 0 Partially Modeled, 0 Unsupported, and 53 Out Of Scope.
+Ability-only coverage is 609 Modeled, 6 Partially Modeled, 0 Unsupported, and 77 Out Of Scope. Passive coverage is 120 Modeled, 0 Partially Modeled, 0 Unsupported, and 53 Out Of Scope.
 
 Each generated record includes stable source IDs, attacker and defender relevance, template, custom, or out-of-scope disposition, exact retained behavior text, exclusions, a specific coverage reason, patch and source signatures, validation notes, and formula or value bindings where reviewed. A conservative record retains the full remaining behavior as Unsupported when it has not yet been split into executable components. Complete review coverage does not imply complete modeling coverage.
 
@@ -99,9 +99,19 @@ The runtime supports counters, refresh, consumption, expiry, buffs, debuffs, shi
 
 ## Abilities that stay Partially Modeled
 
-17 abilities are left. Each shows its own note in the app and on its review page. The main groups are:
+6 abilities are left. Each shows its own note in the app and on its review page. The main groups are:
 
 - Cooldowns that depend on another stat: Olaf Q, Veigar W, K'Sante Q, and Bel'Veth Q and W.
+- Zoe W, because the app has no summoner spells yet.
+
+Rules behind the last damage that was added, checked against the wiki. The game files win where the two differ:
+
+- Yasuo's critical strikes ignore 60% of bonus armor for 15 seconds after his ultimate. The rest of an average critical strike does not.
+- Kennen's critical strikes make the attack speed of his E last 1 second longer, up to 4 seconds in the files. The wiki says 5.
+- Malzahar's Q and R restart the 4 seconds of his E when they hit. The wiki lets his ultimate do that on every tick, the files name only applying it.
+- Zeri's Q counts as an attack for items and runes and does not ready Spellblade. Attack speed above her cap of 1.5 becomes attack damage.
+- Onslaught of Aphelios starts with his off-hand weapon and takes turns. Marks of Calibrum are counted by themselves.
+- Every Sand Soldier after the first deals 25% of the damage. Their on-hit share comes from the files: 50% in patch 16.16 and 67% in 16.24.
 
 To check once the wiki can be read again:
 

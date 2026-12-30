@@ -136,7 +136,7 @@ All damage parts come from the patch data.
 
 ## R - Last Breath
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 69438a2438bed72583d5a13e75afcebfe24e56c7abf515d9ef8810c46fe60e33
 
@@ -145,7 +145,7 @@ Description signature: 69438a2438bed72583d5a13e75afcebfe24e56c7abf515d9ef8810c46
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Every hit of this ability can be chosen. Not included yet: Critical strikes that ignore part of the target's bonus armor afterwards are not included.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. All values come from the patch data.
 
 ### Last Breath Damage
 
@@ -153,16 +153,16 @@ Every hit of this ability can be chosen. Not included yet: Critical strikes that
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: Every hit of this ability can be chosen.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
 All damage parts come from the patch data.
 
-### Last Breath Other Effects
+### Last Breath Bonus armor penetration of critical strikes
 
-- Relevance: attacker
-- Disposition: custom
-- Coverage: unsupported
-- Template or handler: champion:157:R:review-required
-- Reason: Not included yet: Critical strikes that ignore part of the target's bonus armor afterwards are not included.
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: All values come from the patch data.
 
-Critical strikes that ignore part of the target's bonus armor afterwards are not included.
+60%

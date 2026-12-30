@@ -1,9 +1,9 @@
 import {
-  afterCast, afterwards, aside, at, avoid, belowOwnHealth, between, bonus, burn, byRank, cooldown, cooldownOf, cooldownShare, critMultiplier, critShare, custom, during, enter, entered, event, everyHits, finisher, gain, guard, handled, inWords, lateHit, remember, literal, markRefresh, summon, missing, opening, missingHealth, multiplier, notPicked, onTicks, pets, picked, product, recharge, repeatDealt, replaceAttack, settingId, shred, sleep, soften, stat, state, sum, sureCritical, untouchable,
+  afterCast, afterwards, aside, at, avoid, belowOwnHealth, between, bonus, burn, byRank, cooldown, cooldownOf, cooldownShare, critMultiplier, critShare, custom, during, enter, entered, event, everyHits, finisher, gain, guard, handled, inWords, lateHit, remember, literal, markRefresh, summon, opening, missingHealth, multiplier, notPicked, onTicks, pets, picked, product, recharge, repeatDealt, replaceAttack, settingId, shred, sleep, soften, stat, state, sum, sureCritical, untouchable,
   type PassiveContext, type PassiveFragment,
 } from "./passive-effects.ts";
 import { laterPlants, laterStackShare, melRefund, secondHalfAfter, trophies, wikiDurations } from "./wiki-values.ts";
-import type { EffectCondition } from "../src/domain/model.ts";
+import type { EffectCondition, EffectOperation } from "../src/domain/model.ts";
 import { describeFormula } from "../src/domain/describe-formula.ts";
 import type { FormulaNode } from "../src/domain/formula.ts";
 
@@ -343,7 +343,24 @@ export const passiveCatalog: Record<string, PassiveFragment[]> = {
     enter("Attack damage ranks", "Points spent on attack damage.", { max: 6, id: "RanksAD" }), enter("Attack speed ranks", "Points spent on attack speed.", { max: 6, id: "RanksAS" }), enter("Lethality ranks", "Points spent on lethality.", { max: 6, id: "RanksLethality" }),
     gain("attackDamage", (context) => product(context.value("ADPerRank"), entered(context, "RanksAD"))), gain("attackSpeed", (context) => product(context.value("ASPerRank"), entered(context, "RanksAS"))), gain("lethality", (context) => product(context.value("APPerRank"), entered(context, "RanksLethality"))),
     bonus((context) => product(attackDamage, sum(literal(context.number("spell.ApheliosInfernumQ:InfernumDamageMultiplier")), literal(-1))), { label: "Infernum", type: "physical", option: "Infernum", critical: true }),
-    bonus("spell.ApheliosCalibrumQ:BonusDamagePerMark", { label: "Calibrum Mark", type: "physical", option: "Calibrum mark" }),
+    custom((context) => {
+      const [perMark, lasts] = [context.value("spell.ApheliosCalibrumQ:BonusDamagePerMark"), context.time("spell.ApheliosCalibrumQ:MarkDuration")];
+      const marked = (id: string, key: "Q" | "R", amount: FormulaNode, when: EffectCondition[]) => at(context, `mark-${id}`, [key], 12, [{ type: "increment-state", key: "calibrum-marks", amount, duration: lasts, label: "Calibrum Marks" }], when);
+      const severumAttacks: FormulaNode = { type: "min", nodes: [chosen("severumAttacks", Number.MAX_SAFE_INTEGER), context.value("spell.ApheliosSeverumQ:NumAttacks")] };
+      return {
+        summary: `Calibrum Mark: ${describeFormula(perMark)} physical damage per mark on the next attack. Every ability hit with Calibrum leaves one`, template: "mark-and-consume",
+        triggers: [
+          // Calibrum is the weapon an ability starts with, so nothing may be chosen yet.
+          ...(["Q", "R"] as const).flatMap((key) => marked(`main-${key.toLowerCase()}`, key, literal(1), ["severum", "gravitum", "infernum", "crescendum"].map((weapon) => notPicked("weapon", weapon)))),
+          ...marked("severum", "Q", floor(product(sum(floor(severumAttacks), literal(1)), literal(0.5))), [picked("weapon", "severum"), picked("severumOffHand", "calibrum")]),
+          ...marked("infernum", "Q", literal(1), [picked("weapon", "infernum"), picked("infernumOffHand", "calibrum"), notPicked("offHandAttack", false)]),
+          ...marked("sentry", "Q", chosen("sentryAttacks", 1), [picked("weapon", "crescendum"), picked("sentryOffHand", "calibrum")]),
+          ...at(context, "marks-used", ["attack"], 20, [
+            context.hit("Calibrum Mark", "physical", product(perMark, state("calibrum-marks"))), { type: "consume-state", key: "calibrum-marks", label: "Calibrum Marks Used" },
+          ], [{ type: "state-active", key: "calibrum-marks" }]),
+        ],
+      };
+    }),
     inWords("extra damage per returning chakram, where each further one deals less", bonus((context) => {
       const [first, last, step] = ["MiniDamageRatioMax", "MiniDamageRatioMin", "MiniDamageRatioDecPer"].map((name) => context.number(`spell.ApheliosCrescendumQ:${name}`));
       const count = chosen("passiveChakrams", 0);
@@ -682,7 +699,7 @@ export const abilityStateCatalog: Record<string, PassiveFragment[]> = {
     everyHits("RMarkDamagePercent%max", { label: "Touch of the Maiden", need: 1, on: ["summon"], releaseOn: ["attack", "E"] }),
   ],
   "85:W": [everyHits((context) => between(context.value("TotalDamagePassive"), context.value("TotalDamagePassiveCrit"), critShare, "critical strike"), { type: "magic", need: /Every (\d)th Attack/i })],
-  "85:E": [gain("attackSpeed", "TotalAS", { on: ["cast:E"], within: "DurationAfterBall" })],
+  "85:E": [gain("attackSpeed", "TotalAS", { on: ["cast:E"], within: "DurationAfterBall", longer: { state: "lightning-rush", on: ["attack"], by: (context) => product(context.value("CritDurationBonus"), critShare) } })],
   "85:R": [...(["armor", "magicResist"] as const).map((key) => gain(key, "KennenRDefenses", { within: "KennenRDuration", setting: used }))],
   "86:W": [
     enter("Courage resists", "Armor and magic resist collected from kills.", { id: "Resists", max: "ResistMax" }),
@@ -803,7 +820,16 @@ export const abilityStateCatalog: Record<string, PassiveFragment[]> = {
     during([{ on: "cast:W", lasts: "spell.KindredW:ZoneDuration" }], recharge(["Q"], (context) => sum(cooldownOf("Q"), negative("CDNewValue")(context)), { on: ["cast:Q"], says: "Q has a shorter cooldown inside Wolf's Frenzy" })),
   ],
   "221:E": [during("BuffDuration", bonus("BonusDamageTotal", { on: ["Q"], label: "Lightning Rounds" })), recharge(["E"], "CDReductionPerHit", { on: ["Q"] })],
-  "221:R": [gain("attackSpeed", "BaseASPercent", { on: ["R"], within: "RDuration" })],
+  "221:Q": [gain("attackDamage", (context) => {
+    // The bonus attack speed that reaches the cap. What her ultimate adds does not count.
+    const needed = (context.number("AttackSpeedCap") - context.number("pet.Zeri:AttackSpeed")) / context.number("pet.Zeri:AttackSpeedRatio");
+    const excess = sum(stat("bonusAttackSpeed"), product(state("overcharged"), literal(-context.number("spell.ZeriR:BaseASPercent"))), literal(-needed));
+    return product(context.value("ExcessAttackSpeedToADMult"), literal(100), { type: "max", nodes: [literal(0), excess] });
+  }, { last: true, label: "Excess Attack Speed" })],
+  "221:R": [gain("attackSpeed", "BaseASPercent", { on: ["R"], within: "RDuration", longer: { state: "overcharged", on: ["ability"], by: (context) => context.value("DurationIncreasePerHit") } }),
+    custom((context) => ({ summary: `${context.name} Duration: abilities and fully charged attacks make it last longer`, template: "timed-stat-modifier", triggers: at(context, "charged-longer", ["attack"], 15, [
+      { type: "extend-state", key: "overcharged", scope: "participant", duration: context.value("DurationIncreasePerHit"), atMost: context.time("RDuration"), label: `${context.name} Extended` },
+    ], [picked("passiveFullyCharged")]) }))],
   "222:Q": [
     bonus(beyondAttack("RocketDamage"), { type: "physical", critical: true, option: "Rocket launcher" }),
     // The first stack is worth more than each later one.
@@ -822,7 +848,15 @@ export const abilityStateCatalog: Record<string, PassiveFragment[]> = {
   "223:E": [enter("Thick Skin", "Stored grey health that is turned into a shield at the start of the combo.", { id: "GreyHealth", step: 10, defensive: true }), guard((context) => entered(context, "GreyHealth"), { lasts: "ShieldDuration" })],
   "233:Q": [...(["armor", "magicResist"] as const).map((key) => afterwards(shred(key, "ShredPercent", "ShredDuration", { on: ["Q"] })))],
   "233:W": [
-    gain("attackSpeed", "BerserkAS", { on: ["cast:W"], within: "BerserkDuration", when: [notPicked("cast", "recast")] }),
+    gain("attackSpeed", "BerserkAS", { whileState: "blood-frenzy" }),
+    // Her ultimate starts the same frenzy, and that one lasts until she or the target dies.
+    custom((context) => {
+      const frenzy = (duration?: FormulaNode): EffectOperation => ({ type: "set-state", key: "blood-frenzy", value: literal(1), ...(duration ? { duration } : {}), label: `${context.name} Active` });
+      return { summary: `${context.name}: starts with W, and with R for the rest of the fight`, template: "timed-stat-modifier", triggers: [
+        ...at(context, "frenzy", ["cast:W"], 12, [frenzy(context.time("BerserkDuration"))], [notPicked("cast", "recast"), { type: "state-inactive", key: "hunting" }]),
+        ...at(context, "hunt", ["cast:R"], 12, [frenzy(), { type: "set-state", key: "hunting", value: literal(1), label: `${context.name} Until Death` }], [{ type: "hit", value: true }]),
+      ] };
+    }),
     afterCast((context) => sum(beyondAttack("TotalAttackBonusDamage")(context), context.value("TotalAttackPercentMissingHealth%missing")), { label: "Snack Attack", type: "physical", within: "BerserkDuration", castWhen: [picked("cast", "recast")] }),
     aside("The damage around the target only hits other enemies."),
   ],
@@ -865,8 +899,10 @@ export const abilityStateCatalog: Record<string, PassiveFragment[]> = {
   "266:R": [gain("attackDamage", "RTotalADAmp", { mode: "percent", on: ["cast:R"], within: "RDuration" })],
   "267:E": [afterCast("TotalDamage", { gives: "HitCount", within: "BuffDuration", usedBy: ["attack", "ability"] })],
   "268:W": [
-    replaceAttack((context) => [{ damageType: "magic", formula: context.value("TotalDamage") }], { option: "Sand Soldier attacks" }),
-    missing("On-hit effects count at full strength here, and more soldiers that hit the same target are not included."),
+    // Every soldier after the first deals a share of the damage.
+    replaceAttack((context) => [{ damageType: "magic", formula: product(context.value("TotalDamage"), sum(literal(1), product(sum(chosen("sandSoldiers", 1), literal(-1)), literal(context.number("SubsequentDamageMod") / 100)))) }], {
+      option: "Sand Soldier attacks", onHit: "OnHitMultiplier", parameters: () => [{ id: "sandSoldiers", type: "number", label: "Sand Soldiers that hit", min: 1, max: 5, step: 1, defaultValue: 1 }],
+    }),
   ],
   "268:E": [guard("TotalShield", { setting: used, lasts: "ShieldDuration" })],
   "350:W": [aside("It only attaches to an ally, who gets the benefits.")],
@@ -908,7 +944,7 @@ export const abilityStateCatalog: Record<string, PassiveFragment[]> = {
   ],
   "517:R": [handled("Casts the ultimate of the target, or of the champion chosen on the combo step, with the thief's own stats and rank.")],
   "518:W": [everyHits("PassiveBonusDamageCalc", { need: /Every (\d)rd Attack/i }), aside("The clone deals no damage.")],
-  "523:R": [afterCast("CalibrumRMarkBonusDamage", { label: "Stronger Calibrum Mark", type: "physical", within: "spell.ApheliosCalibrumQ:MarkDuration", castWhen: [picked("weapon", "calibrum")], hitWhen: [picked("passiveCalibrumMark")] })],
+  "523:R": [afterCast("CalibrumRMarkBonusDamage", { label: "Stronger Calibrum Mark", type: "physical", within: "spell.ApheliosCalibrumQ:MarkDuration", castWhen: ["severum", "gravitum", "infernum", "crescendum"].map((weapon) => notPicked("weapon", weapon)) })],
   "523:E": [aside("It only shows which weapon comes next.")],
   "526:W": [
     afterCast("FlipDamage", { label: "Mount Up", type: "magic", within: "MountUpSpeedDuration", castWhen: [picked("form", "mount")] }),
@@ -929,7 +965,7 @@ export const abilityStateCatalog: Record<string, PassiveFragment[]> = {
   "711:W": [guard("ShieldCalc", { setting: used, lasts: "ShieldDuration" })],
   "799:R": [gain("percentArmorPen", "Armor_Penetration")],
   "800:Q": [recharge(["Q"], () => ({ type: "level-interpolation", start: melRefund.first, end: melRefund.last }), { on: ["Q"] })],
-  "800:W": [guard("TotalShield", { setting: used, lasts: "BuffDuration" })],
+  "800:W": [guard("TotalShield", { setting: used, lasts: "BuffDuration" }), handled("When Mel is the target, set the steps whose projectile she stops to a miss.")],
   "804:Q": [
     bonus("Calc_Passive_Damage", { on: ["onHit"], label: "Passive" }),
     ...([["cast:Q", "Buff_Duration"], ["cast:R", "spell.YunaraR:Buff_Duration"]] as const).map(([on, within]) => gain("attackSpeed", "Calc_Attack_Speed", { on: [on], within })),
@@ -939,8 +975,8 @@ export const abilityStateCatalog: Record<string, PassiveFragment[]> = {
   "805:W": [gain("attackSpeed", "AttackSpeed", { on: ["cast:W"], within: "BaseDuration" }), aside("The rest only costs and restores his own health.")],
   "805:R": [enter("Sealed champions", "Champions sealed with Purgatory during the game."), finisher((context) => product(context.value("{6c540a3a}"), targetMaxHealth), { on: ["R"], lasts: "Duration" })],
   "876:R": [
-    afterCast("TotalDamage", { within: "DrowsyDuration + SleepDuration", usedBy: ["attack", "ability"] }),
-    missing("The extra damage counts for the next hit, even when that hit comes before the target sleeps."),
+    afterCast("TotalDamage", { within: "DrowsyDuration + SleepDuration", readyAfter: "DrowsyDuration", usedBy: ["attack", "ability"] }),
+    handled("The target only sleeps after being drowsy, so the hit that wakes it has to come that much later."),
   ],
   "887:W": (["armor", "magicResist"] as const).map((key) => gain(key, "TotalResists", { within: "ZoneDuration", setting: used })),
   "888:E": [guard("ShieldCalc", { setting: used, lasts: "ShieldDuration" })],
@@ -1138,6 +1174,11 @@ export const abilityStateCatalog: Record<string, PassiveFragment[]> = {
     };
   })],
   "5:R": [reduction(() => literal(1), "MissileDefenseBaseDuration", { setting: { label: "{name} From Afar", description: "Used just before the combo starts, and the attacker stays outside the circle, so nothing deals damage." } })],
+  "526:Q": [custom((context) => ({ summary: `${context.name}: destroys shields before it deals damage`, template: "direct-damage", triggers: at(context, "break-shields", ["cast:Q"], 5, [{ type: "destroy-shields", label: `${context.name} Breaks Shields` }], [{ type: "hit", value: true }]) }))],
+  "157:R": [gain("criticalBonusArmorPen", "RPercentArmorPen", { on: ["cast:R"], within: "RBuffDuration" })],
+  "90:E": [custom((context) => ({ summary: `${context.name}: Q and R make it last its full time again`, template: "scheduled-damage", triggers: at(context, "refresh", ["Q", "R"], 25, [
+    { type: "refresh-ticks", sourceId: context.key, seconds: context.time("Duration"), every: context.time("SecondsPerTick"), label: `${context.name} Refreshed` },
+  ]) }))],
   "526:E": [afterCast("MaxHealthDamageCalc%max", { usedBy: ["attack", "Q"], within: "Duration + EmpowermentBuffer" })],
   "53:R": [custom((context) => {
     const shock = context.value("PassiveDamage");

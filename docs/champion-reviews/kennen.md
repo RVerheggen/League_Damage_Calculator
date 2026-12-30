@@ -83,7 +83,7 @@ All damage parts come from the patch data.
 
 ## E - Lightning Rush
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 929ee12fd1dcdafd4653cf8c90b2874035a140761a4a4d508f01d06d657518e0
 
@@ -92,7 +92,7 @@ Description signature: 929ee12fd1dcdafd4653cf8c90b2874035a140761a4a4d508f01d06d6
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Every hit of this ability can be chosen. Not included yet: Critical strikes that make the attack speed last longer are not included. All values come from the patch data.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. All values come from the patch data.
 
 ### Lightning Rush Damage
 
@@ -100,19 +100,9 @@ Every hit of this ability can be chosen. Not included yet: Critical strikes that
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: Every hit of this ability can be chosen.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
 All damage parts come from the patch data.
-
-### Lightning Rush Other Effects
-
-- Relevance: attacker
-- Disposition: custom
-- Coverage: unsupported
-- Template or handler: champion:85:E:review-required
-- Reason: Not included yet: Critical strikes that make the attack speed last longer are not included.
-
-Critical strikes that make the attack speed last longer are not included.
 
 ### Lightning Rush Attack speed
 

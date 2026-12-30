@@ -286,7 +286,13 @@ function applyMultipliers(damage: DamageVector, state: EffectRuntimeState, times
 }
 
 function mitigate(damage: DamageVector, attacker: ResolvedStats, defender: ResolvedStats, state: EffectRuntimeState, timestamp: number, from?: DamageOrigin) {
-  return applyRuntimeDamageTaken(mitigateDamage(damage, attacker, defender), state, "defender", timestamp, from);
+  let left = mitigateDamage(damage, attacker, defender);
+  const critical = state.critical?.from === from ? state.critical : undefined;
+  if (critical && attacker.criticalBonusArmorPen) {
+    const pierced = mitigateDamage(damage, { ...attacker, percentBonusArmorPen: (attacker.percentBonusArmorPen ?? 0) + attacker.criticalBonusArmorPen }, defender);
+    left = damageVector(left.physical + (pierced.physical - left.physical) * critical.share, left.magic, left.true);
+  }
+  return applyRuntimeDamageTaken(left, state, "defender", timestamp, from);
 }
 
 function resolveNodeMitigation(node: StepTrigger, attacker: ResolvedStats, defender: ResolvedStats, state: EffectRuntimeState, timestamp: number): StepTrigger {
@@ -544,6 +550,7 @@ export function simulate(
       const scheduled = runtime.scheduledPackets.filter((entry) => entry.executeAt <= until).sort((left, right) => left.executeAt - right.executeAt)[0];
       if (!scheduled) break;
       runtime.scheduledPackets = runtime.scheduledPackets.filter((entry) => entry !== scheduled);
+      runtime.critical = undefined;
       settleHealth(scheduled.executeAt);
       let attacker = applyRuntimeStatModifiers(baseAttacker, runtime, "attacker", scheduled.executeAt);
       let defender = applyRuntimeResistanceModifiers(applyRuntimeStatModifiers(baseDefender, runtime, "defender", scheduled.executeAt), runtime, "defender", scheduled.executeAt);
@@ -632,6 +639,7 @@ export function simulate(
   for (const action of scenario.combo) {
     if (!action.enabled) continue;
     if (finished()) break;
+    runtime.critical = undefined;
     timestamp += Math.max(0, action.delay);
     resolveScheduledPackets(timestamp);
     if (finished()) break;
@@ -717,11 +725,21 @@ export function simulate(
         attackValues = { criticalMultiplier, critShare, criticalDamageShare: 1 - (1 - critShare) / criticalMultiplier };
         let onHitRepeats = 0;
         let appliesOnHit = true;
+        let onHitShare = 1;
         const land = (event: "basic-attack-hit" | "on-hit") => {
-          const effects = executeEffectEvent(attackerPrograms, runtime, eventContext(event, timestamp, action, source, true, attacker, defender, health, scenario, { ...sharedEventValues, criticalMultiplier, critShare }));
+          const effects = executeEffectEvent(attackerPrograms, runtime, eventContext(event, timestamp, action, source, true, attacker, defender, health, scenario, { ...sharedEventValues, criticalMultiplier, critShare, ...(onHitShare === 1 ? {} : { onHitStrength: onHitShare }) }));
           if (effects.replacedAttack) {
             pre = addDamage(earlier, effects.replacedAttack);
             appliesOnHit = !effects.withoutOnHit;
+            onHitShare = effects.onHitShare ?? 1;
+            // Items that work with attacks lose the same share as on-hit effects.
+            if (onHitShare !== 1) for (const group of effects.nodes) for (const node of group.children ?? []) {
+              if (node.kind !== "damage" || (node.from !== "item" && node.from !== "basic item")) continue;
+              const lost = scaled(node.preMitigation, 1 - onHitShare);
+              node.preMitigation = minus(node.preMitigation, lost);
+              group.preMitigation = minus(group.preMitigation, lost);
+              effects.damage = minus(effects.damage, lost);
+            }
             formula = "The attack is replaced by a champion effect, listed below.";
           }
           pre = addDamage(pre, effects.damage);
@@ -771,7 +789,10 @@ export function simulate(
           delete runtime.spellShields.defender;
           triggers.push({ source: shield.source, label: shield.label, kind: "state", preMitigation: emptyDamage(), postMitigation: emptyDamage(), note: `Stopped ${spell.name} and everything it would have started.` });
         }
-        const cast = executeEffectEvent(shield ? attackerPrograms.map((entry) => entry.sourceId === source ? { ...entry, triggers: entry.triggers.filter((trigger) => !touches(trigger)) } : entry) : attackerPrograms, runtime, eventContext("cast", timestamp, action, source, !missed, attacker, defender, health, scenario, { ...sharedEventValues, startsCooldown: !continuesCast }));
+        // Items and runes respond to such a cast as they do to an attack.
+        const asAttack = spell.countsAsAttack ?? false;
+        const casting = asAttack ? attackerPrograms.filter((program) => program.owner === "champion") : attackerPrograms;
+        const cast = executeEffectEvent(shield ? casting.map((entry) => entry.sourceId === source ? { ...entry, triggers: entry.triggers.filter((trigger) => !touches(trigger)) } : entry) : casting, runtime, eventContext("cast", timestamp, action, source, !missed, attacker, defender, health, scenario, { ...sharedEventValues, startsCooldown: !continuesCast }));
         pre = addDamage(pre, cast.damage);
         triggers.push(...cast.nodes);
         attacker = applyRuntimeStatModifiers(baseAttacker, runtime, "attacker", timestamp);
@@ -799,16 +820,23 @@ export function simulate(
             hits.push(...again.instances);
             formula += `; cast again: ${again.formula}`;
           }
+          if (asAttack) {
+            const chance = critChance ?? (Number(action.parameters.criticalHits ?? 0) > 0 ? 1 : 0);
+            criticalMultiplier = 1 + chance * (attacker.critDamage / 100 - 1);
+            attackValues = { ...attackValues, criticalMultiplier, critShare: chance };
+          }
           if (direct.damage.total <= 0 && ticks[0]?.waits) lands = spell.appliesOnHit ? ["ability-hit", "on-hit"] : ["ability-hit"];
           connectedAbility = !lands && (direct.damage.total > 0 || ticks.length > 0);
           if (spell.classification !== "modeled") stepWarnings.push(spell.coverageNote);
         }
         const hitEvents: EffectEvent[] = connectedAbility
-          ? spell.appliesOnHit ? ["ability-hit", "on-hit"] : ["ability-hit"]
+          ? asAttack ? ["ability-hit", "basic-attack-hit", "on-hit"] : spell.appliesOnHit ? ["ability-hit", "on-hit"] : ["ability-hit"]
           : !lands && spell.appliesCrowdControl && !missed ? ["crowd-control-hit"] : [];
+        const gear = attackerPrograms.filter((program) => program.owner !== "champion");
         for (const event of hitEvents) {
           const land = (landed: EffectEvent) => {
-            const hit = executeEffectEvent(attackerPrograms, runtime, eventContext(landed, timestamp, action, source, true, attacker, defender, health, scenario, { ...sharedEventValues, criticalMultiplier }));
+            const responding = !asAttack || landed === "on-hit" ? attackerPrograms : landed === "basic-attack-hit" ? gear : casting;
+            const hit = executeEffectEvent(responding, runtime, eventContext(landed, timestamp, action, source, true, attacker, defender, health, scenario, { ...sharedEventValues, ...(asAttack ? attackValues : {}), criticalMultiplier }));
             pre = addDamage(pre, hit.damage);
             triggers.push(...hit.nodes);
             return hit.onHitRepeats;
@@ -846,6 +874,7 @@ export function simulate(
     const slot: DamageSource = action.kind === "ability" && source ? sourceKey(source) as DamageSource : "attack";
     const basic = action.kind === "ability" ? attackerChampion.spells.find((spell) => spell.key === slot)?.basicDamage : undefined;
     const ownSource: DamageOrigin = basic && (basic === true || basic.values.includes(String(action.parameters[basic.parameter] ?? ""))) ? `basic ${slot}` : slot;
+    if (attackValues.criticalDamageShare) runtime.critical = { from: ownSource, share: attackValues.criticalDamageShare };
     // A cast that the target blocks leaves nothing behind. Anything else lands in its own time.
     if (ticks.length && source && (lands || mitigate(ticks[0].amount(health), attacker, defender, runtime, timestamp, ownSource).total > 0)) {
       const name = definition?.label ?? action.key;

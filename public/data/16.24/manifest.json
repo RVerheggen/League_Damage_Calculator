@@ -2,20 +2,20 @@
   "schemaVersion": 3,
   "patch": "16.24",
   "gameVersion": "16.24.8469498+branch.releases-16-24.content.release",
-  "generatedAt": "2026-12-30T18:20:02.840Z",
+  "generatedAt": "2026-12-30T19:42:42.385Z",
   "locale": "en_US",
   "championCount": 173,
   "itemCount": 226,
   "runeCount": 69,
   "spellCoverage": {
-    "modeled": 609,
-    "partial": 6,
+    "modeled": 610,
+    "partial": 5,
     "out-of-scope": 77
   },
   "unsupportedSpells": [],
   "itemCoverage": {
-    "modeled": 126,
-    "stat-only": 100
+    "modeled": 131,
+    "stat-only": 95
   },
   "runeCoverage": {
     "stat-only": 5,
@@ -24,15 +24,15 @@
   },
   "championSourceCoverage": {
     "out-of-scope": 130,
-    "modeled": 729,
-    "partial": 6
+    "modeled": 730,
+    "partial": 5
   },
   "reviewedChampionSourceCount": 865,
   "unreviewedChampionSourceCount": 0,
   "reviewDisposition": {
     "out-of-scope": 197,
-    "template": 1131,
-    "custom": 23
+    "template": 1135,
+    "custom": 22
   },
   "effectFamilies": {
     "direct-damage": 488,
@@ -42,7 +42,7 @@
     "cooldown-modifier": 52,
     "attack-cycle": 11,
     "conditional-amplifier": 41,
-    "limited-attack-state": 83,
+    "limited-attack-state": 87,
     "stacking-proc": 31,
     "on-hit": 71,
     "scheduled-damage": 18,
@@ -135,6 +135,14 @@
     {
       "url": "https://raw.communitydragon.org/16.24/game/en_us/data/menu/en_us/lol.stringtable.json",
       "sha256": "9d91ba84ffeff919691ed0880598b1ff76cda66b185f7f463d06d24e6903aa2d"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/summoner-spells.json",
+      "sha256": "a11e61fde08361695794b54b557c3b13b04a1d996646cd5db5edc3d6e0e6f865"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/shared.cdtb.bin.json",
+      "sha256": "3e81f50ce9b563b900b225ee934a14a670d67e6beeb9a2a9b1117bec713a9f5c"
     },
     {
       "url": "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champions/1.json",

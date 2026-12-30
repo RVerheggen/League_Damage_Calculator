@@ -50,7 +50,7 @@ All damage parts come from the patch data.
 
 ## W - Spell Thief
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 57345c8333c536fce5422ec6a2fa21ca8a71fb023f6704234cf53d8fffb4f2ba
 
@@ -59,7 +59,7 @@ Description signature: 57345c8333c536fce5422ec6a2fa21ca8a71fb023f6704234cf53d8ff
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Every hit of this ability can be chosen. Not included yet: The copied summoner spell or item is not included.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
 ### Spell Thief Damage
 
@@ -67,19 +67,9 @@ Every hit of this ability can be chosen. Not included yet: The copied summoner s
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: Every hit of this ability can be chosen.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
 All damage parts come from the patch data.
-
-### Spell Thief Other Effects
-
-- Relevance: attacker
-- Disposition: custom
-- Coverage: unsupported
-- Template or handler: champion:142:W:review-required
-- Reason: Not included yet: The copied summoner spell or item is not included.
-
-The copied summoner spell or item is not included.
 
 ## E - Sleepy Trouble Bubble
 

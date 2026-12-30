@@ -216,7 +216,7 @@ Description signature: dca890e3b2e4b3a01e2c36ec85fb05c291384d661a94374edf466907a
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Every hit of this ability can be chosen, and nothing else in its text changes the damage.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. All values come from the patch data.
 
 ### Hail of Arrows Damage
 
@@ -227,6 +227,16 @@ Every hit of this ability can be chosen, and nothing else in its text changes th
 - Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
 All damage parts come from the patch data.
+
+### Wounds
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: limited-attack-state
+- Reason: All values come from the patch data.
+
+40% less healing for 4 seconds while the target stays on the covered ground
 
 ## R - Chain of Corruption
 

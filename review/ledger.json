@@ -15665,6 +15665,112 @@
         "formula:BonusDamage": "sum({\"type\":\"ranked-level-interpolation\",\"starts\":[2,2,2,2,2],\"ends\":[20,20,20,20,20]},product({\"type\":\"stat\",\"key\":\"totalAbilityPower\"},ranked),product({\"type\":\"stat\",\"key\":\"bonusAttackDamage\"},ranked))"
       },
       "patch": "16.24"
+    },
+    "summoner:1": {
+      "name": "Cleanse",
+      "binding": "bound",
+      "description": "Removes all disables (excluding suppression and airborne) and summoner spell debuffs affecting your champion and gives Tenacity.",
+      "values": {
+        "TenacityValue": "0.75",
+        "TenacityDuration": "3"
+      },
+      "patch": "16.24"
+    },
+    "summoner:11": {
+      "name": "Smite",
+      "binding": "bound",
+      "description": "Deals true damage to a monster or minion.",
+      "values": {
+        "SmiteBaseDamage": "600",
+        "SmiteUpgradedDamage": "1000",
+        "Smite2ndUpgradedDamage": "1400",
+        "AoESmiteRatio": "1",
+        "SmiteSlowAmount": "0.2",
+        "SmiteSlowDuration": "2",
+        "FirstPVPDamage": "40",
+        "SecondPVPDamage": "40",
+        "SmiteComebackXP": "50"
+      },
+      "patch": "16.24"
+    },
+    "summoner:12": {
+      "name": "Teleport",
+      "binding": "bound",
+      "description": "After a brief channel, become untargetable and travel to an allied unit. Upgrades into Unleashed Teleport, which significantly increases travel speed.",
+      "values": {
+        "MSDuration": "3",
+        "ChannelDuration": "3",
+        "MSAmount": "0.5",
+        "TravelSpeed": "1000",
+        "MaxTravelTime": "8",
+        "UpgradeMinute": "10"
+      },
+      "patch": "16.24"
+    },
+    "summoner:14": {
+      "name": "Ignite",
+      "binding": "bound",
+      "description": "Deals true damage over time to target enemy champion and reduces healing effects on them for the duration.",
+      "values": {
+        "GrievousAmount": "0.4",
+        "SightRadius": "100",
+        "DotDuration": "5",
+        "InverseDuration": "0.2",
+        "formula:TooltipTrueDamageCalculation": "sum({\"type\":\"level-breakpoints\",\"base\":70,\"initialPerLevel\":20,\"breakpoints\":[{\"level\":6,\"perLevel\":25}]})"
+      },
+      "patch": "16.24"
+    },
+    "summoner:21": {
+      "name": "Barrier",
+      "binding": "bound",
+      "description": "Gain a brief Shield.",
+      "values": {
+        "ShieldDuration": "2.5",
+        "formula:ShieldStrength": "sum({\"type\":\"level-interpolation\",\"start\":100,\"end\":460})"
+      },
+      "patch": "16.24"
+    },
+    "summoner:3": {
+      "name": "Exhaust",
+      "binding": "bound",
+      "description": "Slows target enemy champion and reduces their damage dealt.",
+      "values": {
+        "DebuffDuration": "3",
+        "DamageReduction": "35",
+        "Slow": "40"
+      },
+      "patch": "16.24"
+    },
+    "summoner:4": {
+      "name": "Flash",
+      "binding": "bound",
+      "description": "Teleports you a short distance toward your cursor.",
+      "values": {},
+      "patch": "16.24"
+    },
+    "summoner:6": {
+      "name": "Ghost",
+      "binding": "bound",
+      "description": "Gain Move Speed and ignore unit collision for the duration.",
+      "values": {
+        "Duration": "10"
+      },
+      "patch": "16.24"
+    },
+    "summoner:7": {
+      "name": "Heal",
+      "binding": "bound",
+      "description": "Restores Health and grants Move Speed to you and target allied champion.",
+      "values": {
+        "AllyRange": "900",
+        "MoveSpeed": "0.3",
+        "MoveSpeedDuration": "1",
+        "StackingHealDebuff": "0.5",
+        "DebuffDuration": "30",
+        "CursorForgiveness": "200",
+        "formula:TotalHeal": "sum({\"type\":\"level-interpolation\",\"start\":80,\"end\":318})"
+      },
+      "patch": "16.24"
     }
   }
 }

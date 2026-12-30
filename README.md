@@ -9,6 +9,7 @@ The application is a free fan project. It is not endorsed by Riot Games. League 
 - Every live Summoner's Rift champion can be selected as attacker or target.
 - Champion stats follow the nonlinear level growth curve.
 - Builds support six version-matched Summoner's Rift items.
+- Combos can include the summoner spells of the attacker and the target.
 - Champion, item, and rune effects are visibly classified with a specific coverage reason.
 - Absolute overrides are applied after champion, item, and rune-derived stats.
 - Combo actions and their parameters come from generated typed action definitions, including alternate stages, hit counts, terrain collisions, and charge percentages.
@@ -26,7 +27,7 @@ npm run data:sync
 
 `scripts/sync-game-data.ts` resolves the numbered live patch from CommunityDragon, then pins every champion, item, perk, localized string, and asset request to that numbered patch. It downloads champion BIN records, the item BIN, the perk BIN, and version-matched Riot static indexes. It writes normalized immutable schema-version-3 data to `public/data/<patch>/` and records source URLs, SHA-256 hashes, BIN inspection counts, compiled effect programs, typed actions, review totals, family totals, and validation gates in the patch manifest.
 
-The browser loads the champion index, item index, and rune index once. Full champion definitions are stored in separate files and loaded only for the selected attacker and target. Raw BIN files do not ship to the browser.
+The browser loads the champion index, item index, rune index, and summoner spells once. Full champion definitions are stored in separate files and loaded only for the selected attacker and target. Raw BIN files do not ship to the browser.
 
 Standard spell calculations are preserved as formula trees with complete rank arrays, top-level calculation multipliers, and base, bonus, or total stat scope. The compiler resolves reviewed formula and value bindings from the pinned patch data and fails when a required binding changes structure. Raw BIN records and wiki content never ship to the browser.
 

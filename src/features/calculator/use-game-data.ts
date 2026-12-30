@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import type { ChampionDefinition, ItemDefinition, RuneDefinition, RuneStyleDefinition } from "@/src/domain/model";
+import type { ChampionDefinition, ItemDefinition, RuneDefinition, RuneStyleDefinition, SummonerSpellDefinition } from "@/src/domain/model";
 
 export type ChampionSummary = Pick<ChampionDefinition, "id" | "alias" | "name" | "title" | "roles" | "icon">;
 export type SnapshotManifest = {
@@ -39,6 +39,7 @@ export function useGameData(initialPatch?: string) {
   const [champions, setChampions] = useState<ChampionSummary[]>([]);
   const [items, setItems] = useState<ItemDefinition[]>([]);
   const [runes, setRunes] = useState<RuneDefinition[]>([]);
+  const [summonerSpells, setSummonerSpells] = useState<SummonerSpellDefinition[]>([]);
   const [runeStyles, setRuneStyles] = useState<RuneStyleDefinition[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -60,7 +61,7 @@ export function useGameData(initialPatch?: string) {
           else missingPatch = initialPatch;
         }
         const base = assetUrl(`data/${requestedPatch}`);
-        const [manifestData, championData, itemData, runeData, runeStyleData] = await Promise.all([
+        const [manifestData, championData, itemData, runeData, runeStyleData, summonerSpellData] = await Promise.all([
           fetch(`${base}/manifest.json`).then((response) => {
             if (!response.ok) throw new Error(`Patch ${requestedPatch} is not bundled.`);
             return response.json();
@@ -69,6 +70,7 @@ export function useGameData(initialPatch?: string) {
           fetch(`${base}/items.json`).then((response) => response.json()),
           fetch(`${base}/runes.json`).then((response) => response.json()),
           fetch(`${base}/rune-styles.json`).then((response) => response.json()),
+          fetch(`${base}/summoner-spells.json`).then((response) => response.json()),
         ]);
         if (manifestData.schemaVersion !== 3) throw new Error(`Patch ${requestedPatch} uses unsupported snapshot schema ${manifestData.schemaVersion}.`);
         if (cancelled) return;
@@ -80,6 +82,7 @@ export function useGameData(initialPatch?: string) {
         setItems(itemData);
         setRunes(runeData);
         setRuneStyles(runeStyleData);
+        setSummonerSpells(summonerSpellData);
         setError(null);
       } catch (reason) {
         if (!cancelled) setError(reason instanceof Error ? reason.message : "The game data snapshot could not be loaded.");
@@ -102,5 +105,5 @@ export function useGameData(initialPatch?: string) {
     return champion;
   }, [patch]);
 
-  return { patch, unavailablePatch, manifest, champions, items, runes, runeStyles, loading, error, loadChampion };
+  return { patch, unavailablePatch, manifest, champions, items, runes, runeStyles, summonerSpells, loading, error, loadChampion };
 }

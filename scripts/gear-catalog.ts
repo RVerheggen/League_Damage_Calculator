@@ -7,12 +7,11 @@ import {
 } from "./passive-effects.ts";
 import {
   abilities, afterAbility, afterCombat, alternate, burst, byRange, distance, ENERGIZED, firstHits, fixed, growingAbilities, IMMOBILIZES, immobilizingHaste, lifeline, lowest, manaflow, mark, percent, phantomHit, quicken, reached, RESETS, softerCrits, stepNumber,
-  spellblade, strike, sureCrit, targetBelow, activate, withParameter, type GearPart,
+  spellblade, strike, sureCrit, targetBelow, activate, withParameter, wounds, type GearPart,
 } from "./gear-effects.ts";
 import { wikiGear } from "./wiki-values.ts";
 
 const healing = aside("Healing is left out of the result.");
-const wounds = aside("Wounds only lower healing, which is left out of the result.");
 const movement = aside("Move speed does not change the damage of a combo.");
 const vision = aside("Wards only give vision.");
 const minions = aside("Bonus damage to minions does not count against a champion.");
@@ -291,7 +290,7 @@ export const itemParts: ReadonlyMap<number, GearPart[]> = new Map<number, GearPa
   // Items whose effect cannot change this result
   [3076, [reflects]], [3075, [reflects]],
   [3026, [aside("The target comes back after the kill. The result ends at the kill itself.")]],
-  [6609, [wounds]], [3123, [wounds]], [3165, [wounds]], [3033, [wounds]], [3916, [wounds]],
+  [6609, [wounds("physical")]], [3123, [wounds("physical")]], [3165, [wounds("magic")]], [3033, [wounds("physical")]], [3916, [wounds("magic")]],
   [3504, [allies]], [6616, [allies]], [6620, [allies]], [6617, [allies]], [3222, [allies]], [3870, [allies, vision]], [3109, [allies]],
   [4629, [movement]], [663172, [movement]], [3171, [movement]], [1102, [movement]],
   [1083, [healing, gold]], [1120, [minions]], [1056, [minions]], [1054, [healing, minions]],
@@ -311,7 +310,7 @@ export const runeParts: ReadonlyMap<number, GearPart[]> = new Map<number, GearPa
     enter("Souls", "Souls collected during the game.", { id: "Soul" }),
     bonus((context) => sum(context.value("TotalDamage"), product(context.value("DamagePerSoulEssence"), entered(context, "Soul"))), { on: ["attack", "ability"], below: "HarvestThreshold", cooldown: "Cooldown", type: "adaptive", weighs: { attackDamage: "ADRatio", abilityPower: "APRatio" } }),
   ]],
-  [8369, [multiplier("DamageAmp", { within: "Duration", oncePerCombo: true, setting: { label: "First Strike Ready", description: "The attacker hits first.", startsOn: true, offensive: true } }), gold]],
+  [8369, [multiplier("DamageAmp", { within: "Duration", oncePerCombo: true, everything: true, setting: { label: "First Strike Ready", description: "The attacker hits first.", startsOn: true, offensive: true } }), gold]],
   [8017, [inWords("more damage while the target is above the health limit", multiplier((context) => product(context.value("BonusPercentDamage"), sum(literal(1), product(targetBelow(context.number("EnemyHealthPercentageThreshold")), literal(-1)))), { live: true }))]],
   [8299, [inWords("more damage the lower the own health is", multiplier((context) => {
     const [start, end] = [context.number("HealthThresholdStart"), context.number("HealthThresholdEnd")];
@@ -323,7 +322,7 @@ export const runeParts: ReadonlyMap<number, GearPart[]> = new Map<number, GearPa
   })), (context) => distance(context, "MaxRange", ["Q", "W", "E", "R"]).parameter)]],
   [8214, [
     enter("Aery Return Time", "Seconds Aery needs to fly back after staying with the target. Less when you walk toward her.", { id: "AeryReturn", step: 0.5 }),
-    bonus("DamageCalc", { on: ["attack", "ability"], onTicks: true, cooldown: wikiGear.aeryAway.seconds, extraWait: (context) => entered(context, "AeryReturn"), after: wikiGear.aeryFlight.seconds, type: "adaptive", weighs: { attackDamage: "DamageADRatio", abilityPower: "DamageAPRatio" } })]],
+    bonus("DamageCalc", { on: ["attack", "ability", "summonerBurn"], onTicks: true, cooldown: wikiGear.aeryAway.seconds, extraWait: (context) => entered(context, "AeryReturn"), after: wikiGear.aeryFlight.seconds, type: "adaptive", weighs: { attackDamage: "DamageADRatio", abilityPower: "DamageAPRatio" } })]],
   [8992, [withParameter(custom((context) => {
     const chosen: FormulaNode = { type: "input", key: optionId("Deathfire Seconds") + context.number("Duration"), fallback: context.number("Duration") };
     const rate = context.number("TicksPerSecond");

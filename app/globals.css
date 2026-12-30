@@ -582,6 +582,9 @@
     font-weight: 700;
   }
 
+  .action-glyph[data-icon] { padding: 0; }
+  .action-glyph[data-icon] img { width: 2.5rem; height: 2rem; object-fit: cover; }
+
   @media (prefers-reduced-motion: reduce) {
     .health-bar > span { transition: none; }
   }

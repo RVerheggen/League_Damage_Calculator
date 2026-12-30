@@ -42,6 +42,8 @@ export type EffectEvent =
   | "time-advanced"
   /** A pet or clone of the owner hits with an attack of its own. */
   | "summon-hit"
+  /** A summoner spell is used, also when an ability copies it. */
+  | "summoner-cast"
   | "expiry"
   /** A second health bar ran out and the champion fights on with the first. */
   | "health-bar-lost"
@@ -57,7 +59,7 @@ export type RuntimeStat = "attackDamage" | "abilityPower" | "armor" | "magicResi
   | "healthLimit";
 
 /** What a damage packet comes from: the plain attack, a champion ability or passive, or gear. */
-export type DamageSource = "attack" | "Q" | "W" | "E" | "R" | "P" | "item" | "rune";
+export type DamageSource = "attack" | "Q" | "W" | "E" | "R" | "P" | "item" | "rune" | "summoner";
 /** Damage of an ability or passive that the game treats as basic attack damage keeps its own source. */
 export type DamageOrigin = DamageSource | `basic ${DamageSource}`;
 
@@ -118,6 +120,12 @@ export type EffectOperation =
   /** Takes a fixed amount off every separate hit before resistances, up to a share of that hit. */
   /** This side gains max health together with that much health, and heals over the same time. */
   | { type: "gain-health"; label: string; formula: FormulaNode; heals: FormulaNode; duration: FormulaNode }
+  /** This side gets health back at once. Whatever makes shields on it stronger does the same for this. */
+  | { type: "heal"; label: string; formula: FormulaNode }
+  /** The other side gets this much less from healing. */
+  | { type: "wounds"; label: string; formula: FormulaNode; duration: FormulaNode }
+  /** Takes away what summoner spells of the other side still do to this side, except wounds. */
+  | { type: "cleanse"; label: string }
   /** The bonus damage of effects that count as critical strikes is this much smaller against this side. */
   | { type: "soften-critical"; label: string; formula: FormulaNode }
   /** Stops the first ability that reaches this side, with everything it would have started. */
@@ -137,7 +145,7 @@ export type EffectOperation =
   | { type: "shield"; damageType?: DamageType; label: string; formula: FormulaNode; duration?: FormulaNode; /** The shield fades to nothing over its duration, after this many seconds at full strength. */ fadesAfter?: number; lockoutKey?: string; lockoutDuration?: FormulaNode }
   | { type: "stat-modifier"; key: string; stat: RuntimeStat; mode: "flat" | "percent"; formula: FormulaNode; duration?: FormulaNode; activeWhileState?: string; /** Only while a shield from this source holds, such as "champion:54:P". */ activeWhileShield?: string; /** Reads stats from before any other modifier. */ fromBase?: boolean; /** Changes the stat of the other side instead of the owner's. */ opponent?: boolean; /** Worked out after all other stat changes, because it follows from them. */ last?: boolean; label: string }
   /** Changes damage the owner deals, or takes. With `as` the amount is added as a separate damage type. */
-  | { type: "damage-amplifier"; key: string; damageType?: DamageType; applies?: "dealt" | "taken"; as?: DamageType; /** Only damage from these sources. "basic" is all basic attack damage. */ from?: Array<DamageSource | "basic">; /** Counts as a critical strike. */ critical?: boolean; /** Worked out again for every hit, for amounts that follow health or time. */ live?: boolean; formula: FormulaNode; duration?: FormulaNode; label: string }
+  | { type: "damage-amplifier"; key: string; damageType?: DamageType; applies?: "dealt" | "taken"; as?: DamageType; /** Only damage from these sources. "basic" is all basic attack damage. */ from?: Array<DamageSource | "basic">; /** Counts as a critical strike. */ critical?: boolean; /** Worked out again for every hit, for amounts that follow health or time. */ live?: boolean; /** Also adds to damage that other amplifiers leave alone, such as that of summoner spells. */ everything?: boolean; formula: FormulaNode; duration?: FormulaNode; label: string }
   | { type: "resistance-modifier"; key: string; stat: "armor" | "magicResist"; mode: "flat-reduction" | "percent-reduction"; formula: FormulaNode; /** Seconds before it starts. The duration counts from there. */ delay?: FormulaNode; duration?: FormulaNode; label: string }
   /** The attack of this step is a critical strike, for this multiple of its damage unless its own critical strike deals more. */
   | { type: "critical-strike"; label: string; formula: FormulaNode }
@@ -194,7 +202,7 @@ export type EffectTriggerDefinition = {
 export type EffectProgramDefinition = {
   id: string;
   label: string;
-  owner: "champion" | "item" | "rune";
+  owner: "champion" | "item" | "rune" | "summoner";
   sourceId: string;
   rankSource?: string;
   /** Ranks that come on top of the points spent, for an ultimate that starts with its first rank. */
@@ -400,6 +408,8 @@ export type SpellDefinition = {
   countsAsAttack?: boolean;
   /** Set only on abilities without direct damage, because a damaging hit already counts by itself. */
   appliesCrowdControl?: boolean;
+  /** Any summoner spell this champion uses sets off the damage of this ability too. */
+  followsSummonerSpells?: boolean;
   /** Casts the ultimate of another champion. An ultimate without ability power scaling gets this much per attack damage instead. */
   copiesUltimate?: { perAttackDamage: number; perBonusAttackDamage: number };
   actionParameters?: ActionParameterDefinition[];
@@ -502,6 +512,23 @@ export type RuneDefinition = {
   staticModifiers?: Array<{ stat: "health" | "attackDamage" | "abilityPower" | "attackSpeed" | "abilityHaste" | "itemHaste" | "healShieldPower"; mode: "flat" | "level-linear" | "adaptive"; values: number[] }>;
 };
 
+export type SummonerSpellDefinition = {
+  id: number;
+  name: string;
+  description: string;
+  icon: string;
+  cooldown: number;
+  /** Spells with several charges get one back in this many seconds. */
+  charges?: { most: number; recharge: number };
+  classification: Coverage;
+  coverageNote: string;
+  /** The sides for which it changes the damage of a combo. */
+  casters: Array<"attacker" | "defender">;
+  stoppedBySpellShield?: boolean;
+  effectPrograms: EffectProgramDefinition[];
+  reviewStatus?: ReviewStatus;
+};
+
 export type RuneStyleDefinition = {
   id: number;
   name: string;
@@ -542,7 +569,9 @@ export type CombatantConfig = {
 
 export type ComboAction = {
   id: string;
-  kind: "attack" | "ability" | "wait" | "item";
+  kind: "attack" | "ability" | "wait" | "item" | "summoner";
+  /** Only summoner spells can come from the target. */
+  caster?: "defender";
   actionId: string;
   key: string;
   label?: string;
@@ -615,7 +644,7 @@ export type ResolvedStats = {
 };
 
 export type StepTrigger = {
-  source: "champion" | "item" | "rune" | "passive";
+  source: "champion" | "item" | "rune" | "passive" | "summoner";
   label: string;
   preMitigation: DamageVector;
   postMitigation: DamageVector;

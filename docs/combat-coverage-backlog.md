@@ -19,12 +19,12 @@ Schema 3 contains review records for all 865 primary champion sources:
 - 692 Q, W, E, and R sources
 - 865 reviewed sources
 - 0 unreviewed sources
-- 729 Modeled sources
-- 6 Partially Modeled sources
+- 730 Modeled sources
+- 5 Partially Modeled sources
 - 0 Unsupported sources
 - 130 Out Of Scope sources
 
-Ability-only coverage is 609 Modeled, 6 Partially Modeled, 0 Unsupported, and 77 Out Of Scope. Passive coverage is 120 Modeled, 0 Partially Modeled, 0 Unsupported, and 53 Out Of Scope.
+Ability-only coverage is 610 Modeled, 5 Partially Modeled, 0 Unsupported, and 77 Out Of Scope. Passive coverage is 120 Modeled, 0 Partially Modeled, 0 Unsupported, and 53 Out Of Scope.
 
 Each generated record includes stable source IDs, attacker and defender relevance, template, custom, or out-of-scope disposition, exact retained behavior text, exclusions, a specific coverage reason, patch and source signatures, validation notes, and formula or value bindings where reviewed. A conservative record retains the full remaining behavior as Unsupported when it has not yet been split into executable components. Complete review coverage does not imply complete modeling coverage.
 
@@ -99,10 +99,26 @@ The runtime supports counters, refresh, consumption, expiry, buffs, debuffs, shi
 
 ## Abilities that stay Partially Modeled
 
-6 abilities are left. Each shows its own note in the app and on its review page. The main groups are:
+5 abilities are left. Each shows its own note in the app and on its review page:
 
 - Cooldowns that depend on another stat: Olaf Q, Veigar W, K'Sante Q, and Bel'Veth Q and W.
-- Zoe W, because the app has no summoner spells yet.
+
+## Summoner spells
+
+`scripts/summoner-catalog.ts` describes the nine spells of Summoner's Rift. Their numbers come from the patch data. A spell is a combo step of the attacker or of the target. Rules checked against the wiki:
+
+- Ignite deals its damage in 5 ticks, the first one with the cast, and lowers healing by 40% for 5 seconds. A spell shield does not stop it. Conqueror, Electrocute and Summon Aery react to it.
+- Smite deals 40 true damage to a champion, which needs the upgraded version. A spell shield stops it.
+- Damage bonuses do not raise the damage of summoner spells. First Strike does.
+- Cleanse ends Ignite and Exhaust, but not the lower healing.
+- A second Heal within 30 seconds heals half. The wiki says 35 seconds. The files are used.
+- Executioner's Calling, Mortal Reminder, Chempunk Chainsword, Oblivion Orb and Morellonomicon lower healing too. So do Varus E, Katarina R, and Singed Q during his ultimate. Varus's target is assumed to stay on the covered ground.
+- Zoe throws her three bolts after every summoner spell. Her W can also copy a summoner spell or the active of an item.
+
+Not included:
+
+- Zoe copying Titanic Hydra. The wiki does not say what the copy adds.
+- Summoner spell haste. It would only change the cooldown warnings.
 
 Rules behind the last damage that was added, checked against the wiki. The game files win where the two differ:
 

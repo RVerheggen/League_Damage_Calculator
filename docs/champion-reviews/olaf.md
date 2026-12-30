@@ -36,27 +36,37 @@ Description signature: 6a047d5fb1707c28b87068ec203bd68994f9226afe0b1554542f9061a
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the resistance-modifier family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: It is not certain whether the lower resistance already counts for this hit. It counts after it. The shorter cooldown after picking up the axe is not included. All values come from the patch data.
 
-### Undertow Primary Damage
+### Undertow Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Undertow Remaining Combat Behavior
+### Undertow Other Effects
 
 - Relevance: attacker
-- Disposition: template
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: resistance-modifier
-- Reason: The full patch description is retained and assigned to the resistance-modifier family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:2:Q:review-required
+- Reason: Not included yet: It is not certain whether the lower resistance already counts for this hit. It counts after it. The shorter cooldown after picking up the axe is not included.
 
-Olaf throws an axe, dealing physical damage and Slowing by % for up to seconds (based on distance travelled). Champions hit lose % Armor for seconds. If Olaf picks up the axe, this Ability's Cooldown is reduced to seconds, or fully refunded if seconds has elapsed.
+It is not certain whether the lower resistance already counts for this hit. It counts after it. The shorter cooldown after picking up the axe is not included.
+
+### Undertow Armor Reduction
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: resistance-modifier
+- Reason: All values come from the patch data.
+
+20%
 
 ## W - Tough It Out
 
@@ -93,7 +103,7 @@ min(10 / 40 / 70 / 100 / 130 + 12.25% total health, 10 / 40 / 70 / 100 / 130 + (
 
 ## E - Reckless Swing
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 7c410994b019c34c7d8c701df73d628cb0c1146593713aa84719feae102090d1
 
@@ -102,27 +112,27 @@ Description signature: 7c410994b019c34c7d8c701df73d628cb0c1146593713aa84719feae1
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the cooldown-modifier family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. All values come from the patch data.
 
-### Reckless Swing Primary Damage
+### Reckless Swing Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Reckless Swing Remaining Combat Behavior
+### Reckless Swing Cooldown
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
+- Coverage: modeled
 - Template or handler: cooldown-modifier
-- Reason: The full patch description is retained and assigned to the cooldown-modifier family, but a complete reviewed binding has not been compiled yet.
+- Reason: All values come from the patch data.
 
-Olaf ferociously swings his axes, dealing true damage. If the enemy dies, the cost is refunded. Attacks lower the Cooldown of this Ability by 1 second, increased to 2 seconds when attacking monsters.
+E is ready 1 seconds sooner
 
 ## R - Ragnarok
 

@@ -50,7 +50,7 @@ All damage parts come from the patch data.
 
 ## W - Zephyr
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 783c6091f8caed899219e95a6ac0ff778ddd372279086f6a55272ed25be5e06a
 
@@ -59,7 +59,7 @@ Description signature: 783c6091f8caed899219e95a6ac0ff778ddd372279086f6a55272ed25
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Every hit of this ability can be chosen. Not included yet: Also open: its passive part, scaling with a stat the calculator does not track.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. Enter the bonus move speed on the champion. The rest of the passive only changes move speed.
 
 ### Zephyr Damage
 
@@ -67,19 +67,19 @@ Every hit of this ability can be chosen. Not included yet: Also open: its passiv
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: Every hit of this ability can be chosen.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
 All damage parts come from the patch data.
 
-### Zephyr Other Effects
+### Zephyr
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: custom
-- Coverage: unsupported
-- Template or handler: champion:40:W:review-required
-- Reason: Not included yet: Also open: its passive part, scaling with a stat the calculator does not track.
+- Coverage: modeled
+- Template or handler: none
+- Reason: Enter the bonus move speed on the champion. The rest of the passive only changes move speed.
 
-Also open: its passive part, scaling with a stat the calculator does not track.
+Enter the bonus move speed on the champion. The rest of the passive only changes move speed.
 
 ## E - Eye Of The Storm
 

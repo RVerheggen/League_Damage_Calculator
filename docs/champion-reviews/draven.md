@@ -73,7 +73,7 @@ All values come from the patch data.
 
 ## E - Stand Aside
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 822bd543e7c4736ff641ff68028fe11de049332bdc895e836f7604a634831bd8
 
@@ -82,31 +82,21 @@ Description signature: 822bd543e7c4736ff641ff68028fe11de049332bdc895e836f7604a63
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Stand Aside Primary Damage
+### Stand Aside Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Stand Aside Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Draven chucks a sideways axe that deals physical damage, Knocks Back, and Slows by % for seconds.
+All damage parts come from the patch data.
 
 ## R - Whirling Death
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 0c9449c17c4664cc709adf8e8aade5cbd78ba86bf50857d026c36f2dbf9aa3a4
 
@@ -115,7 +105,7 @@ Description signature: 0c9449c17c4664cc709adf8e8aade5cbd78ba86bf50857d026c36f2db
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Every hit of this ability can be chosen. Not included yet: Also open: the kill threshold or kill bonus, damage reduced or avoided by the caster.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. All values come from the patch data.
 
 ### Whirling Death Damage
 
@@ -123,16 +113,16 @@ Every hit of this ability can be chosen. Not included yet: Also open: the kill t
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: Every hit of this ability can be chosen.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
 All damage parts come from the patch data.
 
-### Whirling Death Other Effects
+### Whirling Death - Execute
 
-- Relevance: attacker
-- Disposition: custom
-- Coverage: unsupported
-- Template or handler: champion:119:R:review-required
-- Reason: Not included yet: Also open: the kill threshold or kill bonus, damage reduced or avoided by the caster.
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: on-hit
+- Reason: All values come from the patch data.
 
-Also open: the kill threshold or kill bonus, damage reduced or avoided by the caster.
+kills below number of stacks

@@ -73,7 +73,7 @@ Set "Safeguard / Iron Will" on the champion. All values come from the patch data
 
 ## E - Tempest / Cripple
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 3704ae4c60b744c500d2812ad4e17ec0f9b659f6e675c61691455de566a05cbf
 
@@ -82,31 +82,21 @@ Description signature: 3704ae4c60b744c500d2812ad4e17ec0f9b659f6e675c61691455de56
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the scheduled-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Tempest / Cripple Primary Damage
+### Tempest / Cripple Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Tempest / Cripple Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: scheduled-damage
-- Reason: The full patch description is retained and assigned to the scheduled-damage family, but a complete reviewed binding has not been compiled yet.
-
-Lee Sin smashes the ground, sending out a shockwave that deals magic damage and reveals them for seconds. If this hits an enemy, Lee Sin can Recast for the next seconds. Recast: Lee Sin Slows nearby enemies struck by the shockwave by % decaying over seconds.
+All damage parts come from the patch data.
 
 ## R - Dragon's Rage
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 00665c6c6fb7601f8b0d736e4da10d8c65bd1244e4e8c45337221f81bc43a3cb
 
@@ -115,24 +105,14 @@ Description signature: 00665c6c6fb7601f8b0d736e4da10d8c65bd1244e4e8c45337221f81b
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Dragon's Rage Primary Damage
+### Dragon's Rage Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Dragon's Rage Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: conditional-amplifier
-- Reason: The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
-
-Lee Sin performs a powerful roundhouse kick Knocking Back an enemy champion and dealing physical damage. Enemies the target collides with are briefly Knocked Up and take plus % of the kicked enemy's bonus Health as physical damage.
+All damage parts come from the patch data.

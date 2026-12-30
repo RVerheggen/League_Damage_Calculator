@@ -27,7 +27,7 @@ It only stuns, slows or moves.
 
 ## Q - Thundering Shuriken
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 20d4a011d44d1c3c141ad87d0e61b9a07e0aca8f12632135f0289cf0cf485c98
 
@@ -36,27 +36,17 @@ Description signature: 20d4a011d44d1c3c141ad87d0e61b9a07e0aca8f12632135f0289cf0c
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Thundering Shuriken Primary Damage
+### Thundering Shuriken Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Thundering Shuriken Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Kennen throws a shuriken, dealing magic damage to the first enemy hit.
+All damage parts come from the patch data.
 
 ## W - Electrical Surge
 
@@ -102,31 +92,41 @@ Description signature: 929ee12fd1dcdafd4653cf8c90b2874035a140761a4a4d508f01d06d6
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the timed-stat-modifier family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: Critical strikes that make the attack speed last longer are not included. All values come from the patch data.
 
-### Lightning Rush Primary Damage
+### Lightning Rush Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Lightning Rush Remaining Combat Behavior
+### Lightning Rush Other Effects
 
 - Relevance: attacker
-- Disposition: template
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: timed-stat-modifier
-- Reason: The full patch description is retained and assigned to the timed-stat-modifier family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:85:E:review-required
+- Reason: Not included yet: Critical strikes that make the attack speed last longer are not included.
 
-Kennen turns into a ball of lightning, gaining % Move Speed, dealing magic damage to enemies he passes through, and becoming Ghosted for seconds. If Kennen damages at least one enemy, he gains Energy. After this ability ends, Kennen gains % Attack Speed for seconds. Critical Strikes extend this duration by second(s). Kennen can Recast to end this Ability early.
+Critical strikes that make the attack speed last longer are not included.
+
+### Lightning Rush Attack speed
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: All values come from the patch data.
+
+50 / 65 / 80 / 95 / 110%
 
 ## R - Slicing Maelstrom
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: dd3379015bb1ab870d18a5b75144033b4d3fc8616564cb395c9293365ddc4bd6
 
@@ -135,24 +135,34 @@ Description signature: dd3379015bb1ab870d18a5b75144033b4d3fc8616564cb395c9293365
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the resistance-modifier family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. Set "Slicing Maelstrom" on the champion. All values come from the patch data.
 
-### Slicing Maelstrom Primary Damage
+### Slicing Maelstrom Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Slicing Maelstrom Remaining Combat Behavior
+### Slicing Maelstrom Armor
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: resistance-modifier
-- Reason: The full patch description is retained and assigned to the resistance-modifier family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: Set "Slicing Maelstrom" on the champion. All values come from the patch data.
 
-Kennen unleashes a magical storm, dealing magic damage to all nearby enemies every seconds, and gaining Armor and Magic Resist for seconds. Successive hits deal % increased damage for each hit the enemy has already suffered.
+25 / 50 / 75 / 100 / 125
+
+### Slicing Maelstrom Magic resist
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: Set "Slicing Maelstrom" on the champion. All values come from the patch data.
+
+25 / 50 / 75 / 100 / 125

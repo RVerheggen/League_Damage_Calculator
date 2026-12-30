@@ -27,7 +27,7 @@ All values come from the patch data.
 
 ## Q - Null Sphere
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 723d49d720762d10ba9a945eaf9bd2030ab75809249d7db62368e1bf88b78633
 
@@ -36,31 +36,31 @@ Description signature: 723d49d720762d10ba9a945eaf9bd2030ab75809249d7db62368e1bf8
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. Set "Null Sphere" on the champion. All values come from the patch data.
 
-### Null Sphere Primary Damage
+### Null Sphere Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Null Sphere Remaining Combat Behavior
+### Null Sphere Shield
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
+- Coverage: modeled
 - Template or handler: shield-with-lockout
-- Reason: The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet.
+- Reason: Set "Null Sphere" on the champion. All values come from the patch data.
 
-Kassadin fires an orb of void energy, dealing magic damage and interrupting channels. Kassadin also gains Magic Shield for 1.5 seconds.
+80 / 110 / 140 / 170 / 200 + 30% AP
 
 ## W - Nether Blade
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 59f269a6b96bb35331f52d943e19629dfbc361e775c2036685e7b8f77cc8c837
 
@@ -69,31 +69,31 @@ Description signature: 59f269a6b96bb35331f52d943e19629dfbc361e775c2036685e7b8f77
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Every hit of this ability can be chosen. Not included yet: The bonus damage on every attack is not included. Also open: its passive part, the exact moment of the empowered attack.
+All values come from the patch data.
 
-### Nether Blade Damage
+### Nether Blade - Passive
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
 - Coverage: modeled
-- Template or handler: direct-damage
-- Reason: Every hit of this ability can be chosen.
+- Template or handler: on-hit
+- Reason: All values come from the patch data.
 
-All damage parts come from the patch data.
+25 + 10% AP
 
-### Nether Blade Other Effects
+### Nether Blade
 
-- Relevance: attacker
-- Disposition: custom
-- Coverage: unsupported
-- Template or handler: champion:38:W:review-required
-- Reason: Not included yet: The bonus damage on every attack is not included. Also open: its passive part, the exact moment of the empowered attack.
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: limited-attack-state
+- Reason: All values come from the patch data.
 
-The bonus damage on every attack is not included. Also open: its passive part, the exact moment of the empowered attack.
+50 / 75 / 100 / 125 / 150 + 80% AP
 
 ## E - Force Pulse
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: d3af49a48675fd0cfd9b2670dc12830a75b49086d28dc72d926356a89bf69f4e
 
@@ -102,27 +102,27 @@ Description signature: d3af49a48675fd0cfd9b2670dc12830a75b49086d28dc72d926356a89
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. All values come from the patch data.
 
-### Force Pulse Primary Damage
+### Force Pulse Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Force Pulse Remaining Combat Behavior
+### Force Pulse Cooldown
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: conditional-amplifier
-- Reason: The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: cooldown-modifier
+- Reason: All values come from the patch data.
 
-Passive: Force Pulse's Cooldown is reduced by second whenever any Ability is used near Kassadin. Active: Kassadin unleashes a void pulse, dealing magic damage and Slowing by % for second.
+E is ready 0.75 seconds sooner
 
 ## R - Riftwalk
 

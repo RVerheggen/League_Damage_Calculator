@@ -27,7 +27,7 @@ Set "Plants" on the champion. All values come from the patch data.
 
 ## Q - Deadly Spines
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: fc21366b2e951d7055088b24456d41c8cc4dc8ee245c69df75ef63c673e1e1f9
 
@@ -36,27 +36,17 @@ Description signature: fc21366b2e951d7055088b24456d41c8cc4dc8ee245c69df75ef63c67
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Deadly Spines Primary Damage
+### Deadly Spines Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Deadly Spines Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Zyra causes thick vines to spread and explode into spines, dealing magic damage. If this Ability is cast near a Seed, the Seed grows into a Thorn Spitter that deals magic damage and lasts seconds. Thorn Spitters have 575 range.
+All damage parts come from the patch data.
 
 ## W - Rampant Growth
 
@@ -83,7 +73,7 @@ Zyra plants a Seed that lasts seconds. These Seeds grant True Sight of enemy cha
 
 ## E - Grasping Roots
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: bb1cd008caea61d3e64ca3b5efa488b96ac6d48adf290002c148c23fd455ae99
 
@@ -92,27 +82,17 @@ Description signature: bb1cd008caea61d3e64ca3b5efa488b96ac6d48adf290002c148c23fd
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Grasping Roots Primary Damage
+### Grasping Roots Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Grasping Roots Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: stacking-proc
-- Reason: The full patch description is retained and assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
-
-Zyra sends vines forward, Rooting for second(s) and dealing magic damage. If this Ability passes near a Seed, the Seed grows into a Vine Lasher that deals magic damage and lasts seconds. Vine Lashers have 400 range, and their Attacks Slow by % for seconds. The Slow from multiple Vine Lashers stacks up to times.
+All damage parts come from the patch data.
 
 ## R - Stranglethorns
 
@@ -125,24 +105,24 @@ Description signature: 70a52b05883ad43e034a9d0436de64f2acc21994c7ad5bc7893aaae40
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the scheduled-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: The bonus damage of plants inside the thicket is not included.
 
-### Stranglethorns Primary Damage
+### Stranglethorns Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Stranglethorns Remaining Combat Behavior
+### Stranglethorns Other Effects
 
 - Relevance: attacker
-- Disposition: template
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: scheduled-damage
-- Reason: The full patch description is retained and assigned to the scheduled-damage family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:143:R:review-required
+- Reason: Not included yet: The bonus damage of plants inside the thicket is not included.
 
-Zyra summons the fury of nature, growing a twisted thicket that deals magic damage. After 2 seconds, the vines snap upwards, Knocking Up for second. Zyra's plants within the thicket become enraged, resetting their duration, gaining % Health and Attacking for % bonus damage.
+The bonus damage of plants inside the thicket is not included.

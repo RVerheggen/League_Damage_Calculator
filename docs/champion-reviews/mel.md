@@ -66,7 +66,7 @@ Description signature: 0f1848249523eaaf132b32b0f2f345c707fdfbc1a5011033644850bb1
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Every hit of this ability can be chosen. Not included yet: Also open: cooldown changes.
+Every hit of this ability can be chosen. Not included yet: Hitting a champion shortens the cooldown, but the game files name that number without giving it. Also open: cooldown changes.
 
 ### Radiant Barrage Damage
 
@@ -84,9 +84,9 @@ All damage parts come from the patch data.
 - Disposition: custom
 - Coverage: unsupported
 - Template or handler: champion:800:Q:review-required
-- Reason: Not included yet: Also open: cooldown changes.
+- Reason: Not included yet: Hitting a champion shortens the cooldown, but the game files name that number without giving it. Also open: cooldown changes.
 
-Also open: cooldown changes.
+Hitting a champion shortens the cooldown, but the game files name that number without giving it. Also open: cooldown changes.
 
 ## W - Rebuttal
 
@@ -99,27 +99,37 @@ Description signature: 620637a9a285bb189933413f9c192d0eedadff6b06d7ba413a19b5577
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: When the target uses it, the projectiles it stops still deal damage here. Set "Rebuttal" on the champion. All values come from the patch data.
 
-### Rebuttal Primary Damage
+### Rebuttal Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Rebuttal Remaining Combat Behavior
+### Rebuttal Other Effects
 
 - Relevance: attacker
-- Disposition: template
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: shield-with-lockout
-- Reason: The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:800:W:review-required
+- Reason: Not included yet: When the target uses it, the projectiles it stops still deal damage here.
 
-Mel unleashes a refraction nova that destroys enemy projectiles it collides with, retaliating for magic damage. Subsequent retaliations against the same enemy deal magic damage instead. The nova also grants Shield and Move Speed for seconds to Mel and her allies.
+When the target uses it, the projectiles it stops still deal damage here.
+
+### Rebuttal Shield
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: shield-with-lockout
+- Reason: Set "Rebuttal" on the champion. All values come from the patch data.
+
+50 / 90 / 130 / 170 / 210 + 50% AP
 
 ## E - Solar Snare
 
@@ -146,7 +156,7 @@ All damage parts come from the patch data.
 
 ## R - Golden Eclipse
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 43d8f4e33cfa1bdaf1895f861e9e85694f03938a039504fa1a8f11560101057f
 
@@ -155,7 +165,7 @@ Description signature: 43d8f4e33cfa1bdaf1895f861e9e85694f03938a039504fa1a8f11560
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Every hit of this ability can be chosen. Not included yet: Also open: its passive part.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. Set the Overwhelm stacks on the combo step. The passive part is included in the Overwhelm of the passive.
 
 ### Golden Eclipse Damage
 
@@ -163,16 +173,16 @@ Every hit of this ability can be chosen. Not included yet: Also open: its passiv
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: Every hit of this ability can be chosen.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
 All damage parts come from the patch data.
 
-### Golden Eclipse Other Effects
+### Golden Eclipse
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: custom
-- Coverage: unsupported
-- Template or handler: champion:800:R:review-required
-- Reason: Not included yet: Also open: its passive part.
+- Coverage: modeled
+- Template or handler: none
+- Reason: Set the Overwhelm stacks on the combo step. The passive part is included in the Overwhelm of the passive.
 
-Also open: its passive part.
+Set the Overwhelm stacks on the combo step. The passive part is included in the Overwhelm of the passive.

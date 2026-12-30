@@ -83,7 +83,7 @@ All values come from the patch data.
 
 ## E - Bladecaller
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 200f5e89c2d8ca4c6f547993a8e41daab81dac423cd4f97d1c9eb75f53581bc7
 
@@ -92,31 +92,21 @@ Description signature: 200f5e89c2d8ca4c6f547993a8e41daab81dac423cd4f97d1c9eb75f5
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Bladecaller Primary Damage
+### Bladecaller Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Bladecaller Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Xayah calls all Feathers back to her, dealing physical damage each. If or more Feathers hit an enemy, they are Rooted for seconds.
+All damage parts come from the patch data.
 
 ## R - Featherstorm
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 4e987edb3db46f84efee0b672b96595e19df9c03197e7a8d58bfdf08aaea7061
 
@@ -125,24 +115,14 @@ Description signature: 4e987edb3db46f84efee0b672b96595e19df9c03197e7a8d58bfdf08a
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Featherstorm Primary Damage
+### Featherstorm Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Featherstorm Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Xayah leaps into the air becoming Untargetable and Ghosted for 1.5 seconds before raining down daggers that deal physical damage and leave behind a line of Feathers.
+All damage parts come from the patch data.

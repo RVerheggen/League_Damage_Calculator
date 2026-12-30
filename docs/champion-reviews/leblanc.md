@@ -27,7 +27,7 @@ It only turns the champion invisible.
 
 ## Q - Sigil of Malice
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 6986d4cb42f691410068c9c7c17938755ec246d0a1f8806957d27c16c6056c61
 
@@ -36,7 +36,7 @@ Description signature: 6986d4cb42f691410068c9c7c17938755ec246d0a1f8806957d27c16c
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Every hit of this ability can be chosen. Not included yet: Also open: the kill threshold or kill bonus, cooldown changes.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. The bonus for a kill only counts once the target is dead.
 
 ### Sigil of Malice Damage
 
@@ -44,23 +44,23 @@ Every hit of this ability can be chosen. Not included yet: Also open: the kill t
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: Every hit of this ability can be chosen.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
 All damage parts come from the patch data.
 
-### Sigil of Malice Other Effects
+### Sigil of Malice
 
-- Relevance: attacker
-- Disposition: custom
-- Coverage: unsupported
-- Template or handler: champion:7:Q:review-required
-- Reason: Not included yet: Also open: the kill threshold or kill bonus, cooldown changes.
+- Relevance: neither
+- Disposition: out-of-scope
+- Coverage: out-of-scope
+- Template or handler: none
+- Reason: This does not change the damage of a combo.
 
-Also open: the kill threshold or kill bonus, cooldown changes.
+The bonus for a kill only counts once the target is dead.
 
 ## W - Distortion
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: b50dd8264b7ad7bd1bdc9a3c2eed0af0a09bfc8a7420d55da9f7517f15944744
 
@@ -69,27 +69,17 @@ Description signature: b50dd8264b7ad7bd1bdc9a3c2eed0af0a09bfc8a7420d55da9f7517f1
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Distortion Primary Damage
+### Distortion Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Distortion Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-LeBlanc dashes then deals magic damage to nearby enemies. For seconds after dashing, LeBlanc can Recast. Recast: LeBlanc returns to her starting location.
+All damage parts come from the patch data.
 
 ## E - Ethereal Chains
 

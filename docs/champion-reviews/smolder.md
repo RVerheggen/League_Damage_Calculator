@@ -67,7 +67,7 @@ kills below 6.5% target max health
 
 ## Q - Super Scorcher Breath
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 08d85039e5d964e3fde1c324881e15d668f432ef59786df1366a6672cd3c0d7f
 
@@ -76,27 +76,17 @@ Description signature: 08d85039e5d964e3fde1c324881e15d668f432ef59786df1366a6672c
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the scheduled-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Super Scorcher Breath Primary Damage
+### Super Scorcher Breath Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Super Scorcher Breath Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: scheduled-damage
-- Reason: The full patch description is retained and assigned to the scheduled-damage family, but a complete reviewed binding has not been compiled yet.
-
-Smolder belches flame, dealing physical damage + magic damage. If the target dies, Smolder refunds Mana, once per cast. Based on stacks of Dragon Practice, this Ability evolves to gain the following effects: Stacks: Damages all enemies surrounding the target. Stacks: Sends explosions beyond the target that deal % of this Ability's damage. Stacks: Burns the target, dealing max Health true damage over seconds. Enemy champions that drop below total health while burning are killed instantly.
+All damage parts come from the patch data.
 
 ## W - Achooo!
 

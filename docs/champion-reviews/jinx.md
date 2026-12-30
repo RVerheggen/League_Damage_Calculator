@@ -36,31 +36,51 @@ Description signature: c3bc5d2b48af8e5187d015801637e80144ca18b8e52b6115595bb8ff2
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
+Set "Rocket launcher" on a combo step. All values come from the patch data. All values come from the patch data. Not included yet: The weaker attack speed bonuses of the rocket launcher are not included.
 
-### Switcheroo! Primary Damage
+### Switcheroo!
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
 - Coverage: modeled
-- Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Template or handler: on-hit
+- Reason: Set "Rocket launcher" on a combo step. All values come from the patch data.
 
-The structured primary CommunityDragon calculation is executable.
+10% total AD
 
-### Switcheroo! Remaining Combat Behavior
+### Switcheroo! - Minigun Attack speed
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: stacking-proc
-- Reason: The full patch description is retained and assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: All values come from the patch data.
 
-Jinx swaps weapons between Fishbones the rocket launcher and Pow-Pow the minigun. While using the rocket launcher, Jinx's Attacks deal physical damage to the target and nearby enemies, gain range, cost Mana, and scale % less with bonus Attack Speed. While using the minigun, Jinx's Attacks grant Attack Speed for seconds, stacking up to times (+% %i:scaleAS% max).
+(1 + number of stacks - 0.5) x 15 / 27.5 / 40 / 52.5 / 65%
+
+### Minigun Stacks
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: All values come from the patch data.
+
+every attack without the rocket launcher adds one
+
+### Switcheroo! Other Effects
+
+- Relevance: both
+- Disposition: custom
+- Coverage: unsupported
+- Template or handler: champion:222:Q:review-required
+- Reason: Not included yet: The weaker attack speed bonuses of the rocket launcher are not included.
+
+The weaker attack speed bonuses of the rocket launcher are not included.
 
 ## W - Zap!
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 13f44a50f06725b532b19dd35adcb6baa4d6deea6e1a0d4c7bd7db0c827142df
 
@@ -69,31 +89,21 @@ Description signature: 13f44a50f06725b532b19dd35adcb6baa4d6deea6e1a0d4c7bd7db0c8
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Zap! Primary Damage
+### Zap! Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Zap! Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Jinx fires a shock blast that deals physical damage to the first enemy hit, Slows them by %, and reveals them for seconds.
+All damage parts come from the patch data.
 
 ## E - Flame Chompers!
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 57e97084bc44471086bfaa65d93d3e09740fc79ec20fa61024ecb9c98e74f34b
 
@@ -102,27 +112,17 @@ Description signature: 57e97084bc44471086bfaa65d93d3e09740fc79ec20fa61024ecb9c98
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Flame Chompers! Primary Damage
+### Flame Chompers! Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Flame Chompers! Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Jinx tosses out 3 chompers that last for seconds. They explode on contact with enemy champions, Rooting them for seconds and dealing magic damage to nearby enemies.
+All damage parts come from the patch data.
 
 ## R - Super Mega Death Rocket!
 

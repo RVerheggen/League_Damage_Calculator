@@ -27,7 +27,7 @@ It only gives gold, experience or vision.
 
 ## Q - Terrify
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 94aac5e5ca3595a79e8fa88d1483974d2afc221b3036cdb0048b8a6a1143d3e6
 
@@ -36,7 +36,7 @@ Description signature: 94aac5e5ca3595a79e8fa88d1483974d2afc221b3036cdb0048b8a6a1
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Every hit of this ability can be chosen. Not included yet: Also open: its passive part.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. The passive part only frightens.
 
 ### Terrify Damage
 
@@ -44,23 +44,23 @@ Every hit of this ability can be chosen. Not included yet: Also open: its passiv
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: Every hit of this ability can be chosen.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
 All damage parts come from the patch data.
 
-### Terrify Other Effects
+### Terrify
 
-- Relevance: attacker
-- Disposition: custom
-- Coverage: unsupported
-- Template or handler: champion:9:Q:review-required
-- Reason: Not included yet: Also open: its passive part.
+- Relevance: neither
+- Disposition: out-of-scope
+- Coverage: out-of-scope
+- Template or handler: none
+- Reason: This does not change the damage of a combo.
 
-Also open: its passive part.
+The passive part only frightens.
 
 ## W - Bountiful Harvest
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: f9150d313e33ffa3c1840b681317d51138fa331baa0936e350146999ebf8d9c9
 
@@ -69,7 +69,7 @@ Description signature: f9150d313e33ffa3c1840b681317d51138fa331baa0936e350146999e
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Every hit of this ability can be chosen. Not included yet: Also open: cooldown changes.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. All values come from the patch data.
 
 ### Bountiful Harvest Damage
 
@@ -77,23 +77,23 @@ Every hit of this ability can be chosen. Not included yet: Also open: cooldown c
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: Every hit of this ability can be chosen.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
 All damage parts come from the patch data.
 
-### Bountiful Harvest Other Effects
+### Bountiful Harvest Cooldown
 
-- Relevance: attacker
-- Disposition: custom
-- Coverage: unsupported
-- Template or handler: champion:9:W:review-required
-- Reason: Not included yet: Also open: cooldown changes.
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: cooldown-modifier
+- Reason: All values come from the patch data.
 
-Also open: cooldown changes.
+the full drain takes a share off the cooldown that is left
 
 ## E - Reap
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: bd6df2d75df05760306f89a352f049c414842220a6f9ee469e67d15e611a652b
 
@@ -102,31 +102,21 @@ Description signature: bd6df2d75df05760306f89a352f049c414842220a6f9ee469e67d15e6
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Reap Primary Damage
+### Reap Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Reap Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Fiddlesticks unleashes dark magic, dealing magic damage and Slowing by % for seconds. Enemies in the center are also Silenced for the duration.
+All damage parts come from the patch data.
 
 ## R - Crowstorm
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 2f70e4d0a6aa2cc4be0c4b708678b349cca41816c8b2bfdb4bf6cd2b0e59e348
 
@@ -135,24 +125,14 @@ Description signature: 2f70e4d0a6aa2cc4be0c4b708678b349cca41816c8b2bfdb4bf6cd2b0
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the scheduled-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Crowstorm Primary Damage
+### Crowstorm Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Crowstorm Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: scheduled-damage
-- Reason: The full patch description is retained and assigned to the scheduled-damage family, but a complete reviewed binding has not been compiled yet.
-
-Fiddlesticks channels for seconds, then teleports and unleashes a murder of crows, dealing magic damage over seconds.
+All damage parts come from the patch data.

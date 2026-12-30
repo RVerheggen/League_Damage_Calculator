@@ -106,7 +106,7 @@ All damage parts come from the patch data.
 
 ## R - Grim Deliverance
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 18078cfe8725324f1fcd9e8759b26700fde49bde99fc05f8143d80325fb020cd
 
@@ -115,24 +115,34 @@ Description signature: 18078cfe8725324f1fcd9e8759b26700fde49bde99fc05f8143d80325
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the resistance-modifier family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. All values come from the patch data. Set "Grim Deliverance" on the champion. All values come from the patch data.
 
-### Grim Deliverance Primary Damage
+### Grim Deliverance Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Grim Deliverance Remaining Combat Behavior
+### Grim Deliverance Armor penetration
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: resistance-modifier
-- Reason: The full patch description is retained and assigned to the resistance-modifier family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: All values come from the patch data.
 
-Passive: Zaahen gains % %i:scaleAPen% Armor Penetration. Active: Zaahen rises, gaining % Damage Reduction while casting. Zaahen then stabs downward, dealing physical damage and restoring % of the damage dealt to enemy champions as Health.
+10 / 20 / 30 / 40 / 50%
+
+### Grim Deliverance
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: conditional-amplifier
+- Reason: Set "Grim Deliverance" on the champion. All values come from the patch data.
+
+50% less damage

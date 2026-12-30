@@ -17,6 +17,7 @@ const statLabels: Record<string, string> = {
 
 const targetLabels: Record<string, string> = {
   maxHealth: "target max health",
+  bonusHealth: "target bonus health",
   currentHealth: "target current health",
   missingHealth: "target missing health",
   missingHealthShare: "of the target's missing health share",

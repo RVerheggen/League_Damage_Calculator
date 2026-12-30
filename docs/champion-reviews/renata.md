@@ -47,7 +47,7 @@ Allies also use up the mark, which needs a second attacker.
 
 ## Q - Handshake
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 49fa0a9fb7e99b0b9c8499ab8eeced44c57f20bf6d6a181ba9bd2af7d94288b8
 
@@ -56,27 +56,17 @@ Description signature: 49fa0a9fb7e99b0b9c8499ab8eeced44c57f20bf6d6a181ba9bd2af7d
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Handshake Primary Damage
+### Handshake Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Handshake Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Renata sends out a missile from her arm, Rooting the first enemy hit for second and dealing magic damage. Recast: Renata Pulls the enemy in a direction, dealing magic damage to enemies they are thrown into and Stunning for seconds if the thrown enemy is a champion.
+All damage parts come from the patch data.
 
 ## W - Bailout
 
@@ -103,7 +93,7 @@ Renata infuses an ally champion, granting Attack Speed and Move Speed towards en
 
 ## E - Loyalty Program
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: c697322d8fd287cd003525aa018410cd0ce251d79d546a25ab202a581ef2d7d8
 
@@ -112,27 +102,27 @@ Description signature: c697322d8fd287cd003525aa018410cd0ce251d79d546a25ab202a581
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. Set "Loyalty Program" on the champion. All values come from the patch data.
 
-### Loyalty Program Primary Damage
+### Loyalty Program Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Loyalty Program Remaining Combat Behavior
+### Loyalty Program Shield
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
+- Coverage: modeled
 - Template or handler: shield-with-lockout
-- Reason: The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet.
+- Reason: Set "Loyalty Program" on the champion. All values come from the patch data.
 
-Renata sends out a pair of chemtech missiles, dealing magic damage and Slowing surrounding enemies and enemies hit by 30% for seconds. Allies hit gain Shield for seconds.
+50 / 65 / 80 / 95 / 110 + 50% AP
 
 ## R - Hostile Takeover
 

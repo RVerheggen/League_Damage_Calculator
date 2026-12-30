@@ -27,7 +27,7 @@ All values come from the patch data.
 
 ## Q - Rocket Grab
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 83820f64dc6df5ed5395c6e7ab64ccdd826916a84584b3df6dbca14697dbac55
 
@@ -36,27 +36,17 @@ Description signature: 83820f64dc6df5ed5395c6e7ab64ccdd826916a84584b3df6dbca1469
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Rocket Grab Primary Damage
+### Rocket Grab Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Rocket Grab Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Blitzcrank fires their right hand, Pulling the first enemy hit towards them and dealing magic damage.
+All damage parts come from the patch data.
 
 ## W - Overdrive
 
@@ -106,7 +96,7 @@ Arms the next qualifying hit for 5 seconds.
 
 ## R - Static Field
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 8a4330b67488d3a07d72418277b00071a20e52778514dac5b67192b10789f323
 
@@ -115,7 +105,7 @@ Description signature: 8a4330b67488d3a07d72418277b00071a20e52778514dac5b67192b10
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Every hit of this ability can be chosen. Not included yet: The passive lightning on attacks is not included. Also open: its passive part, the shield.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. All values come from the patch data.
 
 ### Static Field Damage
 
@@ -123,16 +113,16 @@ Every hit of this ability can be chosen. Not included yet: The passive lightning
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: Every hit of this ability can be chosen.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
 All damage parts come from the patch data.
 
-### Static Field Other Effects
+### Static Field Passive
 
-- Relevance: attacker
-- Disposition: custom
-- Coverage: unsupported
-- Template or handler: champion:53:R:review-required
-- Reason: Not included yet: The passive lightning on attacks is not included. Also open: its passive part, the shield.
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: scheduled-damage
+- Reason: All values come from the patch data.
 
-The passive lightning on attacks is not included. Also open: its passive part, the shield.
+50 / 100 / 150 / 200 / 250 + 30 / 40 / 50 / 60 / 70% AP + 2% total mana a moment after each attack while the ability is ready. The cast destroys shields

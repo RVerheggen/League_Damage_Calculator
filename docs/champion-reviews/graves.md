@@ -50,7 +50,7 @@ All damage parts come from the patch data.
 
 ## W - Smoke Screen
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 129d64d0da01d5b0c1cbcdaf1b507a61f612e19be6f54dd3931ec2a7279d08a5
 
@@ -59,27 +59,17 @@ Description signature: 129d64d0da01d5b0c1cbcdaf1b507a61f612e19be6f54dd3931ec2a72
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Smoke Screen Primary Damage
+### Smoke Screen Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Smoke Screen Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Graves creates a cloud of black smoke for 4 seconds, Slowing enemies inside by % and blocking their vision outside the area. The initial impact deals magic damage.
+All damage parts come from the patch data.
 
 ## E - Quickdraw
 
@@ -126,7 +116,7 @@ E is ready 0.5 seconds sooner per hit
 
 ## R - Collateral Damage
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 17035425147add43d5600431f78f5c9b7a7aeb3720f25b17a6f42334f256012c
 
@@ -135,24 +125,14 @@ Description signature: 17035425147add43d5600431f78f5c9b7a7aeb3720f25b17a6f42334f
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Collateral Damage Primary Damage
+### Collateral Damage Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Collateral Damage Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Graves fires an explosive cartridge, blasting himself backwards. The cartridge deals physical damage to the first enemy hit. After hitting an enemy champion or reaching the end of its range, the cartridge explodes outward, dealing physical damage.
+All damage parts come from the patch data.

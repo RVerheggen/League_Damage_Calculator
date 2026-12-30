@@ -27,7 +27,7 @@ All values come from the patch data.
 
 ## Q - Plasma Fission
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 59d77fdf47eb3df6e699d72d45d792465ed065f7ac51cb516d2249de91e011c9
 
@@ -36,27 +36,17 @@ Description signature: 59d77fdf47eb3df6e699d72d45d792465ed065f7ac51cb516d2249de9
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the scheduled-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Plasma Fission Primary Damage
+### Plasma Fission Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Plasma Fission Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: scheduled-damage
-- Reason: The full patch description is retained and assigned to the scheduled-damage family, but a complete reviewed binding has not been compiled yet.
-
-Vel'Koz shoots a plasma bolt that deals magic damage and Slows by % decaying over second(s). At the end of its range, on hitting a target, or on Recasting, the bolt splits and fires two new bolts at a 90 degree angle. Killing a unit with this restores Mana.
+All damage parts come from the patch data.
 
 ## W - Void Rift
 
@@ -83,7 +73,7 @@ All damage parts come from the patch data.
 
 ## E - Tectonic Disruption
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: c2ca5e21b0ff1d6df7e3772617107c5230326eff1547d6b44dc96e504275b2e7
 
@@ -92,27 +82,17 @@ Description signature: c2ca5e21b0ff1d6df7e3772617107c5230326eff1547d6b44dc96e504
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Tectonic Disruption Primary Damage
+### Tectonic Disruption Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Tectonic Disruption Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Vel'Koz disrupts a nearby area, causing it to explode, Knocking Up for seconds and dealing magic damage. Enemies close to Vel'Koz will be Knocked Back instead of Knocked Up.
+All damage parts come from the patch data.
 
 ## R - Life Form Disintegration Ray
 

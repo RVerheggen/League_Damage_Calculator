@@ -37,7 +37,7 @@ Upgraded abilities are described on the ability itself.
 
 ## Q - Dark Sphere
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 9e17ba3a19803f4f369c98f681bfa94e72a65eef6ece56f2cefb991850ac56c9
 
@@ -46,31 +46,21 @@ Description signature: 9e17ba3a19803f4f369c98f681bfa94e72a65eef6ece56f2cefb99185
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Dark Sphere Primary Damage
+### Dark Sphere Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Dark Sphere Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Syndra conjures a Dark Sphere, dealing magic damage. The Dark Sphere remains for seconds and can be manipulated by Syndra's other Abilities. Splinters of Wrath: Syndra can store charges of Dark Sphere.
+All damage parts come from the patch data.
 
 ## W - Force of Will
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: faccd2a10a739d5c01415efc0315a91852a0fc93e4dd13c1e2e01f4403491b86
 
@@ -79,31 +69,21 @@ Description signature: faccd2a10a739d5c01415efc0315a91852a0fc93e4dd13c1e2e01f440
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Force of Will Primary Damage
+### Force of Will Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Force of Will Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Syndra grabs a Dark Sphere, enemy minion, or non-epic monster. She drags it with her and can Recast for up to 5 seconds. Recast: Syndra hurls the object, dealing magic damage and Slowing by % for seconds. Splinters of Wrath: This Ability deals an additional true damage.
+All damage parts come from the patch data.
 
 ## E - Scatter the Weak
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: f317f661ee9eef1fd7daa26551acae2bb77e28477cc5a30cc505c27e001895e7
 
@@ -112,31 +92,21 @@ Description signature: f317f661ee9eef1fd7daa26551acae2bb77e28477cc5a30cc505c27e0
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Scatter the Weak Primary Damage
+### Scatter the Weak Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Scatter the Weak Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Syndra projects a wave of force, Knocking Back enemies and Dark Spheres and dealing magic damage. Dark Spheres that are pushed Stun enemies for seconds and deal magic damage. Splinters of Wrath: This Ability's width is increased and Slows enemies by % for seconds.
+All damage parts come from the patch data.
 
 ## R - Unleashed Power
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: fa0d187fbeaad7a645fb4d47266be497c093dd71e8606c6a0c1fc18fd412031d
 
@@ -145,7 +115,7 @@ Description signature: fa0d187fbeaad7a645fb4d47266be497c093dd71e8606c6a0c1fc18fd
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Every hit of this ability can be chosen. Not included yet: Also open: its passive part, the kill threshold or kill bonus.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. Set "Unleashed Power Upgrade" on the champion. All values come from the patch data. All values come from the patch data.
 
 ### Unleashed Power Damage
 
@@ -153,16 +123,36 @@ Every hit of this ability can be chosen. Not included yet: Also open: its passiv
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: Every hit of this ability can be chosen.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
 All damage parts come from the patch data.
 
-### Unleashed Power Other Effects
+### Unleashed Power - Execute
 
-- Relevance: attacker
-- Disposition: custom
-- Coverage: unsupported
-- Template or handler: champion:134:R:review-required
-- Reason: Not included yet: Also open: its passive part, the kill threshold or kill bonus.
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: on-hit
+- Reason: Set "Unleashed Power Upgrade" on the champion. All values come from the patch data.
 
-Also open: its passive part, the kill threshold or kill bonus.
+kills below 15% target max health
+
+### Unleashed Power - Execute With All Splinters
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: on-hit
+- Reason: All values come from the patch data.
+
+kills below 15% target max health
+
+### Unleashed Power Haste
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: cooldown-modifier
+- Reason: All values come from the patch data.
+
+Dark Sphere is ready sooner

@@ -90,7 +90,7 @@ Q is ready 0.5 seconds sooner
 
 ## W - Inferno Aegis
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: a196fe9771256c2ddc8fe3aca668ba107bd4e2f581db5d217c32762138e72543
 
@@ -99,31 +99,41 @@ Description signature: a196fe9771256c2ddc8fe3aca668ba107bd4e2f581db5d217c3276213
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. Set "Inferno Aegis" on the champion. All values come from the patch data. Set "Inferno Aegis Near The Attacker" on the champion. All values come from the patch data.
 
-### Inferno Aegis Primary Damage
+### Inferno Aegis Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Inferno Aegis Remaining Combat Behavior
+### Inferno Aegis Shield
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: stacking-proc
-- Reason: The full patch description is retained and assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: shield-with-lockout
+- Reason: Set "Inferno Aegis" on the champion. All values come from the patch data.
 
-Shyvana wraps herself in flames for seconds, gaining Shield, increased by per nearby enemy champion and Move Speed, increased to when moving towards enemy champions. When the effect ends, the Shield is broken, or upon Recast the area around her detonates, dealing magic damage. Dragon Form: If the detonation hits an enemy champion Shyvana heals for + Missing Health.
+60 / 80 / 100 / 120 / 140 + 12% bonus health
+
+### Inferno Aegis Near The Attacker Shield
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: shield-with-lockout
+- Reason: Set "Inferno Aegis Near The Attacker" on the champion. All values come from the patch data.
+
+18 / 24 / 30 / 36 / 42 + 3.6% bonus health
 
 ## E - Molten Burst
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 15bfb9b89503c92ec1247313b34ce568fd2094e280c66e584577af7e1f7e7a61
 
@@ -132,7 +142,7 @@ Description signature: 15bfb9b89503c92ec1247313b34ce568fd2094e280c66e584577af7e1
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Every hit of this ability can be chosen. Not included yet: The burning trail is not included.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
 ### Molten Burst Damage
 
@@ -140,23 +150,13 @@ Every hit of this ability can be chosen. Not included yet: The burning trail is 
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: Every hit of this ability can be chosen.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
 All damage parts come from the patch data.
 
-### Molten Burst Other Effects
-
-- Relevance: attacker
-- Disposition: custom
-- Coverage: unsupported
-- Template or handler: champion:102:E:review-required
-- Reason: Not included yet: The burning trail is not included.
-
-The burning trail is not included.
-
 ## R - Dragon's Descent
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: ee307d991ee1bcb376d715cd5d6bb5de67c3cbea7d1b458d3bce8d6212fa733d
 
@@ -165,24 +165,34 @@ Description signature: ee307d991ee1bcb376d715cd5d6bb5de67c3cbea7d1b458d3bce8d621
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. Set "Dragon Form" on the champion. All values come from the patch data. All values come from the patch data.
 
-### Dragon's Descent Primary Damage
+### Dragon's Descent Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Dragon's Descent Remaining Combat Behavior
+### Dragon's Descent Max health
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: conditional-amplifier
-- Reason: The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: Set "Dragon Form" on the champion. All values come from the patch data.
 
-Passive: Shyvana generates Dragon Fury by striking enemies with Attacks and Abilities, increased by while in Dragon Form, and reduced by when striking in an area against non-champions. Active: Shyvana transforms into her Dragon Form, becoming Unstoppable, and flying to the target location breathing fire on enemies below dealing magic damage and causing them Flee for seconds. While transformed, Shyvana's basic Abilities are upgraded, she gains bonus Health, size, and Attack Range. Shyvana loses Dragon Fury over time and her transformation ends when she has no Dragon Fury remaining.
+150 / 250 / 350 / 450 / 550
+
+### Dragon's Descent Max health
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: All values come from the patch data.
+
+150 / 250 / 350 / 450 / 550

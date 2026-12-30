@@ -27,7 +27,7 @@ All values come from the patch data.
 
 ## Q - Cunning Sweep / Sundering Slam
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 50354315a9ae155c9e8b676c8cd35b40e0b8cd55924bc4536b89a4c08b9f5522
 
@@ -36,7 +36,7 @@ Description signature: 50354315a9ae155c9e8b676c8cd35b40e0b8cd55924bc4536b89a4c08
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Every hit of this ability can be chosen. Not included yet: Weaker hits outside the best area are not included.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
 ### Cunning Sweep / Sundering Slam Damage
 
@@ -44,23 +44,13 @@ Every hit of this ability can be chosen. Not included yet: Weaker hits outside t
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: Every hit of this ability can be chosen.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
 All damage parts come from the patch data.
 
-### Cunning Sweep / Sundering Slam Other Effects
-
-- Relevance: attacker
-- Disposition: custom
-- Coverage: unsupported
-- Template or handler: champion:799:Q:review-required
-- Reason: Not included yet: Weaker hits outside the best area are not included.
-
-Weaker hits outside the best area are not included.
-
 ## W - Repudiation
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 566fdae5de846cf11645b30d9eb01c1972945b387544e1a8e7f9dc4d4478d3eb
 
@@ -69,7 +59,7 @@ Description signature: 566fdae5de846cf11645b30d9eb01c1972945b387544e1a8e7f9dc4d4
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Every hit of this ability can be chosen. Not included yet: Also open: the shield.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. Set "Repudiation" on the champion. All values come from the patch data.
 
 ### Repudiation Damage
 
@@ -77,23 +67,23 @@ Every hit of this ability can be chosen. Not included yet: Also open: the shield
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: Every hit of this ability can be chosen.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
 All damage parts come from the patch data.
 
-### Repudiation Other Effects
+### Repudiation Shield
 
-- Relevance: attacker
-- Disposition: custom
-- Coverage: unsupported
-- Template or handler: champion:799:W:review-required
-- Reason: Not included yet: Also open: the shield.
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: shield-with-lockout
+- Reason: Set "Repudiation" on the champion. All values come from the patch data.
 
-Also open: the shield.
+50 to 320 by level + 150% bonus AD
 
 ## E - Lacerate
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 5d33f5d67bbdc0f7cf25c4557950a4bb0c973f6a01bce1cc890c4171ec50a084
 
@@ -102,31 +92,21 @@ Description signature: 5d33f5d67bbdc0f7cf25c4557950a4bb0c973f6a01bce1cc890c4171e
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the scheduled-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Lacerate Primary Damage
+### Lacerate Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Lacerate Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: scheduled-damage
-- Reason: The full patch description is retained and assigned to the scheduled-damage family, but a complete reviewed binding has not been compiled yet.
-
-Ambessa whips her chains around, dealing physical damage and Slowing enemies by %, which decays over second. Initiating Drakehound's Step from this Ability will trigger an additional strike.
+All damage parts come from the patch data.
 
 ## R - Public Execution
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 5842dd487486868be560f3c1f10e467e45e204e7414eee6a4a8f4c4a83cbfd54
 
@@ -135,24 +115,24 @@ Description signature: 5842dd487486868be560f3c1f10e467e45e204e7414eee6a4a8f4c4a8
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the resistance-modifier family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. All values come from the patch data.
 
-### Public Execution Primary Damage
+### Public Execution Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Public Execution Remaining Combat Behavior
+### Public Execution Armor penetration
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: resistance-modifier
-- Reason: The full patch description is retained and assigned to the resistance-modifier family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: All values come from the patch data.
 
-Passive: Ambessa gains % %i:scaleAPen% Armor Penetration and her Abilities heal her for of the damage she dealt. Active: Ambessa becomes Unstoppable and blinks to the farthest enemy champion in a line, Suppressing the target for seconds and then slamming them into the ground, dealing physical damage and Stunning them for seconds.
+10 / 20 / 30 / 40 / 50%

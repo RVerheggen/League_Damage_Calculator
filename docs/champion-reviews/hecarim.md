@@ -27,7 +27,7 @@ All values come from the patch data.
 
 ## Q - Rampage
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 3d8c4ce7486f6e56ce9759bec0625df288c14b82d254302a57f25230372dc6d2
 
@@ -36,7 +36,7 @@ Description signature: 3d8c4ce7486f6e56ce9759bec0625df288c14b82d254302a57f252303
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Every hit of this ability can be chosen. Not included yet: Also open: cooldown changes.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. All values come from the patch data.
 
 ### Rampage Damage
 
@@ -44,23 +44,23 @@ Every hit of this ability can be chosen. Not included yet: Also open: cooldown c
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: Every hit of this ability can be chosen.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
 All damage parts come from the patch data.
 
-### Rampage Other Effects
+### Rampage Cooldown
 
-- Relevance: attacker
-- Disposition: custom
-- Coverage: unsupported
-- Template or handler: champion:120:Q:review-required
-- Reason: Not included yet: Also open: cooldown changes.
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: cooldown-modifier
+- Reason: All values come from the patch data.
 
-Also open: cooldown changes.
+Q is ready 0.75 seconds sooner per hit
 
 ## W - Spirit of Dread
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: b6ab8e62bcbbc0e17f5f796fcef7e3682dbfb9f550cfe91b6ee2d1a257f346f3
 
@@ -69,27 +69,37 @@ Description signature: b6ab8e62bcbbc0e17f5f796fcef7e3682dbfb9f550cfe91b6ee2d1a25
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the resistance-modifier family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. Set "Spirit of Dread" on the champion. All values come from the patch data.
 
-### Spirit of Dread Primary Damage
+### Spirit of Dread Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Spirit of Dread Remaining Combat Behavior
+### Spirit of Dread Armor
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: resistance-modifier
-- Reason: The full patch description is retained and assigned to the resistance-modifier family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: Set "Spirit of Dread" on the champion. All values come from the patch data.
 
-Hecarim deals magic damage over seconds to nearby enemies. Hecarim gains Armor and Magic Resist and heals for % of damage nearby enemies take from Hecarim and % of damage taken from his allies.
+5 / 10 / 15 / 20 / 25
+
+### Spirit of Dread Magic resist
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: Set "Spirit of Dread" on the champion. All values come from the patch data.
+
+5 / 10 / 15 / 20 / 25
 
 ## E - Devastating Charge
 
@@ -102,7 +112,7 @@ Description signature: 1c9b918c32b5acc65444f0aa0b0b6675b989e323355c0599b04e5af83
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Every hit of this ability can be chosen. Not included yet: Also open: the exact moment of the empowered attack.
+Every hit of this ability can be chosen. Not included yet: It is not certain whether this damage replaces the attack or is added to it. Here it is added when the ability is used. Also open: the exact moment of the empowered attack.
 
 ### Devastating Charge Damage
 
@@ -120,13 +130,13 @@ All damage parts come from the patch data.
 - Disposition: custom
 - Coverage: unsupported
 - Template or handler: champion:120:E:review-required
-- Reason: Not included yet: Also open: the exact moment of the empowered attack.
+- Reason: Not included yet: It is not certain whether this damage replaces the attack or is added to it. Here it is added when the ability is used. Also open: the exact moment of the empowered attack.
 
-Also open: the exact moment of the empowered attack.
+It is not certain whether this damage replaces the attack or is added to it. Here it is added when the ability is used. Also open: the exact moment of the empowered attack.
 
 ## R - Onslaught of Shadows
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 852f7df401bd54ded0abc642d609ffef46de6a8266c4331b013bd60b874751ec
 
@@ -135,24 +145,14 @@ Description signature: 852f7df401bd54ded0abc642d609ffef46de6a8266c4331b013bd60b8
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Onslaught of Shadows Primary Damage
+### Onslaught of Shadows Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Onslaught of Shadows Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Hecarim summons spectral riders and charges forward, dealing magic damage. Hecarim unleashes a shockwave at the end of the charge that Fears for between to seconds, increased by charge distance.
+All damage parts come from the patch data.

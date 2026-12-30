@@ -27,7 +27,7 @@ It only gives gold, experience or vision.
 
 ## Q - Wild Cards
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: e7a16e4a2a737f09093ac576bb542ab1b482a0536c6a8fb05c941cda55b2a273
 
@@ -36,31 +36,21 @@ Description signature: e7a16e4a2a737f09093ac576bb542ab1b482a0536c6a8fb05c941cda5
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Wild Cards Primary Damage
+### Wild Cards Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Wild Cards Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Twisted Fate throws three cards that deal magic damage each.
+All damage parts come from the patch data.
 
 ## W - Pick a Card
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: f779bd24c07b049ca36af33c1ad032c6869519b4ef94e9a7ac04bf322e0bfcf0
 
@@ -69,27 +59,37 @@ Description signature: f779bd24c07b049ca36af33c1ad032c6869519b4ef94e9a7ac04bf322
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Every hit of this ability can be chosen. Not included yet: Also open: the exact moment of the empowered attack.
+All values come from the patch data.
 
-### Pick a Card Damage
+### Pick a Card - Blue Card
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
 - Coverage: modeled
-- Template or handler: direct-damage
-- Reason: Every hit of this ability can be chosen.
+- Template or handler: limited-attack-state
+- Reason: All values come from the patch data.
 
-All damage parts come from the patch data.
+40 / 60 / 80 / 100 / 120 + 100% total AD + 100% AP + (40 / 60 / 80 / 100 / 120 + 100% total AD + 100% AP) x 100% total critical chance x 0.575
 
-### Pick a Card Other Effects
+### Pick a Card - Red Card
 
-- Relevance: attacker
-- Disposition: custom
-- Coverage: unsupported
-- Template or handler: champion:4:W:review-required
-- Reason: Not included yet: Also open: the exact moment of the empowered attack.
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: limited-attack-state
+- Reason: All values come from the patch data.
 
-Also open: the exact moment of the empowered attack.
+30 / 45 / 60 / 75 / 90 + 100% total AD + 70% AP + (30 / 45 / 60 / 75 / 90 + 100% total AD + 70% AP) x 100% total critical chance x 0.35
+
+### Pick a Card - Gold Card
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: limited-attack-state
+- Reason: All values come from the patch data.
+
+15 / 22.5 / 30 / 37.5 / 45 + 100% total AD + 50% AP + (15 / 22.5 / 30 / 37.5 / 45 + 100% total AD + 50% AP) x 100% total critical chance x 0.25
 
 ## E - Stacked Deck
 

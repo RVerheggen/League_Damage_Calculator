@@ -45,14 +45,14 @@ export type PassivePart = {
   parameters?: Array<{ on: string[]; definition: ActionParameterDefinition }>;
   inputs?: ScenarioInputDefinition[];
 };
-export type PassiveFragment = { build: (context: PassiveContext) => PassivePart; rank?: { key: string; ranks: number } } | { gap: string } | { aside: string } | { handled: string };
+export type PassiveFragment = { build: (context: PassiveContext) => PassivePart; rank?: { key: string; ranks: number; free?: number } } | { gap: string } | { aside: string } | { handled: string };
 
 export const literal = (value: number): FormulaNode => ({ type: "literal", value });
 export const product = (...nodes: FormulaNode[]): FormulaNode => ({ type: "product", nodes });
 export const sum = (...nodes: FormulaNode[]): FormulaNode => ({ type: "sum", nodes });
 export const stat = (key: string, coefficient?: number): FormulaNode => ({ type: "stat", key, ...(coefficient === undefined ? {} : { coefficient }) });
 export const state = (key: string): FormulaNode => ({ type: "state", key });
-const event = (key: string): FormulaNode => ({ type: "event", key });
+export const event = (key: string): FormulaNode => ({ type: "event", key });
 export const missingHealth: FormulaNode = { type: "target-stat", key: "missingHealthShare" };
 /** The share of critical strikes: 0 or 1 for a chosen result, the critical strike chance when results are averaged. */
 export const critShare = event("critShare");
@@ -75,7 +75,7 @@ export const settingId = (context: Pick<PassiveContext, "key" | "name">, label: 
 const ownCast = (context: PassiveContext): Moment[] => [context.key.endsWith(":P") ? "cast" : `cast:${context.key.split(":").at(-1)!}` as Moment];
 /** Whether an option of a combo step has this value. */
 export const picked = (key: string, value: boolean | string = true): EffectCondition => ({ type: "parameter", key, operator: "eq", value });
-export const notPicked = (key: string, value: boolean | string = true): EffectCondition => ({ type: "parameter", key, operator: "neq", value });
+export const notPicked = (key: string, value: boolean | number | string = true): EffectCondition => ({ type: "parameter", key, operator: "neq", value });
 type End = { on: Moment; when?: EffectCondition[] };
 const flagged = (key: string, startsOn = false): EffectCondition => startsOn ? { type: "parameter", key, operator: "neq", value: false } : { type: "parameter", key, operator: "eq", value: true };
 
@@ -226,6 +226,12 @@ type ChargeOptions = When & {
   critical?: boolean;
   /** The damage takes the place of the attack instead of adding to it. */
   replaces?: boolean;
+  /** The same, for an attack that deals several damage types. */
+  parts?: (context: PassiveContext) => Array<{ damageType: DamageType; formula: FormulaNode; critical?: boolean }>;
+  /** The attack takes away the shields of the target first. */
+  destroysShields?: boolean;
+  /** Extra strikes of the same attack that apply on-hit effects again. */
+  strikes?: Count;
   /** One attack uses every charge at once. */
   allAtOnce?: boolean;
   onHitAgain?: boolean;
@@ -252,12 +258,16 @@ export const afterCast = (text: string | ((context: PassiveContext) => FormulaNo
   const single = text === null ? null : typeof text === "string" ? context.value(text) : text(context);
   const formula = single && options.allAtOnce ? product(single, state(key)) : single;
   const damageType = formula ? typed(context, typeof text === "string" ? text : formula, options.type) : undefined;
-  const operations: EffectOperation[] = !formula || !damageType ? [] : options.replaces
+  const parts = options.parts?.(context);
+  const operations: EffectOperation[] = parts ? [{ type: "replace-attack", label, formulaLabel: parts.map((part) => `${describeFormula(part.formula)} ${part.damageType}`).join(" + "), parts: parts.map(({ critical, ...part }) => ({ ...part, ...(critical ? { critical: "attack" as const } : {}) })) }]
+    : !formula || !damageType ? [] : options.replaces
     ? [{ type: "replace-attack", label, formulaLabel: describeFormula(formula), parts: [{ damageType, formula, ...(options.critical ? { critical: "attack" as const } : {}) }] }]
     : [context.hit(label, damageType, formula, options.critical)];
   const usedBy = options.usedBy ?? ["attack"];
   const duration = options.within === undefined ? undefined : context.time(options.within);
   const use = [
+    ...(options.destroysShields ? [{ type: "destroy-shields" as const, label: `${label} Breaks Shields` }] : []),
+    ...Array.from({ length: options.strikes === undefined ? 0 : context.number(options.strikes) - 1 }, () => ({ type: "repeat-on-hit" as const, label: `${label} On-Hit` })),
     ...(options.onHitAgain ? [{ type: "repeat-on-hit" as const, label: `${label} On-Hit` }] : []),
     options.allAtOnce ? { type: "consume-state" as const, key, label: `${label} Charges Used` } : { type: "decrement-state" as const, key, amount: literal(1), ...(options.refreshes && duration ? { refreshDuration: duration } : {}), label: `${label} Charge Used` },
   ];
@@ -347,8 +357,9 @@ type GainOptions = When & {
 const statNames: Record<RuntimeStat, string> = {
   attackDamage: "attack damage", abilityPower: "ability power", armor: "armor", magicResist: "magic resist", attackSpeed: "attack speed", adaptiveForce: "adaptive force",
   maxHealth: "max health", mana: "mana", critChance: "critical strike chance", critDamage: "critical strike damage", lethality: "lethality", percentArmorPen: "armor penetration",
+  percentMagicPen: "magic penetration", percentBonusArmorPen: "bonus armor penetration", healthLimit: "health limit",
 };
-const shareStats: RuntimeStat[] = ["attackSpeed", "critChance", "critDamage", "percentArmorPen"];
+const shareStats: RuntimeStat[] = ["attackSpeed", "critChance", "critDamage", "percentArmorPen", "percentMagicPen", "percentBonusArmorPen", "healthLimit"];
 /** A stat bonus: always, while a setting is on, or for a time after a hit or cast. */
 export const gain = (stat: RuntimeStat, text: string | ((context: PassiveContext) => FormulaNode), options: GainOptions = {}): PassiveFragment => ({ build: (context) => {
   const mode = options.mode ?? (stat === "attackSpeed" ? "percent" : "flat");
@@ -436,7 +447,7 @@ export const replaceAttack = (parts: (context: PassiveContext) => Array<{ damage
 /** A number the player enters, such as stacks collected during the game. Values read it as their stack count. */
 export const enter = (label: string, description: string, options: { max?: Count; step?: number; id?: string; defensive?: boolean } = {}): PassiveFragment => ({ build: (context) => ({
   summary: "", template: "timed-stat-modifier", triggers: [],
-  inputs: [{ id: options.id ? settingId(context, options.id) : `${context.key}:collected`, type: "number", label, description, min: 0, ...(options.max === undefined ? {} : { max: context.number(options.max) }), step: options.step ?? 1, defaultValue: 0, ...(options.defensive ? { side: "defender" } : {}) } as ScenarioInputDefinition],
+  inputs: [{ id: options.id ? settingId(context, options.id) : (context.collected as { key: string }).key, type: "number", label, description, min: 0, ...(options.max === undefined ? {} : { max: context.number(options.max) }), step: options.step ?? 1, defaultValue: 0, ...(options.defensive ? { side: "defender" } : {}) } as ScenarioInputDefinition],
 }) });
 export const entered = (context: PassiveContext, id: string, coefficient?: number): FormulaNode => ({ type: "input", key: settingId(context, id), ...(coefficient === undefined ? {} : { coefficient }), fallback: 0 });
 
@@ -491,27 +502,120 @@ export const during = (lasts: Time | Array<{ on: Moment; lasts: Time }>, fragmen
   ] };
 } } : fragment;
 
+/** The full cooldown of an ability at its current rank, in seconds. */
+export const cooldownOf = (key: string) => event(`cooldown:${key}`);
+/** A share of the cooldown of an ability, for `recharge`. Without a value from the files the ability is ready at once. */
+export const cooldownShare = (key: string, share?: string) => (context: PassiveContext): FormulaNode => share === undefined ? cooldownOf(key) : product(context.value(share), cooldownOf(key));
+
 /** Shortens the wait for abilities. The amount is in seconds. */
-export const recharge = (keys: string[], by: Count, options: { on?: Moment[]; when?: EffectCondition[]; times?: (context: PassiveContext) => FormulaNode } = {}): PassiveFragment => ({ build: (context) => {
+export const recharge = (keys: string[], by: Count | ((context: PassiveContext) => FormulaNode), options: {
+  on?: Moment[]; when?: EffectCondition[] | ((context: PassiveContext) => EffectCondition[]); times?: (context: PassiveContext) => FormulaNode;
+  /** The amount is a share of the whole cooldown instead of seconds. */
+  share?: boolean;
+  /** A switch per combo step, such as catching a returning weapon. */
+  option?: string;
+  /** A number per combo step that multiplies the amount. */
+  count?: { label: string; max: number };
+  /** What it does, when the amount is not a plain number. */
+  says?: string;
+} = {}): PassiveFragment => ({ build: (context) => {
   const champion = context.key.split(":").slice(0, 2).join(":");
-  const amount = typeof by === "string" ? context.value(by) : literal(context.number(by));
+  const amount = typeof by === "function" ? by(context) : typeof by === "string" ? context.value(by) : literal(context.number(by));
+  const on = options.on ?? ["attack"];
+  const times = [...(options.times ? [options.times(context)] : []), ...(options.count ? [{ type: "input" as const, key: optionId(options.count.label), fallback: 0 }] : [])];
+  const shared = gate(context, { on, when: typeof options.when === "function" ? options.when(context) : options.when, option: options.option });
   return {
-    summary: `${context.name} Cooldown: ${keys.join(", ")} ${keys.length > 1 ? "are" : "is"} ready ${describeFormula(amount)} seconds sooner${options.times ? " per hit" : ""}`, template: "cooldown-modifier",
-    triggers: at(context, `recharge-${keys.join("").toLowerCase()}`, options.on ?? ["attack"], 15, keys.map((key) => ({
-      type: "cooldown-modifier", sourceId: `${champion}:${key}`, mode: "remaining-flat", formula: options.times ? product(amount, options.times(context)) : amount, label: `${context.name} Cooldown`,
-    })), options.when),
+    summary: `${context.name} Cooldown: ${options.says ?? `${keys.join(", ")} ${keys.length > 1 ? "are" : "is"} ready ${options.share ? `${describeFormula(amount, true)} of the cooldown` : `${describeFormula(amount)} seconds`} sooner${times.length ? " per hit" : ""}`}`, template: "cooldown-modifier",
+    parameters: [...shared.parameters, ...(options.count ? [{ on: actionKeys(on), definition: { id: optionId(options.count.label), type: "number" as const, label: options.count.label, min: 0, max: options.count.max, step: 1, defaultValue: 0 } }] : [])],
+    triggers: shared.triggers(`recharge-${keys.join("").toLowerCase()}`, 15, keys.map((key) => ({
+      type: "cooldown-modifier", sourceId: `${champion}:${key}`, mode: "remaining-flat", formula: times.length || options.share ? product(amount, ...times, ...(options.share ? [event(`cooldown:${key}`)] : [])) : amount, label: `${context.name} Cooldown`,
+    }))),
   };
 } });
 
-/** Lowers a resistance of the target by a share. */
-export const shred = (stat: "armor" | "magicResist", amount: string, within: Time, options: When = {}): PassiveFragment => ({ build: (context) => {
+/** Sets the real cooldown of an ability when the files list it under another name, or count it per target. */
+export const cooldown = (seconds: string, options: { when?: EffectCondition[] } = {}): PassiveFragment => ({ build: (context) => ({
+  summary: `${context.name} Cooldown: ${describeFormula(context.value(seconds))} seconds`, template: "cooldown-modifier",
+  triggers: at(context, "own-cooldown", ownCast(context), 1, [{ type: "cooldown-modifier", sourceId: context.key, mode: "set-total", formula: context.value(seconds), label: `${context.name} Cooldown` }], options.when),
+}) });
+
+/** Marks the target for a time. A later hit uses the mark up and makes an ability ready again. */
+export const markRefresh = (key: "Q" | "W" | "E" | "R", marks: Array<{ on: Moment; lasts: Time }>, on: Moment): PassiveFragment => ({ build: (context) => {
+  const champion = context.key.split(":").slice(0, 2).join(":");
+  const label = `${context.name} Mark`;
+  return {
+    summary: `${context.name} Cooldown: ${key} is ready again when it hits a marked target`, template: "cooldown-modifier",
+    triggers: [
+      ...at(context, "mark-used", [on], 9, [
+        { type: "cooldown-modifier", sourceId: `${champion}:${key}`, mode: "set-total", formula: literal(0), label: `${context.name} Cooldown` }, { type: "consume-state", key: "mark", label: `${label} Used` },
+      ], [{ type: "state-active", key: "mark" }]),
+      ...marks.flatMap((mark, index) => at(context, `mark-${index + 1}`, [mark.on], 10, [{ type: "set-state", key: "mark", value: literal(1), duration: context.time(mark.lasts), label: `${label} Active` }])),
+    ],
+  };
+} });
+
+/** Another part that starts right after the damage of the hit that causes it, so it only counts for later hits. */
+export const afterwards = (fragment: PassiveFragment): PassiveFragment => "build" in fragment ? { ...fragment, build: (context) => {
+  const part = fragment.build(context);
+  return { ...part, triggers: part.triggers.flatMap((trigger): EffectTriggerDefinition[] => {
+    if (!["basic-attack-hit", "on-hit", "ability-hit"].includes(trigger.event)) return [trigger];
+    const key = `landed-${trigger.id.split(":").slice(3).join("-")}`;
+    return [
+      { ...trigger, operations: [{ type: "set-state", key, value: literal(1), label: `${context.name} Landed` }] },
+      { id: `${trigger.id}:after`, event: "after-damage", priority: 10, conditions: [{ type: "state-active", key }], operations: [...trigger.operations, { type: "consume-state", key, label: `${context.name} Applied` }] },
+    ];
+  }) };
+} } : fragment;
+
+/** The champion takes no damage at all for a time, such as while invulnerable. */
+export const untouchable = (lasts: Time, setting: NonNullable<When["setting"]>): PassiveFragment => ({ build: (context) => {
+  const shared = gate(context, { setting: { ...setting, defensive: true } });
+  const label = `${context.name} Protection`;
+  return {
+    summary: `${label}: takes no damage for ${describeFormula(context.time(lasts))} seconds`, template: "conditional-amplifier", inputs: shared.inputs,
+    triggers: [opening(context, "untouchable", [{ type: "damage-amplifier", key: "untouchable", applies: "taken", formula: literal(-1), duration: context.time(lasts), label }], shared.conditions)],
+  };
+} });
+
+/** One hit that lands a set time after the cast. */
+export const lateHit = (damage: string, after: Time): PassiveFragment => ({ build: (context) => {
+  const formula = context.value(damage);
+  const seconds = context.time(after);
+  const text = describeFormula(formula);
+  return {
+    summary: `${context.name}: ${text} after ${describeFormula(seconds)} seconds`, template: "scheduled-damage",
+    triggers: at(context, "late-hit", ownCast(context), 20, [{ type: "schedule-damage", label: context.name, damageType: typed(context, damage), formula, formulaLabel: text, delay: seconds }], [{ type: "hit", value: true }]),
+  };
+} });
+
+/** A part that is only there while the champion is below a share of its own health. */
+export const belowOwnHealth = (share: Count, fragment: PassiveFragment): PassiveFragment => "build" in fragment ? { ...fragment, build: (context) => {
+  const part = fragment.build(context);
+  return { ...part, triggers: part.triggers.flatMap((trigger) => (["scenario-start", "after-damage"] as const).map((name): EffectTriggerDefinition => ({
+    ...structuredClone(trigger), id: `${trigger.id}-${name}`, event: name, conditions: [...trigger.conditions, { type: "own-health", operator: "lt", value: context.number(share) }],
+  }))) };
+} } : fragment;
+
+/** Takes a fixed amount off every hit, up to a share of that hit. */
+export const soften = (amount: string, most: string, options: { damage?: DamageType; lasts?: Time; setting?: When["setting"] } = {}): PassiveFragment => ({ build: (context) => {
+  const shared = gate(context, { setting: options.setting && { ...options.setting, defensive: true } });
   const formula = context.value(amount);
+  const label = `${context.name} Damage Reduction`;
+  return {
+    summary: `${label}: ${describeFormula(formula)} less ${options.damage ? `${options.damage} ` : ""}damage from every hit`, template: "conditional-amplifier", inputs: shared.inputs,
+    triggers: [opening(context, "soften", [{ type: "flat-reduction", label, formula, maximumShare: context.number(most), ...(options.damage ? { damageType: options.damage } : {}), ...(options.lasts === undefined ? {} : { duration: context.time(options.lasts) }) }], shared.conditions)],
+  };
+} });
+
+/** Lowers a resistance of the target by a share, or with `flat` by an amount. With `after` the hit itself does not benefit yet. */
+export const shred = (stat: "armor" | "magicResist", amount: string | ((context: PassiveContext) => FormulaNode), within: Time, options: When & { after?: boolean; flat?: boolean } = {}): PassiveFragment => ({ build: (context) => {
+  const formula = typeof amount === "string" ? context.value(amount) : amount(context);
   const label = `${context.name} ${stat === "armor" ? "Armor" : "Magic Resist"} Reduction`;
   const shared = gate(context, { ...options, on: options.on ?? ownCast(context) });
   return {
-    summary: `${label}: ${describeFormula(formula, true)}`, template: "resistance-modifier", parameters: shared.parameters, inputs: shared.inputs,
+    summary: `${label}: ${describeFormula(formula, !options.flat)}`, template: "resistance-modifier", parameters: shared.parameters, inputs: shared.inputs,
     // A cast that misses lowers nothing.
-    triggers: shared.triggers(`shred-${stat.toLowerCase()}`, 12, [{ type: "resistance-modifier", key: `shred-${stat}`, stat, mode: "percent-reduction", formula, duration: context.time(within), label }], [{ type: "hit", value: true }]),
+    triggers: shared.triggers(`shred-${stat.toLowerCase()}`, 12, [{ type: "resistance-modifier", key: `shred-${stat}`, stat, mode: options.flat ? "flat-reduction" : "percent-reduction", formula, duration: context.time(within), label }], [{ type: "hit", value: true }]).map((trigger) => options.after ? { ...trigger, event: "after-damage" as const, conditions: [...trigger.conditions, { type: "source-id" as const, value: context.key }] } : trigger),
   };
 } });
 
@@ -544,7 +648,7 @@ export const inWords = (text: string, fragment: PassiveFragment): PassiveFragmen
   },
 } : fragment;
 /** Values of this part follow the rank of an ability instead of the champion level. */
-export const byRank = (key: string, ranks: number, fragment: PassiveFragment): PassiveFragment => "build" in fragment ? { ...fragment, rank: { key, ranks } } : fragment;
+export const byRank = (key: string, ranks: number, fragment: PassiveFragment, free?: number): PassiveFragment => "build" in fragment ? { ...fragment, rank: { key, ranks, free } } : fragment;
 /** A part that changes results and is not included yet. */
 export const missing = (text: string): PassiveFragment => ({ gap: text });
 /** A part that counts, but is chosen somewhere else. */
@@ -603,7 +707,7 @@ export function compilePassive(championId: number, name: string, fragments: Pass
       model.components.push(component("modeled", label, rest.join(": ") || part.summary, [
         ...(part.parameters ?? []).map(({ definition }) => `Set "${definition.label}" on a combo step.`), ...(part.inputs ?? []).map((input) => `Set "${input.label}" on the champion.`), "All values come from the patch data.",
       ].join(" "), part.template));
-      model.programs.push({ id: `${key}:part-${index + 1}`, label: name, owner: "champion", sourceId: key, template: part.template, ...(fragment.rank ? { rankSource: fragment.rank.key } : slot === "P" ? {} : { rankSource: slot }), triggers: part.triggers });
+      model.programs.push({ id: `${key}:part-${index + 1}`, label: name, owner: "champion", sourceId: key, template: part.template, ...(fragment.rank ? { rankSource: fragment.rank.key, ...(fragment.rank.free ? { freeRanks: fragment.rank.free } : {}) } : slot === "P" ? {} : { rankSource: slot }), triggers: part.triggers });
     }
     for (const parameter of part.parameters ?? []) {
       const existing = model.parameters.find((entry) => entry.definition.id === parameter.definition.id);

@@ -27,7 +27,7 @@ All values come from the patch data.
 
 ## Q - Leap Strike
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 8b6d1bd4089a46791943c6c337842b060ca273c3d87dd99f8f73505b41f180fe
 
@@ -36,27 +36,17 @@ Description signature: 8b6d1bd4089a46791943c6c337842b060ca273c3d87dd99f8f73505b4
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Leap Strike Primary Damage
+### Leap Strike Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Leap Strike Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Jax leaps to a friendly or enemy unit or ward, dealing physical damage if it is an enemy.
+All damage parts come from the patch data.
 
 ## W - Empower
 
@@ -83,7 +73,7 @@ Arms the next qualifying hit for 10 seconds.
 
 ## E - Counter Strike
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 2a4ba93a3872182f966e2bba39743eab1758b80030fb3ccf7a307d4c7ec1da92
 
@@ -92,7 +82,7 @@ Description signature: 2a4ba93a3872182f966e2bba39743eab1758b80030fb3ccf7a307d4c7
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Every hit of this ability can be chosen. Not included yet: Also open: damage reduced or avoided by the caster.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. Set "Counter Strike" on the champion. All values come from the patch data. Set "Counter Strike Against Areas" on the champion. All values come from the patch data.
 
 ### Counter Strike Damage
 
@@ -100,23 +90,33 @@ Every hit of this ability can be chosen. Not included yet: Also open: damage red
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: Every hit of this ability can be chosen.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
 All damage parts come from the patch data.
 
-### Counter Strike Other Effects
+### Counter Strike Dodge
 
-- Relevance: attacker
-- Disposition: custom
-- Coverage: unsupported
-- Template or handler: champion:24:E:review-required
-- Reason: Not included yet: Also open: damage reduced or avoided by the caster.
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: conditional-amplifier
+- Reason: Set "Counter Strike" on the champion. All values come from the patch data.
 
-Also open: damage reduced or avoided by the caster.
+attacks deal no damage
+
+### Counter Strike
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: conditional-amplifier
+- Reason: Set "Counter Strike Against Areas" on the champion. All values come from the patch data.
+
+25% less damage
 
 ## R - Grandmaster-at-Arms
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 356c7cdfaf721225c1c03a5c7bc5d1b1197e51e477c903ee532163c60d8e634f
 
@@ -125,7 +125,7 @@ Description signature: 356c7cdfaf721225c1c03a5c7bc5d1b1197e51e477c903ee532163c60
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Every hit of this ability can be chosen. Not included yet: The bonus damage on every third attack is not included. Also open: its passive part, changes to armor or magic resist.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. All values come from the patch data. Set "Grandmaster-at-Arms" on the champion. All values come from the patch data.
 
 ### Grandmaster-at-Arms Damage
 
@@ -133,16 +133,56 @@ Every hit of this ability can be chosen. Not included yet: The bonus damage on e
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: Every hit of this ability can be chosen.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
 All damage parts come from the patch data.
 
-### Grandmaster-at-Arms Other Effects
+### Grandmaster-at-Arms Active
 
-- Relevance: attacker
-- Disposition: custom
-- Coverage: unsupported
-- Template or handler: champion:24:R:review-required
-- Reason: Not included yet: The bonus damage on every third attack is not included. Also open: its passive part, changes to armor or magic resist.
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: limited-attack-state
+- Reason: All values come from the patch data.
 
-The bonus damage on every third attack is not included. Also open: its passive part, changes to armor or magic resist.
+every second attack counts instead of every third
+
+### Grandmaster-at-Arms
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: stacking-proc
+- Reason: All values come from the patch data.
+
+75 / 130 / 185 / 240 / 295 + 60% AP
+
+### Grandmaster-at-Arms - Active
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: stacking-proc
+- Reason: All values come from the patch data.
+
+75 / 130 / 185 / 240 / 295 + 60% AP
+
+### Grandmaster-at-Arms Armor
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: Set "Grandmaster-at-Arms" on the champion. All values come from the patch data.
+
+45 / 60 / 75 / 90 / 105 + 40% bonus AD
+
+### Grandmaster-at-Arms Magic resist
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: Set "Grandmaster-at-Arms" on the champion. All values come from the patch data.
+
+27 / 36 / 45 / 54 / 63 + 24% bonus AD

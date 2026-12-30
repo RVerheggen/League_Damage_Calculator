@@ -37,7 +37,7 @@ number of stacks
 
 ## Q - Death Sentence
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: bdbc50cf98d592b58409f7761b5bd27cd455dbdc98809f3296da1f6374570388
 
@@ -46,27 +46,27 @@ Description signature: bdbc50cf98d592b58409f7761b5bd27cd455dbdc98809f3296da1f637
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the cooldown-modifier family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. All values come from the patch data.
 
-### Death Sentence Primary Damage
+### Death Sentence Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Death Sentence Remaining Combat Behavior
+### Death Sentence Cooldown
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
+- Coverage: modeled
 - Template or handler: cooldown-modifier
-- Reason: The full patch description is retained and assigned to the cooldown-modifier family, but a complete reviewed binding has not been compiled yet.
+- Reason: All values come from the patch data.
 
-Thresh throws out his scythe, Stunning the first unit hit and Pulling them towards Thresh for seconds. The scythe does magic damage and also grants True Sight for the duration. Thresh can Recast this Ability to pull himself to the enemy. If this Ability hits, its Cooldown is reduced by seconds.
+Q is ready 2 seconds sooner
 
 ## W - Dark Passage
 
@@ -93,7 +93,7 @@ Set "Dark Passage" on the champion. All values come from the patch data.
 
 ## E - Flay
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 851861e81c2200f3e349830d94876cf5801bcb00e8e1ad37c725492b5e9f6f8b
 
@@ -102,7 +102,7 @@ Description signature: 851861e81c2200f3e349830d94876cf5801bcb00e8e1ad37c725492b5
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Every hit of this ability can be chosen. Not included yet: The bonus damage on attacks is not included. Also open: its passive part.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. All values come from the patch data.
 
 ### Flay Damage
 
@@ -110,23 +110,23 @@ Every hit of this ability can be chosen. Not included yet: The bonus damage on a
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: Every hit of this ability can be chosen.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
 All damage parts come from the patch data.
 
-### Flay Other Effects
+### Flay Passive
 
-- Relevance: attacker
-- Disposition: custom
-- Coverage: unsupported
-- Template or handler: champion:412:E:review-required
-- Reason: Not included yet: The bonus damage on attacks is not included. Also open: its passive part.
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: timed-on-hit
+- Reason: All values come from the patch data.
 
-The bonus damage on attacks is not included. Also open: its passive part.
+extra magic damage on attacks that grows with the time since the last attack. It starts full
 
 ## R - The Box
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 69460fb727f6d56ada777cdfc8bb17642bc2894371f3633d5962031528e7a191
 
@@ -135,24 +135,14 @@ Description signature: 69460fb727f6d56ada777cdfc8bb17642bc2894371f3633d596203152
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### The Box Primary Damage
+### The Box Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### The Box Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Thresh creates a prison of spectral walls, Slowing champions by % for seconds and dealing magic damage. Walls break after one collision, and after one is broken, the rest deal no damage and Slow for half duration.
+All damage parts come from the patch data.

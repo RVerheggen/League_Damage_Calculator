@@ -27,7 +27,7 @@ It only gives gold, experience or vision.
 
 ## Q - Rootcaller
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 5166e6614e564f4c24c869ce49d30c2901f8fe68c24e3a4e8f0e4974c256cc66
 
@@ -36,27 +36,17 @@ Description signature: 5166e6614e564f4c24c869ce49d30c2901f8fe68c24e3a4e8f0e4974c
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the cooldown-modifier family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Rootcaller Primary Damage
+### Rootcaller Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Rootcaller Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: cooldown-modifier
-- Reason: The full patch description is retained and assigned to the cooldown-modifier family, but a complete reviewed binding has not been compiled yet.
-
-Ivern conjures a vine dealing magic damage and Rooting the first enemy hit for seconds. Allies that Attack a Rooted enemy dash into Attack Range. Recast: Ivern dashes directly onto the Rooted enemy. Hitting non-epic monsters reduces Rootcaller's cooldown by 50%.
+All damage parts come from the patch data.
 
 ## W - Brushmaker
 
@@ -83,7 +73,7 @@ Set "In brush" on a combo step. All values come from the patch data.
 
 ## E - Triggerseed
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: ef9ea8cf99cee962cf39290fb2ba6d64306c07080c9bcae928b132c605e1bfd9
 
@@ -92,27 +82,27 @@ Description signature: ef9ea8cf99cee962cf39290fb2ba6d64306c07080c9bcae928b132c60
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. Set "Triggerseed" on the champion. All values come from the patch data.
 
-### Triggerseed Primary Damage
+### Triggerseed Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Triggerseed Remaining Combat Behavior
+### Triggerseed Shield
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: stacking-proc
-- Reason: The full patch description is retained and assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: shield-with-lockout
+- Reason: Set "Triggerseed" on the champion. All values come from the patch data.
 
-Ivern grants Shield to an ally champion or Daisy. After seconds, it bursts, dealing magic damage and Slowing enemies by % for seconds. If Triggerseed detonates and no enemy champions are hit while the shield still persists, the ally will be shielded for for seconds.
+75 / 110 / 145 / 180 / 215 + 60% AP
 
 ## R - Daisy!
 
@@ -125,24 +115,24 @@ Description signature: bb00d9f8dd55a404631788434a9663feb762e7e682d19de3ebb46c34c
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: The own attacks of Daisy are not included.
 
-### Daisy! Primary Damage
+### Daisy! Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Daisy! Remaining Combat Behavior
+### Daisy! Other Effects
 
 - Relevance: attacker
-- Disposition: template
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:427:R:review-required
+- Reason: Not included yet: The own attacks of Daisy are not included.
 
-Ivern summons his sentinel friend Daisy to leap into the fray for seconds. Daisy, Slam!: Daisy's 3rd consecutive Attack on the same champion or epic monster will launch a shockwave, dealing magic damage to all enemies hit as well as Knocking Up for second. This effect can only occur once every seconds. Recast: Instruct Daisy to Attack or move.
+The own attacks of Daisy are not included.

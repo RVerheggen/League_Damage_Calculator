@@ -50,7 +50,7 @@ All damage parts come from the patch data.
 
 ## W - Drunken Rage
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 4b70607f31d84481e16837d5651febc9bcec8dd369124d035a1b90e436463661
 
@@ -59,31 +59,31 @@ Description signature: 4b70607f31d84481e16837d5651febc9bcec8dd369124d035a1b90e43
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Every hit of this ability can be chosen. Not included yet: Also open: the exact moment of the empowered attack.
+All values come from the patch data. Set "Drunken Rage" on the champion. All values come from the patch data.
 
-### Drunken Rage Damage
+### Drunken Rage
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
 - Coverage: modeled
-- Template or handler: direct-damage
-- Reason: Every hit of this ability can be chosen.
+- Template or handler: limited-attack-state
+- Reason: All values come from the patch data.
 
-All damage parts come from the patch data.
+20 / 50 / 80 / 110 / 140 + 70% AP + 7% target max health
 
-### Drunken Rage Other Effects
+### Drunken Rage
 
-- Relevance: attacker
-- Disposition: custom
-- Coverage: unsupported
-- Template or handler: champion:79:W:review-required
-- Reason: Not included yet: Also open: the exact moment of the empowered attack.
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: conditional-amplifier
+- Reason: Set "Drunken Rage" on the champion. All values come from the patch data.
 
-Also open: the exact moment of the empowered attack.
+10 / 14 / 18 / 22 / 26% + 4% per 100 AP less damage
 
 ## E - Body Slam
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 97b9f0b681c73a0e181ed1683841c27ea7b67d9feb7238e91117caf4ebf8a2c8
 
@@ -92,31 +92,31 @@ Description signature: 97b9f0b681c73a0e181ed1683841c27ea7b67d9feb7238e91117caf4e
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the cooldown-modifier family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. All values come from the patch data.
 
-### Body Slam Primary Damage
+### Body Slam Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Body Slam Remaining Combat Behavior
+### Body Slam Cooldown
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
+- Coverage: modeled
 - Template or handler: cooldown-modifier
-- Reason: The full patch description is retained and assigned to the cooldown-modifier family, but a complete reviewed binding has not been compiled yet.
+- Reason: All values come from the patch data.
 
-Gragas charges forward, colliding with the first enemy, Knocking Up nearby enemies for second and dealing magic damage to them. This Ability's Cooldown is reduced by % if Gragas collides with an enemy.
+E is ready sooner after a hit
 
 ## R - Explosive Cask
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 5f6331f32b8438b3f2e5b97729760255debbf9eaba51849747a46124d01deb63
 
@@ -125,24 +125,14 @@ Description signature: 5f6331f32b8438b3f2e5b97729760255debbf9eaba51849747a46124d
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Explosive Cask Primary Damage
+### Explosive Cask Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Explosive Cask Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Gragas hurls his cask, dealing magic damage and Knocking Away enemies from the impact zone.
+All damage parts come from the patch data.

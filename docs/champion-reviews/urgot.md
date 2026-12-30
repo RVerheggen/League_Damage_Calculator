@@ -27,7 +27,7 @@ Set "Another leg is ready" on a combo step. All values come from the patch data.
 
 ## Q - Corrosive Charge
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: d830120b1150415994a66e9daf63ea87afb62b26b0fad67be435895df7fa751d
 
@@ -36,31 +36,21 @@ Description signature: d830120b1150415994a66e9daf63ea87afb62b26b0fad67be435895df
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Corrosive Charge Primary Damage
+### Corrosive Charge Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Corrosive Charge Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Urgot fires an explosive charge, dealing physical damage and Slowing by % for seconds.
+All damage parts come from the patch data.
 
 ## W - Purge
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 14152c4f38d9179d2826577ac235228ef6a8a134c18a9ab5170b2927f092bfee
 
@@ -69,7 +59,7 @@ Description signature: 14152c4f38d9179d2826577ac235228ef6a8a134c18a9ab5170b2927f
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Every hit of this ability can be chosen. Not included yet: Also open: its passive part, on-hit effects at reduced strength.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. The passive part only decides which enemy is shot first.
 
 ### Purge Damage
 
@@ -77,23 +67,23 @@ Every hit of this ability can be chosen. Not included yet: Also open: its passiv
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: Every hit of this ability can be chosen.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
 All damage parts come from the patch data.
 
-### Purge Other Effects
+### Purge
 
-- Relevance: attacker
-- Disposition: custom
-- Coverage: unsupported
-- Template or handler: champion:6:W:review-required
-- Reason: Not included yet: Also open: its passive part, on-hit effects at reduced strength.
+- Relevance: neither
+- Disposition: out-of-scope
+- Coverage: out-of-scope
+- Template or handler: none
+- Reason: This does not change the damage of a combo.
 
-Also open: its passive part, on-hit effects at reduced strength.
+The passive part only decides which enemy is shot first.
 
 ## E - Disdain
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 238fa7910e69fec245db037c8f6be80d62f9de43657b5511152669d002faadb6
 
@@ -102,31 +92,31 @@ Description signature: 238fa7910e69fec245db037c8f6be80d62f9de43657b5511152669d00
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. Set "Disdain" on the champion. All values come from the patch data.
 
-### Disdain Primary Damage
+### Disdain Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Disdain Remaining Combat Behavior
+### Disdain Shield
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
+- Coverage: modeled
 - Template or handler: shield-with-lockout
-- Reason: The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet.
+- Reason: Set "Disdain" on the champion. All values come from the patch data.
 
-Urgot charges forward, gaining Shield for seconds. The first champion hit is Stunned for seconds and thrown behind Urgot. All enemies Urgot collides with take physical damage.
+55 / 75 / 95 / 115 / 135 + 135% bonus AD + 13.5% bonus health
 
 ## R - Fear Beyond Death
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: ee483a1667b72bae091205b87329484eaed19fd7067eaaa5a48ed97adb94e7ea
 
@@ -135,24 +125,24 @@ Description signature: ee483a1667b72bae091205b87329484eaed19fd7067eaaa5a48ed97ad
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. All values come from the patch data.
 
-### Fear Beyond Death Primary Damage
+### Fear Beyond Death Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Fear Beyond Death Remaining Combat Behavior
+### Fear Beyond Death - Finisher
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: on-hit
+- Reason: All values come from the patch data.
 
-Urgot fires a chem-drill, impaling the first champion hit, dealing physical damage and Slowing for seconds by 1% per 1% missing Health, up to %. If the impaled victim falls below % Health, Urgot can Recast this Ability, Suppressing the victim and dragging them to himself. On reaching Urgot, they are killed and nearby enemies are Feared for seconds.
+kills below 25% target max health

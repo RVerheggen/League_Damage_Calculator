@@ -59,27 +59,27 @@ Description signature: 57345c8333c536fce5422ec6a2fa21ca8a71fb023f6704234cf53d8ff
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: The copied summoner spell or item is not included.
 
-### Spell Thief Primary Damage
+### Spell Thief Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Spell Thief Remaining Combat Behavior
+### Spell Thief Other Effects
 
 - Relevance: attacker
-- Disposition: template
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:142:W:review-required
+- Reason: Not included yet: The copied summoner spell or item is not included.
 
-Passive: Enemies drop spell shards when casting a Summoner Spell or using an Active Item. Specific minions also drop a spell shard when Zoe or a nearby ally kills them. Zoe can pick up this shard to cast that ability once. Passive: When Zoe casts this Ability or any Summoner Spell, she gains % Move Speed for seconds and tosses 3 missiles at the target she Attacked most recently. These missiles deal magic damage each. Active: Cast the Ability from a spell shard Zoe has picked up.
+The copied summoner spell or item is not included.
 
 ## E - Sleepy Trouble Bubble
 
@@ -92,27 +92,37 @@ Description signature: dfc3ec250d381be83f28a0959bdfc77134708bc5a521849412fc7a99c
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the resistance-modifier family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: The sleep that follows is not included: less magic resist, and extra true damage on the hit that wakes the target. All values come from the patch data.
 
-### Sleepy Trouble Bubble Primary Damage
+### Sleepy Trouble Bubble Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Sleepy Trouble Bubble Remaining Combat Behavior
+### Sleepy Trouble Bubble Other Effects
 
 - Relevance: attacker
-- Disposition: template
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: resistance-modifier
-- Reason: The full patch description is retained and assigned to the resistance-modifier family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:142:E:review-required
+- Reason: Not included yet: The sleep that follows is not included: less magic resist, and extra true damage on the hit that wakes the target.
 
-Zoe dropkicks a bubble that deals magic damage, lingering as a trap if it hits nothing. The bubble's range is extended when flying over terrain. If either the bubble or trap hits an enemy champion she refreshes % of her cooldown. After a delay, the victim falls Asleep and have their Magic Resist reduced by % for 2 seconds. Attacks and Ability hits wake them up but deal double damage, up to true damage.
+The sleep that follows is not included: less magic resist, and extra true damage on the hit that wakes the target.
+
+### Sleepy Trouble Bubble Cooldown
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: cooldown-modifier
+- Reason: All values come from the patch data.
+
+E is ready sooner after a hit
 
 ## R - Portal Jump
 

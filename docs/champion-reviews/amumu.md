@@ -27,7 +27,7 @@ All values come from the patch data.
 
 ## Q - Bandage Toss
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 49404c186ae5d15fdf8502278166d5f22c767c365204fd9fd582b6bb902fdbe9
 
@@ -36,27 +36,17 @@ Description signature: 49404c186ae5d15fdf8502278166d5f22c767c365204fd9fd582b6bb9
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Bandage Toss Primary Damage
+### Bandage Toss Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Bandage Toss Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Amumu launches a bandage, pulling himself to the first enemy hit, Stunning them for second, and dealing magic damage. This Ability has 2 charges.
+All damage parts come from the patch data.
 
 ## W - Despair
 
@@ -83,7 +73,7 @@ All damage parts come from the patch data.
 
 ## E - Tantrum
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: d73024d5a5cad348f68701c58799f91cf46e62eea05a3245040653c03a1bd0e9
 
@@ -92,31 +82,31 @@ Description signature: d73024d5a5cad348f68701c58799f91cf46e62eea05a3245040653c03
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. All values come from the patch data.
 
-### Tantrum Primary Damage
+### Tantrum Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Tantrum Remaining Combat Behavior
+### Tantrum Damage Reduction
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
+- Coverage: modeled
 - Template or handler: conditional-amplifier
-- Reason: The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
+- Reason: All values come from the patch data.
 
-Passive: Amumu takes reduced physical damage. Additionally, when Amumu is hit by an Attack, this Ability's Cooldown is reduced by seconds. Active: Amumu throws a tantrum, dealing magic damage to nearby enemies.
+5 / 7 / 9 / 11 / 13 + 3% bonus armor + 3% bonus magic resist less physical damage from every hit
 
 ## R - Curse of the Sad Mummy
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 110b8bdca8f7915d80146d3990c1f150fe0c95d5eafe7375facf2db082b69857
 
@@ -125,24 +115,14 @@ Description signature: 110b8bdca8f7915d80146d3990c1f150fe0c95d5eafe7375facf2db08
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Curse of the Sad Mummy Primary Damage
+### Curse of the Sad Mummy Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Curse of the Sad Mummy Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Amumu flares out his bandages, Stunning for seconds, dealing magic damage and applying Curse.
+All damage parts come from the patch data.

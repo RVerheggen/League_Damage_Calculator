@@ -27,7 +27,7 @@ All values come from the patch data.
 
 ## Q - Light Binding
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 79e20c792d753b24ecef028d05785aa93f874c985e4a738d7845b416db84f0a9
 
@@ -36,27 +36,17 @@ Description signature: 79e20c792d753b24ecef028d05785aa93f874c985e4a738d7845b416d
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Light Binding Primary Damage
+### Light Binding Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Light Binding Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Lux fires a ball of light, Rooting the first two enemies for seconds and dealing magic damage to each.
+All damage parts come from the patch data.
 
 ## W - Prismatic Barrier
 
@@ -93,7 +83,7 @@ Set "Prismatic Barrier" on the champion. All values come from the patch data. Se
 
 ## E - Lucent Singularity
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 891d36c203d3e25c2d88c9bc01f7ac040b8b9b971206757c53f2c596fe1ab50e
 
@@ -102,31 +92,21 @@ Description signature: 891d36c203d3e25c2d88c9bc01f7ac040b8b9b971206757c53f2c596f
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Lucent Singularity Primary Damage
+### Lucent Singularity Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Lucent Singularity Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: stacking-proc
-- Reason: The full patch description is retained and assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
-
-Lux creates a light zone that Slows by % and reveals the area. After seconds or on Recasting this Ability, it detonates, dealing magic damage and Slowing for an additional second.
+All damage parts come from the patch data.
 
 ## R - Final Spark
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 18aed3d39581896d323909ef7183ed4ff81b834cf1a1005a542eec753509f7a2
 
@@ -135,24 +115,14 @@ Description signature: 18aed3d39581896d323909ef7183ed4ff81b834cf1a1005a542eec753
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Final Spark Primary Damage
+### Final Spark Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Final Spark Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Lux fires a dazzling ray of light, dealing magic damage to all enemies in a line.
+All damage parts come from the patch data.

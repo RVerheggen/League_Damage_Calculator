@@ -27,7 +27,7 @@ It only shares experience, healing and shields.
 
 ## Q - Formless Blade
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: b5cdbea6e6abae290c29e740f85098ead8bd797512cf29a18a30f79b3e39fba3
 
@@ -36,27 +36,37 @@ Description signature: b5cdbea6e6abae290c29e740f85098ead8bd797512cf29a18a30f79b3
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. All values come from the patch data.
 
-### Formless Blade Primary Damage
+### Formless Blade Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Formless Blade Remaining Combat Behavior
+### Formless Blade Armor penetration
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: shield-with-lockout
-- Reason: The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: All values come from the patch data.
 
-Passive: Nilah gains Armor Penetration, and her Attacks against champions restore damage dealt as Health. Overhealing from this is converted into a Shield for seconds. Active: Nilah cracks her whip-blade, dealing physical damage. If an enemy unit or structure is hit, Nilah gains 125 Attack Range and % Attack Speed, and her Attacks hit in a cone for seconds.
+3000% per 100 total critical chance
+
+### Formless Blade Attack speed
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: All values come from the patch data.
+
+10% to 60% by level
 
 ## W - Jubilant Veil
 
@@ -93,7 +103,7 @@ attacks deal no damage
 
 ## E - Slipstream
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 291c74793af2ebdc7bf4910f08cb1d908ea2d2cdb880af455dfe5852d4b6fbb4
 
@@ -102,31 +112,21 @@ Description signature: 291c74793af2ebdc7bf4910f08cb1d908ea2d2cdb880af455dfe5852d
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Slipstream Primary Damage
+### Slipstream Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Slipstream Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Nilah dashes through a unit, dealing physical damage to any enemies she passes through.
+All damage parts come from the patch data.
 
 ## R - Apotheosis
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 4fea4d49eb3ead8ad5cdad0f7079f455702d6a0f03e3669b980daae445ad1032
 
@@ -135,7 +135,7 @@ Description signature: 4fea4d49eb3ead8ad5cdad0f7079f455702d6a0f03e3669b980daae44
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Every hit of this ability can be chosen. Not included yet: Also open: the shield.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. Healing above full health becomes a shield. Enter it as the starting shield.
 
 ### Apotheosis Damage
 
@@ -143,16 +143,16 @@ Every hit of this ability can be chosen. Not included yet: Also open: the shield
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: Every hit of this ability can be chosen.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
 All damage parts come from the patch data.
 
-### Apotheosis Other Effects
+### Apotheosis
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: custom
-- Coverage: unsupported
-- Template or handler: champion:895:R:review-required
-- Reason: Not included yet: Also open: the shield.
+- Coverage: modeled
+- Template or handler: none
+- Reason: Healing above full health becomes a shield. Enter it as the starting shield.
 
-Also open: the shield.
+Healing above full health becomes a shield. Enter it as the starting shield.

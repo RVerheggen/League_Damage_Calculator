@@ -27,7 +27,7 @@ Set "Attacked another target first" on a combo step. All values come from the pa
 
 ## Q - Dragon Strike
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: acc94f9cee84a56ad0d3ea802e1b163c2e442af62a8ebacfeab7b944308a1e9e
 
@@ -36,27 +36,27 @@ Description signature: acc94f9cee84a56ad0d3ea802e1b163c2e442af62a8ebacfeab7b9443
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the resistance-modifier family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. All values come from the patch data.
 
-### Dragon Strike Primary Damage
+### Dragon Strike Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Dragon Strike Remaining Combat Behavior
+### Dragon Strike Armor Reduction
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
+- Coverage: modeled
 - Template or handler: resistance-modifier
-- Reason: The full patch description is retained and assigned to the resistance-modifier family, but a complete reviewed binding has not been compiled yet.
+- Reason: All values come from the patch data.
 
-Jarvan extends his lance, dealing physical damage and removing % Armor for seconds. If the lance connects with Demacian Standard, Jarvan will pull himself to it, Knocking Up those in his path for 0.75 seconds.
+10 / 14 / 18 / 22 / 26%
 
 ## W - Golden Aegis
 
@@ -83,7 +83,7 @@ Set "Golden Aegis" on the champion. All values come from the patch data.
 
 ## E - Demacian Standard
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 450dda1fd0808f7ef8007863cadbfd9d97abd076e658c701c5870c73e3495bc1
 
@@ -92,31 +92,41 @@ Description signature: 450dda1fd0808f7ef8007863cadbfd9d97abd076e658c701c5870c73e
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the timed-stat-modifier family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. All values come from the patch data.
 
-### Demacian Standard Primary Damage
+### Demacian Standard Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Demacian Standard Remaining Combat Behavior
+### Demacian Standard - Passive Attack speed
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
+- Coverage: modeled
 - Template or handler: timed-stat-modifier
-- Reason: The full patch description is retained and assigned to the timed-stat-modifier family, but a complete reviewed binding has not been compiled yet.
+- Reason: All values come from the patch data.
 
-Passive: Jarvan gains % Attack Speed. Active: Jarvan throws a standard into the ground, dealing magic damage and granting allies near the standard % Attack Speed for seconds.
+20 / 22.5 / 25 / 27.5 / 30%
+
+### Demacian Standard - Standard Attack speed
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: All values come from the patch data.
+
+20 / 22.5 / 25 / 27.5 / 30%
 
 ## R - Cataclysm
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: c87b362f173033ba03661bdb6a93d0b53802f37c770cf036b5aa8aeaf2a1babe
 
@@ -125,24 +135,14 @@ Description signature: c87b362f173033ba03661bdb6a93d0b53802f37c770cf036b5aa8aeaf
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Cataclysm Primary Damage
+### Cataclysm Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Cataclysm Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Jarvan heroically leaps to an enemy Champion, dealing physical damage to them and surrounding enemies and creating an arena of impassable terrain around them for seconds. Jarvan can Recast to collapse the terrain.
+All damage parts come from the patch data.

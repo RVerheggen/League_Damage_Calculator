@@ -73,7 +73,7 @@ It only turns invisible and changes move speed.
 
 ## E - The Weirding
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 5a636557650c95db75384336054e89347a832ce0b0e548a51bb9774f695c926a
 
@@ -82,31 +82,21 @@ Description signature: 5a636557650c95db75384336054e89347a832ce0b0e548a51bb9774f6
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the scheduled-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### The Weirding Primary Damage
+### The Weirding Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### The Weirding Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: scheduled-damage
-- Reason: The full patch description is retained and assigned to the scheduled-damage family, but a complete reviewed binding has not been compiled yet.
-
-Converge the realms, sending out a blast of spirit magic dealing magic damage to enemies in the area and Slowing them by % decaying over second. Aurora hops backwards a short distance after casting.
+All damage parts come from the patch data.
 
 ## R - Between Worlds
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 9dbbe898da0cbd97c913911bb19ef6770a4898d537ea7c6db81cf993d7cecb2b
 
@@ -115,24 +105,14 @@ Description signature: 9dbbe898da0cbd97c913911bb19ef6770a4898d537ea7c6db81cf993d
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Between Worlds Primary Damage
+### Between Worlds Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Between Worlds Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Leap in a direction. Upon landing, Aurora converges the realms, sending out a pulse of spirit energy that deals magic damage and Slows enemies hit by % for 2 seconds. The area of convergence stays active for seconds, granting Aurora Realm Hopper for seconds, allowing her to jump from one edge of the area to another. Enemies attempting to enter or leave the area are Slowed by % for seconds. Aurora can Recast this Ability to end the effect early.
+All damage parts come from the patch data.

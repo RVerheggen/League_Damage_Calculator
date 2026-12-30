@@ -64,7 +64,7 @@ Casting Q grants movement speed toward enemy champions.
 
 ## W - Haymaker
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: a27701d388a845a3c83e686354a19b926593d5c3c96ec6e2c281c446675a90bf
 
@@ -73,7 +73,7 @@ Description signature: a27701d388a845a3c83e686354a19b926593d5c3c96ec6e2c281c4466
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Every hit of this ability can be chosen. Not included yet: Also open: its passive part, the shield, damage reduced or avoided by the caster.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. Set "Haymaker" on the champion. All values come from the patch data.
 
 ### Haymaker Damage
 
@@ -81,23 +81,23 @@ Every hit of this ability can be chosen. Not included yet: Also open: its passiv
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: Every hit of this ability can be chosen.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
 All damage parts come from the patch data.
 
-### Haymaker Other Effects
+### Haymaker Shield
 
-- Relevance: attacker
-- Disposition: custom
-- Coverage: unsupported
-- Template or handler: champion:875:W:review-required
-- Reason: Not included yet: Also open: its passive part, the shield, damage reduced or avoided by the caster.
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: shield-with-lockout
+- Reason: Set "Haymaker" on the champion. All values come from the patch data.
 
-Also open: its passive part, the shield, damage reduced or avoided by the caster.
+min(number of grit, 50% total health)
 
 ## E - Facebreaker
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 1dfffbb71c0a5de95c22ff7668ff0fe16192ed0eba3c4911b267d11d25c7ee01
 
@@ -106,31 +106,21 @@ Description signature: 1dfffbb71c0a5de95c22ff7668ff0fe16192ed0eba3c4911b267d11d2
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Facebreaker Primary Damage
+### Facebreaker Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Facebreaker Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Sett smashes enemies on either side of him into each other, dealing physical damage and Slowing them by % for seconds. If Sett grabbed at least one enemy on each side, all enemies are Stunned for second.
+All damage parts come from the patch data.
 
 ## R - The Show Stopper
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 0b23048ca5d4f5be674f0a592bdfc0d06583a1c6d4890faf16bb843a042422fe
 
@@ -139,24 +129,14 @@ Description signature: 0b23048ca5d4f5be674f0a592bdfc0d06583a1c6d4890faf16bb843a0
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### The Show Stopper Primary Damage
+### The Show Stopper Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### The Show Stopper Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: conditional-amplifier
-- Reason: The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
-
-Sett grabs an enemy champion and Suppresses them as he carries them forward, then slams them into the ground, dealing plus % of the grabbed enemy's bonus Health physical damage to surrounding enemies and Slowing them by % for second. Enemies take less damage the further they are from where Sett lands.
+All damage parts come from the patch data.

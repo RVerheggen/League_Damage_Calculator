@@ -27,7 +27,7 @@ All values come from the patch data.
 
 ## Q - Bouncing Bomb
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 751fe9d303569c4c6c3e0a33a2d8ed4d354c60e23257f933de9ae96523410a37
 
@@ -36,31 +36,21 @@ Description signature: 751fe9d303569c4c6c3e0a33a2d8ed4d354c60e23257f933de9ae9652
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Bouncing Bomb Primary Damage
+### Bouncing Bomb Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Bouncing Bomb Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Ziggs throws a bouncing bomb that deals magic damage.
+All damage parts come from the patch data.
 
 ## W - Satchel Charge
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: bf1c32cf0eab04618f7c6b32f9e454a0143c0a99caa239a3ec5279a7870aa5a8
 
@@ -69,27 +59,17 @@ Description signature: bf1c32cf0eab04618f7c6b32f9e454a0143c0a99caa239a3ec5279a78
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Satchel Charge Primary Damage
+### Satchel Charge Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Satchel Charge Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: stacking-proc
-- Reason: The full patch description is retained and assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
-
-Ziggs flings an explosive charge that detonates after seconds, or when this ability is Recast. It deals magic damage to enemies and Knocks them Back. Ziggs is also knocked away, but takes no damage. Satchel Charge will automatically destroy towers below % of their Health.
+All damage parts come from the patch data.
 
 ## E - Hexplosive Minefield
 

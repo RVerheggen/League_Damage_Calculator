@@ -27,7 +27,7 @@ more damage on the attack after three basic abilities, and more again when Hymn 
 
 ## Q - Hymn of Valor
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: d3c1a10a97d21ac3398eb04a284a897236a9d128514ae0ed84b40950c981f46f
 
@@ -36,27 +36,27 @@ Description signature: d3c1a10a97d21ac3398eb04a284a897236a9d128514ae0ed84b40950c
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. All values come from the patch data.
 
-### Hymn of Valor Primary Damage
+### Hymn of Valor Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Hymn of Valor Remaining Combat Behavior
+### Hymn of Valor - Melody
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: timed-on-hit
-- Reason: The full patch description is retained and assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: limited-attack-state
+- Reason: All values come from the patch data.
 
-Sona deals magic damage to the nearest two enemies, prioritizing champions. She then begins a new Melody. Gain a stack of Accelerando for every champion you damage with this. Melody: Sona gains an aura for seconds, granting allied champions an additional magic damage %i:OnHit% on their next Attack within seconds. Power Chord - Staccato: Power Chord bonus damage ( total magic damage).
+10 / 15 / 20 / 25 / 30 + 10% AP
 
 ## W - Aria of Perseverance
 
@@ -126,7 +126,7 @@ It only changes move speed. The Power Chord damage belongs to the passive.
 
 ## R - Crescendo
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: f2d1f320bac5fac61dbc9ac03de9c4cce3631661d9afc4e2ba4649fd693aec4b
 
@@ -135,24 +135,14 @@ Description signature: f2d1f320bac5fac61dbc9ac03de9c4cce3631661d9afc4e2ba4649fd6
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Crescendo Primary Damage
+### Crescendo Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Crescendo Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Sona strikes an irresistible chord, Stunning enemy for seconds and dealing magic damage.
+All damage parts come from the patch data.

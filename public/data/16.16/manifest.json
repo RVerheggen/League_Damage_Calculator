@@ -2,15 +2,15 @@
   "schemaVersion": 3,
   "patch": "16.16",
   "gameVersion": "16.16.8049184+branch.releases-16-16.content.release",
-  "generatedAt": "2026-12-30T00:08:57.357Z",
+  "generatedAt": "2026-12-30T00:48:39.257Z",
   "locale": "en_US",
   "championCount": 173,
   "itemCount": 222,
   "runeCount": 69,
   "spellCoverage": {
-    "partial": 403,
-    "modeled": 212,
-    "out-of-scope": 77
+    "modeled": 570,
+    "partial": 44,
+    "out-of-scope": 78
   },
   "unsupportedSpells": [],
   "itemCoverage": {
@@ -25,33 +25,33 @@
     "modeled": 5
   },
   "championSourceCoverage": {
-    "out-of-scope": 130,
-    "partial": 403,
-    "modeled": 332
+    "out-of-scope": 131,
+    "modeled": 690,
+    "partial": 44
   },
   "reviewedChampionSourceCount": 865,
   "unreviewedChampionSourceCount": 0,
   "reviewDisposition": {
-    "out-of-scope": 165,
-    "template": 1171,
-    "custom": 109
+    "out-of-scope": 197,
+    "template": 1112,
+    "custom": 55
   },
   "effectFamilies": {
-    "direct-damage": 662,
-    "cooldown-modifier": 32,
-    "shield-with-lockout": 52,
-    "timed-stat-modifier": 124,
-    "resistance-modifier": 19,
-    "attack-cycle": 10,
-    "conditional-amplifier": 41,
-    "stacking-proc": 50,
-    "limited-attack-state": 36,
-    "scheduled-damage": 37,
-    "on-hit": 57,
-    "timed-on-hit": 21,
+    "direct-damage": 492,
+    "shield-with-lockout": 64,
+    "timed-stat-modifier": 186,
+    "resistance-modifier": 26,
+    "cooldown-modifier": 52,
+    "attack-cycle": 11,
+    "conditional-amplifier": 40,
+    "limited-attack-state": 76,
+    "stacking-proc": 30,
+    "on-hit": 75,
+    "scheduled-damage": 16,
+    "timed-on-hit": 9,
     "arm-next-hit": 18,
+    "mark-and-consume": 12,
     "automatic-attack-sequence": 3,
-    "mark-and-consume": 7,
     "multi-hit-action": 2
   },
   "unknownCalculationParts": {
@@ -80,12 +80,39 @@
       ]
     },
     {
+      "id": "champion:13:Q",
+      "name": "Ryze Q - Overload",
+      "reviewedPatch": "16.24",
+      "changes": [
+        "APRatio was removed (was 0.6).",
+        "MovementSpeedAmount: 30 / 35 / 40 / 45 / 50 -> 28 / 32 / 36 / 40 / 44",
+        "formula:QDamageCalc changed."
+      ]
+    },
+    {
+      "id": "champion:13:E",
+      "name": "Ryze E - Spell Flux",
+      "reviewedPatch": "16.24",
+      "changes": [
+        "APRatio was removed (was 0.6).",
+        "formula:EDamageCalc changed."
+      ]
+    },
+    {
       "id": "champion:35:P",
       "name": "Shaco P - Backstab",
       "reviewedPatch": "16.24",
       "changes": [
         "formula:ShivDamage changed.",
         "formula:ShivDamageExecute changed."
+      ]
+    },
+    {
+      "id": "champion:61:Q",
+      "name": "Orianna Q - Command: Attack",
+      "reviewedPatch": "16.24",
+      "changes": [
+        "Values could not be read from the patch data: TotalDamage is not in the patch data"
       ]
     },
     {
@@ -141,11 +168,28 @@
       ]
     },
     {
+      "id": "champion:166:E",
+      "name": "Akshan E - Heroic Swing",
+      "reviewedPatch": "16.24",
+      "changes": [
+        "Values could not be read from the patch data: OnHitRatio is not in the patch data"
+      ]
+    },
+    {
       "id": "champion:166:R",
       "name": "Akshan R - Comeuppance",
       "reviewedPatch": "16.24",
       "changes": [
         "OnHitRatio was removed (was 0.3)."
+      ]
+    },
+    {
+      "id": "champion:235:Q",
+      "name": "Senna Q - Piercing Darkness",
+      "reviewedPatch": "16.24",
+      "changes": [
+        "BADDamageRatio was removed (was 0.6).",
+        "formula:TotalDamage changed."
       ]
     },
     {
@@ -162,6 +206,14 @@
       "reviewedPatch": "16.24",
       "changes": [
         "Values could not be read from the patch data: Count is not in the patch data"
+      ]
+    },
+    {
+      "id": "champion:800:W",
+      "name": "Mel W - Rebuttal",
+      "reviewedPatch": "16.24",
+      "changes": [
+        "Values could not be read from the patch data: MaxRetaliation is not in the patch data"
       ]
     },
     {
@@ -187,16 +239,36 @@
       "name": "Xin Zhao Q - Three Talon Strike"
     },
     {
+      "id": "champion:5:E",
+      "name": "Xin Zhao E - Audacious Charge"
+    },
+    {
       "id": "champion:7:Q",
       "name": "LeBlanc Q - Sigil of Malice"
+    },
+    {
+      "id": "champion:7:W",
+      "name": "LeBlanc W - Distortion"
     },
     {
       "id": "champion:7:R",
       "name": "LeBlanc R - Mimic"
     },
     {
+      "id": "champion:10:Q",
+      "name": "Kayle Q - Radiant Blast"
+    },
+    {
+      "id": "champion:10:R",
+      "name": "Kayle R - Divine Judgment"
+    },
+    {
       "id": "champion:11:R",
       "name": "Master Yi R - Highlander"
+    },
+    {
+      "id": "champion:13:W",
+      "name": "Ryze W - Rune Prison"
     },
     {
       "id": "champion:14:R",
@@ -219,12 +291,24 @@
       "name": "Cho'Gath E - Vorpal Spikes"
     },
     {
+      "id": "champion:33:W",
+      "name": "Rammus W - Defensive Ball Curl"
+    },
+    {
       "id": "champion:35:W",
       "name": "Shaco W - Jack In The Box"
     },
     {
+      "id": "champion:38:Q",
+      "name": "Kassadin Q - Null Sphere"
+    },
+    {
       "id": "champion:38:R",
       "name": "Kassadin R - Riftwalk"
+    },
+    {
+      "id": "champion:39:Q",
+      "name": "Irelia Q - Bladesurge"
     },
     {
       "id": "champion:39:W",
@@ -239,8 +323,28 @@
       "name": "Corki R - Missile Barrage"
     },
     {
+      "id": "champion:50:W",
+      "name": "Swain W - Vision of Empire"
+    },
+    {
       "id": "champion:51:P",
       "name": "Caitlyn P - Headshot"
+    },
+    {
+      "id": "champion:51:Q",
+      "name": "Caitlyn Q - Piltover Peacemaker"
+    },
+    {
+      "id": "champion:56:R",
+      "name": "Nocturne R - Paranoia"
+    },
+    {
+      "id": "champion:57:Q",
+      "name": "Maokai Q - Bramble Smash"
+    },
+    {
+      "id": "champion:61:W",
+      "name": "Orianna W - Command: Dissonance"
     },
     {
       "id": "champion:62:P",
@@ -253,6 +357,10 @@
     {
       "id": "champion:64:W",
       "name": "Lee Sin W - Safeguard / Iron Will"
+    },
+    {
+      "id": "champion:64:R",
+      "name": "Lee Sin R - Dragon's Rage"
     },
     {
       "id": "champion:67:Q",
@@ -271,8 +379,32 @@
       "name": "Rumble R - The Equalizer"
     },
     {
+      "id": "champion:69:Q",
+      "name": "Cassiopeia Q - Noxious Blast"
+    },
+    {
       "id": "champion:69:E",
       "name": "Cassiopeia E - Twin Fang"
+    },
+    {
+      "id": "champion:69:R",
+      "name": "Cassiopeia R - Petrifying Gaze"
+    },
+    {
+      "id": "champion:75:Q",
+      "name": "Nasus Q - Siphoning Strike"
+    },
+    {
+      "id": "champion:76:R",
+      "name": "Nidalee R - Aspect Of The Cougar"
+    },
+    {
+      "id": "champion:81:W",
+      "name": "Ezreal W - Essence Flux"
+    },
+    {
+      "id": "champion:81:R",
+      "name": "Ezreal R - Trueshot Barrage"
     },
     {
       "id": "champion:82:Q",
@@ -281,6 +413,18 @@
     {
       "id": "champion:83:P",
       "name": "Yorick P - Shepherd of Souls"
+    },
+    {
+      "id": "champion:85:E",
+      "name": "Kennen E - Lightning Rush"
+    },
+    {
+      "id": "champion:85:R",
+      "name": "Kennen R - Slicing Maelstrom"
+    },
+    {
+      "id": "champion:101:Q",
+      "name": "Xerath Q - Arcanopulse"
     },
     {
       "id": "champion:104:Q",
@@ -303,6 +447,14 @@
       "name": "Varus W - Blighted Quiver"
     },
     {
+      "id": "champion:111:Q",
+      "name": "Nautilus Q - Dredge Line"
+    },
+    {
+      "id": "champion:112:Q",
+      "name": "Viktor Q - Siphon Power"
+    },
+    {
       "id": "champion:112:R",
       "name": "Viktor R - Arcane Storm"
     },
@@ -311,8 +463,20 @@
       "name": "Fiora R - Grand Challenge"
     },
     {
+      "id": "champion:115:W",
+      "name": "Ziggs W - Satchel Charge"
+    },
+    {
       "id": "champion:121:P",
       "name": "Kha'Zix P - Unseen Threat"
+    },
+    {
+      "id": "champion:121:W",
+      "name": "Kha'Zix W - Void Spike"
+    },
+    {
+      "id": "champion:121:E",
+      "name": "Kha'Zix E - Leap"
     },
     {
       "id": "champion:122:P",
@@ -331,6 +495,14 @@
       "name": "Syndra P - Transcendent"
     },
     {
+      "id": "champion:134:W",
+      "name": "Syndra W - Force of Will"
+    },
+    {
+      "id": "champion:134:E",
+      "name": "Syndra E - Scatter the Weak"
+    },
+    {
       "id": "champion:136:Q",
       "name": "Aurelion Sol Q - Breath of Light"
     },
@@ -343,12 +515,20 @@
       "name": "Kai'Sa Q - Icathian Rain"
     },
     {
+      "id": "champion:147:E",
+      "name": "Seraphine E - Beat Drop"
+    },
+    {
       "id": "champion:150:Q",
       "name": "Gnar Q - Boomerang Throw / Boulder Toss"
     },
     {
       "id": "champion:157:P",
       "name": "Yasuo P - Way of the Wanderer"
+    },
+    {
+      "id": "champion:157:Q",
+      "name": "Yasuo Q - Steel Tempest"
     },
     {
       "id": "champion:161:P",
@@ -367,12 +547,24 @@
       "name": "Zeri W - Ultrashock Laser"
     },
     {
+      "id": "champion:223:Q",
+      "name": "Tahm Kench Q - Tongue Lash"
+    },
+    {
+      "id": "champion:233:Q",
+      "name": "Briar Q - Head Rush"
+    },
+    {
       "id": "champion:233:E",
       "name": "Briar E - Chilling Scream"
     },
     {
       "id": "champion:236:P",
       "name": "Lucian P - Lightslinger"
+    },
+    {
+      "id": "champion:236:Q",
+      "name": "Lucian Q - Piercing Light"
     },
     {
       "id": "champion:245:Q",
@@ -383,20 +575,52 @@
       "name": "Qiyana Q - Elemental Wrath / Edge of Ixtal"
     },
     {
+      "id": "champion:254:E",
+      "name": "Vi E - Relentless Force"
+    },
+    {
       "id": "champion:266:W",
       "name": "Aatrox W - Infernal Chains"
+    },
+    {
+      "id": "champion:268:W",
+      "name": "Azir W - Arise!"
     },
     {
       "id": "champion:412:E",
       "name": "Thresh E - Flay"
     },
     {
+      "id": "champion:412:R",
+      "name": "Thresh R - The Box"
+    },
+    {
+      "id": "champion:427:Q",
+      "name": "Ivern Q - Rootcaller"
+    },
+    {
       "id": "champion:427:W",
       "name": "Ivern W - Brushmaker"
     },
     {
+      "id": "champion:427:E",
+      "name": "Ivern E - Triggerseed"
+    },
+    {
+      "id": "champion:432:Q",
+      "name": "Bard Q - Cosmic Binding"
+    },
+    {
+      "id": "champion:518:E",
+      "name": "Neeko E - Tangle-Barbs"
+    },
+    {
       "id": "champion:777:P",
       "name": "Yone P - Way of the Hunter"
+    },
+    {
+      "id": "champion:777:Q",
+      "name": "Yone Q - Mortal Steel"
     },
     {
       "id": "champion:799:P",
@@ -419,8 +643,24 @@
       "name": "Locke Q - Ritual Nails"
     },
     {
+      "id": "champion:805:W",
+      "name": "Locke W - Soul Ignition"
+    },
+    {
       "id": "champion:805:E",
       "name": "Locke E - Ashen Pursuit"
+    },
+    {
+      "id": "champion:876:R",
+      "name": "Lillia R - Lilting Lullaby"
+    },
+    {
+      "id": "champion:893:E",
+      "name": "Aurora E - The Weirding"
+    },
+    {
+      "id": "champion:893:R",
+      "name": "Aurora R - Between Worlds"
     },
     {
       "id": "champion:897:W",

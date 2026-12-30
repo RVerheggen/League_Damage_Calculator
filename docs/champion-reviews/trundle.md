@@ -27,7 +27,7 @@ It only restores health or mana.
 
 ## Q - Chomp
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: ec173ce797aaacae3ddb2810e65013f9e4ddaaafffef0c2bd050003c5f3b2cf4
 
@@ -36,27 +36,37 @@ Description signature: ec173ce797aaacae3ddb2810e65013f9e4ddaaafffef0c2bd050003c5
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet.
+All values come from the patch data. Set "Chomp" on the champion. All values come from the patch data.
 
-### Chomp Primary Damage
+### Chomp Attack damage
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
 - Coverage: modeled
-- Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Template or handler: timed-stat-modifier
+- Reason: All values come from the patch data.
 
-The structured primary CommunityDragon calculation is executable.
+20 / 25 / 30 / 35 / 40
 
-### Chomp Remaining Combat Behavior
+### Chomp
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: timed-on-hit
-- Reason: The full patch description is retained and assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: limited-attack-state
+- Reason: All values come from the patch data.
 
-Trundle's next Attack deals physical damage and briefly Slows by %, then Trundle gains Attack Damage for seconds and the enemy loses Attack Damage for the same duration.
+10 / 30 / 50 / 70 / 90 + 15 / 25 / 35 / 45 / 55% total AD
+
+### Chomp Attack damage
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: Set "Chomp" on the champion. All values come from the patch data.
+
+-10 / -12.5 / -15 / -17.5 / -20
 
 ## W - Frozen Domain
 
@@ -106,7 +116,7 @@ Trundle creates an icy pillar for seconds, briefly Knocking Back enemies directl
 
 ## R - Subjugate
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 16387f207c9eb87c6260bc3c63e4f7a11bb8a83fb41c36e115788b04efd2304d
 
@@ -115,7 +125,7 @@ Description signature: 16387f207c9eb87c6260bc3c63e4f7a11bb8a83fb41c36e115788b04e
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Every hit of this ability can be chosen. Not included yet: Also open: changes to armor or magic resist.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. Set "Subjugate" on the champion. All values come from the patch data.
 
 ### Subjugate Damage
 
@@ -123,16 +133,16 @@ Every hit of this ability can be chosen. Not included yet: Also open: changes to
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: Every hit of this ability can be chosen.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
 All damage parts come from the patch data.
 
-### Subjugate Other Effects
+### Subjugate Theft
 
-- Relevance: attacker
-- Disposition: custom
-- Coverage: unsupported
-- Template or handler: champion:48:R:review-required
-- Reason: Not included yet: Also open: changes to armor or magic resist.
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: resistance-modifier
+- Reason: Set "Subjugate" on the champion. All values come from the patch data.
 
-Also open: changes to armor or magic resist.
+a share of the target's armor and magic resist, half at once and the rest over the drain

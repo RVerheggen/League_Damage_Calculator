@@ -10,19 +10,37 @@ import type { FormulaNode } from "../src/domain/formula.ts";
  *   "Damage*^Bonus"                    multiplied by (1 + Bonus)
  *   "=Share%max"                       a share the patch data stores as a fraction without marking it as one
  *   "spell.OtherSpell:Damage"          a calculation that belongs to another spell record
+ *   "NewName|OldName"                  a value that has another name in older patches
+ *   "!Share"                           the number exactly as it is stored, whatever the text around it does
+ *   "#bonusAttackSpeed/ASPerTick"      a stat of the champion, or any other value, divided by a fixed value
  */
 type Count = string | RegExp | number;
-type PartOptions = { type?: DamageType; label?: string; when?: DamageCondition[]; atLeast?: string };
+type PartOptions = {
+  type?: DamageType; label?: string; when?: DamageCondition[]; atLeast?: string;
+  /** What a critical strike deals instead. Adds a control for the number of critical hits. */
+  crit?: string;
+  /** The share of on-hit damage each hit applies. It grows to the second value along with the damage. A name with "?" may be absent. */
+  onHit?: string | number; onHitTo?: string;
+  /** Another ability whose rank decides the values, and how many ranks it has. */
+  rank?: { key: string; ranks: number; free?: number };
+  /** The share of the damage that is left without any charge. */
+  uncharged?: number;
+};
 type HealthBand = { above?: string | RegExp; below?: string | RegExp };
 type PartSource = PartOptions & HealthBand & {
   value: string;
   to?: string;
   by?: "charge" | { missingHealthFrom?: string | RegExp | number };
   hits?: { option?: string; minus?: number; constant?: Count };
+  /** Every further hit deals this share of the first hit more or less than the one before it. */
+  grows?: string;
+  fades?: string;
 };
 type OptionSource = Omit<ActionParameterDefinition, "defaultValue" | "max"> & { defaultValue?: boolean | number | string; max?: Count };
 export type Fragment = { options?: OptionSource[]; parts?: PartSource[]; recast?: DamageCondition[]; gap?: string; covered?: string };
 
+/** Stands for every behavior that the text of an ability can mention. */
+const EVERYTHING = "everything";
 const flag = (id: string, value: boolean | string = true): DamageCondition => ({ parameter: id, values: [value] });
 const within = (condition: DamageCondition, fragments: Fragment[]): Fragment => ({
   options: fragments.flatMap((entry) => entry.options ?? []).map((option) => ({ ...option, when: [...(option.when ?? []), condition] })),
@@ -43,7 +61,7 @@ export const either = (id: string, label: string, base: string | Fragment[], upg
   return { options: [{ id, type: "boolean", label, defaultValue }, ...off.options!, ...on.options!], parts: [...off.parts!, ...on.parts!], recast: [...off.recast!, ...on.recast!] };
 };
 /** The same hit repeated. Without a maximum the user decides how long it lasts, starting from one. */
-export const repeat = (value: string, label: string, max: Count, options: PartOptions & { first?: string; min?: number; start?: number; to?: string; id?: string } = {}): Fragment => {
+export const repeat = (value: string, label: string, max: Count, options: PartOptions & { first?: string; min?: number; start?: number; to?: string; id?: string; grows?: string; fades?: string } = {}): Fragment => {
   const { first, min = 1, start, to, id = "hits", ...rest } = options;
   return {
     options: [{ id, type: "number", label, min, max, step: 1, ...(start === undefined ? {} : { defaultValue: start }) }],
@@ -82,10 +100,14 @@ export const recast = (first: Fragment[], second: Fragment[], labels: [string, s
 export const repeatable = (value: string): Fragment => ({
   options: [{ id: "recast", type: "boolean", label: "Recast", defaultValue: false }], parts: [{ value }], recast: [flag("recast")],
 });
+/** A control that only matters for a later step, such as an attack that this ability empowers. */
+export const option = (id: string, label: string, defaultValue: boolean): Fragment => ({ options: [{ id, type: "boolean", label, defaultValue }] });
 /** Something the options above still leave out, which keeps the ability marked as partly modeled. */
 export const gap = (text: string): Fragment => ({ gap: text });
 /** A behavior the text mentions that the passive catalog already includes, named as in `otherEffects`. */
 export const covered = (behavior: string): Fragment => ({ covered: behavior });
+/** Somebody read the whole text: nothing in it counts beyond the parts listed here, except what the sentence says is missing. */
+export const reviewed = (text?: string): Fragment => ({ ...(text ? { gap: text } : {}), covered: EVERYTHING });
 
 export type AbilitySource = {
   /** Ranks this ability can reach. The files also hold values for ranks that do not exist. */
@@ -95,7 +117,9 @@ export type AbilitySource = {
   data: (name: string) => number[] | null;
 };
 
-const healthKeys = { max: "maxHealth", current: "currentHealth", missing: "missingHealth" } as const;
+/** The limit of a control for critical hits when the number of hits depends on stats. */
+const OPEN_CRITS = 50;
+const healthKeys = { max: "maxHealth", bonus: "bonusHealth", current: "currentHealth", missing: "missingHealth" } as const;
 const words: Record<string, number> = { two: 2, twice: 2, second: 2, three: 3, third: 3, four: 4, five: 5, six: 6, ten: 10 };
 const literal = (value: number): FormulaNode => ({ type: "literal", value });
 const product = (...nodes: FormulaNode[]): FormulaNode => nodes.length === 1 ? nodes[0] : { type: "product", nodes };
@@ -121,7 +145,9 @@ export function valueReader(source: AbilitySource) {
     if (node.type === "ranked") return { ...node, values: node.values.slice(0, source.ranks) };
     return "nodes" in node ? { ...node, nodes: node.nodes.map(existingRanks) } : "node" in node ? { ...node, node: existingRanks(node.node) } : node;
   };
-  const lookup = (name: string) => {
+  const lookup = (names: string): { formula: FormulaNode; isPercent: boolean } => {
+    const [name, ...earlier] = names.split("|");
+    if (earlier.length && !source.calculation(name) && !source.data(name)) return lookup(earlier.join("|"));
     const calculation = source.calculation(name);
     if (calculation) {
       if (calculation.unresolvedParts.length) throw new Error(`${name} uses parts that cannot be read: ${calculation.unresolvedParts.join(", ")}`);
@@ -132,8 +158,13 @@ export function valueReader(source: AbilitySource) {
     return { formula: { type: "ranked", values } as FormulaNode, isPercent: false };
   };
   const factor = (text: string, shareOfHealth: boolean): FormulaNode => {
+    const [numerator, divisor] = text.split("/");
+    if (divisor) return product(factor(numerator, shareOfHealth), literal(1 / constant(divisor)));
+    if (text.startsWith("#")) return { type: "stat", key: text.slice(1) };
+    if (text.startsWith("!")) return lookup(text.slice(1)).formula;
     const operator = /^[~^=]/.test(text) ? text[0] : "";
     const name = operator ? text.slice(1) : text;
+    if (operator === "/") return literal(1 / constant(name));
     const { formula, isPercent } = lookup(name);
     const token = tokenFor(source.description, name);
     if (shareOfHealth && operator !== "=" && !isPercent && !token?.percent) throw new Error(`${name} is not shown as a percentage`);
@@ -143,7 +174,7 @@ export function valueReader(source: AbilitySource) {
     return operator === "^" ? sum(literal(1), scaled) : scaled;
   };
   const value = (text: string): FormulaNode => sum(...text.split(" + ").map((term) => {
-    const [body, share] = term.split("%") as [string, keyof typeof healthKeys | undefined];
+    const [body, share] = term.split(/%(?=\w+$)/) as [string, keyof typeof healthKeys | undefined];
     const nodes = body.split("*").map((entry, index) => factor(entry, Boolean(share) && index === 0));
     if (share && !healthKeys[share]) throw new Error(`Unknown health share ${share}`);
     return product(...nodes, ...(share ? [{ type: "target-stat", key: healthKeys[share] } as FormulaNode] : []));
@@ -164,12 +195,13 @@ export function valueReader(source: AbilitySource) {
     const amount = constant(from);
     return typeof from === "string" ? amount : amount / 100;
   };
-  const typeOf = (text: string) => text.split(/ \+ |\*/).map((entry) => entry.replace(/^[~^=]|%.*$/g, "")).map((name) => taggedType(source.description, name)).find((type) => type !== null);
+  const typeOf = (text: string) => text.split(/ \+ |\*/).map((entry) => entry.replace(/^[~^=!#]|[%/].*$/g, "")).map((name) => taggedType(source.description, name)).find((type) => type !== null);
   return { value, constant, health, typeOf };
 }
 
 export function compileAbilityDamage(fragments: Fragment[], source: AbilitySource): { damage: AbilityDamageDefinition; parameters: ActionParameterDefinition[]; gap?: string; covered: string[] } {
-  const { value, constant, health, typeOf } = valueReader(source);
+  const reader = valueReader(source);
+  const { value, constant, health } = reader;
   /** A plain number, optionally one lower, or null when it depends on rank or stats. */
   const fixed = (node: FormulaNode): number | null => {
     const values = node.type === "literal" ? [node.value] : node.type === "ranked" ? node.values.slice(0, source.ranks) : null;
@@ -197,6 +229,11 @@ export function compileAbilityDamage(fragments: Fragment[], source: AbilitySourc
     if (!Number.isFinite(maximum) || maximum < (option.min ?? 0)) throw new Error(`${option.label} has no usable maximum`);
     return { ...option, max: Math.floor(maximum), defaultValue: defaultValue ?? Math.floor(maximum) };
   });
+  const crits = fragments.flatMap((fragment) => fragment.parts ?? []).filter((part) => part.crit);
+  if (crits.length) {
+    const maximum = crits.reduce((total, { hits }) => total + (hits?.option ? parameters.find((entry) => entry.id === hits.option)?.max ?? OPEN_CRITS : 1) - (hits?.minus ?? 0), 0);
+    parameters.push({ id: "criticalHits", type: "number", label: "Critical hits", min: 0, max: maximum, step: 1, defaultValue: 0, ...(crits.every((part) => part.when?.length && JSON.stringify(part.when) === JSON.stringify(crits[0].when)) ? { when: crits[0].when } : {}) });
+  }
   const unique = [...new Map(parameters.map((entry) => {
     const shared = parameters.filter((other) => other.id === entry.id);
     const { when, ...rest } = entry;
@@ -204,25 +241,37 @@ export function compileAbilityDamage(fragments: Fragment[], source: AbilitySourc
     return [entry.id, when && shared.every((other) => JSON.stringify(other.when) === JSON.stringify(when)) ? entry : rest];
   })).values()];
   const parts = fragments.flatMap((fragment) => fragment.parts ?? []).map((part): AbilityDamagePart => {
+    const { value, typeOf } = part.rank ? valueReader({ ...source, ranks: part.rank.ranks }) : reader;
     let formula = value(part.value);
     const damageType = part.type ?? typeOf(part.value);
     if (!damageType) throw new Error(`No damage type is known for ${part.value}`);
+    let position: FormulaNode | undefined;
     if (part.to) {
       const fullAt = part.by !== "charge" && part.by?.missingHealthFrom;
       const remaining = typeof fullAt === "number" ? fullAt : fullAt ? health(fullAt) : 0;
       formula = {
-        type: "between", from: formula, to: value(part.to), scale: part.by === "charge" ? "charge or distance" : "target missing health",
+        type: "between", from: part.uncharged === undefined ? formula : product(formula, literal(part.uncharged)), to: value(part.to), scale: part.by === "charge" ? "charge or distance" : "target missing health",
         position: part.by === "charge" ? { type: "input", key: "chargePercent", coefficient: 0.01 } : { type: "target-stat", key: "missingHealthShare", coefficient: 1 / (1 - remaining) },
       };
+      position = formula.position;
     }
     if (part.atLeast) formula = { type: "max", nodes: [formula, value(part.atLeast)] };
     const limit = part.hits?.option ? limits.get(part.hits.option) : undefined;
     const chosen: FormulaNode | undefined = part.hits?.option ? { type: "input", key: part.hits.option, ...(limit ? { fallback: Number.MAX_SAFE_INTEGER } : {}) } : undefined;
     const counted: FormulaNode | undefined = chosen && limit ? { type: "min", nodes: [chosen, limit] } : chosen;
+    const change = part.grows ?? part.fades;
+    // Hits that change by a fixed step are worth the average of the first and the last one.
+    if (change && counted) formula = product(formula, sum(literal(1), product(literal(part.grows ? 0.5 : -0.5), value(change), sum(counted, literal(-1)))));
+    const share = (text: string | number): FormulaNode | undefined => typeof text === "number" ? literal(text)
+      : !text.endsWith("?") ? value(text) : source.data(text.slice(0, -1)) ? value(text.slice(0, -1)) : undefined;
+    const onHit = part.onHit === undefined ? undefined : share(part.onHit);
     return {
       ...(part.label ? { label: part.label } : {}),
       damageType,
       formula,
+      ...(part.crit ? { crit: value(part.crit) } : {}),
+      ...(onHit ? { onHit: part.onHitTo && position ? { type: "between", from: onHit, to: value(part.onHitTo), position, scale: "target missing health" } as FormulaNode : onHit } : {}),
+      ...(part.rank ? { rankOf: part.rank.key, ...(part.rank.free ? { freeRanks: part.rank.free } : {}) } : {}),
       ...(counted ? { hits: part.hits?.minus ? sum(counted, literal(-part.hits.minus)) : counted } : {}),
       ...(part.when?.length ? { when: part.when } : {}),
       ...(part.above ? { aboveHealth: health(part.above) } : {}),
@@ -247,11 +296,12 @@ const otherEffects: Array<[RegExp, string]> = [
 
 /** Lists what the ability text still promises beyond the damage parts, so an ability is never called complete by accident. */
 export function remainingBehavior(description: string, damage: string, gap?: string, dataNames: string[] = [], covered: string[] = []) {
-  const found = otherEffects.filter(([pattern, label]) => pattern.test(description) && !covered.includes(label)).map(([, label]) => label);
-  if (/critical/i.test(description) && !damage.includes("Crit")) found.push("critical strikes.");
+  const found = covered.includes(EVERYTHING) ? [] : otherEffects.filter(([pattern, label]) => pattern.test(description) && !covered.includes(label)).map(([, label]) => label);
+  const mentions = (label: string) => { if (!covered.includes(label) && !covered.includes(EVERYTHING)) found.push(label); };
+  if (/critical/i.test(description) && !/Crit|"crit":/.test(damage)) mentions("critical strikes.");
   // The text rarely mentions it, but the patch data names the share of on-hit effects an ability applies.
-  if (dataNames.some((name) => /OnHit(?:Ratio|Multiplier|DamageReduction)$/i.test(name))) found.push("on-hit effects at reduced strength.");
-  if (/unknownStat|MoveSpeed|resource\d/.test(damage)) found.push("scaling with a stat the calculator does not track.");
-  if (/"type":"counter"/.test(damage)) found.push("scaling with stacks collected during the game.");
+  if (!damage.includes('"onHit":') && dataNames.some((name) => /OnHit(?:Ratio|Multiplier|DamageReduction)$/i.test(name))) mentions("on-hit effects at reduced strength.");
+  if (/unknownStat|MoveSpeed|resource\d/.test(damage)) mentions("scaling with a stat the calculator does not track.");
+  if (/"type":"counter"/.test(damage)) mentions("scaling with stacks collected during the game.");
   return [...(gap ? [gap] : []), ...(found.length ? [`Also open: ${found.map((entry) => entry.slice(0, -1)).join(", ")}.`] : [])];
 }

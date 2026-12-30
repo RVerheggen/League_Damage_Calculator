@@ -27,7 +27,7 @@ Set "Packmates" on the champion. All values come from the patch data.
 
 ## Q - Darkin Daggers
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 118effa8303ce166bc202b529a646b3c80db6fa42e63078440612db6a278fbf2
 
@@ -36,7 +36,7 @@ Description signature: 118effa8303ce166bc202b529a646b3c80db6fa42e63078440612db6a
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Every hit of this ability can be chosen. Not included yet: The recast does not remove bleed damage that the first cast already counted, and packmates are not included.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. All values come from the patch data. Set the number of packmates on the champion.
 
 ### Darkin Daggers Damage
 
@@ -44,19 +44,49 @@ Every hit of this ability can be chosen. Not included yet: The recast does not r
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: Every hit of this ability can be chosen.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
 All damage parts come from the patch data.
 
-### Darkin Daggers Other Effects
+### Darkin Daggers
 
-- Relevance: attacker
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: scheduled-damage
+- Reason: All values come from the patch data.
+
+35 / 60 / 85 / 110 / 135 + 80% bonus AD over 5 seconds
+
+### Darkin Daggers
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: scheduled-damage
+- Reason: All values come from the patch data.
+
+35 / 60 / 85 / 110 / 135 + 80% bonus AD over 5 seconds
+
+### Darkin Daggers Recast
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: scheduled-damage
+- Reason: All values come from the patch data.
+
+deals the rest of the bleed at once
+
+### Darkin Daggers
+
+- Relevance: both
 - Disposition: custom
-- Coverage: unsupported
-- Template or handler: champion:950:Q:review-required
-- Reason: Not included yet: The recast does not remove bleed damage that the first cast already counted, and packmates are not included.
+- Coverage: modeled
+- Template or handler: none
+- Reason: Set the number of packmates on the champion.
 
-The recast does not remove bleed damage that the first cast already counted, and packmates are not included.
+Set the number of packmates on the champion.
 
 ## W - The Call of the Pack
 

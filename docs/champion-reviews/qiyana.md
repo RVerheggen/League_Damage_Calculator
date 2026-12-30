@@ -73,7 +73,7 @@ Set "Enchanted weapon" on the champion. All values come from the patch data.
 
 ## E - Audacity
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 6a2aba25cbd810d789b64cf528087b95a984b429220d48121dd1a57b3322ee0a
 
@@ -82,27 +82,17 @@ Description signature: 6a2aba25cbd810d789b64cf528087b95a984b429220d48121dd1a57b3
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Audacity Primary Damage
+### Audacity Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Audacity Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Qiyana dashes through an enemy and deals physical damage to them.
+All damage parts come from the patch data.
 
 ## R - Supreme Display of Talent
 

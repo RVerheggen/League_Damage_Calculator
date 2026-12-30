@@ -73,7 +73,7 @@ All values come from the patch data.
 
 ## E - Defile
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: cc2f283fe0b570a16deec4d0ed27ad217e0e330daff9e833f805be4b5ee98f7a
 
@@ -82,7 +82,7 @@ Description signature: cc2f283fe0b570a16deec4d0ed27ad217e0e330daff9e833f805be4b5
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Every hit of this ability can be chosen. Not included yet: Also open: its passive part.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. The passive part only restores mana.
 
 ### Defile Damage
 
@@ -90,23 +90,23 @@ Every hit of this ability can be chosen. Not included yet: Also open: its passiv
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: Every hit of this ability can be chosen.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
 All damage parts come from the patch data.
 
-### Defile Other Effects
+### Defile
 
-- Relevance: attacker
-- Disposition: custom
-- Coverage: unsupported
-- Template or handler: champion:30:E:review-required
-- Reason: Not included yet: Also open: its passive part.
+- Relevance: neither
+- Disposition: out-of-scope
+- Coverage: out-of-scope
+- Template or handler: none
+- Reason: This does not change the damage of a combo.
 
-Also open: its passive part.
+The passive part only restores mana.
 
 ## R - Requiem
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 6a09bff23f766a9dded02e552de4f5581dbeec9c9702b4829a82239cf58df786
 
@@ -115,24 +115,14 @@ Description signature: 6a09bff23f766a9dded02e552de4f5581dbeec9c9702b4829a82239cf
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Requiem Primary Damage
+### Requiem Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Requiem Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Karthus channels for 3 seconds, then deals magic damage to enemy champions, regardless of distance.
+All damage parts come from the patch data.

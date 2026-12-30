@@ -27,7 +27,7 @@ Set "Crossed the ring" on a combo step. All values come from the patch data.
 
 ## Q - Five Point Strike
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: dfa034d04a4a96e453603927a5fd6c8c7a9375ba4b8ecdc4481b0c07afc84ea2
 
@@ -36,27 +36,17 @@ Description signature: dfa034d04a4a96e453603927a5fd6c8c7a9375ba4b8ecdc4481b0c07a
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Five Point Strike Primary Damage
+### Five Point Strike Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Five Point Strike Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Akali slings kunai in an arc, dealing magic damage and Slowing enemies at the tip by % for seconds.
+All damage parts come from the patch data.
 
 ## W - Twilight Shroud
 
@@ -106,7 +96,7 @@ All damage parts come from the patch data.
 
 ## R - Perfect Execution
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: fc46ee8458b10fa7540643c7f66045d1d191045caf1e377ed3053c44c7b3d1d2
 
@@ -115,7 +105,7 @@ Description signature: fc46ee8458b10fa7540643c7f66045d1d191045caf1e377ed3053c44c
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Every hit of this ability can be chosen. Not included yet: Also open: the kill threshold or kill bonus.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. Besides the damage it only moves her.
 
 ### Perfect Execution Damage
 
@@ -123,16 +113,16 @@ Every hit of this ability can be chosen. Not included yet: Also open: the kill t
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: Every hit of this ability can be chosen.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
 All damage parts come from the patch data.
 
-### Perfect Execution Other Effects
+### Perfect Execution
 
-- Relevance: attacker
-- Disposition: custom
-- Coverage: unsupported
-- Template or handler: champion:84:R:review-required
-- Reason: Not included yet: Also open: the kill threshold or kill bonus.
+- Relevance: neither
+- Disposition: out-of-scope
+- Coverage: out-of-scope
+- Template or handler: none
+- Reason: This does not change the damage of a combo.
 
-Also open: the kill threshold or kill bonus.
+Besides the damage it only moves her.

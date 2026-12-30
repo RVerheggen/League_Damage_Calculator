@@ -27,7 +27,7 @@ All values come from the patch data.
 
 ## Q - Blooming Blows
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: d928cfae09732dd34c8b8fe5420ddd9aebdce31aca61dcbab0178fe1a913a82f
 
@@ -36,7 +36,7 @@ Description signature: d928cfae09732dd34c8b8fe5420ddd9aebdce31aca61dcbab0178fe1a
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Every hit of this ability can be chosen. Not included yet: Also open: its passive part.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. The passive part only changes move speed.
 
 ### Blooming Blows Damage
 
@@ -44,19 +44,19 @@ Every hit of this ability can be chosen. Not included yet: Also open: its passiv
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: Every hit of this ability can be chosen.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
 All damage parts come from the patch data.
 
-### Blooming Blows Other Effects
+### Blooming Blows
 
-- Relevance: attacker
-- Disposition: custom
-- Coverage: unsupported
-- Template or handler: champion:876:Q:review-required
-- Reason: Not included yet: Also open: its passive part.
+- Relevance: neither
+- Disposition: out-of-scope
+- Coverage: out-of-scope
+- Template or handler: none
+- Reason: This does not change the damage of a combo.
 
-Also open: its passive part.
+The passive part only changes move speed.
 
 ## W - Watch Out! Eep!
 
@@ -83,7 +83,7 @@ All damage parts come from the patch data.
 
 ## E - Swirlseed
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 424f9f07a26b82b93d2bf90b3ce43604b79ef49b205ff9ea48e69f5142a9e08e
 
@@ -92,27 +92,17 @@ Description signature: 424f9f07a26b82b93d2bf90b3ce43604b79ef49b205ff9ea48e69f514
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Swirlseed Primary Damage
+### Swirlseed Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Swirlseed Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Lillia lobs a swirlseed overhead, dealing magic damage where it lands and revealing and Slowing them by % for seconds. If no enemies are hit, the seed rolls until it hits an enemy or collides with terrain.
+All damage parts come from the patch data.
 
 ## R - Lilting Lullaby
 
@@ -125,24 +115,24 @@ Description signature: 548e56351d2d5296612e1a79482f2de8106b5de5a79e0009e31dd3044
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
+All values come from the patch data. Not included yet: The extra damage counts for the next hit, even when that hit comes before the target sleeps.
 
-### Lilting Lullaby Primary Damage
+### Lilting Lullaby
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
 - Coverage: modeled
-- Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Template or handler: limited-attack-state
+- Reason: All values come from the patch data.
 
-The structured primary CommunityDragon calculation is executable.
+100 / 150 / 200 / 250 / 300 + 40% AP
 
-### Lilting Lullaby Remaining Combat Behavior
+### Lilting Lullaby Other Effects
 
-- Relevance: attacker
-- Disposition: template
+- Relevance: both
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: conditional-amplifier
-- Reason: The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:876:R:review-required
+- Reason: Not included yet: The extra damage counts for the next hit, even when that hit comes before the target sleeps.
 
-Lillia causes all enemy champions with Dream Dust to become Drowsy for seconds. Afterward, they fall Asleep for seconds. When awakened by damage, they take an additional magic damage.
+The extra damage counts for the next hit, even when that hit comes before the target sleeps.

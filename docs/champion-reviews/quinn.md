@@ -27,7 +27,7 @@ Set "Marked by Valor" on a combo step. All values come from the patch data.
 
 ## Q - Blinding Assault
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: d6c18d6487258b7982db8e60d8a0affe148684dcf084f29a6e7c898ecc0a02ab
 
@@ -36,27 +36,17 @@ Description signature: d6c18d6487258b7982db8e60d8a0affe148684dcf084f29a6e7c898ec
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Blinding Assault Primary Damage
+### Blinding Assault Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Blinding Assault Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Quinn orders Valor to dive, making the first enemy hit with Harrier, reducing their vision radius for seconds and dealing physical damage to all surrounding enemies. If the first enemy struck is not a champion, it is Disarmed for seconds.
+All damage parts come from the patch data.
 
 ## W - Heightened Senses
 
@@ -83,7 +73,7 @@ Passive: Attacking a Harrier target grants Quinn % Attack Speed and % Move Speed
 
 ## E - Vault
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 38a29629e4b81a29aa986003a8a641476f3dd3a4ae8b610680d17ca2fcb2b488
 
@@ -92,31 +82,21 @@ Description signature: 38a29629e4b81a29aa986003a8a641476f3dd3a4ae8b610680d17ca2f
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Vault Primary Damage
+### Vault Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Vault Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: stacking-proc
-- Reason: The full patch description is retained and assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
-
-Quinn dashes to an enemy, dealing physical damage and marking them with Harrier. Quinn then leaps backwards from the target, slightly Knocking them Back and Slowing them by %, decaying over seconds.
+All damage parts come from the patch data.
 
 ## R - Behind Enemy Lines
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 6a10e66ae2a6b7a01861b30df24453b45b9e9c669587bb8beb0c27d6895cb1e5
 
@@ -125,24 +105,14 @@ Description signature: 6a10e66ae2a6b7a01861b30df24453b45b9e9c669587bb8beb0c27d68
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Behind Enemy Lines Primary Damage
+### Behind Enemy Lines Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Behind Enemy Lines Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: stacking-proc
-- Reason: The full patch description is retained and assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
-
-Quinn calls to Valor, pairing up after channeling for 2 seconds gaining % Move Speed and allowing her to Recast this Ability. Attacking or using Blinding Assault or Vault automatically Recasts this Ability. Recast: Quinn and Valor perform an aerial maneuver, dealing physical damage, marking champions with Harrier, and ending this Ability.
+All damage parts come from the patch data.

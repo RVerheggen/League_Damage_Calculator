@@ -27,7 +27,7 @@ The shield protects the champion who is attacking, and the target does not hit b
 
 ## Q - Precision Protocol
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: d226e0f1995f5f6e60a87906e2afabe95ede30f3516859e44c68ac18fcd08459
 
@@ -36,27 +36,37 @@ Description signature: d226e0f1995f5f6e60a87906e2afabe95ede30f3516859e44c68ac18f
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Every hit of this ability can be chosen. Not included yet: The conversion of the second attack to true damage is not included. Also open: the exact moment of the empowered attack.
+All values come from the patch data.
 
-### Precision Protocol Damage
+### Precision Protocol - First Attack
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
 - Coverage: modeled
-- Template or handler: direct-damage
-- Reason: Every hit of this ability can be chosen.
+- Template or handler: limited-attack-state
+- Reason: All values come from the patch data.
 
-All damage parts come from the patch data.
+120 / 125 / 130 / 135 / 140% total AD
 
-### Precision Protocol Other Effects
+### Precision Protocol - Early Second Attack
 
-- Relevance: attacker
-- Disposition: custom
-- Coverage: unsupported
-- Template or handler: champion:164:Q:review-required
-- Reason: Not included yet: The conversion of the second attack to true damage is not included. Also open: the exact moment of the empowered attack.
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: limited-attack-state
+- Reason: All values come from the patch data.
 
-The conversion of the second attack to true damage is not included. Also open: the exact moment of the empowered attack.
+120 / 125 / 130 / 135 / 140% total AD
+
+### 
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: limited-attack-state
+- Reason: All values come from the patch data.
+
+
 
 ## W - Tactical Sweep
 
@@ -83,7 +93,7 @@ All damage parts come from the patch data.
 
 ## E - Hookshot
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 80e241783ba08c833e8205b31089b2b96127ffe6b486295d839ff581bf235fa2
 
@@ -92,27 +102,27 @@ Description signature: 80e241783ba08c833e8205b31089b2b96127ffe6b486295d839ff581b
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the timed-stat-modifier family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. All values come from the patch data.
 
-### Hookshot Primary Damage
+### Hookshot Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Hookshot Remaining Combat Behavior
+### Hookshot Attack speed
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
+- Coverage: modeled
 - Template or handler: timed-stat-modifier
-- Reason: The full patch description is retained and assigned to the timed-stat-modifier family, but a complete reviewed binding has not been compiled yet.
+- Reason: All values come from the patch data.
 
-Camille fires a hookshot that attaches to terrain, pulling her to it for 1 second and allowing this Ability to be Recast. Recast: Camille dashes from the wall, colliding with the first enemy champion hit. Upon landing, she gains % Attack Speed for seconds, deals physical damage to nearby enemies, and Stuns enemy champions for seconds. Dashes towards enemy champions travel twice as far.
+40 / 45 / 50 / 55 / 60%
 
 ## R - The Hextech Ultimatum
 

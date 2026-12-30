@@ -27,7 +27,7 @@ Set "Void Shift ready" on the champion. All values come from the patch data.
 
 ## Q - Call of the Void
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 91dfc970059c3231f2bbc3486e6137fc588796ec0d218afcf784da0411332550
 
@@ -36,31 +36,21 @@ Description signature: 91dfc970059c3231f2bbc3486e6137fc588796ec0d218afcf784da041
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Call of the Void Primary Damage
+### Call of the Void Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Call of the Void Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Malzahar opens two portals to the Void that fire projectiles inward, dealing magic damage and Silencing for second(s).
+All damage parts come from the patch data.
 
 ## W - Void Swarm
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: dad143e9a7bfb72a19db48d727a64e0617e17bcf8ecb5d871a88ecec75b464ae
 
@@ -69,7 +59,7 @@ Description signature: dad143e9a7bfb72a19db48d727a64e0617e17bcf8ecb5d871a88ecec7
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Every hit of this ability can be chosen. Not included yet: Also open: its passive part.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. Set how many times the Voidlings attack on the combo step.
 
 ### Void Swarm Damage
 
@@ -77,19 +67,19 @@ Every hit of this ability can be chosen. Not included yet: Also open: its passiv
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: Every hit of this ability can be chosen.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
 All damage parts come from the patch data.
 
-### Void Swarm Other Effects
+### Void Swarm
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: custom
-- Coverage: unsupported
-- Template or handler: champion:90:W:review-required
-- Reason: Not included yet: Also open: its passive part.
+- Coverage: modeled
+- Template or handler: none
+- Reason: Set how many times the Voidlings attack on the combo step.
 
-Also open: its passive part.
+Set how many times the Voidlings attack on the combo step.
 
 ## E - Malefic Visions
 
@@ -102,27 +92,27 @@ Description signature: 49c3673b8d3fef88967515b39793ccf86cb82a297d0e8a4b1cb6abd09
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the scheduled-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: Refreshing it with other abilities is not included.
 
-### Malefic Visions Primary Damage
+### Malefic Visions Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Malefic Visions Remaining Combat Behavior
+### Malefic Visions Other Effects
 
 - Relevance: attacker
-- Disposition: template
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: scheduled-damage
-- Reason: The full patch description is retained and assigned to the scheduled-damage family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:90:E:review-required
+- Reason: Not included yet: Refreshing it with other abilities is not included.
 
-Malzahar inflicts terrible visions, dealing magic damage over seconds. Applying Call of the Void or Nether Grasp to the victim during this time refreshes the visions. If the victim dies, Malzahar gains Mana and the visions spread to the nearest enemy. Malefic Visions executes minions below Health.
+Refreshing it with other abilities is not included.
 
 ## R - Nether Grasp
 

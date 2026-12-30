@@ -13,7 +13,7 @@ Description signature: 54c28397ffbfe4392dd6f3e13328e8f68615d127b26db1ba2b8ca930e
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-All values come from the patch data. This does not change the damage of a combo.
+All values come from the patch data. Turn on "Aegis Assault With Mortal Will" for the armor and magic resist of the empowered version.
 
 ### Mortal Will
 
@@ -27,17 +27,17 @@ every five attacks or abilities empower the next basic ability. Comet Spear deal
 
 ### Mortal Will
 
-- Relevance: neither
-- Disposition: out-of-scope
-- Coverage: out-of-scope
+- Relevance: both
+- Disposition: custom
+- Coverage: modeled
 - Template or handler: none
-- Reason: This does not change the damage of a combo.
+- Reason: Turn on "Aegis Assault With Mortal Will" for the armor and magic resist of the empowered version.
 
-The empowered Aegis Assault only gives Pantheon armor, magic resist and move speed.
+Turn on "Aegis Assault With Mortal Will" for the armor and magic resist of the empowered version.
 
 ## Q - Comet Spear
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: ef03d00e958df42e0049182c7ae0b50c6f984cebb2ef3b7918f2b64149e2691b
 
@@ -46,7 +46,7 @@ Description signature: ef03d00e958df42e0049182c7ae0b50c6f984cebb2ef3b7918f2b6414
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Every hit of this ability can be chosen. Not included yet: Also open: cooldown changes.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. All values come from the patch data.
 
 ### Comet Spear Damage
 
@@ -54,19 +54,19 @@ Every hit of this ability can be chosen. Not included yet: Also open: cooldown c
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: Every hit of this ability can be chosen.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
 All damage parts come from the patch data.
 
-### Comet Spear Other Effects
+### Comet Spear Cooldown
 
-- Relevance: attacker
-- Disposition: custom
-- Coverage: unsupported
-- Template or handler: champion:80:Q:review-required
-- Reason: Not included yet: Also open: cooldown changes.
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: cooldown-modifier
+- Reason: All values come from the patch data.
 
-Also open: cooldown changes.
+Q is ready 60% of the cooldown sooner
 
 ## W - Shield Vault
 
@@ -93,7 +93,7 @@ All damage parts come from the patch data.
 
 ## E - Aegis Assault
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 46ff1695fbb23200527dc64cab49e78472f8aae75320e0d5edd0b7b646c58922
 
@@ -102,7 +102,7 @@ Description signature: 46ff1695fbb23200527dc64cab49e78472f8aae75320e0d5edd0b7b64
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Every hit of this ability can be chosen. Not included yet: Also open: changes to armor or magic resist, the shield.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. Set "Aegis Assault" on the champion. All values come from the patch data. Set "Aegis Assault With Mortal Will" on the champion. All values come from the patch data.
 
 ### Aegis Assault Damage
 
@@ -110,23 +110,43 @@ Every hit of this ability can be chosen. Not included yet: Also open: changes to
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: Every hit of this ability can be chosen.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
 All damage parts come from the patch data.
 
-### Aegis Assault Other Effects
+### Aegis Assault
 
-- Relevance: attacker
-- Disposition: custom
-- Coverage: unsupported
-- Template or handler: champion:80:E:review-required
-- Reason: Not included yet: Also open: changes to armor or magic resist, the shield.
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: conditional-amplifier
+- Reason: Set "Aegis Assault" on the champion. All values come from the patch data.
 
-Also open: changes to armor or magic resist, the shield.
+100% less damage
+
+### Aegis Assault Armor
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: Set "Aegis Assault With Mortal Will" on the champion. All values come from the patch data.
+
+5 to 30 by level + 2.5% bonus health
+
+### Aegis Assault Magic resist
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: Set "Aegis Assault With Mortal Will" on the champion. All values come from the patch data.
+
+5 to 30 by level + 2.5% bonus health
 
 ## R - Grand Starfall
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 0e5e90ad516c81a65000058688f5c2b131409be1dbace233a00273d4a4219e51
 
@@ -135,7 +155,7 @@ Description signature: 0e5e90ad516c81a65000058688f5c2b131409be1dbace233a00273d4a
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Every hit of this ability can be chosen. Not included yet: Also open: its passive part, changes to armor or magic resist.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. All values come from the patch data. Landing readies Mortal Will for the next basic ability.
 
 ### Grand Starfall Damage
 
@@ -143,16 +163,26 @@ Every hit of this ability can be chosen. Not included yet: Also open: its passiv
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: Every hit of this ability can be chosen.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
 All damage parts come from the patch data.
 
-### Grand Starfall Other Effects
+### Grand Starfall Armor penetration
 
-- Relevance: attacker
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: All values come from the patch data.
+
+10 / 20 / 30 / 40 / 50%
+
+### Grand Starfall
+
+- Relevance: both
 - Disposition: custom
-- Coverage: unsupported
-- Template or handler: champion:80:R:review-required
-- Reason: Not included yet: Also open: its passive part, changes to armor or magic resist.
+- Coverage: modeled
+- Template or handler: none
+- Reason: Landing readies Mortal Will for the next basic ability.
 
-Also open: its passive part, changes to armor or magic resist.
+Landing readies Mortal Will for the next basic ability.

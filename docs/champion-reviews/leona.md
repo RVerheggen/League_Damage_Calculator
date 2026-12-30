@@ -50,7 +50,7 @@ Arms the next qualifying hit for 6 seconds.
 
 ## W - Eclipse
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: f8d43c3463bbabade1491f6803f07fc35b92ef2f0233828badfec8a8a5ff9c78
 
@@ -59,31 +59,51 @@ Description signature: f8d43c3463bbabade1491f6803f07fc35b92ef2f0233828badfec8a8a
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. Set "Eclipse" on the champion. All values come from the patch data.
 
-### Eclipse Primary Damage
+### Eclipse Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Eclipse Remaining Combat Behavior
+### Eclipse Armor
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: stacking-proc
-- Reason: The full patch description is retained and assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: Set "Eclipse" on the champion. All values come from the patch data.
 
-Leona raises her shield, reducing incoming damage by and gaining Armor and Magic Resist for seconds. Afterwards, her shield detonates, dealing magic damage to nearby enemies. If she hits at least one, she retains the Armor and Magic Resist bonuses for an additional seconds.
+20 / 27.5 / 35 / 42.5 / 50 + 20% bonus armor
+
+### Eclipse Magic resist
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: Set "Eclipse" on the champion. All values come from the patch data.
+
+20 / 27.5 / 35 / 42.5 / 50 + 20% bonus magic resist
+
+### Eclipse Damage Reduction
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: conditional-amplifier
+- Reason: Set "Eclipse" on the champion. All values come from the patch data.
+
+8 / 12 / 16 / 20 / 24 less damage from every hit
 
 ## E - Zenith Blade
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 1c8db3c388b27f2a98c9fce07a5bfc7d6c55c6b310a9f2ae7f5fb62978e88bbd
 
@@ -92,31 +112,21 @@ Description signature: 1c8db3c388b27f2a98c9fce07a5bfc7d6c55c6b310a9f2ae7f5fb6297
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Zenith Blade Primary Damage
+### Zenith Blade Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Zenith Blade Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Leona thrusts with a sword of light, dealing magic damage. The last champion struck will be Rooted for seconds and Leona will dash to them.
+All damage parts come from the patch data.
 
 ## R - Solar Flare
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: b7a4ebf78d8b2cb71eed7b33fb70c6f7767d3ae01f006cd2cc4e64bb9a9e9621
 
@@ -125,24 +135,14 @@ Description signature: b7a4ebf78d8b2cb71eed7b33fb70c6f7767d3ae01f006cd2cc4e64bb9
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Solar Flare Primary Damage
+### Solar Flare Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Solar Flare Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Leona calls down a radiant beam of solar energy dealing magic damage and Slowing by % for seconds. Enemies in the center of the flare are Stunned instead of Slowed.
+All damage parts come from the patch data.

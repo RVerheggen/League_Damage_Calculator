@@ -83,7 +83,7 @@ min(30% total health, max(5% total health, number of stored))
 
 ## E - Death's Grasp
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: e6dffe77114571cd4b6bf7098c08acefb4d700521b272f94382d318701eb3f93
 
@@ -92,27 +92,27 @@ Description signature: e6dffe77114571cd4b6bf7098c08acefb4d700521b272f94382d31870
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. All values come from the patch data.
 
-### Death's Grasp Primary Damage
+### Death's Grasp Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Death's Grasp Remaining Combat Behavior
+### Death's Grasp Magic penetration
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: All values come from the patch data.
 
-Passive: Mordekaiser gains % Magic Penetration. Active: Pulls enemies in his direction, dealing magic damage.
+5 / 7.5 / 10 / 12.5 / 15%
 
 ## R - Realm of Death
 

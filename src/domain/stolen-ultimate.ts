@@ -60,7 +60,7 @@ export function withStolenUltimate(champion: ChampionDefinition, owner: Champion
     key: own.key,
     cooldown: own.cooldown,
     castable: true,
-    ...(converts && stolen.damage ? { damage: { ...stolen.damage, parts: stolen.damage.parts.map((part) => ({ ...part, formula: convert(part.formula, ratios) })) } } : {}),
+    ...(converts && stolen.damage ? { damage: { ...stolen.damage, parts: stolen.damage.parts.map((part) => ({ ...part, formula: convert(part.formula, ratios), ...(part.crit ? { crit: convert(part.crit, ratios) } : {}) })) } } : {}),
     ...(converts && primary ? { calculations: { ...stolen.calculations, [stolen.primaryCalculation!]: { ...primary, formula: convert(primary.formula, ratios) } } } : {}),
     ...(changesLaterHits ? {
       classification: "partial" as const,

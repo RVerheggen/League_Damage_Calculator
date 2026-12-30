@@ -93,7 +93,7 @@ Set "Surround Sound" on the champion. All values come from the patch data.
 
 ## E - Beat Drop
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 2a345210daca6d11fd037d882396709e5a8f336d56bbf249da2a08dd8481e587
 
@@ -102,31 +102,21 @@ Description signature: 2a345210daca6d11fd037d882396709e5a8f336d56bbf249da2a08dd8
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Beat Drop Primary Damage
+### Beat Drop Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Beat Drop Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Seraphine unleashes a heavy soundwave, dealing magic damage to enemies in a line and Slowing them by % for seconds. Enemies that are already Slowed are Rooted instead, and Immobilized enemies are Stunned.
+All damage parts come from the patch data.
 
 ## R - Encore
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 15f44832f28723082215a3a422302d99f1bcf4346fd45e35926a9d1ed31e84dd
 
@@ -135,24 +125,14 @@ Description signature: 15f44832f28723082215a3a422302d99f1bcf4346fd45e35926a9d1ed
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Encore Primary Damage
+### Encore Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Encore Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: conditional-amplifier
-- Reason: The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
-
-Seraphine takes the stage, projecting a captivating force that Charms for seconds and deals magic damage. Any champions struck (including allies) become part of the performance, extending the range of this Ability. Allied champions gain maximum Notes.
+All damage parts come from the patch data.

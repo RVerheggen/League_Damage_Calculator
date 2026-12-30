@@ -50,7 +50,7 @@ Damage uses the target's current health with a rank-based minimum.
 
 ## W - Heart Zapper
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 57e6ea30d469413f59ce7cb5aa105b3bc3cc0e56ceae396bed6f1c6dbb964dbc
 
@@ -59,7 +59,7 @@ Description signature: 57e6ea30d469413f59ce7cb5aa105b3bc3cc0e56ceae396bed6f1c6db
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Every hit of this ability can be chosen. Not included yet: Also open: damage reduced or avoided by the caster.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. The stored damage only restores health.
 
 ### Heart Zapper Damage
 
@@ -67,23 +67,23 @@ Every hit of this ability can be chosen. Not included yet: Also open: damage red
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: Every hit of this ability can be chosen.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
 All damage parts come from the patch data.
 
-### Heart Zapper Other Effects
+### Heart Zapper
 
-- Relevance: attacker
-- Disposition: custom
-- Coverage: unsupported
-- Template or handler: champion:36:W:review-required
-- Reason: Not included yet: Also open: damage reduced or avoided by the caster.
+- Relevance: neither
+- Disposition: out-of-scope
+- Coverage: out-of-scope
+- Template or handler: none
+- Reason: This does not change the damage of a combo.
 
-Also open: damage reduced or avoided by the caster.
+The stored damage only restores health.
 
 ## E - Blunt Force Trauma
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 139bca3e5a8a00a282909d610388378446bd62bf8689848fec7225f7ddae69a0
 
@@ -92,27 +92,27 @@ Description signature: 139bca3e5a8a00a282909d610388378446bd62bf8689848fec7225f7d
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Every hit of this ability can be chosen. Not included yet: The increase from Dr. Mundo's own missing health is not included. Also open: its passive part, the exact moment of the empowered attack, attack speed or attack damage gained.
+All values come from the patch data.
 
-### Blunt Force Trauma Damage
+### Blunt Force Trauma Attack damage
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
 - Coverage: modeled
-- Template or handler: direct-damage
-- Reason: Every hit of this ability can be chosen.
+- Template or handler: timed-stat-modifier
+- Reason: All values come from the patch data.
 
-All damage parts come from the patch data.
+2 / 2.3 / 2.6 / 2.9 / 3.2% total health
 
-### Blunt Force Trauma Other Effects
+### Blunt Force Trauma
 
-- Relevance: attacker
-- Disposition: custom
-- Coverage: unsupported
-- Template or handler: champion:36:E:review-required
-- Reason: Not included yet: The increase from Dr. Mundo's own missing health is not included. Also open: its passive part, the exact moment of the empowered attack, attack speed or attack damage gained.
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: limited-attack-state
+- Reason: All values come from the patch data.
 
-The increase from Dr. Mundo's own missing health is not included. Also open: its passive part, the exact moment of the empowered attack, attack speed or attack damage gained.
+(5 / 15 / 25 / 35 / 45 + 5% bonus health) x (1 + min(0.4, 57.143% missing health share))
 
 ## R - Maximum Dosage
 

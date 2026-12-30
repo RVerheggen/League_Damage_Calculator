@@ -27,7 +27,7 @@ All values come from the patch data.
 
 ## Q - Phosphorus Bomb
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: af98d680a734d46f8b9ff181d5c19af55fcf16c78cc046027130ed9f7ec22913
 
@@ -36,31 +36,21 @@ Description signature: af98d680a734d46f8b9ff181d5c19af55fcf16c78cc046027130ed9f7
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Phosphorus Bomb Primary Damage
+### Phosphorus Bomb Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Phosphorus Bomb Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Corki lobs a bomb, dealing magic damage. The area and champions hit are revealed for seconds.
+All damage parts come from the patch data.
 
 ## W - Valkyrie
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 22801e871bdc706256a7a9908d800c8e49fff8beceac3974165c7a45fe294db0
 
@@ -69,27 +59,17 @@ Description signature: 22801e871bdc706256a7a9908d800c8e49fff8beceac3974165c7a45f
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Valkyrie Primary Damage
+### Valkyrie Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Valkyrie Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: conditional-amplifier
-- Reason: The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
-
-Corki flies over and scorches a path, burning it for seconds. Enemies in the fire take up to magic damage over the duration.
+All damage parts come from the patch data.
 
 ## E - Gatling Gun
 
@@ -102,27 +82,47 @@ Description signature: 6f97ba0c89b499dd925f8c6f92f9c3c37485af4b3e9d41884e5e6a0bb
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the resistance-modifier family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: The whole damage lands at once here, so the lower resistances only count for later hits. All values come from the patch data.
 
-### Gatling Gun Primary Damage
+### Gatling Gun Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Gatling Gun Remaining Combat Behavior
+### Gatling Gun Other Effects
 
 - Relevance: attacker
-- Disposition: template
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: resistance-modifier
-- Reason: The full patch description is retained and assigned to the resistance-modifier family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:42:E:review-required
+- Reason: Not included yet: The whole damage lands at once here, so the lower resistances only count for later hits.
 
-Corki fires a gatling gun in front of him, dealing physical damage over seconds and shredding up to Armor and Magic Resist.
+The whole damage lands at once here, so the lower resistances only count for later hits.
+
+### Gatling Gun Armor Reduction
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: resistance-modifier
+- Reason: All values come from the patch data.
+
+12 / 14 / 16 / 18 / 20
+
+### Gatling Gun Magic Resist Reduction
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: resistance-modifier
+- Reason: All values come from the patch data.
+
+12 / 14 / 16 / 18 / 20
 
 ## R - Missile Barrage
 

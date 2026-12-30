@@ -27,7 +27,7 @@ It only restores health or mana.
 
 ## Q - Hate Spike
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: bc45b98eefda4fc69b38b846b8e151f0fbc0eca6dd399431b3b60d51f16e446c
 
@@ -36,7 +36,7 @@ Description signature: bc45b98eefda4fc69b38b846b8e151f0fbc0eca6dd399431b3b60d51f
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Every hit of this ability can be chosen. Not included yet: Also open: the exact moment of the empowered attack.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. All values come from the patch data.
 
 ### Hate Spike Damage
 
@@ -44,23 +44,23 @@ Every hit of this ability can be chosen. Not included yet: Also open: the exact 
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: Every hit of this ability can be chosen.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
 All damage parts come from the patch data.
 
-### Hate Spike Other Effects
+### Hate Spike Mark
 
-- Relevance: attacker
-- Disposition: custom
-- Coverage: unsupported
-- Template or handler: champion:28:Q:review-required
-- Reason: Not included yet: Also open: the exact moment of the empowered attack.
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: mark-and-consume
+- Reason: All values come from the patch data.
 
-Also open: the exact moment of the empowered attack.
+15 / 25 / 35 / 45 / 55 + 25% AP for each of the next three attacks or abilities
 
 ## W - Allure
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 6369434463aa3fbb39670d6c134f01586b8cfa3f9eba4097da14d207c752794e
 
@@ -69,31 +69,41 @@ Description signature: 6369434463aa3fbb39670d6c134f01586b8cfa3f9eba4097da14d207c
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
+All values come from the patch data. Set "Breaks a full Allure mark" on a combo step. All values come from the patch data. The damage only counts against monsters.
 
-### Allure Primary Damage
+### Allure
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
 - Coverage: modeled
-- Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Template or handler: mark-and-consume
+- Reason: All values come from the patch data.
 
-The structured primary CommunityDragon calculation is executable.
+marks the target
 
-### Allure Remaining Combat Behavior
+### Allure Magic Resist Reduction
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: stacking-proc
-- Reason: The full patch description is retained and assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: resistance-modifier
+- Reason: Set "Breaks a full Allure mark" on a combo step. All values come from the patch data.
 
-Evelynn marks a champion or monster for 5 seconds. If Evelynn hits the target with an Attack or Ability, she will expunge the mark, refund its cost, and Slow the target by % for seconds. If the mark lasts at least 2.5 seconds, expunging it has extra effects:Against champions: Charms them for second(s) and removes % Magic Resist for seconds.Against monsters: Charms them for seconds and deals magic damage.
+35 / 37.5 / 40 / 42.5 / 45%
+
+### Allure
+
+- Relevance: neither
+- Disposition: out-of-scope
+- Coverage: out-of-scope
+- Template or handler: none
+- Reason: This does not change the damage of a combo.
+
+The damage only counts against monsters.
 
 ## E - Whiplash
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 17130299e05067bf0b29ea19605c3eb3a65345e87421d4c6006fece6d64c759b
 
@@ -102,7 +112,7 @@ Description signature: 17130299e05067bf0b29ea19605c3eb3a65345e87421d4c6006fece6d
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Every hit of this ability can be chosen. Not included yet: Also open: cooldown changes.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. Turn on "Empowered" for the version from Demon Shade.
 
 ### Whiplash Damage
 
@@ -110,23 +120,23 @@ Every hit of this ability can be chosen. Not included yet: Also open: cooldown c
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: Every hit of this ability can be chosen.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
 All damage parts come from the patch data.
 
-### Whiplash Other Effects
+### Whiplash
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: custom
-- Coverage: unsupported
-- Template or handler: champion:28:E:review-required
-- Reason: Not included yet: Also open: cooldown changes.
+- Coverage: modeled
+- Template or handler: none
+- Reason: Turn on "Empowered" for the version from Demon Shade.
 
-Also open: cooldown changes.
+Turn on "Empowered" for the version from Demon Shade.
 
 ## R - Last Caress
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 7536d4c66a2d907f11330060c3f8b73f2c2dfce5b5d5a8d9b9a734c2b7fb3cc0
 
@@ -135,7 +145,7 @@ Description signature: 7536d4c66a2d907f11330060c3f8b73f2c2dfce5b5d5a8d9b9a734c2b
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Every hit of this ability can be chosen. Not included yet: Also open: cooldown changes.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. All values come from the patch data.
 
 ### Last Caress Damage
 
@@ -143,16 +153,16 @@ Every hit of this ability can be chosen. Not included yet: Also open: cooldown c
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: Every hit of this ability can be chosen.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
 All damage parts come from the patch data.
 
-### Last Caress Other Effects
+### Last Caress Cooldown
 
-- Relevance: attacker
-- Disposition: custom
-- Coverage: unsupported
-- Template or handler: champion:28:R:review-required
-- Reason: Not included yet: Also open: cooldown changes.
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: cooldown-modifier
+- Reason: All values come from the patch data.
 
-Also open: cooldown changes.
+Demon Shade returns and readies Whiplash

@@ -27,7 +27,7 @@ damage of Tentacle Smash per slam, where slams after the first deal less
 
 ## Q - Tentacle Smash
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 65e259655ad35384eb49304a41f7936fe21d2981b0f5e1f6d2fe0c0a5c8dd474
 
@@ -36,31 +36,21 @@ Description signature: 65e259655ad35384eb49304a41f7936fe21d2981b0f5e1f6d2fe0c0a5
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Tentacle Smash Primary Damage
+### Tentacle Smash Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Tentacle Smash Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Passive: Slam damage is increased by % (currently physical damage). Active: Illaoi swings her idol, causing a Tentacle to Slam forward.
+All damage parts come from the patch data.
 
 ## W - Harsh Lesson
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: b5e9f26715ffa495153fe4b7346fb79a519f9b47e359b7394831a2d2e9e954b1
 
@@ -69,27 +59,27 @@ Description signature: b5e9f26715ffa495153fe4b7346fb79a519f9b47e359b7394831a2d2e
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet.
+All values come from the patch data. Set the number of Tentacle slams on the attack that follows.
 
-### Harsh Lesson Primary Damage
+### Harsh Lesson
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
 - Coverage: modeled
-- Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Template or handler: limited-attack-state
+- Reason: All values come from the patch data.
 
-The structured primary CommunityDragon calculation is executable.
+max(20 / 30 / 40 / 50 / 60, (3 / 3.5 / 4 / 4.5 / 5% + 3.5% per 100 total AD) target max health)
 
-### Harsh Lesson Remaining Combat Behavior
+### Harsh Lesson
 
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: timed-on-hit
-- Reason: The full patch description is retained and assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet.
+- Relevance: both
+- Disposition: custom
+- Coverage: modeled
+- Template or handler: none
+- Reason: Set the number of Tentacle slams on the attack that follows.
 
-Illaoi's next Attack causes her to leap at the target, dealing an additional max Health physical damage. When she strikes, nearby Tentacles will Slam at the target.
+Set the number of Tentacle slams on the attack that follows.
 
 ## E - Test of Spirit
 
@@ -116,7 +106,7 @@ Illaoi pulls the spirit from an enemy champion for seconds. The spirit can be da
 
 ## R - Leap of Faith
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: ea26b15313b66b82fb21392621db5e8724b76aa74134fbd9b798ac3893fd84cb
 
@@ -125,24 +115,24 @@ Description signature: ea26b15313b66b82fb21392621db5e8724b76aa74134fbd9b798ac389
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the cooldown-modifier family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. All values come from the patch data.
 
-### Leap of Faith Primary Damage
+### Leap of Faith Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Leap of Faith Remaining Combat Behavior
+### Leap of Faith Cooldown
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
+- Coverage: modeled
 - Template or handler: cooldown-modifier
-- Reason: The full patch description is retained and assigned to the cooldown-modifier family, but a complete reviewed binding has not been compiled yet.
+- Reason: All values come from the patch data.
 
-Illaoi smashes her idol into the ground, dealing physical damage to nearby enemies and spawning a Tentacle for each enemy champion hit. For the next seconds, Tentacles are untargetable and Slam 50% faster, and Harsh Lesson has a second cooldown.
+W has a short fixed cooldown after Leap of Faith

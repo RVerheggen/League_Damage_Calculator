@@ -121,7 +121,7 @@ Passive: Enemy champions that kill Akshan's allies become Scoundrels for seconds
 
 ## E - Heroic Swing
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: ab014a6cdf38436dacd58c1c0bef367d94a187fcc75c6f7961db3a99d1d75e7d
 
@@ -130,31 +130,21 @@ Description signature: ab014a6cdf38436dacd58c1c0bef367d94a187fcc75c6f7961db3a99d
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the cooldown-modifier family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Heroic Swing Primary Damage
+### Heroic Swing Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Heroic Swing Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: cooldown-modifier
-- Reason: The full patch description is retained and assigned to the cooldown-modifier family, but a complete reviewed binding has not been compiled yet.
-
-First Cast: Akshan fires a grappling hook, attaching to the first terrain hit. Second Cast: Akshan swings around the terrain, repeatedly firing at the nearest enemy for physical damage per shot. Third Cast: Akshan dives off the rope, firing a final shot. Colliding with an enemy Champion or terrain ends the swing early. Champion takedowns refresh this Ability's Cooldown.
+All damage parts come from the patch data.
 
 ## R - Comeuppance
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: ef0b44a2269508a49751fadf4f3c02f6a98700759a003964def8cffa7826544b
 
@@ -163,7 +153,7 @@ Description signature: ef0b44a2269508a49751fadf4f3c02f6a98700759a003964def8cffa7
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Every hit of this ability can be chosen. Not included yet: Also open: on-hit effects at reduced strength.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
 ### Comeuppance Damage
 
@@ -171,16 +161,6 @@ Every hit of this ability can be chosen. Not included yet: Also open: on-hit eff
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: Every hit of this ability can be chosen.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
 All damage parts come from the patch data.
-
-### Comeuppance Other Effects
-
-- Relevance: attacker
-- Disposition: custom
-- Coverage: unsupported
-- Template or handler: champion:166:R:review-required
-- Reason: Not included yet: Also open: on-hit effects at reduced strength.
-
-Also open: on-hit effects at reduced strength.

@@ -27,7 +27,7 @@ number of stacks
 
 ## Q - Baleful Strike
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 2715cbef804314c4b068931ecebb8abbe84f699d8df57a64e7cc7efb99e3cddf
 
@@ -36,27 +36,17 @@ Description signature: 2715cbef804314c4b068931ecebb8abbe84f699d8df57a64e7cc7efb9
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Baleful Strike Primary Damage
+### Baleful Strike Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Baleful Strike Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Veigar unleashes a bolt of dark energy, dealing magic damage to the first two enemies hit. If Veigar kills an enemy with this Ability, he gains stack of Phenomenal Evil. Large minions and large monsters grant stacks instead.
+All damage parts come from the patch data.
 
 ## W - Dark Matter
 
@@ -69,27 +59,27 @@ Description signature: 8164a896875f418c26d93e11c313017896b5bc72caca4f3745a7d8bdc
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the cooldown-modifier family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: The cooldown, which gets shorter with Phenomenal Evil, is not included.
 
-### Dark Matter Primary Damage
+### Dark Matter Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Dark Matter Remaining Combat Behavior
+### Dark Matter Other Effects
 
 - Relevance: attacker
-- Disposition: template
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: cooldown-modifier
-- Reason: The full patch description is retained and assigned to the cooldown-modifier family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:45:W:review-required
+- Reason: Not included yet: The cooldown, which gets shorter with Phenomenal Evil, is not included.
 
-Veigar summons dark matter from the sky, dealing magic damage. Every stacks of Phenomenal Evil reduce this Ability's Cooldown by %.
+The cooldown, which gets shorter with Phenomenal Evil, is not included.
 
 ## E - Event Horizon
 

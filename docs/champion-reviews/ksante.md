@@ -46,42 +46,9 @@ Description signature: 4223fbf71d1794a8d7bb93a44b438ad74a95fc2cad3e8cbf08ff1d575
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the cooldown-modifier family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: The cooldown also gets shorter with armor and magic resist. That is not included. All values come from the patch data.
 
-### Ntofo Strikes Primary Damage
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: modeled
-- Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
-
-The structured primary CommunityDragon calculation is executable.
-
-### Ntofo Strikes Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: cooldown-modifier
-- Reason: The full patch description is retained and assigned to the cooldown-modifier family, but a complete reviewed binding has not been compiled yet.
-
-K'Sante slams his weapon, dealing physical damage and Slowing enemies by % for s. If he hits, he gains a stack of Ntofo Strikes for seconds. At 2 stacks, he instead fires a shockwave that Stuns and Pulls enemies for second. All Out: Cooldown is reduced by %.
-
-## W - Path Maker
-
-Coverage: partial
-
-Description signature: 604b65fa1d6e38bc70c76de63f29857e9febe035d5f888e4a153f547c7e3908b
-
-- championDetail: 310c2897908204c0ca4095e80acc04f37d55bf0ea70de8d45663dae2fb190ab2
-- championBin: 2f32d1c6ae7237edfb51ea2a5afb87768fa7cf790fcd73ed665335ea71189012
-
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
-
-Every hit of this ability can be chosen. Not included yet: The bonus true damage during All Out is not included. Also open: cooldown changes.
-
-### Path Maker Damage
+### Ntofo Strikes Damage
 
 - Relevance: attacker
 - Disposition: template
@@ -91,15 +58,68 @@ Every hit of this ability can be chosen. Not included yet: The bonus true damage
 
 All damage parts come from the patch data.
 
-### Path Maker Other Effects
+### Ntofo Strikes Other Effects
 
 - Relevance: attacker
 - Disposition: custom
 - Coverage: unsupported
-- Template or handler: champion:897:W:review-required
-- Reason: Not included yet: The bonus true damage during All Out is not included. Also open: cooldown changes.
+- Template or handler: champion:897:Q:review-required
+- Reason: Not included yet: The cooldown also gets shorter with armor and magic resist. That is not included.
 
-The bonus true damage during All Out is not included. Also open: cooldown changes.
+The cooldown also gets shorter with armor and magic resist. That is not included.
+
+### Ntofo Strikes Cooldown
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: cooldown-modifier
+- Reason: All values come from the patch data.
+
+Q has a shorter cooldown during All Out
+
+## W - Path Maker
+
+Coverage: modeled
+
+Description signature: 604b65fa1d6e38bc70c76de63f29857e9febe035d5f888e4a153f547c7e3908b
+
+- championDetail: 310c2897908204c0ca4095e80acc04f37d55bf0ea70de8d45663dae2fb190ab2
+- championBin: 2f32d1c6ae7237edfb51ea2a5afb87768fa7cf790fcd73ed665335ea71189012
+
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
+
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. Set "Path Maker" on the champion. All values come from the patch data. Set "Path Maker During All Out" on the champion. All values come from the patch data.
+
+### Path Maker Damage
+
+- Relevance: attacker
+- Disposition: template
+- Coverage: modeled
+- Template or handler: direct-damage
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
+
+All damage parts come from the patch data.
+
+### Path Maker
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: conditional-amplifier
+- Reason: Set "Path Maker" on the champion. All values come from the patch data.
+
+25% less damage
+
+### Path Maker
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: conditional-amplifier
+- Reason: Set "Path Maker During All Out" on the champion. All values come from the patch data.
+
+70% less damage
 
 ## E - Footwork
 
@@ -126,7 +146,7 @@ Set "Footwork" on the champion. All values come from the patch data.
 
 ## R - All Out
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 2c7d8a33d8962fee77b6438ac9a1e7903bfbfb1e3b48f1819fd584e94e6e4ecd
 
@@ -135,7 +155,7 @@ Description signature: 2c7d8a33d8962fee77b6438ac9a1e7903bfbfb1e3b48f1819fd584e94
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Every hit of this ability can be chosen. Not included yet: Also open: changes to armor or magic resist, attack speed or attack damage gained.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. All values come from the patch data. Set "All Out" on the champion. All values come from the patch data.
 
 ### All Out Damage
 
@@ -143,16 +163,66 @@ Every hit of this ability can be chosen. Not included yet: Also open: changes to
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: Every hit of this ability can be chosen.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
 All damage parts come from the patch data.
 
-### All Out Other Effects
+### All Out Attack speed
 
-- Relevance: attacker
-- Disposition: custom
-- Coverage: unsupported
-- Template or handler: champion:897:R:review-required
-- Reason: Not included yet: Also open: changes to armor or magic resist, attack speed or attack damage gained.
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: All values come from the patch data.
 
-Also open: changes to armor or magic resist, attack speed or attack damage gained.
+40 / 60 / 80 / 100 / 120%
+
+### All Out Bonus armor penetration
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: All values come from the patch data.
+
+50%
+
+### All Out Path Maker
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: cooldown-modifier
+- Reason: All values come from the patch data.
+
+ready again
+
+### All Out Armor
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: Set "All Out" on the champion. All values come from the patch data.
+
+-85% bonus armor
+
+### All Out Magic resist
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: Set "All Out" on the champion. All values come from the patch data.
+
+-85% bonus magic resist
+
+### All Out Health limit
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: Set "All Out" on the champion. All values come from the patch data.
+
+100% - 35%

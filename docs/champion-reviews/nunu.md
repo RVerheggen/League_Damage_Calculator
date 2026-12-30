@@ -37,7 +37,7 @@ The extra damage only hits other enemies nearby.
 
 ## Q - Consume
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 122afbd17a64e02e5ea2207f90b167a169d5ed5fce91f44bcbe73dd6994720ae
 
@@ -46,27 +46,17 @@ Description signature: 122afbd17a64e02e5ea2207f90b167a169d5ed5fce91f44bcbe73dd69
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Consume Primary Damage
+### Consume Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Consume Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: conditional-amplifier
-- Reason: The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
-
-Nunu asks Willump to take a bite of an enemy, dealing true damage and restoring Health when used against a minion or jungle monster. Against a champion, it instead deals magic damage and restores Health. The healing is increased by % when Nunu and Willump are below % Health.
+All damage parts come from the patch data.
 
 ## W - Biggest Snowball Ever!
 
@@ -116,7 +106,7 @@ All damage parts come from the patch data.
 
 ## R - Absolute Zero
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 51d8e27c114a71dada5a10f92ea37ae6bfd5e83da1bcf75bd2debddc57ca44af
 
@@ -125,7 +115,7 @@ Description signature: 51d8e27c114a71dada5a10f92ea37ae6bfd5e83da1bcf75bd2debddc5
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Every hit of this ability can be chosen. Not included yet: Also open: the shield.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. Set "Absolute Zero" on the champion. All values come from the patch data.
 
 ### Absolute Zero Damage
 
@@ -133,16 +123,16 @@ Every hit of this ability can be chosen. Not included yet: Also open: the shield
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: Every hit of this ability can be chosen.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
 All damage parts come from the patch data.
 
-### Absolute Zero Other Effects
+### Absolute Zero Shield
 
-- Relevance: attacker
-- Disposition: custom
-- Coverage: unsupported
-- Template or handler: champion:20:R:review-required
-- Reason: Not included yet: Also open: the shield.
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: shield-with-lockout
+- Reason: Set "Absolute Zero" on the champion. All values come from the patch data.
 
-Also open: the shield.
+65 / 75 / 85 / 95 / 105 + 30 / 40 / 50 / 60 / 70% bonus health + 150% AP

@@ -56,31 +56,31 @@ Description signature: 0f4b89a02872c2921c410db00b38487bebf22036e3d5f9b8b2ff23ee9
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet.
+All values come from the patch data. Not included yet: The attack from behind counts the extra damage of the passive, but the sure critical strike is not included.
 
-### Deceive Primary Damage
+### Deceive
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
 - Coverage: modeled
-- Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Template or handler: limited-attack-state
+- Reason: All values come from the patch data.
 
-The structured primary CommunityDragon calculation is executable.
+25 / 35 / 45 / 55 / 65 + 60% bonus AD
 
-### Deceive Remaining Combat Behavior
+### Deceive Other Effects
 
-- Relevance: attacker
-- Disposition: template
+- Relevance: both
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: timed-on-hit
-- Reason: The full patch description is retained and assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:35:Q:review-required
+- Reason: Not included yet: The attack from behind counts the extra damage of the passive, but the sure critical strike is not included.
 
-Shaco teleports and becomes Invisible for seconds. Using Jack In The Box or Hallucinate does not break Invisibility. Shaco's next Attack while Invisible deals an additional physical damage. If striking from behind, this Attack critically strikes for damage.
+The attack from behind counts the extra damage of the passive, but the sure critical strike is not included.
 
 ## W - Jack In The Box
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 51803c65c6ad18ef2b272837929779a52cd740d31410633ded48b3c981b2b083
 
@@ -89,7 +89,7 @@ Description signature: 51803c65c6ad18ef2b272837929779a52cd740d31410633ded48b3c98
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Every hit of this ability can be chosen. Not included yet: Also open: its passive part.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. Besides the damage it only scares enemies. The extra damage is for monsters.
 
 ### Jack In The Box Damage
 
@@ -97,23 +97,23 @@ Every hit of this ability can be chosen. Not included yet: Also open: its passiv
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: Every hit of this ability can be chosen.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
 All damage parts come from the patch data.
 
-### Jack In The Box Other Effects
+### Jack In The Box
 
-- Relevance: attacker
-- Disposition: custom
-- Coverage: unsupported
-- Template or handler: champion:35:W:review-required
-- Reason: Not included yet: Also open: its passive part.
+- Relevance: neither
+- Disposition: out-of-scope
+- Coverage: out-of-scope
+- Template or handler: none
+- Reason: This does not change the damage of a combo.
 
-Also open: its passive part.
+Besides the damage it only scares enemies. The extra damage is for monsters.
 
 ## E - Two-Shiv Poison
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 20b171cafb5e856731ef9147cbb353c2203ae49912e73f32fdf6190fd44707ca
 
@@ -122,7 +122,7 @@ Description signature: 20b171cafb5e856731ef9147cbb353c2203ae49912e73f32fdf6190fd
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Every hit of this ability can be chosen. Not included yet: Also open: its passive part, cooldown changes.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. The passive part only slows.
 
 ### Two-Shiv Poison Damage
 
@@ -130,19 +130,19 @@ Every hit of this ability can be chosen. Not included yet: Also open: its passiv
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: Every hit of this ability can be chosen.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
 All damage parts come from the patch data.
 
-### Two-Shiv Poison Other Effects
+### Two-Shiv Poison
 
-- Relevance: attacker
-- Disposition: custom
-- Coverage: unsupported
-- Template or handler: champion:35:E:review-required
-- Reason: Not included yet: Also open: its passive part, cooldown changes.
+- Relevance: neither
+- Disposition: out-of-scope
+- Coverage: out-of-scope
+- Template or handler: none
+- Reason: This does not change the damage of a combo.
 
-Also open: its passive part, cooldown changes.
+The passive part only slows.
 
 ## R - Hallucinate
 
@@ -155,24 +155,24 @@ Description signature: 4e61bc27256587c7bba102d21c4fbdd42842eeb0c5941341d1bda5bfe
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: The attacks of the clone and the damage of its three boxes are not included.
 
-### Hallucinate Primary Damage
+### Hallucinate Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Hallucinate Remaining Combat Behavior
+### Hallucinate Other Effects
 
 - Relevance: attacker
-- Disposition: template
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: stacking-proc
-- Reason: The full patch description is retained and assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:35:R:review-required
+- Reason: Not included yet: The attacks of the clone and the damage of its three boxes are not included.
 
-Shaco briefly disappears, then reappears with a clone that lasts seconds and detonates when it dies, dealing magic damage and spawning three mini Jack in the Boxes that trigger immediately. The clone deals % of Shaco's damage and receives % increased damage. Mini Jack in the Boxes deal magic damage, or magic damage if firing at only one enemy, and Fear for second.
+The attacks of the clone and the damage of its three boxes are not included.

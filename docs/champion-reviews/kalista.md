@@ -27,7 +27,7 @@ It only changes move speed or range.
 
 ## Q - Pierce
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: cd93196be62a426593cab9dfa564e21abbb157cb5e367d7457fbd8f1a07c8baf
 
@@ -36,27 +36,17 @@ Description signature: cd93196be62a426593cab9dfa564e21abbb157cb5e367d7457fbd8f1a
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Pierce Primary Damage
+### Pierce Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Pierce Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Kalista hurls a spear, dealing physical damage to the first target hit. If this kills the target, the spear continues onward, carrying any Rend stacks to the next target hit. Kalista can dash after using this Ability using Martial Poise.
+All damage parts come from the patch data.
 
 ## W - Sentinel
 
@@ -83,7 +73,7 @@ Set "Oathsworn attacked it too" on a combo step. All values come from the patch 
 
 ## E - Rend
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 7c7d5afd8d052200fac6bc903615dc3636862e6e48e0ab43dcf154b1c6937084
 
@@ -92,7 +82,7 @@ Description signature: 7c7d5afd8d052200fac6bc903615dc3636862e6e48e0ab43dcf154b1c
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Every hit of this ability can be chosen. Not included yet: Also open: its passive part, cooldown changes.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. All values come from the patch data. The bonus for a kill only counts once the target is dead.
 
 ### Rend Damage
 
@@ -100,19 +90,29 @@ Every hit of this ability can be chosen. Not included yet: Also open: its passiv
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: Every hit of this ability can be chosen.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
 All damage parts come from the patch data.
 
-### Rend Other Effects
+### Rend Cooldown
 
-- Relevance: attacker
-- Disposition: custom
-- Coverage: unsupported
-- Template or handler: champion:429:E:review-required
-- Reason: Not included yet: Also open: its passive part, cooldown changes.
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: cooldown-modifier
+- Reason: All values come from the patch data.
 
-Also open: its passive part, cooldown changes.
+10 / 9.5 / 9 / 8.5 / 8 seconds
+
+### Rend
+
+- Relevance: neither
+- Disposition: out-of-scope
+- Coverage: out-of-scope
+- Template or handler: none
+- Reason: This does not change the damage of a combo.
+
+The bonus for a kill only counts once the target is dead.
 
 ## R - Fate's Call
 

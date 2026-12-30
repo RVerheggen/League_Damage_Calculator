@@ -27,7 +27,7 @@ All values come from the patch data.
 
 ## Q - Powerball
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: ed6747222029cbf632e08fc11db21162cf4d4c18afd18f547067b62f288ce99d
 
@@ -36,31 +36,21 @@ Description signature: ed6747222029cbf632e08fc11db21162cf4d4c18afd18f547067b62f2
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the scheduled-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Powerball Primary Damage
+### Powerball Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Powerball Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: scheduled-damage
-- Reason: The full patch description is retained and assigned to the scheduled-damage family, but a complete reviewed binding has not been compiled yet.
-
-Rammus curls into a ball, gaining Move Speed, accelerating up to Move Speed over seconds. Rammus stops after colliding with an enemy, dealing magic damage, Knocking Back, and Slowing nearby enemies by % for second. Recast: Rammus ends this Ability early.
+All damage parts come from the patch data.
 
 ## W - Defensive Ball Curl
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 7dd60898e67d07c62ca341b8add8e564f2fe71cc60efca1f10fc2f02fe98c635
 
@@ -69,31 +59,61 @@ Description signature: 7dd60898e67d07c62ca341b8add8e564f2fe71cc60efca1f10fc2f02f
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the resistance-modifier family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. Set "Defensive Ball Curl" on the champion. All values come from the patch data. All values come from the patch data.
 
-### Defensive Ball Curl Primary Damage
+### Defensive Ball Curl Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Defensive Ball Curl Remaining Combat Behavior
+### Defensive Ball Curl Armor
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: resistance-modifier
-- Reason: The full patch description is retained and assigned to the resistance-modifier family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: Set "Defensive Ball Curl" on the champion. All values come from the patch data.
 
-Rammus enters a defensive formation for seconds, gaining Armor and Magic Resist and dealing magic damage to enemies that Attack him. Recast: Rammus ends this Ability early.
+32.5 / 40.5 / 49 / 58 / 67.5 + 30 / 35 / 40 / 45 / 50% total armor
+
+### Defensive Ball Curl Armor
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: All values come from the patch data.
+
+32.5 / 40.5 / 49 / 58 / 67.5 + 30 / 35 / 40 / 45 / 50% total armor
+
+### Defensive Ball Curl Magic resist
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: Set "Defensive Ball Curl" on the champion. All values come from the patch data.
+
+26 / 33.75 / 42 / 50.75 / 60 + 30 / 35 / 40 / 45 / 50% total magic resist
+
+### Defensive Ball Curl Magic resist
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: All values come from the patch data.
+
+26 / 33.75 / 42 / 50.75 / 60 + 30 / 35 / 40 / 45 / 50% total magic resist
 
 ## E - Frenzying Taunt
 
-Coverage: partial
+Coverage: out-of-scope
 
 Description signature: 17eb7129a8693416768fb80d9d8a497807e1da9a2423264f192122c72017f065
 
@@ -102,27 +122,17 @@ Description signature: 17eb7129a8693416768fb80d9d8a497807e1da9a2423264f192122c72
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+It only taunts. The damage only counts against monsters.
 
-### Frenzying Taunt Primary Damage
+### Frenzying Taunt
 
-- Relevance: attacker
-- Disposition: template
-- Coverage: modeled
-- Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Relevance: neither
+- Disposition: out-of-scope
+- Coverage: out-of-scope
+- Template or handler: none
+- Reason: This does not change the damage of a combo.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Frenzying Taunt Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Rammus Taunts an enemy champion or monster for seconds. Monsters are dealt magic damage.
+It only taunts. The damage only counts against monsters.
 
 ## R - Soaring Slam
 

@@ -73,7 +73,7 @@ All damage parts come from the patch data.
 
 ## E - CH-2 Electron Storm Grenade
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 6c863e4b58a716245274ff1f79ad0f11eb4af46379524267ebc69645622b2981
 
@@ -82,31 +82,21 @@ Description signature: 6c863e4b58a716245274ff1f79ad0f11eb4af46379524267ebc696456
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### CH-2 Electron Storm Grenade Primary Damage
+### CH-2 Electron Storm Grenade Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### CH-2 Electron Storm Grenade Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Heimerdinger hurls a grenade that deals magic damage in an area and Slows by % for seconds. Enemies in the center are also Stunned for seconds. Hitting a champion fully charges nearby Turrets.
+All damage parts come from the patch data.
 
 ## R - UPGRADE!!!
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 92424804172ca64b85039d9ef5d6e6d0175c042794151aad6a8c584bdb1bc829
 
@@ -115,7 +105,7 @@ Description signature: 92424804172ca64b85039d9ef5d6e6d0175c042794151aad6a8c584bd
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Every hit of this ability can be chosen. Not included yet: Also open: its passive part.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. Besides the damage it only slows and stuns, and makes the turret harder to stop.
 
 ### UPGRADE!!! Damage
 
@@ -123,16 +113,16 @@ Every hit of this ability can be chosen. Not included yet: Also open: its passiv
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: Every hit of this ability can be chosen.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
 All damage parts come from the patch data.
 
-### UPGRADE!!! Other Effects
+### UPGRADE!!!
 
-- Relevance: attacker
-- Disposition: custom
-- Coverage: unsupported
-- Template or handler: champion:74:R:review-required
-- Reason: Not included yet: Also open: its passive part.
+- Relevance: neither
+- Disposition: out-of-scope
+- Coverage: out-of-scope
+- Template or handler: none
+- Reason: This does not change the damage of a combo.
 
-Also open: its passive part.
+Besides the damage it only slows and stuns, and makes the turret harder to stop.

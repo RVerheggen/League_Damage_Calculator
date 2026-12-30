@@ -27,7 +27,7 @@ It only shortens a cooldown.
 
 ## Q - Inner Flame
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 81aacdb4c88d43ba60ebb579dd43cb1643e7c6d425685a9b049f2978f2d42408
 
@@ -36,27 +36,17 @@ Description signature: 81aacdb4c88d43ba60ebb579dd43cb1643e7c6d425685a9b049f2978f
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Inner Flame Primary Damage
+### Inner Flame Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Inner Flame Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Karma fires a blast of energy, dealing magic damage to the first target hit and surrounding enemies, and Slowing them by % for seconds.
+All damage parts come from the patch data.
 
 ## W - Focused Resolve
 
@@ -106,7 +96,7 @@ Set "Inspire" on the champion. All values come from the patch data.
 
 ## R - Mantra
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: a26acd7bd0a7b8451fa56d8cd8dd2099a403cc4c663f8a22e12817b68c7132f7
 
@@ -115,24 +105,44 @@ Description signature: a26acd7bd0a7b8451fa56d8cd8dd2099a403cc4c663f8a22e12817b68
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Every hit of this ability can be chosen. Not included yet: This is the bonus for an empowered Inner Flame; the other two versions are not included. Also open: the shield.
+All values come from the patch data. Set "Mantra on Inspire" on the champion. All values come from the patch data. The empowered Focused Resolve only restores health and holds the target longer.
 
-### Mantra Damage
+### Mantra - Empowered Inner Flame
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
 - Coverage: modeled
-- Template or handler: direct-damage
-- Reason: Every hit of this ability can be chosen.
+- Template or handler: limited-attack-state
+- Reason: All values come from the patch data.
 
-All damage parts come from the patch data.
+40 / 100 / 160 / 220 / 280 + 30% AP
 
-### Mantra Other Effects
+### Mantra - Inner Flame Field
 
-- Relevance: attacker
-- Disposition: custom
-- Coverage: unsupported
-- Template or handler: champion:43:R:review-required
-- Reason: Not included yet: This is the bonus for an empowered Inner Flame; the other two versions are not included. Also open: the shield.
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: limited-attack-state
+- Reason: All values come from the patch data.
 
-This is the bonus for an empowered Inner Flame; the other two versions are not included. Also open: the shield.
+40 / 130 / 220 / 310 / 400 + 50% AP
+
+### Mantra on Inspire Shield
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: shield-with-lockout
+- Reason: Set "Mantra on Inspire" on the champion. All values come from the patch data.
+
+45 / 85 / 125 / 165 / 205 + 45% AP
+
+### Mantra
+
+- Relevance: neither
+- Disposition: out-of-scope
+- Coverage: out-of-scope
+- Template or handler: none
+- Reason: This does not change the damage of a combo.
+
+The empowered Focused Resolve only restores health and holds the target longer.

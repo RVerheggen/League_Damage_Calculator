@@ -27,7 +27,7 @@ It only changes move speed or range.
 
 ## Q - Threaded Volley
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: f315f1bff8dddbea449dff48061354bd4f7158870a18d6fbe3cb2b54db4f3580
 
@@ -36,7 +36,7 @@ Description signature: f315f1bff8dddbea449dff48061354bd4f7158870a18d6fbe3cb2b54d
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Every hit of this ability can be chosen. Not included yet: Also open: cooldown changes, damage reduced or avoided by the caster.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. All values come from the patch data.
 
 ### Threaded Volley Damage
 
@@ -44,19 +44,19 @@ Every hit of this ability can be chosen. Not included yet: Also open: cooldown c
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: Every hit of this ability can be chosen.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
 All damage parts come from the patch data.
 
-### Threaded Volley Other Effects
+### Threaded Volley Cooldown
 
-- Relevance: attacker
-- Disposition: custom
-- Coverage: unsupported
-- Template or handler: champion:163:Q:review-required
-- Reason: Not included yet: Also open: cooldown changes, damage reduced or avoided by the caster.
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: cooldown-modifier
+- Reason: All values come from the patch data.
 
-Also open: cooldown changes, damage reduced or avoided by the caster.
+Q is ready 50% of the cooldown sooner
 
 ## W - Seismic Shove
 
@@ -83,7 +83,7 @@ Taliyah quakes the earth, Knocking enemies in an area in the chosen direction.
 
 ## E - Unraveled Earth
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: ee0e639e42e7bc814f1f2099a8aa9e155d6bedc21e65d635b69f336f86ea4902
 
@@ -92,7 +92,7 @@ Description signature: ee0e639e42e7bc814f1f2099a8aa9e155d6bedc21e65d635b69f336f8
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Every hit of this ability can be chosen. Not included yet: Detonating more than one stone is not included.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
 ### Unraveled Earth Damage
 
@@ -100,19 +100,9 @@ Every hit of this ability can be chosen. Not included yet: Detonating more than 
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: Every hit of this ability can be chosen.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
 All damage parts come from the patch data.
-
-### Unraveled Earth Other Effects
-
-- Relevance: attacker
-- Disposition: custom
-- Coverage: unsupported
-- Template or handler: champion:163:E:review-required
-- Reason: Not included yet: Detonating more than one stone is not included.
-
-Detonating more than one stone is not included.
 
 ## R - Weaver's Wall
 

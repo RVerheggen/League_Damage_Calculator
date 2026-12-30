@@ -125,7 +125,7 @@ Casting W resets Fizz's basic-attack timer.
 
 ## E - Playful / Trickster
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 54332ff247434546933b94d7345d11de4a92ca4f3156c834914331cad17c7c92
 
@@ -134,27 +134,17 @@ Description signature: 54332ff247434546933b94d7345d11de4a92ca4f3156c834914331cad
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the scheduled-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Playful / Trickster Primary Damage
+### Playful / Trickster Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Playful / Trickster Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: scheduled-damage
-- Reason: The full patch description is retained and assigned to the scheduled-damage family, but a complete reviewed binding has not been compiled yet.
-
-Fizz hops onto his trident, becoming Untargetable for 0.75 seconds, after which he deals magic damage to nearby enemies and Slows them by % for seconds. Fizz can Recast this Ability while Untargetable to dash again, which ends the effect early, deals damage in a smaller area, and doesn't Slow.
+All damage parts come from the patch data.
 
 ## R - Chum the Waters
 

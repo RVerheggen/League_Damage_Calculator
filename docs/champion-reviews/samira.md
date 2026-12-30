@@ -27,7 +27,7 @@ Set "In melee range" on a combo step. All values come from the patch data.
 
 ## Q - Flair
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 8c1d39dc9e39adbd2063ee58094c8bef0655e3a6d841995702167f894c7f711c
 
@@ -36,31 +36,21 @@ Description signature: 8c1d39dc9e39adbd2063ee58094c8bef0655e3a6d841995702167f894
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Flair Primary Damage
+### Flair Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Flair Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Samira fires a shot, dealing physical damage to the first enemy hit. If this Ability is cast towards an enemy in melee range, Samira will instead slash with her sword, dealing physical damage.
+All damage parts come from the patch data.
 
 ## W - Blade Whirl
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: fe227109d6bd5b36774ad19c49fb31923afaacf1fd60f7439b209b2174efe79d
 
@@ -69,31 +59,21 @@ Description signature: fe227109d6bd5b36774ad19c49fb31923afaacf1fd60f7439b209b217
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Blade Whirl Primary Damage
+### Blade Whirl Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Blade Whirl Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Samira slashes around her for seconds, damaging enemies twice for physical damage each and destroying any enemy missiles that enter the area.
+All damage parts come from the patch data.
 
 ## E - Wild Rush
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 3f1fcbba7e7171a9a0fbb6fce0ac59e2941bc3865f89f2879b0a48685c66e78a
 
@@ -102,31 +82,31 @@ Description signature: 3f1fcbba7e7171a9a0fbb6fce0ac59e2941bc3865f89f2879b0a48685
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the timed-stat-modifier family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. All values come from the patch data.
 
-### Wild Rush Primary Damage
+### Wild Rush Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Wild Rush Remaining Combat Behavior
+### Wild Rush Attack speed
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
+- Coverage: modeled
 - Template or handler: timed-stat-modifier
-- Reason: The full patch description is retained and assigned to the timed-stat-modifier family, but a complete reviewed binding has not been compiled yet.
+- Reason: All values come from the patch data.
 
-Samira dashes through an enemy (including structures), slashing enemies she passes through dealing magic damage and gaining % Attack Speed for seconds. If an enemy champion is killed within 3 seconds of Samira damaging them, This Ability's Cooldown is reset.
+20 / 25 / 30 / 35 / 40%
 
 ## R - Inferno Trigger
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: f5a63a78efd1400c147e7e1aba0b1b844904b48a4716ff60a36ceef1cc52402f
 
@@ -135,7 +115,7 @@ Description signature: f5a63a78efd1400c147e7e1aba0b1b844904b48a4716ff60a36ceef1c
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Every hit of this ability can be chosen. Not included yet: Critical strikes are not included. Also open: critical strikes.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
 ### Inferno Trigger Damage
 
@@ -143,16 +123,6 @@ Every hit of this ability can be chosen. Not included yet: Critical strikes are 
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: Every hit of this ability can be chosen.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
 All damage parts come from the patch data.
-
-### Inferno Trigger Other Effects
-
-- Relevance: attacker
-- Disposition: custom
-- Coverage: unsupported
-- Template or handler: champion:360:R:review-required
-- Reason: Not included yet: Critical strikes are not included. Also open: critical strikes.
-
-Critical strikes are not included. Also open: critical strikes.

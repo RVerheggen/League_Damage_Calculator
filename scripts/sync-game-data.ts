@@ -534,7 +534,8 @@ function passiveModel(championId: number, name: string, passiveSpell: any, binOb
 /** Builds an ability that sets something up instead of hitting, such as a mark that later attacks use. */
 function spellModel(championId: number, spell: any, detail: any, binSpell: any, binObject: Record<string, any>, bindingErrors: Map<string, string>) {
   const fragments = abilityStateCatalog[`${championId}:${spell.key}`];
-  if (!fragments) return undefined;
+  // When the damage itself could not be read, the ability is not complete either.
+  if (!fragments || bindingErrors.has(`champion:${championId}:${spell.key}`)) return undefined;
   try {
     const model = compilePassive(championId, spell.name, fragments, { description: String(detail?.dynamicDescription ?? ""), ...patchValues(binSpell, binObject) }, spell.key);
     return { ...model, castable: !abilitiesNeverCast.has(`${championId}:${spell.key}`) };

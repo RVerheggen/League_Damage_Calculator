@@ -27,7 +27,7 @@ All values come from the patch data.
 
 ## Q - Head Rush
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: ec46e993c817b516a85dab88ac16bc125c9b6b8532ace490a59377a1bfddcada
 
@@ -36,27 +36,37 @@ Description signature: ec46e993c817b516a85dab88ac16bc125c9b6b8532ace490a59377a1b
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the resistance-modifier family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. All values come from the patch data.
 
-### Head Rush Primary Damage
+### Head Rush Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Head Rush Remaining Combat Behavior
+### Head Rush Armor Reduction
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
+- Coverage: modeled
 - Template or handler: resistance-modifier
-- Reason: The full patch description is retained and assigned to the resistance-modifier family, but a complete reviewed binding has not been compiled yet.
+- Reason: All values come from the patch data.
 
-Briar leaps to a target, Stunning it for seconds, dealing physical damage and reducing % Armor and Magic Resist for seconds. Briar will stop prioritizing champions if she casts this Ability on a minion or monster during Blood Frenzy.
+10 / 12.5 / 15 / 17.5 / 20%
+
+### Head Rush Magic Resist Reduction
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: resistance-modifier
+- Reason: All values come from the patch data.
+
+10 / 12.5 / 15 / 17.5 / 20%
 
 ## W - Blood Frenzy / Snack Attack
 
@@ -103,7 +113,7 @@ The damage around the target only hits other enemies.
 
 ## E - Chilling Scream
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: d2e22166e14328fc48b76237eba62e18b0f41f433e42bc7076561b4c1260e03d
 
@@ -112,7 +122,7 @@ Description signature: d2e22166e14328fc48b76237eba62e18b0f41f433e42bc7076561b4c1
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Every hit of this ability can be chosen. Not included yet: Only the fully charged scream is included.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. Set "Chilling Scream" on the champion. All values come from the patch data.
 
 ### Chilling Scream Damage
 
@@ -120,19 +130,19 @@ Every hit of this ability can be chosen. Not included yet: Only the fully charge
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: Every hit of this ability can be chosen.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
 All damage parts come from the patch data.
 
-### Chilling Scream Other Effects
+### Chilling Scream
 
-- Relevance: attacker
-- Disposition: custom
-- Coverage: unsupported
-- Template or handler: champion:233:E:review-required
-- Reason: Not included yet: Only the fully charged scream is included.
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: conditional-amplifier
+- Reason: Set "Chilling Scream" on the champion. All values come from the patch data.
 
-Only the fully charged scream is included.
+35% less damage
 
 ## R - Certain Death
 
@@ -145,24 +155,44 @@ Description signature: 81aff8d25ae8698e882b861590030a600d429350e45f701f638614707
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: The Blood Frenzy it starts is not included, such as its attack speed. Set "Certain Death" on the champion. All values come from the patch data.
 
-### Certain Death Primary Damage
+### Certain Death Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Certain Death Remaining Combat Behavior
+### Certain Death Other Effects
 
 - Relevance: attacker
-- Disposition: template
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: stacking-proc
-- Reason: The full patch description is retained and assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:233:R:review-required
+- Reason: Not included yet: The Blood Frenzy it starts is not included, such as its attack speed.
 
-Briar kicks her pillory's hemolith gemstone and flies to the location of the first champion it hits, marking them as her prey. On landing, she deals magic damage to everything nearby and causes enemies who are not her prey to Flee for seconds. She then enters an empowered Blood Frenzy and will pursue her prey until death. During this time, she gains Armor and Magic Resist, % Lifesteal, and an additional % Move Speed.
+The Blood Frenzy it starts is not included, such as its attack speed.
+
+### Certain Death Armor
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: Set "Certain Death" on the champion. All values come from the patch data.
+
+20% total AD
+
+### Certain Death Magic resist
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: Set "Certain Death" on the champion. All values come from the patch data.
+
+20% total AD

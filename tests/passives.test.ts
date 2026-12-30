@@ -58,9 +58,9 @@ test("attack counters fire on their last attack and start over", () => {
 
 test("empowered attacks after a cast use up their charges", () => {
   sameAs(totals(run(92, [["Q"], ["Q"], ["AA"], ["AA"], ["AA"]])).slice(2), [130, 130, 100]);
-  // Three basic abilities ready the Power Chord, and Hymn of Valor as the last one makes it stronger.
-  sameAs(totals(run(37, [["Q"], ["W"], ["E"], ["AA"], ["AA"]]), "magic").slice(3), [20, 0]);
-  sameAs(totals(run(37, [["W"], ["E"], ["Q"], ["AA"], ["AA"]]), "magic").slice(3), [30, 0]);
+  // Three basic abilities ready the Power Chord, and Hymn of Valor as the last one makes it stronger. The Melody of Hymn of Valor adds 10.
+  sameAs(totals(run(37, [["Q"], ["W"], ["E"], ["AA"], ["AA"]]), "magic").slice(3), [30, 0]);
+  sameAs(totals(run(37, [["W"], ["E"], ["Q"], ["AA"], ["AA"]]), "magic").slice(3), [40, 0]);
 });
 
 test("Jhin fires a guaranteed critical strike with execute damage on the fourth attack", () => {

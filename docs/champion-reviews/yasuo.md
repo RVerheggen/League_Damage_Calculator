@@ -66,27 +66,27 @@ Description signature: c06d5e1e72a3757928185f96493306c48ab4f1933d0a0f475fd28eec7
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: The cooldown gets shorter with attack speed. That is not included.
 
-### Steel Tempest Primary Damage
+### Steel Tempest Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Steel Tempest Remaining Combat Behavior
+### Steel Tempest Other Effects
 
 - Relevance: attacker
-- Disposition: template
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:157:Q:review-required
+- Reason: Not included yet: The cooldown gets shorter with attack speed. That is not included.
 
-Yasuo thrusts, dealing physical damage. If he hits, he gains a stack for seconds. While he has 2 stacks, his next use of this Ability fires a whirlwind from range, dealing the same damage and Knocking Up for second. If used while dashing, this Ability strikes in a circle rather than a stab.
+The cooldown gets shorter with attack speed. That is not included.
 
 ## W - Wind Wall
 
@@ -113,7 +113,7 @@ Yasuo creates a drifting wall of wind that blocks all enemy projectiles for 4 se
 
 ## E - Sweeping Blade
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 3620abe77b81eacb7cb3d7017b52faa032bec5879e1a7f8358b8eb273ae31483
 
@@ -122,7 +122,7 @@ Description signature: 3620abe77b81eacb7cb3d7017b52faa032bec5879e1a7f8358b8eb273
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Every hit of this ability can be chosen. Not included yet: Also open: cooldown changes.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. All values come from the patch data.
 
 ### Sweeping Blade Damage
 
@@ -130,19 +130,19 @@ Every hit of this ability can be chosen. Not included yet: Also open: cooldown c
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: Every hit of this ability can be chosen.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
 All damage parts come from the patch data.
 
-### Sweeping Blade Other Effects
+### Sweeping Blade Cooldown
 
-- Relevance: attacker
-- Disposition: custom
-- Coverage: unsupported
-- Template or handler: champion:157:E:review-required
-- Reason: Not included yet: Also open: cooldown changes.
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: cooldown-modifier
+- Reason: All values come from the patch data.
 
-Also open: cooldown changes.
+10 / 9 / 8 / 7 / 6 seconds
 
 ## R - Last Breath
 
@@ -155,24 +155,24 @@ Description signature: 69438a2438bed72583d5a13e75afcebfe24e56c7abf515d9ef8810c46
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the resistance-modifier family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: Critical strikes that ignore part of the target's bonus armor afterwards are not included.
 
-### Last Breath Primary Damage
+### Last Breath Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Last Breath Remaining Combat Behavior
+### Last Breath Other Effects
 
 - Relevance: attacker
-- Disposition: template
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: resistance-modifier
-- Reason: The full patch description is retained and assigned to the resistance-modifier family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:157:R:review-required
+- Reason: Not included yet: Critical strikes that ignore part of the target's bonus armor afterwards are not included.
 
-Yasuo teleports to an Airborne enemy champion, dealing physical damage and holding all nearby Airborne enemies up for an additional second. Yasuo also gains maximum Flow, but loses all Steel Tempest stacks. Afterwards, Yasuo's critical strikes ignore % bonus Armor for seconds.
+Critical strikes that ignore part of the target's bonus armor afterwards are not included.

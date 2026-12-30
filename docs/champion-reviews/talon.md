@@ -27,7 +27,7 @@ All values come from the patch data.
 
 ## Q - Noxian Diplomacy
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 926f5ed485b08fdb3c31c8ef8239e66f4ddea467c580547660e19464d162b0d9
 
@@ -36,7 +36,7 @@ Description signature: 926f5ed485b08fdb3c31c8ef8239e66f4ddea467c580547660e19464d
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Every hit of this ability can be chosen. Not included yet: Also open: the kill threshold or kill bonus, cooldown changes.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. The bonus for a kill only counts once the target is dead.
 
 ### Noxian Diplomacy Damage
 
@@ -44,19 +44,19 @@ Every hit of this ability can be chosen. Not included yet: Also open: the kill t
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: Every hit of this ability can be chosen.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
 All damage parts come from the patch data.
 
-### Noxian Diplomacy Other Effects
+### Noxian Diplomacy
 
-- Relevance: attacker
-- Disposition: custom
-- Coverage: unsupported
-- Template or handler: champion:91:Q:review-required
-- Reason: Not included yet: Also open: the kill threshold or kill bonus, cooldown changes.
+- Relevance: neither
+- Disposition: out-of-scope
+- Coverage: out-of-scope
+- Template or handler: none
+- Reason: This does not change the damage of a combo.
 
-Also open: the kill threshold or kill bonus, cooldown changes.
+The bonus for a kill only counts once the target is dead.
 
 ## W - Rake
 

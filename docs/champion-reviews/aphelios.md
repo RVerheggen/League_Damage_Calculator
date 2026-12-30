@@ -96,7 +96,7 @@ Description signature: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Every hit of this ability can be chosen. Not included yet: Attacks with the off-hand weapon that follow are added as separate attacks, and the on-hit effects of Onslaught are not included.
+Every hit of this ability can be chosen. Not included yet: Critical strikes of Onslaught and the Sentry, and everything the off-hand weapon adds, are not included. Add attacks that follow Duskwave as separate attacks.
 
 ### Weapon Abilites Damage
 
@@ -114,9 +114,9 @@ All damage parts come from the patch data.
 - Disposition: custom
 - Coverage: unsupported
 - Template or handler: champion:523:Q:review-required
-- Reason: Not included yet: Attacks with the off-hand weapon that follow are added as separate attacks, and the on-hit effects of Onslaught are not included.
+- Reason: Not included yet: Critical strikes of Onslaught and the Sentry, and everything the off-hand weapon adds, are not included. Add attacks that follow Duskwave as separate attacks.
 
-Attacks with the off-hand weapon that follow are added as separate attacks, and the on-hit effects of Onslaught are not included.
+Critical strikes of Onslaught and the Sentry, and everything the off-hand weapon adds, are not included. Add attacks that follow Duskwave as separate attacks.
 
 ## W - Phase
 
@@ -175,24 +175,24 @@ Description signature: 657b0b126683a598a246825751f5a9d70e94f6dd6f7584b93f0495d27
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: The attack with the main weapon that follows, and what that weapon adds, are not included.
 
-### Moonlight Vigil Primary Damage
+### Moonlight Vigil Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Moonlight Vigil Remaining Combat Behavior
+### Moonlight Vigil Other Effects
 
 - Relevance: attacker
-- Disposition: template
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:523:R:review-required
+- Reason: Not included yet: The attack with the main weapon that follows, and what that weapon adds, are not included.
 
-Aphelios fires a concentrated blast of moonlight that explodes when it hits a champion, dealing physical damage to surrounding enemies. Then, Aphelios attacks all champions hit with his main-hand weapon. {{ Spell_ApheliosR_WeaponMod_ }}
+The attack with the main weapon that follows, and what that weapon adds, are not included.

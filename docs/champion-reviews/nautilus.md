@@ -27,7 +27,7 @@ All values come from the patch data.
 
 ## Q - Dredge Line
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 422f4857c54c1a5db6376b703491ef9c80c34f144265cc83c12dfd84b380c3c5
 
@@ -36,27 +36,17 @@ Description signature: 422f4857c54c1a5db6376b703491ef9c80c34f144265cc83c12dfd84b
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Dredge Line Primary Damage
+### Dredge Line Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Dredge Line Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Nautilus hurls his anchor forward. If it hits an enemy, Nautilus drags himself and the target together, dealing magic damage and Stunning them briefly. If the anchor hits terrain, Nautilus will drag himself towards it.
+All damage parts come from the patch data.
 
 ## W - Titan's Wrath
 
@@ -116,7 +106,7 @@ All damage parts come from the patch data.
 
 ## R - Depth Charge
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: fbee5b091da8fb693745e88e8b120c0cde3a7ff6143ac02050af7102f455704b
 
@@ -125,24 +115,14 @@ Description signature: fbee5b091da8fb693745e88e8b120c0cde3a7ff6143ac02050af7102f
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Depth Charge Primary Damage
+### Depth Charge Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Depth Charge Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: conditional-amplifier
-- Reason: The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
-
-Nautilus fires a shockwave that chases an enemy champion, dealing magic damage, Knocking them Up and Stunning them for seconds. Other enemies hit by the shockwave are also Knocked Up and Stunned and take magic damage.
+All damage parts come from the patch data.

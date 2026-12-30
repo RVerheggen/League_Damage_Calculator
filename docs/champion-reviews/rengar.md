@@ -90,7 +90,7 @@ All values come from the patch data.
 
 ## W - Battle Roar
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 39debe94860fa65e4e35cb326721a44292b168b8e4481b5fb5c50d306ba99a3b
 
@@ -99,7 +99,7 @@ Description signature: 39debe94860fa65e4e35cb326721a44292b168b8e4481b5fb5c50d306
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Every hit of this ability can be chosen. Not included yet: Also open: damage reduced or avoided by the caster. Its numbers were updated for patch 16.24. Written descriptions may still quote earlier values.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. Besides the damage it only restores health and removes crowd control. Its numbers were updated for patch 16.24. Written descriptions may still quote earlier values.
 
 ### Battle Roar Damage
 
@@ -107,19 +107,19 @@ Every hit of this ability can be chosen. Not included yet: Also open: damage red
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: Every hit of this ability can be chosen.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
 All damage parts come from the patch data.
 
-### Battle Roar Other Effects
+### Battle Roar
 
-- Relevance: attacker
-- Disposition: custom
-- Coverage: unsupported
-- Template or handler: champion:107:W:review-required
-- Reason: Not included yet: Also open: damage reduced or avoided by the caster.
+- Relevance: neither
+- Disposition: out-of-scope
+- Coverage: out-of-scope
+- Template or handler: none
+- Reason: This does not change the damage of a combo.
 
-Also open: damage reduced or avoided by the caster.
+Besides the damage it only restores health and removes crowd control.
 
 ## E - Bola Strike
 
@@ -146,7 +146,7 @@ All damage parts come from the patch data.
 
 ## R - Thrill of the Hunt
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 5800ee9ef77773aa8cab7a3aa85233699dedd125d75af58ad57aeccd564473d0
 
@@ -155,24 +155,24 @@ Description signature: 5800ee9ef77773aa8cab7a3aa85233699dedd125d75af58ad57aeccd5
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the resistance-modifier family, but a complete reviewed binding has not been compiled yet.
+All values come from the patch data.
 
-### Thrill of the Hunt Primary Damage
+### Thrill of the Hunt Armor Reduction
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
 - Coverage: modeled
-- Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
-
-The structured primary CommunityDragon calculation is executable.
-
-### Thrill of the Hunt Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
 - Template or handler: resistance-modifier
-- Reason: The full patch description is retained and assigned to the resistance-modifier family, but a complete reviewed binding has not been compiled yet.
+- Reason: All values come from the patch data.
 
-Passive: Rengar will also leap Attack when Camouflaged. Active: Rengar gains % Move Speed and True Sight in a small area around the nearest enemy champion for seconds. After seconds, Rengar becomes Camouflaged and can leap without being in Brush. Leaping to the nearest champion deals an additional physical damage, shreds Armor for seconds, and ends this Ability.
+15 / 20 / 25 / 30 / 35
+
+### Thrill of the Hunt
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: limited-attack-state
+- Reason: All values come from the patch data.
+
+100% total AD

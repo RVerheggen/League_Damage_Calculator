@@ -27,7 +27,7 @@ All values come from the patch data.
 
 ## Q - Dance of Arrows
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 20b06f4e1a35bf7bdab66cac9d29e1b5a111d7a9e6ef30328fd5b19a4d0815c4
 
@@ -36,31 +36,41 @@ Description signature: 20b06f4e1a35bf7bdab66cac9d29e1b5a111d7a9e6ef30328fd5b19a4
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the timed-stat-modifier family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. All values come from the patch data.
 
-### Dance of Arrows Primary Damage
+### Dance of Arrows Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Dance of Arrows Remaining Combat Behavior
+### Dance of Arrows Attack speed
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
+- Coverage: modeled
 - Template or handler: timed-stat-modifier
-- Reason: The full patch description is retained and assigned to the timed-stat-modifier family, but a complete reviewed binding has not been compiled yet.
+- Reason: All values come from the patch data.
 
-Kindred vaults, firing an arrow at up to 3 enemies, dealing physical damage and gaining Attack Speed for seconds. While inside of Wolf's Frenzy, this Ability's Cooldown is reduced to seconds.
+35% + 5% per stack
+
+### Dance of Arrows Cooldown
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: cooldown-modifier
+- Reason: All values come from the patch data.
+
+Q has a shorter cooldown inside Wolf's Frenzy
 
 ## W - Wolf's Frenzy
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 7ce8996fa48cfcd76ccafa168b899f33ccbdc4a13812f1765523939c66d95da6
 
@@ -69,7 +79,7 @@ Description signature: 7ce8996fa48cfcd76ccafa168b899f33ccbdc4a13812f1765523939c6
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Every hit of this ability can be chosen. Not included yet: Also open: its passive part, the exact moment of the empowered attack, scaling with stacks collected during the game.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. The passive part only restores health.
 
 ### Wolf's Frenzy Damage
 
@@ -77,19 +87,19 @@ Every hit of this ability can be chosen. Not included yet: Also open: its passiv
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: Every hit of this ability can be chosen.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
 All damage parts come from the patch data.
 
-### Wolf's Frenzy Other Effects
+### Wolf's Frenzy
 
-- Relevance: attacker
-- Disposition: custom
-- Coverage: unsupported
-- Template or handler: champion:203:W:review-required
-- Reason: Not included yet: Also open: its passive part, the exact moment of the empowered attack, scaling with stacks collected during the game.
+- Relevance: neither
+- Disposition: out-of-scope
+- Coverage: out-of-scope
+- Template or handler: none
+- Reason: This does not change the damage of a combo.
 
-Also open: its passive part, the exact moment of the empowered attack, scaling with stacks collected during the game.
+The passive part only restores health.
 
 ## E - Mounting Dread
 

@@ -27,7 +27,7 @@ It only changes move speed or range.
 
 ## Q - To the Skies! / Shock Blast
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: bfe42e9a60d940b24a8f5922944a817a1d35e4173f151c6f3cb4abba71b5c8df
 
@@ -36,31 +36,21 @@ Description signature: bfe42e9a60d940b24a8f5922944a817a1d35e4173f151c6f3cb4abba7
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### To the Skies! / Shock Blast Primary Damage
+### To the Skies! / Shock Blast Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### To the Skies! / Shock Blast Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Mercury Hammer: Jayce leaps to an enemy, dealing physical damage to surrounding enemies and Slowing them by % for seconds.
+All damage parts come from the patch data.
 
 ## W - Lightning Field / Hyper Charge
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: af2ae609f49f6d8a784ed04021cf62eb8994a228c1abaa0f7e4548290bba8263
 
@@ -69,31 +59,31 @@ Description signature: af2ae609f49f6d8a784ed04021cf62eb8994a228c1abaa0f7e4548290
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the scheduled-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. All values come from the patch data.
 
-### Lightning Field / Hyper Charge Primary Damage
+### Lightning Field / Hyper Charge Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Lightning Field / Hyper Charge Remaining Combat Behavior
+### Lightning Field / Hyper Charge - Hyper Charge
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: scheduled-damage
-- Reason: The full patch description is retained and assigned to the scheduled-damage family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: limited-attack-state
+- Reason: All values come from the patch data.
 
-Mercury Hammer - Passive: Jayce's Hammer Attacks grant Mana. Mercury Hammer - Active: Jayce creates an electric aura dealing magic damage over seconds.
+70 / 78 / 86 / 94 / 102% total AD. Lightning Field / Hyper Charge - Hyper Charge attack speed: 360%
 
 ## E - Thundering Blow / Acceleration Gate
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: a54a4983d8d011b534d082f65d66464191fc766dc16c6568a969c3b7ab47f7ec
 
@@ -102,27 +92,17 @@ Description signature: a54a4983d8d011b534d082f65d66464191fc766dc16c6568a969c3b7a
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Thundering Blow / Acceleration Gate Primary Damage
+### Thundering Blow / Acceleration Gate Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Thundering Blow / Acceleration Gate Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Hammer Form: Jayce swings his hammer, Knocking Back his target and dealing plus % max Health magic damage.
+All damage parts come from the patch data.
 
 ## R - Mercury Cannon / Mercury Hammer
 
@@ -135,24 +115,64 @@ Description signature: 870753385b26f5a0c4f23c81f440aa1fc8d9d155b290458ace47d03c7
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: It is not certain whether the lower resistances of Cannon Stance already count for the attack that causes them. They count after it. All values come from the patch data. Set "Hammer Stance" on the champion. All values come from the patch data.
 
-### Mercury Cannon / Mercury Hammer Primary Damage
+### Mercury Cannon / Mercury Hammer Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Mercury Cannon / Mercury Hammer Remaining Combat Behavior
+### Mercury Cannon / Mercury Hammer Other Effects
 
 - Relevance: attacker
-- Disposition: template
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: timed-on-hit
-- Reason: The full patch description is retained and assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:126:R:review-required
+- Reason: Not included yet: It is not certain whether the lower resistances of Cannon Stance already count for the attack that causes them. They count after it.
 
-Mercury Hammer: Jayce transforms his weapon into the Mercury Cannon, gaining Attack Range and new Abilities. Jayce's next Attack removes Armor and Magic Resist for seconds.
+It is not certain whether the lower resistances of Cannon Stance already count for the attack that causes them. They count after it.
+
+### Mercury Cannon / Mercury Hammer Resistance Reduction
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: resistance-modifier
+- Reason: All values come from the patch data.
+
+the next attack in Cannon Stance lowers armor and magic resist
+
+### Mercury Cannon / Mercury Hammer - Hammer Stance
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: limited-attack-state
+- Reason: All values come from the patch data.
+
+25 to 130 by level + 30% bonus AD
+
+### Mercury Cannon / Mercury Hammer Armor
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: Set "Hammer Stance" on the champion. All values come from the patch data.
+
+5 to 26 by level + 7.5% bonus AD
+
+### Mercury Cannon / Mercury Hammer Magic resist
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: Set "Hammer Stance" on the champion. All values come from the patch data.
+
+5 to 26 by level + 7.5% bonus AD

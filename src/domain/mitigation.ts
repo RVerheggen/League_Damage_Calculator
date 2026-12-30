@@ -29,10 +29,12 @@ export function mitigateDamage(
   defender: ResolvedStats,
   reductions: { armorFlat?: number; armorPercent?: number; magicFlat?: number; magicPercent?: number } = {},
 ): DamageVector {
+  const unreduced = (defender.baseArmor ?? defender.armor) + (defender.bonusArmor ?? 0);
+  const bonusShare = unreduced > 0 ? (defender.bonusArmor ?? 0) / unreduced : 0;
   const armor = effectiveResistance(defender.armor, {
     flatReduction: reductions.armorFlat,
     percentReduction: reductions.armorPercent,
-    percentPenetration: attacker.percentArmorPen,
+    percentPenetration: Math.min(100, attacker.percentArmorPen + (attacker.percentBonusArmorPen ?? 0) * bonusShare),
     flatPenetration: attacker.lethality,
   });
   const magicResist = effectiveResistance(defender.magicResist, {

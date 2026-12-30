@@ -103,23 +103,36 @@ function combinedAbilityDamage(
   parameters: Record<string, boolean | number | string | undefined>,
   definitions: ActionParameterDefinition[],
   healthShare: number,
+  /** The share of hits that crit, or null when the player picks the number of critical hits. */
+  critChance: number | null,
+  ranks: Record<string, number>,
 ) {
   const inputs = { ...Object.fromEntries(definitions.map((entry) => [entry.id, entry.defaultValue])), ...context.inputs };
   let total = emptyDamage();
   const terms: string[] = [];
   const instances: DamageVector[] = [];
-  for (const part of damage.parts) {
-    if (part.when?.some((condition) => !matchesCondition(condition, parameters, definitions))) continue;
-    if (part.belowHealth !== undefined && healthShare >= part.belowHealth) continue;
-    if (part.aboveHealth !== undefined && healthShare < part.aboveHealth) continue;
-    const hits = part.hits ? Math.max(0, Math.floor(evaluateFormula(part.hits, { ...context, inputs }) + 1e-6)) : 1;
-    const amount = evaluateFormula(part.formula, { ...context, inputs }) * hits;
+  const onHits: Array<{ strength: number; dealt: DamageVector }> = [];
+  const active = damage.parts.filter((part) => !part.when?.some((condition) => !matchesCondition(condition, parameters, definitions))
+    && !(part.belowHealth !== undefined && healthShare >= part.belowHealth) && !(part.aboveHealth !== undefined && healthShare < part.aboveHealth))
+    .map((part) => {
+      const own = { ...context, inputs, ...(part.rankOf ? { spellRank: Math.max(1, (ranks[part.rankOf] ?? 0) + (part.freeRanks ?? 0)) } : {}) };
+      return { part, own, hits: part.hits ? Math.max(0, Math.floor(evaluateFormula(part.hits, own) + 1e-6)) : 1 };
+    });
+  const canCrit = active.reduce((count, { part, hits }) => count + (part.crit ? hits : 0), 0);
+  const critShare = critChance ?? Math.min(1, Math.max(0, Number(inputs.criticalHits ?? 0)) / Math.max(1, canCrit));
+  for (const { part, own, hits } of active) {
+    const normal = evaluateFormula(part.formula, own);
+    const amount = (part.crit ? normal + (evaluateFormula(part.crit, own) - normal) * critShare : normal) * hits;
     if (!hits || !Number.isFinite(amount)) continue;
+    if (part.onHit) {
+      const strength = evaluateFormula(part.onHit, own);
+      for (let hit = 1; hit <= hits; hit += 1) onHits.push({ strength, dealt: addDamage(total, packet(part.damageType, amount * hit / hits)) });
+    }
     total = addDamage(total, packet(part.damageType, amount));
     for (let hit = 0; hit < hits; hit += 1) instances.push(packet(part.damageType, amount / hits));
     terms.push(`${part.label ? `${part.label}: ` : ""}${describeFormula(part.formula)} ${part.damageType}${hits > 1 ? ` x ${hits}` : ""}`);
   }
-  return { damage: total, instances, formula: terms.join("; ") || "No damage with the chosen options." };
+  return { damage: total, instances, onHits, formula: terms.join("; ") || "No damage with the chosen options." };
 }
 
 function genericAbilityDamage(
@@ -132,6 +145,8 @@ function genericAbilityDamage(
   hitCount: number,
   inputs: Record<string, boolean | number | string>,
   parameters: Record<string, boolean | number | string | undefined>,
+  critChance: number | null = null,
+  ranks: Record<string, number> = {},
 ) {
   const primaryCalculation = spell.primaryCalculation ? spell.calculations?.[spell.primaryCalculation] : undefined;
   if (spell.damage || (primaryCalculation && primaryCalculation.unresolvedParts.length === 0)) {
@@ -148,15 +163,16 @@ function genericAbilityDamage(
       targetStats: {
         currentHealth: targetCurrentHealth,
         maxHealth: defender.maxHealth,
+        bonusHealth: defender.bonusHealth ?? 0,
         missingHealth: Math.max(0, defender.maxHealth - targetCurrentHealth),
         missingHealthShare: defender.maxHealth > 0 ? Math.max(0, 1 - targetCurrentHealth / defender.maxHealth) : 0,
       },
       inputs: Object.fromEntries(Object.entries({ ...inputs, ...parameters }).filter((entry): entry is [string, boolean | number | string] => entry[1] !== undefined)),
       conditions: Object.fromEntries(Object.entries({ ...inputs, ...parameters }).map(([key, value]) => [key, Boolean(value)])),
     };
-    if (spell.damage) return combinedAbilityDamage(spell.damage, context, parameters, spell.actionParameters ?? [], defender.maxHealth > 0 ? targetCurrentHealth / defender.maxHealth : 0);
+    if (spell.damage) return combinedAbilityDamage(spell.damage, context, parameters, spell.actionParameters ?? [], defender.maxHealth > 0 ? targetCurrentHealth / defender.maxHealth : 0, critChance, ranks);
     const amount = evaluateFormula(primaryCalculation!.formula, context);
-    if (Number.isFinite(amount)) return { damage: packet(spell.damageType, amount * hitCount), instances: Array.from({ length: hitCount }, () => packet(spell.damageType, amount)), formula: `${describeFormula(primaryCalculation!.formula)}${hitCount > 1 ? ` x ${hitCount} hits` : ""}` };
+    if (Number.isFinite(amount)) return { damage: packet(spell.damageType, amount * hitCount), instances: Array.from({ length: hitCount }, () => packet(spell.damageType, amount)), onHits: [], formula: `${describeFormula(primaryCalculation!.formula)}${hitCount > 1 ? ` x ${hitCount} hits` : ""}` };
   }
   const base = rankValue(spell.baseDamage, rank);
   let amount = base;
@@ -171,7 +187,7 @@ function genericAbilityDamage(
   } else {
     amount += attacker.attackDamage * spell.ratioAD + attacker.abilityPower * spell.ratioAP + attacker.armor * spell.ratioArmor + attacker.magicResist * spell.ratioMagicResist;
   }
-  return { damage: packet(spell.damageType, amount * hitCount), instances: Array.from({ length: hitCount }, () => packet(spell.damageType, amount)), formula: `${hitCount > 1 ? `${hitCount} x (` : ""}${terms.join(" + ")}${hitCount > 1 ? ")" : ""}` };
+  return { damage: packet(spell.damageType, amount * hitCount), instances: Array.from({ length: hitCount }, () => packet(spell.damageType, amount)), onHits: [], formula: `${hitCount > 1 ? `${hitCount} x (` : ""}${terms.join(" + ")}${hitCount > 1 ? ")" : ""}` };
 }
 
 function programsFor(champion: ChampionDefinition, items: ItemDefinition[], runes: RuneDefinition[]) {
@@ -192,7 +208,10 @@ function actionDefinition(champion: ChampionDefinition, actionId: string, key: s
 }
 
 function cooldownValues(champion: ChampionDefinition, ranks: Record<string, number>) {
-  return Object.fromEntries(champion.spells.map((spell) => [`cooldown:${spell.key}`, rankValue(spell.cooldown, Math.max(1, ranks[spell.key] ?? 1))]));
+  return Object.fromEntries(champion.spells.flatMap((spell) => {
+    const seconds = rankValue(spell.cooldown, Math.max(1, ranks[spell.key] ?? 1));
+    return [[`cooldown:${spell.key}`, seconds], [`base-cooldown:${spell.key}`, seconds]];
+  }));
 }
 
 function applyMultipliers(damage: DamageVector, state: EffectRuntimeState, timestamp: number) {
@@ -426,6 +445,7 @@ export function simulate(
     let definition: ActionDefinition | undefined;
     let criticalMultiplier = 1;
     let hits: DamageVector[] = [];
+    let onHits: Array<{ strength: number; dealt: DamageVector }> = [];
     const sharedEventValues: Record<string, boolean | number | string> = {
       ...cooldownValues(attackerChampion, scenario.attacker.abilityRanks),
       hitCount: Math.max(1, Number(action.parameters.hitCount ?? 1)),
@@ -525,13 +545,15 @@ export function simulate(
           formula = `${spell.name} has an unsupported damage structure.`;
           stepWarnings.push(spell.coverageNote);
         } else {
-          const direct = genericAbilityDamage(spell, rank, attacker, defender, health, scenario.attacker.level, Math.max(1, Number(action.parameters.hitCount ?? 1)), scenario.attacker.inputs, action.parameters);
+          const critChance = scenario.randomnessMode === "expected" ? Math.max(0, Math.min(100, attacker.critChance)) / 100 : null;
+          const direct = genericAbilityDamage(spell, rank, attacker, defender, health, scenario.attacker.level, Math.max(1, Number(action.parameters.hitCount ?? 1)), scenario.attacker.inputs, action.parameters, critChance, scenario.attacker.abilityRanks);
+          onHits = direct.onHits;
           pre = addDamage(pre, direct.damage);
           hits = [...direct.instances];
           formula = direct.formula;
           for (let repeat = 0; repeat < cast.castRepeats; repeat += 1) {
             const left = Math.max(0, health - mitigate(applyMultipliers(direct.damage, runtime, timestamp), attacker, defender, runtime, timestamp).total);
-            const again = genericAbilityDamage(spell, rank, attacker, defender, left, scenario.attacker.level, Math.max(1, Number(action.parameters.hitCount ?? 1)), scenario.attacker.inputs, action.parameters);
+            const again = genericAbilityDamage(spell, rank, attacker, defender, left, scenario.attacker.level, Math.max(1, Number(action.parameters.hitCount ?? 1)), scenario.attacker.inputs, action.parameters, critChance, scenario.attacker.abilityRanks);
             pre = addDamage(pre, again.damage);
             hits.push(...again.instances);
             formula += `; cast again: ${again.formula}`;
@@ -554,6 +576,15 @@ export function simulate(
             for (let strike = 0; strike < repeats; strike += 1) land("on-hit");
           }
         }
+        // Every hit applies on-hit effects by itself, against the health the earlier ones left.
+        let extra = emptyDamage();
+        for (const { strength, dealt } of connectedAbility ? onHits : []) {
+          const left = Math.max(0, health - mitigate(applyMultipliers(addDamage(dealt, extra), runtime, timestamp), attacker, defender, runtime, timestamp).total);
+          const hit = executeEffectEvent(attackerPrograms, runtime, eventContext("on-hit", timestamp, action, source, true, attacker, defender, left, scenario, { ...sharedEventValues, criticalMultiplier, onHitStrength: strength }));
+          extra = addDamage(extra, hit.damage);
+          triggers.push(...hit.nodes);
+        }
+        pre = addDamage(pre, extra);
       }
     }
 

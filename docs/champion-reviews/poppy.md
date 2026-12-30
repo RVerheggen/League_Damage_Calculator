@@ -60,7 +60,7 @@ Each impact adds a share of the target's maximum health. The initial smash and t
 
 ## W - Steadfast Presence
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 35a76b1151e4c7dae5d88506c1c91ad204715c127c799b9973fed416cae2031e
 
@@ -69,27 +69,57 @@ Description signature: 35a76b1151e4c7dae5d88506c1c91ad204715c127c799b9973fed416c
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the resistance-modifier family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. All values come from the patch data.
 
-### Steadfast Presence Primary Damage
+### Steadfast Presence Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Steadfast Presence Remaining Combat Behavior
+### Steadfast Presence Armor
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: resistance-modifier
-- Reason: The full patch description is retained and assigned to the resistance-modifier family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: All values come from the patch data.
 
-Passive: Poppy gains Armor and Magic Resist. This bonus is doubled if Poppy is below % Health. Active: Poppy gains % Move Speed and projects a field around her for seconds that stops enemy dashes. Enemies who are stopped by the field are Grounded and Slowed by % for seconds and take magic damage.
+16% total armor
+
+### Steadfast Presence - Low Health Armor
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: All values come from the patch data.
+
+16% total armor
+
+### Steadfast Presence Magic resist
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: All values come from the patch data.
+
+16% total magic resist
+
+### Steadfast Presence - Low Health Magic resist
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: All values come from the patch data.
+
+16% total magic resist
 
 ## E - Heroic Charge
 

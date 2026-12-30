@@ -27,7 +27,7 @@ Set "Mist Walkers" on the champion. All values come from the patch data.
 
 ## Q - Last Rites
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 34844da4398613e42ed3c5c5d512152308498ae54017025df8a5abffdb92bdaf
 
@@ -36,27 +36,27 @@ Description signature: 34844da4398613e42ed3c5c5d512152308498ae54017025df8a5abffd
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet.
+All values come from the patch data. Set the number of Mist Walkers on the champion.
 
-### Last Rites Primary Damage
+### Last Rites
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
 - Coverage: modeled
-- Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Template or handler: limited-attack-state
+- Reason: All values come from the patch data.
 
-The structured primary CommunityDragon calculation is executable.
+30 / 50 / 70 / 90 / 110 + 50% total AD
 
-### Last Rites Remaining Combat Behavior
+### Last Rites
 
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: timed-on-hit
-- Reason: The full patch description is retained and assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet.
+- Relevance: both
+- Disposition: custom
+- Coverage: modeled
+- Template or handler: none
+- Reason: Set the number of Mist Walkers on the champion.
 
-Yorick's next Attack deals an additional physical damage and restores plus % of his missing Health, reduced by % against non-Champions. If this Attack hits a Champion or large Monster or kills the target, it leaves a grave. When there are 3 or more graves nearby and this Ability has already been used, Yorick can Recast to raise Mist Walkers from all nearby graves.
+Set the number of Mist Walkers on the champion.
 
 ## W - Dark Procession
 
@@ -83,7 +83,7 @@ Yorick summons a wall of spirits blocking enemies' path, but not allies'. The wa
 
 ## E - Mourning Mist
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 64f98c8806d53c464db123e59b21b7e7668d4838ccab4363456af1be7c6a85cc
 
@@ -92,7 +92,7 @@ Description signature: 64f98c8806d53c464db123e59b21b7e7668d4838ccab4363456af1be7
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Every hit of this ability can be chosen. Not included yet: Also open: changes to armor or magic resist.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. All values come from the patch data.
 
 ### Mourning Mist Damage
 
@@ -100,19 +100,19 @@ Every hit of this ability can be chosen. Not included yet: Also open: changes to
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: Every hit of this ability can be chosen.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
 All damage parts come from the patch data.
 
-### Mourning Mist Other Effects
+### Mourning Mist Armor Reduction
 
-- Relevance: attacker
-- Disposition: custom
-- Coverage: unsupported
-- Template or handler: champion:83:E:review-required
-- Reason: Not included yet: Also open: changes to armor or magic resist.
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: resistance-modifier
+- Reason: All values come from the patch data.
 
-Also open: changes to armor or magic resist.
+13 / 16 / 19 / 22 / 25%
 
 ## R - Eulogy of the Isles
 
@@ -125,24 +125,24 @@ Description signature: 24cf86d230a9ef08c925b758d6577e20f8bef98f9627036b1f5ee3b62
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
+Set "Marked by the Maiden" on a combo step. All values come from the patch data. Not included yet: The own attacks of the Maiden are not included.
 
-### Eulogy of the Isles Primary Damage
+### Eulogy of the Isles
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
 - Coverage: modeled
-- Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Template or handler: on-hit
+- Reason: Set "Marked by the Maiden" on a combo step. All values come from the patch data.
 
-The structured primary CommunityDragon calculation is executable.
+2 / 2.5 / 3 / 3.5 / 4% target max health
 
-### Eulogy of the Isles Remaining Combat Behavior
+### Eulogy of the Isles Other Effects
 
-- Relevance: attacker
-- Disposition: template
+- Relevance: both
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: stacking-proc
-- Reason: The full patch description is retained and assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:83:R:review-required
+- Reason: Not included yet: The own attacks of the Maiden are not included.
 
-Yorick summons the Maiden of the Mist with Health and Magic Attack Damage plus Mist Walkers. The Maiden automatically raises Mist Walkers from nearby enemy deaths and marks enemy Champions with her attacks. When Yorick damages the Maiden's target, he deals % max Health magic damage. After 10 seconds, Yorick can Recast this Ability to free the Maiden, sending her down the nearest lane.
+The own attacks of the Maiden are not included.

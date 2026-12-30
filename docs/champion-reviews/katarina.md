@@ -27,7 +27,7 @@ Set "Picks up a dagger" on a combo step. All values come from the patch data.
 
 ## Q - Bouncing Blade
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 2734e916ca2b25916eb74dfa61d1ad11da4ca869b7fd832ee75006173a2af601
 
@@ -36,27 +36,17 @@ Description signature: 2734e916ca2b25916eb74dfa61d1ad11da4ca869b7fd832ee75006173
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Bouncing Blade Primary Damage
+### Bouncing Blade Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Bouncing Blade Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Katarina throws a Dagger, dealing magic damage to the target and nearby enemies. The Dagger then ricochets onto the ground behind the primary target.
+All damage parts come from the patch data.
 
 ## W - Preparation
 
@@ -83,7 +73,7 @@ Katarina tosses a Dagger into the air and gains % Move Speed decaying over secon
 
 ## E - Shunpo
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: b934b28fe299e3fcf556f0ca114c73e3f6dadbb3ec5e525f0364071142c3318a
 
@@ -92,31 +82,31 @@ Description signature: b934b28fe299e3fcf556f0ca114c73e3f6dadbb3ec5e525f036407114
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the cooldown-modifier family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. All values come from the patch data.
 
-### Shunpo Primary Damage
+### Shunpo Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Shunpo Remaining Combat Behavior
+### Shunpo Cooldown
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
+- Coverage: modeled
 - Template or handler: cooldown-modifier
-- Reason: The full patch description is retained and assigned to the cooldown-modifier family, but a complete reviewed binding has not been compiled yet.
+- Reason: All values come from the patch data.
 
-Katarina blinks in the wink of an eye to the target ally, enemy, or Dagger. If it is an enemy, Katarina strikes for magic damage - otherwise she strikes the nearest enemy in range. Picking up a Dagger will reduce this Ability's Cooldown by seconds (). Katarina can blink to any location near the target.
+E is ready much sooner after picking up a dagger
 
 ## R - Death Lotus
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 0750df0ae0fb632b98c84818e121e59b876a91f4811cc0172ee5c80f588aaf7f
 
@@ -125,7 +115,7 @@ Description signature: 0750df0ae0fb632b98c84818e121e59b876a91f4811cc0172ee5c80f5
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Every hit of this ability can be chosen. Not included yet: Also open: on-hit effects at reduced strength.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
 ### Death Lotus Damage
 
@@ -133,16 +123,6 @@ Every hit of this ability can be chosen. Not included yet: Also open: on-hit eff
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: Every hit of this ability can be chosen.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
 All damage parts come from the patch data.
-
-### Death Lotus Other Effects
-
-- Relevance: attacker
-- Disposition: custom
-- Coverage: unsupported
-- Template or handler: champion:55:R:review-required
-- Reason: Not included yet: Also open: on-hit effects at reduced strength.
-
-Also open: on-hit effects at reduced strength.

@@ -114,15 +114,11 @@ Cloudflare Pages builds every push to `main` and publishes it there. Its build s
 - Build output directory: `dist`
 - Root directory: empty
 
-### GitHub Pages
+### The old address
 
-Pushes to `main` run `.github/workflows/deploy-pages.yml`. The workflow validates the calculator, builds the static Vite output with the repository base path, and publishes `dist/` through GitHub Pages.
+The app used to live at `https://rverheggen.github.io/League_Damage_Calculator/`. That address now forwards visitors to the new one, together with the setup in a shared link. The page is `forward/index.html`.
 
-For the first deployment, open the repository's **Settings > Pages** page and select **GitHub Actions** as the source. That copy is at:
-
-```text
-https://rverheggen.github.io/League_Damage_Calculator/
-```
+Pushes to `main` run `.github/workflows/deploy-pages.yml`, which runs all checks and publishes that page through GitHub Pages.
 
 ## Source credit
 

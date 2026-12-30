@@ -98,13 +98,27 @@ npm run build
 npm test
 ```
 
-The interface uses React, TypeScript, Tailwind CSS, Vite, and customized shadcn/ui components. It is built as a static application for GitHub Pages.
+The interface uses React, TypeScript, Tailwind CSS, Vite, and customized shadcn/ui components. It is built as a static application.
 
-## GitHub Pages
+## Hosting
+
+The app is live at:
+
+```text
+https://allin-lol.pages.dev/
+```
+
+Cloudflare Pages builds every push to `main` and publishes it there. Its build settings live in the Cloudflare project `allin-lol`, not in this repository:
+
+- Build command: `npm run test:domain && npm run build`
+- Build output directory: `dist`
+- Root directory: empty
+
+### GitHub Pages
 
 Pushes to `main` run `.github/workflows/deploy-pages.yml`. The workflow validates the calculator, builds the static Vite output with the repository base path, and publishes `dist/` through GitHub Pages.
 
-For the first deployment, open the repository's **Settings > Pages** page and select **GitHub Actions** as the source. The expected public URL is:
+For the first deployment, open the repository's **Settings > Pages** page and select **GitHub Actions** as the source. That copy is at:
 
 ```text
 https://rverheggen.github.io/League_Damage_Calculator/

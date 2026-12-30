@@ -8,7 +8,7 @@ import { aside, compilePassive } from "./passive-effects.ts";
 import { abilitiesNeverCast, abilityStateCatalog, passiveCatalog, passivesWithoutDamage, petRecords } from "./passive-catalog.ts";
 import { applyChampionCatalog, isModeled, reviewedModules } from "./champion-effect-catalog.ts";
 import { describeFormula } from "../src/domain/describe-formula.ts";
-import { evaluateFormula } from "../src/domain/formula.ts";
+import { evaluateFormula, type FormulaNode } from "../src/domain/formula.ts";
 import type { EffectProgramDefinition, DamageType, ItemDefinition, RuneDefinition, SummonerSpellDefinition } from "../src/domain/model.ts";
 import { itemModules, runeModules, type PatchSource } from "./global-effect-catalog.ts";
 import { compileSummonerSpell, summonerCatalog } from "./summoner-catalog.ts";
@@ -83,8 +83,10 @@ function rankValues(spell: any): number[] {
 
 /** Some descriptions only point at another text. Mode 1 is Summoner's Rift. */
 function resolveTextPointers(value: string, strings: Record<string, string>, depth = 0): string {
-  if (depth > 3) return value;
+  if (depth > 4) return value;
   return value.replace(/\{\{\s*([^{}]+?)\s*\}\}/g, (pointer, name: string) => {
+    // The game shows one of two texts, so both are given.
+    if (/@ChampRange@/i.test(name)) return resolveTextPointers(["1", "2"].map((range) => `{{${name.replace(/@ChampRange@/i, range)}}}`).join("|"), strings, depth + 1).replace("|", " (melee) or ").concat(" (ranged)");
     const text = strings[name.replace(/@GameModeInteger@/gi, "1").toLowerCase()];
     return typeof text === "string" ? resolveTextPointers(text, strings, depth + 1) : pointer;
   });
@@ -508,7 +510,7 @@ function patchValues(ownRecord: any, binObject: Record<string, any>) {
   return {
     calculation: (name: string) => {
       const [record, own] = recordFor(name);
-      return parseBinCalculation(own, record) as ReturnType<AbilitySource["calculation"]>;
+      return (parseBinCalculation(own, record) ?? parseBinCalculation(hashedName(own), record)) as ReturnType<AbilitySource["calculation"]>;
     },
     data: (name: string) => {
       const pet = name.match(/^pet\.(\w+):AttackSpeed(Ratio)?$/i);
@@ -521,13 +523,81 @@ function patchValues(ownRecord: any, binObject: Record<string, any>) {
       const effect = own.match(/^Effect(\d+)Amount$/i);
       const values = effect ? record?.mEffectAmount?.[Number(effect[1]) - 1]?.value
         : (record?.DataValues ?? []).find((entry: any) => String(entry.name).toLowerCase() === own.toLowerCase())?.values
-          ?? (own === "Cooldown" ? record?.cooldownTime : undefined);
+          ?? ({ Cooldown: record?.cooldownTime, AmmoRechargeTime: record?.mAmmoRechargeTime, MaxAmmo: record?.mMaxAmmo } as Record<string, unknown>)[own];
       return Array.isArray(values) ? rankedBinValues(values) : null;
     },
   };
 }
 
 /** Builds a passive from the reviewed catalog. When a name is gone from the patch data it falls back to its description. */
+/**
+ * The formula of an ability text: only its own ranks, plain numbers worked out, and without the part that
+ * needs critical chance. `noted` tells that such a part was left out.
+ */
+function textFormula(node: FormulaNode, ranks: number, noted: { criticalChance: boolean }): FormulaNode {
+  if (node.type === "ranked") return { ...node, values: node.values.slice(0, ranks) };
+  if (node.type !== "sum" && node.type !== "product") return node;
+  const adds = node.type === "sum";
+  const kept = node.nodes.filter((entry) => !(entry.type === "stat" && entry.key === "cooldownMultiplier")).filter((entry) => !adds || !(entry.type === "product" && JSON.stringify(entry).includes('"totalCritChance"')));
+  if (!kept.length) return node;
+  if (kept.length < node.nodes.length) noted.criticalChance = true;
+  const nodes = kept.map((entry) => textFormula(entry, ranks, noted)).flatMap((entry) => entry.type === node.type ? entry.nodes : [entry]);
+  const constants = nodes.flatMap((entry) => entry.type === "literal" ? [[entry.value]] : entry.type === "ranked" ? [entry.values] : []);
+  const rest = nodes.filter((entry) => entry.type !== "literal" && entry.type !== "ranked");
+  const values = Array.from({ length: Math.max(1, ...constants.map((entry) => entry.length)) }, (_, index) =>
+    constants.map((entry) => entry[index] ?? entry.at(-1) ?? 0).reduce((total, value) => adds ? total + value : total * value, adds ? 0 : 1));
+  const plain = values.every((value) => value === (adds ? 0 : 1)) && rest.length ? [] : [{ type: "ranked" as const, values }];
+  const [only] = rest;
+  if (!adds && rest.length === 1 && only.type === "sum" && plain.length) return textFormula({ type: "sum", nodes: only.nodes.map((entry) => ({ type: "product", nodes: [entry, ...plain] })) }, ranks, noted);
+  const all = [...plain, ...rest];
+  return all.length === 1 ? all[0] : { type: node.type, nodes: all };
+}
+
+/**
+ * Puts the numbers of the patch into an ability text, as one value per rank: "@Slow*-100@%" becomes "30/40/50%",
+ * and a formula reads as "60/90/120 (+ 80% AP)". Names without a readable value stay out, and are counted.
+ * Numbers such as @f1@ only exist while playing, so the words that need them go too.
+ */
+function filledText(text: string, values: Pick<ReturnType<typeof patchValues>, "calculation" | "data">, ranks: number, missing: string[]) {
+  const perRank = (list: number[]) => {
+    const shown = list.map((value) => String(Number(value.toFixed(2))));
+    return shown.every((value) => value === shown[0]) ? shown[0] : shown.join("/");
+  };
+  const live = "@f\\d+(?:\\.\\d+)?@%?";
+  const plain = cleanHtml(text.replace(/<\/?(?:li|p|section)[^>]*>/gi, " ").replace(/\{\{[^{}]*\}\}|%i:\w+%|@SpellModifierDescriptionAppend@/g, "")
+    .replace(new RegExp(`Current[^:<@]*:(?:(?!<br).)*${live}(?:(?!<br).)*`, "g"), "")
+    .replace(new RegExp(`\\([^()]*${live}[^()]*\\)| (?:of|for) ${live} seconds`, "g"), "")
+    .replace(new RegExp(`${live}(?= times)`, "g"), "several").replace(new RegExp(live, "g"), "").replace(/@/g, "\u0001")).replaceAll("\u0001", "@");
+  return plain.replace(/@([^@]+)@(%?)/g, (whole, token: string, sign: string, offset: number) => {
+    const [, name, times] = token.match(/^(.+?)(?:\.\d+)?(?:\*(-?[\d.]+))?$/) ?? [];
+    const scale = Number(times ?? 1);
+    // Some shares are not marked as one, and only the words around them tell.
+    const share = !sign && scale === 1 && (/^ (max|missing|current|bonus)? ?(health|move speed)|^ when moving/i.test(plain.slice(offset + whole.length)) || /Slow\w*( \w+)* by $/.test(plain.slice(0, offset)));
+    const isShare = (list: number[]) => share && list.every((value) => value > 0 && value < 1);
+    const known = name && values.data(name)?.slice(0, ranks);
+    if (known && known.length) return isShare(known) ? `${perRank(known.map((value) => value * 100))}%` : perRank(known.map((value) => value * scale)) + sign;
+    const calculation = name && values.calculation(name);
+    if (!calculation || calculation.unresolvedParts.length) {
+      missing.push(name);
+      return "";
+    }
+    const noted = { criticalChance: false };
+    const formula = textFormula(calculation.formula, ranks, noted);
+    const parts = formula.type === "sum" ? formula.nodes : [formula];
+    const points = Boolean(sign) && !calculation.displayAsPercent;
+    const percent = points || calculation.displayAsPercent || parts.some((part) => part.type === "ranked" && isShare(part.values));
+    const described = describeFormula(formula, percent, points ? scale / 100 : scale).replaceAll(" / ", "/").replace(/\d+\.\d{3,}/g, (value) => Number(value) < 0.01 ? value : String(Number(Number(value).toFixed(Number(value) < 10 ? 2 : 1))));
+    if (!described || /NaN|patch/.test(described)) {
+      missing.push(name);
+      return "";
+    }
+    const [first, ...rest] = formula.type !== "sum" ? [described] : described.split(/ \+ (?![^(]*\))/);
+    const extra = [...(rest.length ? [`+ ${rest.join(" + ")}`] : []), ...(noted.criticalChance ? ["more with critical chance"] : [])];
+    const start = extra.length ? first : first.replace(/ by level$/, " (by level)");
+    return `${start}${extra.length ? ` (${extra.join(", ")})` : ""}${percent ? "" : sign}`;
+  }).replace(/([\d.]+) \(melee\) or ([\d.]+) \(ranged\)%/g, "$1% (melee) or $2% (ranged)").replace(/\(\s*\)|, up to a maximum of(?=\.)| by(?= %? ?(?:for |[.,]))|(?<![\d)]) %/g, "").replace(/\s+/g, " ").replace(/ ([,.;:)])/g, "$1").trim();
+}
+
 /** Marks the attack speed of effects that change its limit. */
 function raiseAttackSpeedCap(programs: EffectProgramDefinition[]) {
   for (const program of programs) for (const operation of program.triggers.flatMap((trigger) => trigger.operations)) {
@@ -868,6 +938,7 @@ async function main() {
   ]);
 
   const localizedStringData = (stringsResult.data as any).entries ?? (stringsResult.data as any).strings ?? stringsResult.data;
+  const unfilled: string[] = [];
   const uncheckedCrowdControl: string[] = [];
   const summaries = summaryResult.data.filter((champion) => champion.id > 0 && champion.id < 1000 && champion.name);
   const champions: any[] = [];
@@ -1011,10 +1082,24 @@ async function main() {
           ...(bindingError ? { bindingError } : {}),
         };
       }
+      // After the review, which compares the text without its numbers.
+      for (const [spellIndex, spell] of champion.spells.entries()) {
+        const missing: string[] = [];
+        const own = patchValues(binSpells[spellIndex], binObject);
+        const raw = String(detailSpells[spellIndex]?.dynamicDescription ?? "");
+        // A few abilities keep the values of their text in another record of the champion.
+        const names = [...raw.matchAll(/@([A-Za-z]\w*)/g)].map((entry) => entry[1]).filter((name) => !/^f\d+$|^SpellModifier/.test(name) && !own.data(name) && !own.calculation(name));
+        const other = names.length > 1 ? Object.values<any>(binObject).map((entry) => entry?.mSpell && patchValues(entry.mSpell, binObject)).find((entry) => entry && names.every((name) => entry.data(name) ?? entry.calculation(name))) : undefined;
+        const text = filledText(raw, { data: (name) => own.data(name) ?? other?.data(name) ?? null, calculation: (name) => own.calculation(name) ?? other?.calculation(name) ?? null }, spell.key === "R" ? 3 : 5, missing);
+        if (text) spell.description = text;
+        if (missing.length) unfilled.push(`${champion.name} ${spell.key}: ${missing.join(", ")}`);
+      }
       if (!champion.spells.length) throw new Error(`No ability definitions found for ${champion.name}`);
       champions.push(champion);
     }
   }
+
+  if (unfilled.length) console.log(`Ability texts with numbers that could not be read: ${unfilled.join("; ")}`);
 
   const itemRecords = Object.values<any>(itemBinResult.data);
   const cdragonItems = new Map(itemsResult.data.map((item) => [String(item.id), item]));
@@ -1161,6 +1246,13 @@ async function main() {
   for (const item of items) {
     const record = itemRecords.find((entry) => entry?.itemID === item.id);
     applyModule("item", item, itemModules.get(item.id), (record?.mDataValues ?? []).map((entry: any) => [String(entry.mName), entry.mValue]), record?.mItemCalculations);
+    // Some shop texts come without a few of their numbers, and the text in the game files names them.
+    const raw = resolveTextPointers(String(localizedStringData[`generatedtip_item_${item.id}_description`] ?? ""), localizedStringData).replace(/%i:\w+%/g, (icon) => icon.startsWith("%i:scale") ? icon : "").replace(/<section>(?:(?!<\/section>).)*%i:scale(?:(?!<\/section>).)*<\/section>|<flavorText>.*?<\/flavorText>/g, "");
+    const missing: string[] = [];
+    const text = filledText(raw, patchSource((record?.mDataValues ?? []).map((entry: any) => [String(entry.mName), entry.mValue]), record?.mItemCalculations).source.ability, 1, missing);
+    const amounts = (value = "") => value.match(/\d+(?:\.\d+)?/g)?.length ?? 0;
+    if (!missing.length && !/\{\{/.test(raw) && amounts(text) > amounts(item.effectText)) item.effectText = text;
+    else if (/ (?:for|after|over|within) seconds| %|^%/.test(item.effectText ?? "")) item.effectText = text;
   }
   for (const rune of runes) {
     const script = perkRecords.find((entry) => entry?.mPerkId === rune.id)?.mScript?.mSpellScriptData;

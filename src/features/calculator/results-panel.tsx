@@ -6,9 +6,8 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { decimal, whole as rounded } from "@/src/domain/format";
 import type { DamageVector, SimulationResult, StepTrigger } from "@/src/domain/model";
-
-const rounded = (value: number) => Math.round(value).toLocaleString();
 
 function DamageCells({ damage }: { damage: DamageVector }) {
   return (
@@ -69,7 +68,7 @@ export function ResultsPanel({ result, error }: { result: SimulationResult | nul
               <AccordionItem value={step.id} className="border-border">
                 <AccordionTrigger className="hover:no-underline">
                   <div className="grid w-full grid-cols-[3.5rem_minmax(0,1fr)_auto] items-center gap-2 pr-3">
-                    <span className="text-left font-normal text-muted-foreground">{step.timestamp.toFixed(2)}s</span>
+                    <span className="text-left font-normal text-muted-foreground">{decimal(step.timestamp)} s</span>
                     <span className="truncate text-left">{step.label}</span>
                     <strong className="text-sm">{rounded(step.healthDamage)}</strong>
                   </div>

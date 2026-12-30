@@ -1,6 +1,7 @@
 "use client";
 
 import { TooltipContent } from "@/components/ui/tooltip";
+import { whole } from "@/src/domain/format";
 import type { ItemDefinition } from "@/src/domain/model";
 import { coverageLabel } from "./coverage";
 
@@ -57,7 +58,7 @@ export function ItemDetailsTooltipContent({
         <span className="min-w-0 flex-1 text-left">
           <strong className="block truncate text-sm text-foreground">{item.name}</strong>
           <span className="mt-1 block text-xs text-muted-foreground">
-            {item.price.toLocaleString()} Gold
+            {whole(item.price)} Gold
           </span>
         </span>
         <span className="rounded-full border border-primary/25 bg-primary/8 px-2 py-1 text-xs text-primary">

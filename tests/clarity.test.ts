@@ -1,3 +1,4 @@
+import { decimal, whole } from "../src/domain/format.ts";
 import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
 import test from "node:test";
@@ -104,4 +105,23 @@ test("texts that players see use no technical words", () => {
       assert.doesNotMatch(text, /champion:\d|[a-z]-[a-z]+ is now|\b[a-z]+[A-Z]/, `${attacker.name} ${step.label}: ${text}`);
     }
   }
+});
+
+test("numbers read the same whatever the language of the browser", () => {
+  assert.deepEqual([whole(1179.6), decimal(1.125), decimal(4.06, 1), decimal(2)], ["1,180", "1.13", "4.1", "2"]);
+});
+
+test("ability and item texts have their numbers", () => {
+  const { patch } = JSON.parse(readFileSync("public/data/current.json", "utf8"));
+  const gap = /@|%i:|\{\{|NaN|undefined| (?:for|after|over|within) seconds| by [%.]|\(\)|(?<!\d) %(?! \/)/;
+  const folder = `public/data/${patch}/champions`;
+  const spells = readdirSync(folder).flatMap((file) => {
+    const champion = JSON.parse(readFileSync(`${folder}/${file}`, "utf8"));
+    return champion.spells.map((spell: { key: string; description: string }) => [`${champion.name} ${spell.key}`, spell.description]);
+  });
+  const items = JSON.parse(readFileSync(`public/data/${patch}/items.json`, "utf8")).map((item: { name: string; effectText?: string }) => [item.name, item.effectText ?? ""]);
+  assert.deepEqual([...spells, ...items].filter(([, text]) => gap.test(text)), []);
+  const texts = Object.fromEntries(spells);
+  assert.equal(texts["Garen E"].includes("(+ 40/43/46/49/52% total AD) physical damage several times"), true);
+  assert.equal(texts["Shyvana E"].includes("Slowing by 30% for 2 seconds"), true);
 });

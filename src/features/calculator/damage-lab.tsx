@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { CircleStackIcon, LinkIcon, ShareIcon, Square3Stack3DIcon } from "@heroicons/react/16/solid";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
@@ -24,7 +24,7 @@ import { BrandMark } from "./brand-mark";
 import { ResultsPanel } from "./results-panel";
 import { StolenUltimatePicker } from "./stolen-ultimate-picker";
 import { useGameData } from "./use-game-data";
-import { Verdict } from "./verdict";
+import { Verdict, VerdictLine } from "./verdict";
 
 const STORAGE_KEY = "all-in:scenario-v2";
 
@@ -66,6 +66,16 @@ export function DamageLab() {
       setRestorationComplete(true);
     }, 0);
     return () => window.clearTimeout(timer);
+  }, []);
+
+  // On small screens a short version of the result takes over once the full one is scrolled away.
+  const verdictRef = useRef<HTMLDivElement>(null);
+  const [verdictGone, setVerdictGone] = useState(false);
+  useEffect(() => {
+    if (!verdictRef.current) return;
+    const observer = new IntersectionObserver(([entry]) => setVerdictGone(!entry.isIntersecting), { rootMargin: "-56px 0px 0px" });
+    observer.observe(verdictRef.current);
+    return () => observer.disconnect();
   }, []);
 
   useEffect(() => {
@@ -185,9 +195,9 @@ export function DamageLab() {
   const resultsPanel = <ResultsPanel result={calculation.result} error={calculation.error ?? championError ?? data.error} />;
 
   return (
-    <main className="min-h-screen overflow-hidden bg-background text-foreground">
+    <main className="min-h-screen overflow-x-clip bg-background text-foreground">
       <header className="border-b border-border">
-        <div className="mx-auto flex max-w-[1740px] items-center justify-between gap-4 px-4 py-3 lg:px-8">
+        <div className="mx-auto flex max-w-[1740px] items-center justify-between gap-2 px-4 py-3 sm:gap-4 lg:px-8">
           <div className="flex items-center gap-3">
             <BrandMark className="h-7 w-auto" />
             <div>
@@ -195,7 +205,7 @@ export function DamageLab() {
               <p className="text-sm text-muted-foreground"><span className="hidden sm:inline">LoL combo damage calculator, </span>patch {data.patch || "..."}</p>
             </div>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex items-center sm:gap-2">
             <Sheet>
               <SheetTrigger render={<Button variant="ghost" size="sm" />}><Square3Stack3DIcon /> What counts</SheetTrigger>
               <SheetContent className="border-border bg-popover sm:max-w-md">
@@ -251,7 +261,7 @@ export function DamageLab() {
 
         {data.unavailablePatch && <Alert className="mb-5"><LinkIcon /><AlertTitle>That patch is no longer available</AlertTitle><AlertDescription>This link was made on patch {data.unavailablePatch}. It now uses patch {data.patch}, so results may differ from what was shared.</AlertDescription></Alert>}
 
-        <Verdict result={calculation.result} combo={activeScenario.combo} attackerName={attackerChampion?.name} attackerLevel={scenario.attacker.level} targetName={defenderChampion?.name} />
+        <div ref={verdictRef}><Verdict result={calculation.result} combo={activeScenario.combo} attackerName={attackerChampion?.name} attackerLevel={scenario.attacker.level} targetName={defenderChampion?.name} /></div>
 
         <div className="hidden grid-cols-[minmax(270px,0.78fr)_minmax(540px,1.5fr)_minmax(270px,0.78fr)] items-start gap-4 xl:grid">
           {attackerPanel}
@@ -260,18 +270,21 @@ export function DamageLab() {
         </div>
 
         <Tabs defaultValue="attacker" className="xl:hidden">
-          <TabsList className="sticky top-2 z-30 grid h-11 w-full grid-cols-4 border border-border bg-card p-1">
+          <div className="sticky top-14 z-30 -mx-4 bg-background px-4 pb-2 lg:-mx-8 lg:px-8">
+            {verdictGone && <div className="absolute inset-x-0 bottom-full h-14 bg-background px-4 lg:px-8" aria-hidden="true"><VerdictLine result={calculation.result} combo={activeScenario.combo} targetName={defenderChampion?.name} /></div>}
+            <TabsList className="grid w-full grid-cols-4 border border-border bg-card p-1">
             <TabsTrigger value="attacker">Attacker</TabsTrigger><TabsTrigger value="target">Target</TabsTrigger><TabsTrigger value="combo">Combo</TabsTrigger><TabsTrigger value="results">Results</TabsTrigger>
-          </TabsList>
-          <TabsContent value="attacker" className="pt-3">{attackerPanel}</TabsContent>
-          <TabsContent value="target" className="pt-3">{targetPanel}</TabsContent>
-          <TabsContent value="combo" className="pt-3">{comboPanel}</TabsContent>
-          <TabsContent value="results" className="pt-3">{resultsPanel}</TabsContent>
+            </TabsList>
+          </div>
+          <TabsContent value="attacker" className="pt-1">{attackerPanel}</TabsContent>
+          <TabsContent value="target" className="pt-1">{targetPanel}</TabsContent>
+          <TabsContent value="combo" className="pt-1">{comboPanel}</TabsContent>
+          <TabsContent value="results" className="pt-1">{resultsPanel}</TabsContent>
         </Tabs>
 
         <footer className="mt-8 flex flex-col justify-between gap-4 border-t border-border/60 py-6 text-xs leading-5 text-muted-foreground sm:flex-row">
           <div><p className="text-foreground">All In is a free, unaffiliated fan project.</p><p>League of Legends and Riot Games are trademarks or registered trademarks of Riot Games, Inc. This project is not endorsed by Riot Games.</p></div>
-          <div className="sm:text-right"><p>Game definitions and functional icons from <a className="text-foreground underline underline-offset-4" href="https://communitydragon.org/" target="_blank" rel="noreferrer">CommunityDragon</a>.</p><p>Game data from {data.manifest ? new Date(data.manifest.generatedAt).toLocaleDateString() : "..."}.</p></div>
+          <div className="sm:text-right"><p>Game definitions and functional icons from <a className="text-foreground underline underline-offset-4" href="https://communitydragon.org/" target="_blank" rel="noreferrer">CommunityDragon</a>.</p><p>Game data from {data.manifest ? new Date(data.manifest.generatedAt).toLocaleDateString("en-US", { dateStyle: "long" }) : "..."}.</p></div>
         </footer>
       </div>
     </main>

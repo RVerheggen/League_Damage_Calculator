@@ -33,7 +33,7 @@ All values come from the patch data.
 - Template or handler: arm-next-hit
 - Reason: All values come from the patch data.
 
-20% to 20% by level
+20%
 
 ## Q - Void Surge
 

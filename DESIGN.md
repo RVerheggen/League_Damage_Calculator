@@ -119,14 +119,14 @@ The rune dialog also uses one accent per rune path, so players recognise them: P
 - **Body** (`body`): the line under the verdict and combo step names.
 - **Label** (`label`): stat names, hints and secondary values. Small icon labels and tooltips may go down to 0.75rem, never lower.
 
-Numbers use tabular figures everywhere, so columns line up and values don't jump while editing.
+Numbers use tabular figures everywhere, so columns line up and values don't jump while editing. They read the same whatever the language of the browser: 1,180 and 1.12 s, from `src/domain/format.ts`.
 
 ## Layout
 
 Order: header, verdict with health bar, then the workspace.
 
 - **Wide (1280px and up):** three columns, with the attacker left, the combo and full breakdown in the middle, and the target right.
-- **Below that:** tabs for Attacker, Target, Combo and Results. The verdict stays above the tabs.
+- **Below that:** tabs for Attacker, Target, Combo and Results. The verdict stays above the tabs. The tabs stick to the top, and once the verdict is scrolled away its headline and a thin health bar stick above them. Everything that can be pressed is at least 44px high here, and typed text is 1rem so phones do not zoom in.
 - **Phone:** combo step controls move to their own line. Nothing may scroll sideways at 375px. The minimum supported width is 320px.
 
 Panels are padded 1rem, or 1.25rem for the combo and breakdown on wider screens. Rows inside a panel are separated by lines, not by more boxes.
@@ -165,6 +165,9 @@ Typed values are cream. Placeholders are dimmer and italic, and say what happens
 
 ### Icons
 Game things use the League client's own icons from the current patch: champions, abilities, items, runes, shards, the rune symbol and the stat symbols (`src/features/calculator/client-icons.ts`). Plain actions such as copy, delete and share use Heroicons Micro, always at 16px, the size it is drawn for. The drag handle is our own, on the same grid.
+
+### Champion stats
+Health, AD, AP, armor and magic resist in one row, each with its game icon.
 
 ### Item slots and runes
 Empty slots show a plus. Unselected runes are greyed out; selected ones get full color and their path's accent.

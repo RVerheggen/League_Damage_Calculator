@@ -20,6 +20,7 @@ import type {
   StatOverrides,
 } from "@/src/domain/model";
 import type { ChampionSummary } from "./use-game-data";
+import { whole } from "@/src/domain/format";
 import { ranksForLevel, skillOrder, spentPoints } from "@/src/domain/scenario";
 import { clientIcon } from "./client-icons";
 import { coverageLabel } from "./coverage";
@@ -66,6 +67,9 @@ export function CombatantPanel({
   onChange: (next: CombatantConfig) => void;
 }) {
   const [picker, setPicker] = useState<"champion" | "item" | "rune" | null>(null);
+  // Stays the same while the picker closes, so its list does not change on the way out.
+  const [pickerList, setPickerList] = useState<"champion" | "item">("champion");
+  const openPicker = (list: "champion" | "item") => { setPickerList(list); setPicker(list); };
   const [itemSlot, setItemSlot] = useState(0);
   // Low levels make ranks equal, so the order is kept for when the level goes up again.
   const skillPriority = useRef<readonly string[]>(["Q", "W", "E"]);
@@ -92,13 +96,11 @@ export function CombatantPanel({
     onChange({ ...config, overrides });
   };
 
-  const pickerEntities = picker === "champion"
+  const pickerEntities = pickerList === "champion"
     ? [...champions]
       .sort((left, right) => left.name.localeCompare(right.name, "en", { sensitivity: "base" }))
       .map((entry) => ({ id: entry.id, name: entry.name, icon: entry.icon, subtitle: entry.title, badge: entry.roles[0], categories: entry.roles }))
-    : picker === "item"
-      ? items.map((item) => ({ id: item.id, name: item.name, icon: item.icon, subtitle: `${item.price.toLocaleString()} Gold`, badge: coverageLabel[item.classification], item }))
-      : [];
+    : items.map((item) => ({ id: item.id, name: item.name, icon: item.icon, subtitle: `${whole(item.price)} Gold`, badge: coverageLabel[item.classification], item }));
 
   const points = spentPoints(config.abilityRanks);
   const setLevel = (level: number) => {
@@ -122,7 +124,7 @@ export function CombatantPanel({
   return (
     <section className="panel" aria-label={side === "attacker" ? "Attacker" : "Target"}>
       <div className="space-y-4 border-b border-border p-4">
-        <button className="group flex w-full items-center gap-3 rounded-md text-left outline-offset-4 outline-ring focus-visible:outline-2" onClick={() => setPicker("champion")}>
+        <button className="group flex w-full items-center gap-3 rounded-md text-left outline-offset-4 outline-ring focus-visible:outline-2" onClick={() => openPicker("champion")}>
           <div className="champion-frame size-16">
             {champion && <img src={champion.icon} alt="" className="size-full object-cover" />}
           </div>
@@ -149,16 +151,17 @@ export function CombatantPanel({
         </div>
       </div>
       <div className="space-y-5 p-4">
-        <div className="grid grid-cols-4 gap-2">
+        <div className="flex flex-wrap justify-between gap-2">
           {([
             ["Health", stats?.maxHealth, "health"],
             ["AD", stats?.attackDamage, "attackDamage"],
+            ["AP", stats?.abilityPower, "abilityPower"],
             ["Armor", stats?.armor, "armor"],
             ["MR", stats?.magicResist, "magicResist"],
           ] as const).map(([label, value, icon]) => (
             <div className="stat-cell" key={label}>
               <span><img src={clientIcon(patch, icon)} alt="" />{label}</span>
-              <strong>{typeof value === "number" ? Math.round(value).toLocaleString() : "..."}</strong>
+              <strong>{typeof value === "number" ? whole(value) : "..."}</strong>
             </div>
           ))}
         </div>
@@ -214,7 +217,7 @@ export function CombatantPanel({
                   <Tooltip>
                     <TooltipTrigger
                       className="item-slot relative w-full overflow-hidden"
-                      onClick={() => { setItemSlot(index); setPicker("item"); }}
+                      onClick={() => { setItemSlot(index); openPicker("item"); }}
                       aria-label={item ? `Replace ${item.name}` : `Add Item ${index + 1}`}
                     >
                       {item ? <img src={item.icon} alt="" className="size-full object-cover" /> : <PlusIcon className="size-4" />}
@@ -231,7 +234,7 @@ export function CombatantPanel({
                         next.splice(index, 1);
                         onChange({ ...config, itemIds: next });
                       }}
-                      className="absolute -right-1.5 -top-1.5 z-10 grid size-5 place-items-center rounded-full border border-border bg-background text-muted-foreground shadow-md transition-colors hover:border-destructive/60 hover:bg-destructive hover:text-white focus-visible:border-destructive focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-destructive/35"
+                      className="absolute -right-1.5 -top-1.5 z-10 grid size-5 place-items-center after:absolute after:-inset-2 max-xl:size-6 rounded-full border border-border bg-background text-muted-foreground shadow-md transition-colors hover:border-destructive/60 hover:bg-destructive hover:text-white focus-visible:border-destructive focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-destructive/35"
                     >
                       <XMarkIcon className="size-4" />
                     </button>
@@ -333,7 +336,7 @@ export function CombatantPanel({
       <PickerDialog
         open={picker === "champion" || picker === "item"}
         onOpenChange={(open) => { if (!open) setPicker(null); }}
-        title={picker === "champion" ? "Choose Champion" : "Choose Item"}
+        title={pickerList === "champion" ? "Choose Champion" : "Choose Item"}
         description="Type a name to search."
         entities={pickerEntities}
         onSelect={handlePick}

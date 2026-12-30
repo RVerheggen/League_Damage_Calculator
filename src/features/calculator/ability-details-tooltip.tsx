@@ -2,13 +2,10 @@
 
 import { TooltipContent } from "@/components/ui/tooltip";
 import type { SpellDefinition } from "@/src/domain/model";
+import { decimal as formatNumber } from "@/src/domain/format";
 import { coverageLabel } from "./coverage";
 
 type TooltipSide = "top" | "right" | "bottom" | "left";
-
-function formatNumber(value: number) {
-  return Number.isInteger(value) ? value.toLocaleString() : Number(value.toFixed(2)).toLocaleString();
-}
 
 function rankValue(values: number[], rank: number) {
   if (rank <= 0 || values.length === 0) return null;
@@ -81,7 +78,7 @@ export function AbilityDetailsTooltipContent({
             </span>
             <span className="rounded-md bg-background/50 px-2 py-1.5 text-xs text-foreground">
               <small className="block text-xs text-muted-foreground">Cooldown</small>
-              {cooldown === null ? "Unranked" : `${formatNumber(cooldown)}s`}
+              {cooldown === null ? "Unranked" : `${formatNumber(cooldown)} s`}
             </span>
           </div>
         </section>

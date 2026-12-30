@@ -19,12 +19,12 @@ Schema 3 contains review records for all 865 primary champion sources:
 - 692 Q, W, E, and R sources
 - 865 reviewed sources
 - 0 unreviewed sources
-- 330 Modeled sources
+- 331 Modeled sources
 - 404 Partially Modeled sources
-- 1 Unsupported source
+- 0 Unsupported sources
 - 130 Out Of Scope sources
 
-Ability-only coverage is 210 Modeled, 404 Partially Modeled, 1 Unsupported, and 77 Out Of Scope. Passive coverage is 120 Modeled, 0 Partially Modeled, 0 Unsupported, and 53 Out Of Scope.
+Ability-only coverage is 211 Modeled, 404 Partially Modeled, 0 Unsupported, and 77 Out Of Scope. Passive coverage is 120 Modeled, 0 Partially Modeled, 0 Unsupported, and 53 Out Of Scope.
 
 Each generated record includes stable source IDs, attacker and defender relevance, template, custom, or out-of-scope disposition, exact retained behavior text, exclusions, a specific coverage reason, patch and source signatures, validation notes, and formula or value bindings where reviewed. A conservative record retains the full remaining behavior as Unsupported when it has not yet been split into executable components. Complete review coverage does not imply complete modeling coverage.
 
@@ -62,12 +62,13 @@ The runtime supports counters, refresh, consumption, expiry, buffs, debuffs, shi
 
 ## Abilities that change other hits delivered
 
-`abilityStateCatalog` in `scripts/passive-catalog.ts` describes the abilities whose effect is not a direct hit: stronger attacks, timed stats, penetration, cooldown refunds, and everything the target can use to take less damage. They use the same blocks as the passives. Only Sylas R is still Unsupported, because it casts the ultimate of another champion.
+`abilityStateCatalog` in `scripts/passive-catalog.ts` describes the abilities whose effect is not a direct hit: stronger attacks, timed stats, penetration, cooldown refunds, and everything the target can use to take less damage. They use the same blocks as the passives.
 
 - An ability the target used before the combo is a setting on the target and starts off. Its duration counts from the start of the combo.
 - An ability cast by the attacker works from that step on, and does nothing while it is not learned.
 - Shields for one damage type, such as Morgana's, only absorb that type.
 - Abilities that can only help an ally, move, or hide are Out Of Scope with the reason.
+- Sylas R casts the ultimate of the target, or of the champion chosen on the combo step. `src/domain/stolen-ultimate.ts` puts that ultimate in place of his own, with its options and his stats, rank, and cooldown. An ultimate without ability power scaling gets 0.6% ability power per 1% total attack damage and 0.4% per 1% bonus attack damage, from the wiki. What a stolen ultimate changes about later hits is not included, and the step says so.
 - Values the game files leave out come from the wiki and are listed in `scripts/wiki-values.ts`: the five seconds of Xin Zhao Q, and the delay of the second half of Nautilus W.
 - Where the wiki and the game files disagree:
   - Warwick W below 25% health: the game text says "increased by 200%", the wiki shows double. Double is used.

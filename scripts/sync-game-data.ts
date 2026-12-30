@@ -11,7 +11,7 @@ import { describeFormula } from "../src/domain/describe-formula.ts";
 import { evaluateFormula } from "../src/domain/formula.ts";
 import type { DamageType, ItemDefinition, RuneDefinition } from "../src/domain/model.ts";
 import { itemModules, runeModules, type PatchSource } from "./global-effect-catalog.ts";
-import { abilitiesApplyingOnHit, crowdControlWithoutDamage } from "./wiki-values.ts";
+import { abilitiesApplyingOnHit, copiedUltimates, crowdControlWithoutDamage } from "./wiki-values.ts";
 import { validateReviewCatalog } from "./catalog-validation.ts";
 import { compareEvidence, spellValues, type EvidenceFile, type Ledger, type SourceEvidence } from "./review-ledger.ts";
 import { buildPatchReport, type ReviewedSource, type Snapshot } from "./patch-report.ts";
@@ -906,6 +906,8 @@ async function main() {
       }, binObject, bindingErrors);
       // Runs after the catalog, which moves the damage of some abilities to a later attack.
       for (const [spellIndex, spell] of champion.spells.entries()) {
+        const copied = copiedUltimates[`champion:${summary.id}:${spell.key}`];
+        if (copied) spell.copiesUltimate = copied;
         if (spell.damageType || !/<status>/i.test(detailSpells[spellIndex].dynamicDescription ?? "")) continue;
         const checked = crowdControlWithoutDamage[`champion:${summary.id}:${spell.key}`];
         if (checked?.name !== spell.name) uncheckedCrowdControl.push(`${summary.name} ${spell.key} - ${spell.name}`);

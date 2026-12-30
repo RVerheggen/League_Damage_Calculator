@@ -227,8 +227,7 @@ const dealt = (result: ReturnType<typeof run>, count = result.steps.length) => r
 test("every ability changes the result or says why it cannot", () => {
   const unsupported = read<Array<{ id: number }>>("../public/data/16.24/champions.json").flatMap(({ id }) =>
     read<ChampionDefinition>(`../public/data/16.24/champions/${id}.json`).spells.filter((spell) => spell.classification === "unsupported").map((spell) => `${id}:${spell.key}`));
-  // Sylas casts the ultimate of someone else.
-  assert.deepEqual(unsupported, ["517:R"]);
+  assert.deepEqual(unsupported, []);
 });
 
 test("an empowered attack can replace the plain attack, and a recast changes what it does", () => {

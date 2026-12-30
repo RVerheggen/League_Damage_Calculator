@@ -30,12 +30,15 @@ export function ComboBuilder({
   champion,
   result,
   settings,
+  ultimatePicker,
   onChange,
 }: {
   combo: ComboAction[];
   champion: ChampionDefinition | null;
   result: SimulationResult | null;
   settings: ReactNode;
+  /** Shown on every step with the ultimate, for a champion that copies one. */
+  ultimatePicker?: ReactNode;
   onChange: (combo: ComboAction[]) => void;
 }) {
   const stepsById = useMemo(() => new Map(result?.steps.map((step) => [step.id, step])), [result]);
@@ -133,6 +136,7 @@ export function ComboBuilder({
                       <SelectContent><SelectItem value="normal">Normal</SelectItem><SelectItem value="crit">Crit</SelectItem><SelectItem value="miss">Miss</SelectItem></SelectContent>
                     </Select>
                   )}
+                  {entry.kind === "ability" && entry.key === "R" && ultimatePicker}
                   {parameterDefinitions.filter((parameter) => isParameterRelevant(parameter, entry.parameters, parameterDefinitions)).map((parameter) => {
                     const value = entry.parameters[parameter.id] ?? parameter.defaultValue;
                     if (parameter.type === "boolean") {

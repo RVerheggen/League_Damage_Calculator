@@ -4,10 +4,9 @@ Generated from the machine-readable patch 16.24 review catalog. The catalog cont
 
 ## Coverage
 
-- modeled: 330
+- modeled: 331
 - out-of-scope: 130
 - partial: 404
-- unsupported: 1
 
 ## Effect families
 

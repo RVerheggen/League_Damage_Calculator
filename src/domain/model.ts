@@ -289,6 +289,8 @@ export type SpellDefinition = {
   appliesOnHit?: boolean;
   /** Set only on abilities without direct damage, because a damaging hit already counts by itself. */
   appliesCrowdControl?: boolean;
+  /** Casts the ultimate of another champion. An ultimate without ability power scaling gets this much per attack damage instead. */
+  copiesUltimate?: { perAttackDamage: number; perBonusAttackDamage: number };
   actionParameters?: ActionParameterDefinition[];
   scalings?: RankedScaling[];
   calculations?: Record<string, { formula: FormulaNode; displayAsPercent: boolean; unresolvedParts: string[] }>;

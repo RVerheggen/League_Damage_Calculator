@@ -14,12 +14,14 @@ import type { ChampionDefinition, ScenarioV2, SimulationResult } from "@/src/dom
 import { decodeScenario, encodeScenario, hasIncompatibleScenario } from "@/src/domain/scenario";
 import { simulate } from "@/src/domain/simulate";
 import { resolveStats } from "@/src/domain/stats";
+import { stolenFrom, stolenUltimateInput, withStolenUltimate } from "@/src/domain/stolen-ultimate";
 import { CombatantPanel } from "./combatant-panel";
 import { ComboBuilder } from "./combo-builder";
 import { sanitizeComboForChampion } from "./action-controls";
 import { defaultScenario } from "./defaults";
 import { BrandMark } from "./brand-mark";
 import { ResultsPanel } from "./results-panel";
+import { StolenUltimatePicker } from "./stolen-ultimate-picker";
 import { useGameData } from "./use-game-data";
 import { Verdict } from "./verdict";
 
@@ -79,11 +81,26 @@ export function DamageLab() {
     return () => { cancelled = true; };
   }, [dataPatch, loadChampion, scenario.attacker.championId, scenario.defender.championId]);
 
+  // Some champions cast the ultimate of another one, which takes the place of their own in the combo.
+  const ultimateOwnerId = stolenFrom(attackerChampion, scenario.attacker.inputs, scenario.defender.championId);
+  const [ultimateOwner, setUltimateOwner] = useState<ChampionDefinition | null>(null);
+  useEffect(() => {
+    if (!dataPatch || ultimateOwnerId === null) return;
+    let cancelled = false;
+    loadChampion(ultimateOwnerId)
+      .then((owner) => { if (!cancelled) setUltimateOwner(owner); })
+      .catch((reason) => { if (!cancelled) setChampionError(reason instanceof Error ? reason.message : "Champion data could not be loaded."); });
+    return () => { cancelled = true; };
+  }, [dataPatch, loadChampion, ultimateOwnerId]);
+  const loadedOwner = ultimateOwner?.id === ultimateOwnerId ? ultimateOwner : null;
+  // Until that ultimate is loaded nothing is calculated, so a step keeps the options that were chosen for it.
+  const comboChampion = useMemo(() => !attackerChampion || ultimateOwnerId === null ? attackerChampion : loadedOwner && withStolenUltimate(attackerChampion, loadedOwner), [attackerChampion, ultimateOwnerId, loadedOwner]);
+
   const activeScenario = useMemo(() => {
     const patched = !dataPatch || scenario.patch === dataPatch ? scenario : { ...scenario, patch: dataPatch };
-    if (!attackerChampion || attackerChampion.id !== scenario.attacker.championId) return patched;
-    return { ...patched, combo: sanitizeComboForChampion(patched.combo, attackerChampion) };
-  }, [scenario, dataPatch, attackerChampion]);
+    if (!comboChampion || comboChampion.id !== scenario.attacker.championId) return patched;
+    return { ...patched, combo: sanitizeComboForChampion(patched.combo, comboChampion) };
+  }, [scenario, dataPatch, comboChampion]);
 
   useEffect(() => {
     if (!restorationComplete || !activeScenario.patch) return;
@@ -95,19 +112,19 @@ export function DamageLab() {
   const runeIndex = useMemo(() => new Map(data.runes.map((rune) => [rune.id, rune])), [data.runes]);
   const championIndex = useMemo(() => {
     const map = new Map<number, ChampionDefinition>();
-    if (attackerChampion) map.set(attackerChampion.id, attackerChampion);
     if (defenderChampion) map.set(defenderChampion.id, defenderChampion);
+    if (comboChampion) map.set(comboChampion.id, comboChampion);
     return map;
-  }, [attackerChampion, defenderChampion]);
+  }, [comboChampion, defenderChampion]);
 
   const calculation = useMemo<{ result: SimulationResult | null; error: string | null }>(() => {
-    if (!attackerChampion || !defenderChampion) return { result: null, error: null };
+    if (!comboChampion || !defenderChampion) return { result: null, error: null };
     try {
       return { result: simulate(activeScenario, championIndex, itemIndex, runeIndex), error: null };
     } catch (reason) {
       return { result: null, error: reason instanceof Error ? reason.message : "The scenario could not be calculated." };
     }
-  }, [attackerChampion, defenderChampion, activeScenario, championIndex, itemIndex, runeIndex]);
+  }, [comboChampion, defenderChampion, activeScenario, championIndex, itemIndex, runeIndex]);
 
   const attackerStats = attackerChampion ? calculation.result?.openingStats.attacker ?? resolveStats(scenario.attacker, attackerChampion, itemIndex, runeIndex) : null;
   const defenderStats = defenderChampion ? calculation.result?.openingStats.defender ?? resolveStats(scenario.defender, defenderChampion, itemIndex, runeIndex) : null;
@@ -137,7 +154,20 @@ export function DamageLab() {
   const targetPanel = (
     <CombatantPanel side="target" config={scenario.defender} champion={defenderChampion} champions={data.champions} items={data.items} runes={data.runes} runeStyles={data.runeStyles} patch={data.patch} stats={defenderStats} onChange={(defender) => setScenario((current) => ({ ...current, defender }))} />
   );
-  const comboPanel = <ComboBuilder combo={activeScenario.combo} champion={attackerChampion} result={calculation.result} settings={settings} onChange={(combo) => setScenario((current) => ({ ...current, combo }))} />;
+  const chooseUltimate = (championId: number) => setScenario((current) => {
+    const inputs = { ...current.attacker.inputs, [stolenUltimateInput(current.attacker.championId)]: championId };
+    if (championId === current.defender.championId) delete inputs[stolenUltimateInput(current.attacker.championId)];
+    return { ...current, attacker: { ...current.attacker, inputs } };
+  });
+  const ultimatePicker = ultimateOwnerId === null ? undefined : (
+    <StolenUltimatePicker
+      owner={loadedOwner}
+      targetId={scenario.defender.championId}
+      entities={data.champions.filter((entry) => entry.id !== scenario.attacker.championId).sort((left, right) => left.name.localeCompare(right.name, "en", { sensitivity: "base" })).map((entry) => ({ id: entry.id, name: entry.name, icon: entry.icon, subtitle: entry.title, categories: entry.roles }))}
+      onSelect={chooseUltimate}
+    />
+  );
+  const comboPanel = <ComboBuilder combo={activeScenario.combo} champion={comboChampion} result={calculation.result} settings={settings} ultimatePicker={ultimatePicker} onChange={(combo) => setScenario((current) => ({ ...current, combo }))} />;
   const resultsPanel = <ResultsPanel result={calculation.result} error={calculation.error ?? championError ?? data.error} />;
 
   return (

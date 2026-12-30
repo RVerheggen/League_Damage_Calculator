@@ -120,16 +120,16 @@ test("a recast deals the rest of the bleed at once", () => {
 });
 
 test("a cast can shorten or replace cooldowns", () => {
-  const warned = (result: Result, index: number) => result.at(index).warnings.some((warning) => warning.includes("cooldown"));
+  const waits = (result: Result, index: number) => Boolean(result.at(index).waited);
   // Whiplash is ready 1.25 seconds after Last Caress.
-  assert.ok(warned(run(28, [["E"], ["R"], ["E", {}, 1.2]]), 2));
-  assert.ok(!warned(run(28, [["E"], ["R"], ["E", {}, 1.3]]), 2));
+  assert.ok(waits(run(28, [["E"], ["R"], ["E", {}, 1.2]]), 2));
+  assert.ok(!waits(run(28, [["E"], ["R"], ["E", {}, 1.3]]), 2));
   // Each attack takes a second off Alpha Strike.
-  assert.ok(warned(run(11, [["Q"], ["AA"], ["Q", {}, 18.8]]), 2));
-  assert.ok(!warned(run(11, [["Q"], ["AA"], ["Q", {}, 19]]), 2));
+  assert.ok(waits(run(11, [["Q"], ["AA"], ["Q", {}, 18.8]]), 2));
+  assert.ok(!waits(run(11, [["Q"], ["AA"], ["Q", {}, 19]]), 2));
   // Yasuo can only dash through the same target every 10 seconds.
-  assert.ok(warned(run(157, [["E"], ["E", {}, 9.9]]), 1));
-  assert.ok(!warned(run(157, [["E"], ["E", {}, 10.1]]), 1));
+  assert.ok(waits(run(157, [["E"], ["E", {}, 9.9]]), 1));
+  assert.ok(!waits(run(157, [["E"], ["E", {}, 10.1]]), 1));
 });
 
 test("the target's own abilities start off and protect it once turned on", () => {

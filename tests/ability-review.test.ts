@@ -30,7 +30,7 @@ function run(championId: number, steps: Step[], build: Build = {}) {
 type Result = ReturnType<typeof run>;
 const before = (result: Result) => result.steps.map((step) => step.preMitigation.total);
 const after = (result: Result) => result.steps.map((step) => step.postMitigation.total);
-const early = (result: Result) => result.steps.map((step) => step.warnings.some((warning) => /before its cooldown ends/.test(warning)));
+const early = (result: Result) => result.steps.map((step) => Boolean(step.waited));
 const sameAs = (actual: number[], expected: number[]) => { assert.equal(actual.length, expected.length); actual.forEach((value, index) => closeTo(value, expected[index])); };
 
 const patch = read<{ patch: string }>("../public/data/current.json").patch;
@@ -98,7 +98,7 @@ test("next attack abilities add their damage to that attack and not to the cast"
 
 test("a lower resistance starts after the hit that causes it", () => {
   // 20% less of 100 armor, so the second hit meets 80.
-  sameAs(after(run(2, [["Q"], ["Q"]], { armor: 100 })), [51, 102 / 1.8]);
+  sameAs(after(run(2, [["Q", 0.1, "normal", { passiveAxePickedUp: true }], ["Q", 2.6]], { armor: 100 })), [51, 102 / 1.8]);
   // 12 less armor once four of the sixteen hits have landed.
   const gun = run(42, [["E"], ["WAIT", 4.1], ["AA"]], { armor: 100 }).steps;
   sameAs(gun.filter((step) => step.causedBy).map((step) => step.preMitigation.total / step.postMitigation.total), [2, 1.97, 1.94, 1.91, ...Array(12).fill(1.88)]);

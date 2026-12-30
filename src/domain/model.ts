@@ -686,8 +686,10 @@ export type SimulationStep = {
   overkill: number;
   triggers: StepTrigger[];
   warnings: string[];
-  /** Why this step cannot happen in a real game. It is still counted. */
-  impossible?: { reason: "cooldown"; seconds: number } | { reason: "unlearned" };
+  /** Seconds this step waited for its cooldown, on top of its own delay. */
+  waited?: number;
+  /** The ability has no skill points, so the step does nothing. */
+  unlearned?: true;
   formula: string;
 };
 

@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
 import test from "node:test";
 import { action, defaultScenario } from "../src/features/calculator/defaults";
-import type { ChampionDefinition, ItemDefinition, RuneDefinition, StepTrigger } from "../src/domain/model";
+import type { ChampionDefinition, ItemDefinition, RuneDefinition, StepTrigger, SummonerSpellDefinition } from "../src/domain/model";
 import { ranksForLevel, skillOrder, spentPoints } from "../src/domain/scenario";
 import { simulate } from "../src/domain/simulate";
 
@@ -36,23 +36,48 @@ test("skill points follow the level and keep their order", () => {
   assert.deepEqual(ranksForLevel(11, ranksForLevel(1, ranks, order), order), ranks);
 });
 
-test("a step that a real game would not allow says why", () => {
-  const early = run(poppy, [action("ability", "Q", 0), action("ability", "Q", 1)]);
-  assert.equal(early.steps[0].impossible, undefined);
-  const second = early.steps.filter((step) => step.impossible);
-  assert.equal(second.length, 1);
-  assert.ok(second[0].impossible?.reason === "cooldown" && second[0].impossible.seconds > 0);
-  assert.ok(second[0].healthDamage > 0);
-
-  const unlearned = run(poppy, [action("ability", "R", 0)], { Q: 1, W: 0, E: 0, R: 0 });
-  assert.deepEqual(unlearned.steps[0].impossible, { reason: "unlearned" });
-  // Forms that are there from level 1 need no points.
-  for (const id of [60, 126, 76]) assert.equal(run(champion(id), [action("ability", "R", 0)], { Q: 1, W: 0, E: 0, R: 0 }).steps[0].impossible, undefined, String(id));
+test("a step waits until its ability is ready", () => {
+  const steps = [action("ability", "Q", 0), action("ability", "Q", 1), action("attack", "AA", 0.5)];
+  const result = run(poppy, steps);
+  const cooldown = poppy.spells[0].cooldown[4];
+  const [first, second, attack] = steps.map(({ id }) => result.steps.find((step) => step.id === id)!);
+  assert.equal(first.waited, undefined);
+  assert.equal(second.waited, cooldown - 1);
+  assert.equal(second.timestamp, cooldown);
+  assert.equal(attack.timestamp, cooldown + 0.5);
+  // The second part of the same cast has no cooldown of its own, and does not restart the first one.
+  const parts = run(poppy, [action("ability", "Q", 0), action("ability", "Q2", 1), action("ability", "Q", 1)]);
+  assert.deepEqual(parts.steps.map((step) => step.waited ?? 0), [0, 0, cooldown - 2]);
 });
 
-test("the standard setup has nothing impossible in it", () => {
+test("the target can die while a step waits, and that step never happens", () => {
+  // Ignite burns on while the second Ignite is on cooldown.
+  const spells = read<SummonerSpellDefinition[]>(`${data}/summoner-spells.json`);
+  const ignite = spells.find((spell) => spell.name === "Ignite")!;
+  const cast = (): ReturnType<typeof action> => ({ ...action("ability", "IGNITE", 0), kind: "summoner", actionId: `summoner:${ignite.id}` });
+  const scenario = defaultScenario(patch);
+  scenario.defender.currentHealth = 100;
+  scenario.combo = [cast(), cast()];
+  const champions = new Map([[poppy.id, poppy], [taric.id, taric]]);
+  const index = new Map([[ignite.id, ignite]]);
+  const result = simulate(scenario, champions, new Map(), new Map(), index);
+  assert.ok(result.lethalStepId);
+  assert.equal(result.steps.some((step) => step.id === scenario.combo[1].id), false);
+  assert.ok(result.steps.at(-1)!.timestamp < 6);
+  scenario.defender.currentHealth = null;
+  assert.equal(simulate(scenario, champions, new Map(), new Map(), index).steps.find((step) => step.id === scenario.combo[1].id)?.waited, ignite.cooldown);
+});
+
+test("an ability without skill points does nothing", () => {
+  const result = run(poppy, [action("ability", "R", 0), action("ability", "R", 1)], { Q: 1, W: 0, E: 0, R: 0 });
+  assert.deepEqual(result.steps.map((step) => [step.unlearned, step.healthDamage, step.waited]), [[true, 0, undefined], [true, 0, undefined]]);
+  // Forms that are there from level 1 need no points.
+  for (const id of [60, 126, 76]) assert.equal(run(champion(id), [action("ability", "R", 0)], { Q: 1, W: 0, E: 0, R: 0 }).steps[0].unlearned, undefined, String(id));
+});
+
+test("the standard setup has no waits in it", () => {
   const result = simulate(defaultScenario(patch), new Map([[poppy.id, poppy], [taric.id, taric]]), new Map(), new Map());
-  assert.deepEqual(result.steps.filter((step) => step.impossible), []);
+  assert.deepEqual(result.steps.filter((step) => step.waited || step.unlearned), []);
   assert.deepEqual(result.warnings, []);
 });
 

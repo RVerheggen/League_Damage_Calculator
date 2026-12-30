@@ -18,7 +18,7 @@ type Step = ["AA" | "Q" | "W" | "E" | "R" | "WAIT", number?, ComboAction["parame
 type Build = { items?: number[]; runes?: number[]; ap?: number; health?: number; inputs?: Record<string, boolean | number>; resist?: number; level?: number; ranks?: Record<"Q" | "W" | "E" | "R", number> };
 
 /** 100 attack damage at level 1 against 2000 health without resistances. */
-function run(championId: number, steps: Step[], build: Build = {}, target: Build = {}) {
+function run(championId: number, steps: Step[], build: Build = {}, target: Build = {}, used = spells) {
   const scenario = defaultScenario("16.16");
   Object.assign(scenario.attacker, { championId, level: build.level ?? 1, itemIds: build.items ?? [], runeIds: build.runes ?? [], abilityRanks: build.ranks ?? { Q: 1, W: championId === ZOE ? 1 : 0, E: 0, R: 0 }, inputs: build.inputs ?? {}, overrides: { attackDamage: 100, abilityPower: build.ap ?? 0 } });
   Object.assign(scenario.defender, { championId: VAYNE, level: 1, itemIds: target.items ?? [], runeIds: target.runes ?? [], currentHealth: target.health ?? null, inputs: target.inputs ?? {}, overrides: { maxHealth: 2000, armor: target.resist ?? 0, magicResist: target.resist ?? 0 } });
@@ -28,7 +28,7 @@ function run(championId: number, steps: Step[], build: Build = {}, target: Build
     if (typeof key === "number") return { ...rest, kind: "summoner", actionId: `summoner:${key}`, key: spells.get(key)!.name, parameters: {}, ...(extra === "defender" ? { caster: "defender" as const } : {}) };
     return { ...rest, kind: key === "AA" ? "attack" : key === "WAIT" ? "wait" : "ability", actionId: `unresolved:${key}`, key, parameters: (extra ?? {}) as ComboAction["parameters"] };
   });
-  return simulate(scenario, champions, items, runes, spells);
+  return simulate(scenario, champions, items, runes, used);
 }
 const closeTo = (actual: number, expected: number, label = "") => assert.ok(Math.abs(actual - expected) < 0.01, `${label} ${actual} is not close to ${expected}`);
 const total = (result: ReturnType<typeof run>) => result.steps.reduce((sum, step) => sum + step.healthDamage, 0);
@@ -46,18 +46,20 @@ test("Ignite deals its true damage in five ticks, starting with the cast", () =>
   closeTo(total(run(VAYNE, [[IGNITE]], { level: 11 })), 70 + 4 * 20 + 6 * 25);
 });
 
+/** Without cooldowns, as if another champion used the same spell. */
+const quick = new Map([...spells].map(([id, spell]) => [id, { ...spell, cooldown: 0 }]));
+
 test("a second Ignite replaces what is left of the first", () => {
-  const result = run(VAYNE, [[IGNITE], [IGNITE, 2]]);
+  const result = run(VAYNE, [[IGNITE], [IGNITE, 2]], {}, {}, quick);
   closeTo(total(result), 2 * 14 + 70);
-  assert.match(step(result, "s1").warnings.join(), /178\.00 seconds before/);
+  closeTo(step(run(VAYNE, [[IGNITE], [IGNITE, 2]]), "s1").waited ?? 0, 178);
 });
 
 test("Smite deals 40 to a champion, has two charges and a spell shield stops it", () => {
   const twice = run(VAYNE, [[SMITE], [SMITE, 15], [SMITE, 15]]);
   closeTo(total(twice), 120);
-  assert.deepEqual(twice.steps.map((entry) => entry.warnings.length), [0, 0, 1]);
-  assert.match(twice.steps[2].warnings[0], /60\.00 seconds before/);
-  assert.match(run(VAYNE, [[SMITE], [SMITE, 5]]).steps[1].warnings[0], /10\.00 seconds before/);
+  assert.deepEqual(twice.steps.map((entry) => entry.waited), [undefined, undefined, 60]);
+  assert.equal(run(VAYNE, [[SMITE], [SMITE, 5]]).steps[1].waited, 10);
   const shielded = { items: [3102] };
   closeTo(total(run(VAYNE, [[SMITE], [SMITE]], {}, shielded)), 40);
   closeTo(total(run(VAYNE, [[IGNITE]], {}, shielded)), 70);
@@ -65,7 +67,7 @@ test("Smite deals 40 to a champion, has two charges and a spell shield stops it"
 
 test("summoner spell haste shortens cooldowns, but not the time between two Smites", () => {
   const [IONIAN_BOOTS, COSMIC_INSIGHT] = [3158, 8347];
-  const wait = (steps: Step[], build: Build = {}, target: Build = {}) => Number(/used ([\d.]+) seconds/.exec(run(VAYNE, steps, build, target).steps.at(-1)!.warnings.join())?.[1] ?? 0);
+  const wait = (steps: Step[], build: Build = {}, target: Build = {}) => run(VAYNE, steps, build, target).steps.at(-1)!.waited ?? 0;
   const again: Step[] = [[FLASH], [FLASH]];
   closeTo(wait(again), 300);
   closeTo(wait(again, { items: [IONIAN_BOOTS] }), 272.73);
@@ -106,7 +108,7 @@ test("Barrier absorbs damage and ends after two and a half seconds", () => {
 test("Heal gives health back once, less after another Heal or with wounds, and never above the maximum", () => {
   const damaged = { health: 1000 };
   closeTo(left(run(VAYNE, [[HEAL, 0, "defender"]], {}, damaged)), 1080);
-  closeTo(left(run(VAYNE, [[HEAL, 0, "defender"], [HEAL, 1, "defender"]], {}, damaged)), 1120);
+  closeTo(left(run(VAYNE, [[HEAL, 0, "defender"], [HEAL, 1, "defender"]], {}, damaged, quick)), 1120);
   closeTo(left(run(VAYNE, [[HEAL, 0, "defender"]], {}, { health: 1950 })), 2000);
   // Executioner's Calling wounds for 40%, but only after physical damage and for three seconds.
   closeTo(left(run(VAYNE, [["AA"], [HEAL, 1, "defender"]], { items: [3123] }, damaged)), 900 + 48);

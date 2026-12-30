@@ -389,19 +389,19 @@ test("Power Fist cooldown begins when its armed state resolves", () => {
     action("e-ready", "ability", "E"),
   ];
   const consumedResult = simulate(consumed, champions, new Map(), new Map());
-  assert.equal(consumedResult.steps.find((step) => step.id === "e-ready")!.warnings.some((warning) => warning.includes("before its cooldown")), false);
+  assert.equal(consumedResult.steps.find((step) => step.id === "e-ready")!.waited, undefined);
 
   const early = structuredClone(consumed);
   early.combo[3].delay = 6.9;
   const earlyResult = simulate(early, champions, new Map(), new Map());
-  assert.ok(earlyResult.steps.find((step) => step.id === "e-ready")!.warnings.some((warning) => warning.includes("0.10 seconds before its cooldown ends")));
+  closeTo(earlyResult.steps.find((step) => step.id === "e-ready")!.waited ?? 0, 0.1);
 
   const expired = duel(53, 900);
   expired.attacker.abilityRanks.E = 1;
   expired.combo = [action("e", "ability", "E"), action("expire", "wait", "WAIT", 5), action("cooldown", "wait", "WAIT", 7), action("e-ready", "ability", "E")];
   const expiredResult = simulate(expired, champions, new Map(), new Map());
   assert.ok(nestedTriggers(expiredResult.steps[1].triggers).some((trigger) => trigger.label === "Power Fist ended"));
-  assert.equal(expiredResult.steps[3].warnings.some((warning) => warning.includes("before its cooldown")), false);
+  assert.equal(expiredResult.steps[3].waited, undefined);
 });
 
 test("empowered attack child packets expose their own mitigated damage", () => {
@@ -511,7 +511,7 @@ test("Final Hour changes later attacks and Tumble cooldown until expiry", () => 
   cooldown.attacker.abilityRanks.R = 3;
   cooldown.combo = [action("r", "ability", "R"), action("q1", "ability", "Q"), action("wait", "wait", "WAIT", 1), action("q2", "ability", "Q")];
   const cooldownResult = simulate(cooldown, champions, new Map(), new Map());
-  assert.equal(cooldownResult.steps[3].warnings.some((warning) => warning.includes("before its cooldown")), false);
+  assert.equal(cooldownResult.steps[3].waited, undefined);
 });
 
 test("Olaf Ragnarok supplies passive defenses, dynamic AD, and hit extensions", () => {
@@ -694,7 +694,7 @@ test("Varus Blighted Quiver applies on-hit damage, consumes isolated marks, scal
   closeTo(result.steps[3].preMitigation.physical, 80 + 1.2 * duelBonusAttackDamage(varus));
   closeTo(result.steps[3].preMitigation.magic, 675);
   assert.ok(nestedTriggers(result.steps[3].triggers).some((trigger) => trigger.label === "Blight used up"));
-  assert.equal(result.steps[5].warnings.some((warning) => warning.includes("before its cooldown")), false);
+  assert.equal(result.steps[5].waited, undefined);
 
   const expired = duel(110, 900);
   expired.attacker.abilityRanks.W = 1;
@@ -749,7 +749,7 @@ test("Gwen Skip 'n Slash applies timed stats and on-hit damage, refunds E once, 
   closeTo(result.steps.find((step) => step.id === "second")?.preMitigation.magic ?? 0, 115);
   assert.ok(nestedTriggers(result.steps.find((step) => step.id === "first")?.triggers ?? []).some((trigger) => trigger.label === "Skip 'n Slash Refund used up"));
   assert.equal(nestedTriggers(result.steps.find((step) => step.id === "second")?.triggers ?? []).some((trigger) => trigger.label === "Skip 'n Slash Cooldown Refund"), false);
-  assert.ok(result.steps.find((step) => step.id === "early-e")?.warnings.some((warning) => warning.includes("before its cooldown")));
+  assert.ok(result.steps.find((step) => step.id === "early-e")?.waited);
   closeTo(result.attackerStats.attackSpeed ?? 0, gwen.stats.attackSpeed * 1.8);
 
   const expired = duel(887, 900);

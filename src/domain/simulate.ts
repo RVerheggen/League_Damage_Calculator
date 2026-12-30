@@ -20,7 +20,6 @@ import {
   type RuneDefinition,
   type ScenarioV2,
   type SimulationResult,
-  type SimulationStep,
   type SpellDefinition,
   type StepTrigger,
   type SummonerSpellDefinition,
@@ -60,8 +59,6 @@ function rankValue(values: number[], rank: number, fallback = 0) {
   if (!values.length) return fallback;
   return values[Math.max(0, Math.min(values.length - 1, rank - 1))] ?? fallback;
 }
-
-const tooEarly = (name: string, seconds: number) => `${name} is used ${seconds.toFixed(2)} seconds before its cooldown ends. It is counted anyway.`;
 
 /** An ultimate without damage of its own can be a change of form that a champion has from level 1. */
 const isUnlearned = (spell: SpellDefinition, rank = 1) => rank <= 0
@@ -438,7 +435,7 @@ function singleDamageType(damage: DamageVector): DamageType | undefined {
   return types.length === 1 ? types[0] : undefined;
 }
 
-/** Seconds too early for a summoner spell that was already used at these moments. Haste does not shorten the time between two charges. */
+/** Seconds left for a summoner spell that was already used at these moments. Haste does not shorten the time between two charges. */
 function summonerSpellWait({ cooldown, charges }: SummonerSpellDefinition, used: number[], at: number, haste = 0) {
   if (!used.length) return 0;
   const recharge = (charges?.recharge ?? cooldown) * 100 / (100 + haste);
@@ -708,6 +705,25 @@ export function simulate(
     return { damage: addDamage(effects[0].damage, effects[1].damage), nodes: effects.flatMap((effect) => effect.nodes) };
   };
 
+  /** Damage that something else sets off is not a cast, and neither is the later part of one, such as Q2. */
+  const continuesCast = (action: QueuedAction, definition: ActionDefinition, spell: SpellDefinition) => action.causedBy !== undefined || definition.key !== spell.key
+    || (spell.damage?.recasts?.some((condition) => matchesCondition(condition, action.parameters, spell.actionParameters ?? [])) ?? false);
+
+  /** The moment a step can happen, which is now when nothing holds it back. */
+  const readyTime = (action: QueuedAction) => {
+    if (action.kind === "summoner") {
+      const spell = summonerIndex.get(Number(action.actionId.split(":").at(-1)));
+      const side = action.caster ?? "attacker";
+      return spell ? timestamp + summonerSpellWait(spell, usedSummonerSpells.get(`${side}:${spell.id}`) ?? [], timestamp, statsAt(timestamp)[side].summonerHaste) : timestamp;
+    }
+    if (action.kind !== "ability") return timestamp;
+    const definition = actionDefinition(attackerChampion, action.actionId, action.key, "ability");
+    const spell = definition && attackerChampion.spells.find((candidate) => candidate.key === sourceKey(definition.sourceId));
+    if (!definition || !spell || spell.castable === false || isUnlearned(spell, scenario.attacker.abilityRanks[spell.key]) || continuesCast(action, definition, spell)) return timestamp;
+    const direction = spell.directions ? directionOf(definition.sourceId, action.parameters.direction, runtime.cooldownReadyAt, "first") : undefined;
+    return Math.max(timestamp, runtime.cooldownReadyAt[definition.sourceId] ?? 0, direction ? runtime.cooldownReadyAt[direction] ?? 0 : 0);
+  };
+
   const queue: QueuedAction[] = [...scenario.combo];
   for (const [position, action] of queue.entries()) {
     if (!action.enabled) continue;
@@ -717,10 +733,19 @@ export function simulate(
     resolveScheduledPackets(timestamp);
     if (finished()) break;
     settleHealth(timestamp);
+    // Damage that lands during the wait can shorten it, so it goes from one hit to the next.
+    const planned = timestamp;
+    for (let ready = readyTime(action); ready > timestamp && !finished(); ready = readyTime(action)) {
+      timestamp = Math.min(ready, ...runtime.scheduledPackets.map((entry) => entry.executeAt).filter((at) => at > timestamp));
+      resolveScheduledPackets(timestamp);
+      settleHealth(timestamp);
+    }
+    if (finished()) break;
+    const waited = timestamp - planned;
     const expired = expireRuntimeState(runtime, timestamp);
     const triggers: StepTrigger[] = [...expired];
     const stepWarnings: string[] = [];
-    let impossible: SimulationStep["impossible"];
+    let unlearned = false;
     let attacker = applyRuntimeStatModifiers(baseAttacker, runtime, "attacker", timestamp);
     let defender = applyRuntimeResistanceModifiers(applyRuntimeStatModifiers(baseDefender, runtime, "defender", timestamp), runtime, "defender", timestamp);
     let pre = emptyDamage();
@@ -742,10 +767,10 @@ export function simulate(
       hitCount: Math.max(1, Number(action.parameters.hitCount ?? 1)),
       ranged: attackerChampion.stats.attackRange > 300,
       conquerorStacks: attackerChampion.stats.attackRange > 300 && action.kind === "attack" ? 1 : 2,
-      elapsed: Math.max(0, action.delay),
+      elapsed: Math.max(0, action.delay) + waited,
     };
 
-    if (action.delay > 0) {
+    if (action.delay > 0 || waited > 0) {
       const advanced = executeEffectEvent(attackerPrograms, runtime, eventContext("time-advanced", timestamp, action, undefined, false, attacker, defender, health, scenario, sharedEventValues));
       const defenderAdvanced = executeEffectEvent(defenderPrograms, runtime, defenderEventContext("time-advanced", timestamp, action, undefined, false, defender, attacker, scenario, sharedEventValues));
       pre = addDamage(pre, advanced.damage);
@@ -776,11 +801,6 @@ export function simulate(
       } else {
         const key = `${side}:${spell.id}`;
         const used = usedSummonerSpells.get(key) ?? [];
-        const wait = summonerSpellWait(spell, used, timestamp, (side === "attacker" ? attacker : defender).summonerHaste);
-        if (wait > 0) {
-          impossible = { reason: "cooldown", seconds: wait };
-          stepWarnings.push(tooEarly(spell.name, wait));
-        }
         usedSummonerSpells.set(key, [...used, timestamp]);
         const shield = side === "attacker" && spell.stoppedBySpellShield ? runtime.spellShields.defender : undefined;
         if (shield) {
@@ -871,21 +891,15 @@ export function simulate(
         stepWarnings.push(`${action.key} is not an ability of this champion.`);
       } else if (spell.castable === false) {
         formula = `${spell.name} is passive and cannot be cast.`;
+      } else if (action.causedBy === undefined && isUnlearned(spell, scenario.attacker.abilityRanks[key])) {
+        unlearned = true;
+        formula = `${spell.name} has no skill points, so it does nothing.`;
       } else {
         source = definition.sourceId;
         const cooldown = hastened(rankValue(spell.cooldown, rank), spell, attacker, scenario.attacker.inputs);
         const direction = spell.directions ? directionOf(source, action.parameters.direction, runtime.cooldownReadyAt, "first") : undefined;
-        const readyAt = Math.max(runtime.cooldownReadyAt[source] ?? 0, direction ? runtime.cooldownReadyAt[direction] ?? 0 : 0);
-        // Damage that something else sets off is not a cast, and neither is the later part of one, such as Q2.
-        const continuesCast = action.causedBy !== undefined || definition.key !== spell.key || (spell.damage?.recasts?.some((condition) => matchesCondition(condition, action.parameters, spell.actionParameters ?? [])) ?? false);
-        if (!continuesCast && isUnlearned(spell, scenario.attacker.abilityRanks[key])) {
-          impossible = { reason: "unlearned" };
-          stepWarnings.push(`${spell.name} has no skill points. It is counted as rank 1.`);
-        } else if (!continuesCast && timestamp < readyAt) {
-          impossible = { reason: "cooldown", seconds: readyAt - timestamp };
-          stepWarnings.push(tooEarly(spell.name, readyAt - timestamp));
-        }
-        if (!continuesCast && definition.cooldownPolicy !== "consume-or-expire") runtime.cooldownReadyAt[source] = timestamp + cooldown;
+        const continues = continuesCast(action, definition, spell);
+        if (!continues && definition.cooldownPolicy !== "consume-or-expire") runtime.cooldownReadyAt[source] = timestamp + cooldown;
         if (spell.directions && direction) runtime.cooldownReadyAt[direction] = timestamp + rankValue(spell.directions.cooldown, rank) / (1 + spell.directions.hastePerAttackSpeed * (attacker.bonusAttackSpeed ?? 0));
         const critChance = scenario.randomnessMode === "expected" ? Math.max(0, Math.min(100, attacker.critChance)) / 100 : null;
         const strike = (targetHealth: number) => genericAbilityDamage(spell, rank, attacker, defender, targetHealth, scenario.attacker.level, Math.max(1, Number(action.parameters.hitCount ?? 1)), scenario.attacker.inputs, action.parameters, critChance, scenario.attacker.abilityRanks);
@@ -912,7 +926,7 @@ export function simulate(
         // Items and runes respond to such a cast as they do to an attack.
         const asAttack = spell.countsAsAttack ?? false;
         const casting = action.causedBy ? [] : asAttack ? attackerPrograms.filter((program) => program.owner === "champion") : attackerPrograms;
-        const cast = executeEffectEvent(shield ? casting.map((entry) => entry.sourceId === source ? { ...entry, triggers: entry.triggers.filter((trigger) => !touches(trigger)) } : entry) : casting, runtime, eventContext("cast", timestamp, action, source, !missed, attacker, defender, health, scenario, { ...sharedEventValues, startsCooldown: !continuesCast }));
+        const cast = executeEffectEvent(shield ? casting.map((entry) => entry.sourceId === source ? { ...entry, triggers: entry.triggers.filter((trigger) => !touches(trigger)) } : entry) : casting, runtime, eventContext("cast", timestamp, action, source, !missed, attacker, defender, health, scenario, { ...sharedEventValues, startsCooldown: !continues }));
         pre = addDamage(pre, cast.damage);
         triggers.push(...cast.nodes);
         attacker = applyRuntimeStatModifiers(baseAttacker, runtime, "attacker", timestamp);
@@ -1057,7 +1071,8 @@ export function simulate(
       overkill,
       triggers: resolvedTriggers,
       warnings: stepWarnings,
-      ...(impossible ? { impossible } : {}),
+      ...(waited > 0 ? { waited } : {}),
+      ...(unlearned ? { unlearned } : {}),
       formula,
     });
     // Damage that this step sets off at once.

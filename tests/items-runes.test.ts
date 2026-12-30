@@ -272,8 +272,11 @@ test("a spell shield also stops the burn, the stacks and the comet of the abilit
   same(dealt(run(AHRI, [["Q", 0, { returnHit: false }, "miss"], ["Q", 10, { returnHit: false }]], {}, { items: [3102] })), [0, 0]);
 });
 
+/** Without cooldowns, so one ability can hit at any moment. */
+const quick = { ...pinned, champions: new Map([...pinned.champions].map(([id, entry]) => [id, { ...entry, spells: entry.spells.map((spell) => ({ ...spell, cooldown: [0, 0, 0, 0, 0] })) }])) };
+
 test("Bloodletter's Curse gives at most one stack every 0.3 seconds", () => {
-  const second = (delay: number) => dealt(run(AHRI, [oneOrb, ["Q", delay, { returnHit: false }], ["Q", 1, { returnHit: false }]], { items: [8010] }, { magicResist: 100 }));
+  const second = (delay: number) => dealt(run(AHRI, [oneOrb, ["Q", delay, { returnHit: false }], ["Q", 1, { returnHit: false }]], { items: [8010] }, { magicResist: 100 }, quick));
   const after = (stacks: number) => 35 * 100 / (200 - 7.5 * stacks);
   same(second(0.5), [0, 1, 2].map(after));
   same(second(0.1), [0, 1, 1].map(after));
@@ -282,7 +285,7 @@ test("Bloodletter's Curse gives at most one stack every 0.3 seconds", () => {
 test("Flesheater counts every attack, but one ability only once a second", () => {
   const after = (raw: number, stacks: number) => raw * 100 / (200 - 3 * stacks);
   same(dealt(run(VAYNE, attacks(3, 0.1), { items: [667112] }, { armor: 100 })), [0, 1, 2].map((stacks) => after(100, stacks)));
-  const orbs = (delay: number) => dealt(run(AHRI, [oneOrb, ["Q", delay, { returnHit: false }], ["Q", 0.1, { returnHit: false }]], { items: [667112] }, { magicResist: 100 }));
+  const orbs = (delay: number) => dealt(run(AHRI, [oneOrb, ["Q", delay, { returnHit: false }], ["Q", 0.1, { returnHit: false }]], { items: [667112] }, { magicResist: 100 }, quick));
   same(orbs(0.5), [0, 1, 1].map((stacks) => after(35, stacks)));
   same(orbs(1.1), [0, 1, 2].map((stacks) => after(35, stacks)));
 });
@@ -316,7 +319,7 @@ test("Immortal Path and Revitalize strengthen shields once health is low", () =>
 });
 
 test("Imperial Mandate shortens only the cooldown of a cast that immobilizes", () => {
-  const seconds = (parameters: Record<string, boolean>) => Number(run(AHRI, [["E", 0, parameters], ["E"]], { items: [4005] }).steps[1].warnings.join().match(/used ([\d.]+) seconds/)![1]);
+  const seconds = (parameters: Record<string, boolean>) => run(AHRI, [["E", 0, parameters], ["E"]], { items: [4005] }).steps[1].waited!;
   const haste = 100 * (seconds({}) / seconds({ passiveImmobilizes: true }) - 1) * (1 + (pinned.items.get(4005)!.stats.abilityHaste ?? 0) / 100);
   assert.ok(Math.abs(haste - 20) < 0.2, `${haste}`);
 });
@@ -390,7 +393,7 @@ test("Jack Of All Trades counts the attack damage of Sterak's Gage as a stat of 
 });
 
 test("bonus attack speed shortens the cooldown of Steel Tempest instead of haste", () => {
-  const ready = (delay: number, items: number[]) => run(YASUO, [["Q"], ["Q", delay]], { items, derived: true }).steps[1].warnings.every((warning) => !/cooldown/.test(warning));
+  const ready = (delay: number, items: number[]) => run(YASUO, [["Q"], ["Q", delay]], { items, derived: true }).steps[1].waited === undefined;
   assert.deepEqual([ready(3.9, []), ready(4.05, [])], [false, true]);
   assert.ok(ready(3.7, [1043]) && !ready(3, [1043]));
 });

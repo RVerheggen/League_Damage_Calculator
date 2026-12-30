@@ -78,10 +78,10 @@ test("conditional versions replace the normal hit only when chosen", () => {
 
 test("recasts have their own damage and ignore the cooldown", () => {
   const { steps } = cast(64, "Q", [{ cast: "first" }, { cast: "recast" }], { health: 1000, delay: 0.5 });
-  assert.equal(steps[1].warnings.some((warning) => warning.includes("cooldown")), false);
+  assert.equal(steps[1].waited, undefined);
   const missing = steps[0].healthDamage / 1000;
   closeTo(steps[1].preMitigation.physical, steps[0].preMitigation.physical * (1 + missing));
-  assert.ok(cast(64, "Q", [{ cast: "first" }, { cast: "first" }], { delay: 0.5 }).steps[1].warnings.some((warning) => warning.includes("cooldown")));
+  assert.ok(cast(64, "Q", [{ cast: "first" }, { cast: "first" }], { delay: 0.5 }).steps[1].waited);
 });
 
 test("later casts of the same ability add their bonus", () => {

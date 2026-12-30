@@ -2,25 +2,17 @@
   "schemaVersion": 3,
   "patch": "16.16",
   "gameVersion": "16.16.8049184+branch.releases-16-16.content.release",
-  "generatedAt": "2026-12-29T23:48:46.539Z",
+  "generatedAt": "2026-12-30T00:08:57.357Z",
   "locale": "en_US",
   "championCount": 173,
   "itemCount": 222,
   "runeCount": 69,
   "spellCoverage": {
     "partial": 403,
-    "modeled": 211,
-    "out-of-scope": 77,
-    "unsupported": 1
+    "modeled": 212,
+    "out-of-scope": 77
   },
-  "unsupportedSpells": [
-    {
-      "champion": "Sylas",
-      "key": "R",
-      "name": "Hijack",
-      "note": "Not included yet: The damage of the ultimate that is stolen. Compare it by choosing that champion as the attacker."
-    }
-  ],
+  "unsupportedSpells": [],
   "itemCoverage": {
     "modeled": 8,
     "unsupported": 132,
@@ -35,8 +27,7 @@
   "championSourceCoverage": {
     "out-of-scope": 130,
     "partial": 403,
-    "modeled": 331,
-    "unsupported": 1
+    "modeled": 332
   },
   "reviewedChampionSourceCount": 865,
   "unreviewedChampionSourceCount": 0,

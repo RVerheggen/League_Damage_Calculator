@@ -110,7 +110,7 @@ export function CombatantPanel({
   return (
     <section className="panel" aria-label={side === "attacker" ? "Attacker" : "Target"}>
       <div className="space-y-4 border-b border-border p-4">
-        <button className="group flex w-full items-center gap-3 rounded-md text-left outline-none focus-visible:ring-2 focus-visible:ring-ring" onClick={() => setPicker("champion")}>
+        <button className="group flex w-full items-center gap-3 rounded-md text-left outline-offset-4 outline-ring focus-visible:outline-2" onClick={() => setPicker("champion")}>
           <div className="champion-frame size-16">
             {champion && <img src={champion.icon} alt="" className="size-full object-cover" />}
           </div>

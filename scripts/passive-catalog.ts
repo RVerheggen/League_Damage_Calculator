@@ -1,5 +1,5 @@
 import {
-  afterCast, aside, at, avoid, between, bonus, burn, byRank, critMultiplier, critShare, custom, during, enter, entered, everyHits, finisher, gain, guard, handled, inWords, literal, missing, multiplier, notPicked, pets, picked, product, recharge, replaceAttack, shred, stat, state, sum,
+  afterCast, aside, at, avoid, between, bonus, burn, byRank, critMultiplier, critShare, custom, during, enter, entered, everyHits, finisher, gain, guard, handled, inWords, literal, multiplier, notPicked, pets, picked, product, recharge, replaceAttack, shred, stat, state, sum,
   type PassiveContext, type PassiveFragment,
 } from "./passive-effects.ts";
 import { secondHalfAfter, trophies, wikiDurations } from "./wiki-values.ts";
@@ -648,7 +648,7 @@ export const abilityStateCatalog: Record<string, PassiveFragment[]> = {
     gain("attackSpeed", "WAttackSpeedAmount", { on: ["cast:W"], within: "WAttackSpeedDuration" }),
     during("WAttackSpeedDuration", bonus((context) => product(attackDamage, context.value("BonusDamagePercent")), { label: "Second Blade", type: "physical", critical: true })),
   ],
-  "517:R": [missing("The damage of the ultimate that is stolen. Compare it by choosing that champion as the attacker.")],
+  "517:R": [handled("Casts the ultimate of the target, or of the champion chosen on the combo step, with the thief's own stats and rank.")],
   "518:W": [everyHits("PassiveBonusDamageCalc", { need: /Every (\d)rd Attack/i }), aside("The clone deals no damage.")],
   "523:E": [aside("It only shows which weapon comes next.")],
   "804:Q": [

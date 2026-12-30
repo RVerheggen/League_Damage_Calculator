@@ -116,7 +116,7 @@ Sylas quickly dashes, and prepares a Recast for 3.5 seconds. Recast: Sylas throw
 
 ## R - Hijack
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: 89917842ea4514ff5a7cdbdb7c95f8dc8910763749e0723a9fa85c461f9f5d2a
 
@@ -125,14 +125,14 @@ Description signature: 89917842ea4514ff5a7cdbdb7c95f8dc8910763749e0723a9fa85c461
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Not included yet: The damage of the ultimate that is stolen. Compare it by choosing that champion as the attacker.
+Casts the ultimate of the target, or of the champion chosen on the combo step, with the thief's own stats and rank.
 
-### Hijack Other Effects
+### Hijack
 
 - Relevance: both
 - Disposition: custom
-- Coverage: unsupported
-- Template or handler: champion:517:R:review-required
-- Reason: Not included yet: The damage of the ultimate that is stolen. Compare it by choosing that champion as the attacker.
+- Coverage: modeled
+- Template or handler: none
+- Reason: Casts the ultimate of the target, or of the champion chosen on the combo step, with the thief's own stats and rank.
 
-The damage of the ultimate that is stolen. Compare it by choosing that champion as the attacker.
+Casts the ultimate of the target, or of the champion chosen on the combo step, with the thief's own stats and rank.

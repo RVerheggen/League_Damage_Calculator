@@ -109,6 +109,14 @@ export const crowdControlWithoutDamage: Readonly<Record<string, { name: string; 
 };
 
 /**
+ * Ultimates that cast the ultimate of another champion, and the ability power that replaces attack damage
+ * when the copied one has no ability power scaling. Source: League of Legends Wiki, https://wiki.leagueoflegends.com/en-us/Sylas
+ */
+export const copiedUltimates: Record<string, { perAttackDamage: number; perBonusAttackDamage: number }> = {
+  "champion:517:R": { perAttackDamage: 0.6, perBonusAttackDamage: 0.4 },
+};
+
+/**
  * Share of max health at which damage by missing health stops growing, for abilities whose patch data
  * does not say so. Source: League of Legends Wiki, https://wiki.leagueoflegends.com/en-us/Riven
  */

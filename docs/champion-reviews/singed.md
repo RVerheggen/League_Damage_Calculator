@@ -59,7 +59,7 @@ Description signature: 81deec1356e3194d6515919be4313f49b2adfbfabf9c99ff2cf90f6b1
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+This does not change the damage of a combo.
 
 ### Mega Adhesive
 
@@ -67,7 +67,7 @@ The reviewed patch description contains no damage, mitigation, shield, offensive
 - Disposition: out-of-scope
 - Coverage: out-of-scope
 - Template or handler: none
-- Reason: The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+- Reason: This does not change the damage of a combo.
 
 Singed hurls a cask of sticky liquid, Grounding and Slowing enemies in the area by % for seconds.
 

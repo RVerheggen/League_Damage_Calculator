@@ -51,7 +51,7 @@ function TriggerNode({ trigger, depth = 0 }: { trigger: StepTrigger; depth?: num
 }
 
 export function ResultsPanel({ result, error }: { result: SimulationResult | null; error?: string | null }) {
-  if (error) return <Alert variant="destructive"><ExclamationTriangleIcon /><AlertTitle>Calculation Paused</AlertTitle><AlertDescription>{error}</AlertDescription></Alert>;
+  if (error) return <Alert variant="destructive"><ExclamationTriangleIcon /><AlertTitle>This cannot be calculated</AlertTitle><AlertDescription>{error}</AlertDescription></Alert>;
   if (!result) return <section className="panel grid min-h-40 place-items-center p-4 text-sm text-muted-foreground">Loading the selected champions...</section>;
   const kill = result.steps.findIndex((step) => step.id === result.lethalStepId);
   return (
@@ -59,7 +59,7 @@ export function ResultsPanel({ result, error }: { result: SimulationResult | nul
       <h2 className="panel-title">Full breakdown</h2>
       <p className="mt-1 text-sm text-muted-foreground">Open a step to see its formula and everything it set off.</p>
       {result.warnings.length > 0 && (
-        <Alert className="mt-4"><ExclamationTriangleIcon /><AlertTitle>Not included in this result</AlertTitle><AlertDescription>{result.warnings.join(" ")}</AlertDescription></Alert>
+        <Alert className="mt-4"><ExclamationTriangleIcon /><AlertTitle>Check this result</AlertTitle><AlertDescription>{result.warnings.join(" ")}</AlertDescription></Alert>
       )}
       <div className="mt-4"><BreakdownTable before={result.totals.preMitigation} after={result.totals.postMitigation} /></div>
           <Accordion className="mt-4 border-t border-border">

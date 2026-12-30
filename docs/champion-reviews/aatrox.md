@@ -82,7 +82,7 @@ Description signature: 5128f5cf7d6cf6c7b523e18b60070e9b2e35e79e1443097b12b6da519
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+This does not change the damage of a combo.
 
 ### Umbral Dash
 
@@ -90,7 +90,7 @@ The reviewed patch description contains no damage, mitigation, shield, offensive
 - Disposition: out-of-scope
 - Coverage: out-of-scope
 - Template or handler: none
-- Reason: The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+- Reason: This does not change the damage of a combo.
 
 Passive: Aatrox heals for of the damage he deals to Champions. Active: Aatrox dashes. He can use this Ability while winding up his other Abilities.
 

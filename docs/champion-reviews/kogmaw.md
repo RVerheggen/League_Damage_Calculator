@@ -89,7 +89,7 @@ Description signature: 7154fedf5c30eec190ea9a226390f333c7c1f021477afb02bec363435
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Bio-Arcane Barrage applies its patch-ranked maximum-health magic damage to each successful basic attack for eight seconds. Bonus range and the monster cap are outside the champion-target calculation.
+Every basic attack that hits within eight seconds deals the bonus damage. Range does not change the damage.
 
 ### Bio-Arcane Barrage On-Hit
 

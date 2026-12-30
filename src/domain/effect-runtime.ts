@@ -419,8 +419,31 @@ export function healingShare(state: EffectRuntimeState, side: RuntimeSide, from:
   return 1 - wounds.share * wounded;
 }
 
+const eventNotes: Record<EffectEvent, string> = {
+  "scenario-start": "At the start of the fight",
+  "action-start": "When the step starts",
+  cast: "When an ability is used",
+  "basic-attack-hit": "When an attack hits",
+  "ability-hit": "When an ability hits",
+  "on-hit": "On hit",
+  "crowd-control-hit": "When crowd control hits",
+  "before-damage": "Before damage is dealt",
+  "after-damage": "After damage is dealt",
+  "incoming-damage": "When taking damage",
+  "action-complete": "When the step ends",
+  "time-advanced": "As time passes",
+  "summon-hit": "When a pet or clone hits",
+  "summoner-cast": "When a summoner spell is used",
+  expiry: "When it runs out",
+  "health-bar-lost": "When a health bar runs out",
+  "target-death": "When the target dies",
+};
+
+const statName = (stat: RuntimeStat) => stat.replace(/[A-Z]/g, (letter) => ` ${letter.toLowerCase()}`);
+
 function stateNode(source: StepTrigger["source"], label: string, note: string): StepTrigger {
-  return { source, label, note, kind: "state", preMitigation: emptyDamage(), postMitigation: emptyDamage() };
+  const plain = label.replace(/(?: Armed State)? Consumed$/, " used up").replace(/ Armed(?: State)?$/, " ready");
+  return { source, label: plain, note, kind: "state", preMitigation: emptyDamage(), postMitigation: emptyDamage() };
 }
 
 function resolveDamageType(operation: Extract<EffectOperation, { type: "damage" | "schedule-damage" }>, stats: ResolvedStats): DamageType {
@@ -469,14 +492,14 @@ function executeOperation(
         : durationExpiry(operation.duration, state, program, context),
       label: operation.label,
     });
-    nodes.push(stateNode(source, operation.label, `${operation.key} is now ${Number(value.toFixed(4))}.`));
+    nodes.push(stateNode(source, operation.label, `Now at ${Number(value.toFixed(4))}.`));
     return emptyDamage();
   }
   if (operation.type === "consume-state") {
     const key = scopedKey(program, context.side, scope, operation.key, context.targetId);
     const consumed = state.values.get(key)?.value ?? 0;
     state.values.delete(key);
-    nodes.push(stateNode(source, operation.label, `Consumed ${Number(consumed.toFixed(4))} from ${operation.key}.`));
+    nodes.push(stateNode(source, operation.label, `Used up ${Number(consumed.toFixed(4))}.`));
     return emptyDamage();
   }
   if (operation.type === "decrement-state") {
@@ -491,8 +514,8 @@ function executeOperation(
       if (operation.refreshDuration) entry.expiresAt = durationExpiry(operation.refreshDuration, state, program, context);
     }
     nodes.push(stateNode(source, operation.label, value <= 0
-      ? `${operation.key} was fully consumed.`
-      : `${operation.key} has ${Number(value.toFixed(4))} remaining.`));
+      ? "Fully used up."
+      : `${Number(value.toFixed(4))} left.`));
     return emptyDamage();
   }
   if (operation.type === "extend-state") {
@@ -501,7 +524,7 @@ function executeOperation(
     const change = evaluate(operation.duration, state, program, context);
     const most = operation.atMost ? Math.max(entry.expiresAt, context.timestamp + evaluate(operation.atMost, state, program, context)) : Number.POSITIVE_INFINITY;
     entry.expiresAt = Math.min(most, Math.max(context.timestamp, entry.expiresAt + change));
-    nodes.push(stateNode(source, operation.label, `${operation.key} duration was ${change < 0 ? "shortened" : "extended"}.`));
+    nodes.push(stateNode(source, operation.label, `Lasts ${change < 0 ? "shorter" : "longer"}.`));
     return emptyDamage();
   }
   if (operation.type === "damage") {
@@ -703,7 +726,7 @@ function executeOperation(
       inputs: context.inputs,
       label: operation.label,
     });
-    nodes.push(stateNode(source, operation.label, `Applied a ${operation.stat} modifier.`));
+    nodes.push(stateNode(source, operation.label, `Changes ${statName(operation.stat)}.`));
     return emptyDamage();
   }
   if (operation.type === "damage-amplifier") {
@@ -741,7 +764,7 @@ function executeOperation(
       expiresAt: durationExpiry(operation.duration, state, program, { ...context, timestamp: startsAt }),
       label: operation.label,
     });
-    nodes.push(stateNode(source, operation.label, `Applied a ${operation.stat} reduction.`));
+    nodes.push(stateNode(source, operation.label, `Lowers ${statName(operation.stat)}.`));
     return emptyDamage();
   }
   if (operation.type === "cooldown-modifier") {
@@ -771,7 +794,7 @@ function executeOperation(
     } else if (operation.mode === "remaining-percent") state.cooldownReadyAt[target] = context.timestamp + Math.max(0, current - context.timestamp) * Math.max(0, 1 - amount);
     else if (operation.mode === "remaining-flat") state.cooldownReadyAt[target] = Math.max(context.timestamp, current - amount);
     else state.cooldownReadyAt[target] = context.timestamp + Math.max(0, amount);
-    nodes.push(stateNode(source, operation.label, `${target} cooldown now ends at ${state.cooldownReadyAt[target].toFixed(2)} seconds.`));
+    nodes.push(stateNode(source, operation.label, `${target.split(":").at(-1)} is ready again at ${state.cooldownReadyAt[target].toFixed(2)} seconds.`));
     return emptyDamage();
   }
   if (operation.type === "schedule-damage") {
@@ -807,7 +830,7 @@ function executeOperation(
       });
     }
     const duration = end - context.timestamp;
-    nodes.push(stateNode(source, `${operation.label} Scheduled`, `${ticks} packet${ticks === 1 ? "" : "s"} will resolve over ${duration.toFixed(2)} seconds.`));
+    nodes.push(stateNode(source, operation.label, `${ticks} hit${ticks === 1 ? "" : "s"} over ${duration.toFixed(2)} seconds.`));
     return emptyDamage();
   }
   if (operation.type === "summon") {
@@ -901,7 +924,7 @@ export function executeEffectEvent(
       nodes.push({
         source: triggerSource(program),
         label: program.label,
-        note: `${trigger.event} effect program`,
+        note: eventNotes[trigger.event],
         kind: "state",
         preMitigation: children.reduce((total, child) => addDamage(total, child.preMitigation), emptyDamage()),
         postMitigation: emptyDamage(),
@@ -920,12 +943,12 @@ export function expireRuntimeState(state: EffectRuntimeState, timestamp: number)
     state.values.delete(key);
     const label = entry.label.replace(/ (?:Armed|Attacks?|Stacks?|Cooldown|Active)$/, "");
     const source = entry.sourceId.startsWith("item:") ? "item" : entry.sourceId.startsWith("rune:") ? "rune" : entry.sourceId.startsWith("summoner:") ? "summoner" : entry.sourceId.endsWith(":P") ? "passive" : "champion";
-    nodes.push(stateNode(source, `${label} Expired`, `${entry.key} expired.`));
+    nodes.push(stateNode(source, `${label} ended`, "It ran out."));
   }
   for (const [key, entry] of state.statModifiers) {
     if (entry.expiresAt !== null && timestamp >= entry.expiresAt) {
       state.statModifiers.delete(key);
-      nodes.push(stateNode("champion", `${entry.label} Expired`, `${entry.stat} returned to its unmodified value.`));
+      nodes.push(stateNode("champion", `${entry.label} ended`, `${statName(entry.stat).replace(/^./, (letter) => letter.toUpperCase())} is back to normal.`));
     }
   }
   for (const [key, entry] of state.amplifiers) if (entry.expiresAt !== null && timestamp >= entry.expiresAt) state.amplifiers.delete(key);
@@ -935,7 +958,7 @@ export function expireRuntimeState(state: EffectRuntimeState, timestamp: number)
     if (timestamp < entry.expiresAt) continue;
     state.shieldEntries.delete(key);
     if (!entry.damageType) state.shields[entry.side] = Math.max(0, state.shields[entry.side] - entry.amount);
-    nodes.push(stateNode(entry.source, `${entry.label} Expired`, `The ${Number(entry.amount.toFixed(2))} shield expired.`));
+    nodes.push(stateNode(entry.source, `${entry.label} ended`, `The shield of ${Number(entry.amount.toFixed(2))} ran out.`));
   }
   return nodes;
 }

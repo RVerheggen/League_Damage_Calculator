@@ -686,6 +686,8 @@ export type SimulationStep = {
   overkill: number;
   triggers: StepTrigger[];
   warnings: string[];
+  /** Why this step cannot happen in a real game. It is still counted. */
+  impossible?: { reason: "cooldown"; seconds: number } | { reason: "unlearned" };
   formula: string;
 };
 

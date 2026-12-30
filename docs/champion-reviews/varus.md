@@ -13,7 +13,7 @@ Description signature: 179d65717a414f9b1ec6a0eef4a35d5dcb1cd6042914d80ade86ca93c
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Set "Champion takedown" on the champion. All values come from the patch data. Set "Champion takedown" on the champion. All values come from the patch data. Set "Champion takedown" on the champion. All values come from the patch data. Set "Minion kill" on the champion. All values come from the patch data. Set "Minion kill" on the champion. All values come from the patch data. Set "Minion kill" on the champion. All values come from the patch data.
+Set "Champion takedown" on the champion. All values come from the patch data. Set "Minion kill" on the champion. All values come from the patch data.
 
 ### Living Vengeance Attack damage
 
@@ -86,7 +86,7 @@ Description signature: 971ed1b18f3baed9f745866c9d7edceb735ba1cc4d7a859bd1cb11459
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Piercing Arrow uses its structured minimum-charge packet plus a typed 0 to 100 charge parameter for additional physical damage and Blight amplification.
+Choose the charge on the step. More charge adds damage, also to Blight.
 
 ### Piercing Arrow Damage
 
@@ -116,7 +116,7 @@ Damage falls after passing through earlier enemies.
 - Disposition: out-of-scope
 - Coverage: out-of-scope
 - Template or handler: none
-- Reason: Movement is outside the supported damage result.
+- Reason: Move speed does not change the damage of a combo.
 
 Charging slows Varus.
 

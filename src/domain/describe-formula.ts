@@ -1,6 +1,6 @@
 import { evaluateFormula, type FormulaNode } from "./formula.ts";
 
-const UNDESCRIBED = "Structured patch formula";
+const UNDESCRIBED = "Uses the numbers of this patch";
 
 const statLabels: Record<string, string> = {
   AttackDamage: "AD",

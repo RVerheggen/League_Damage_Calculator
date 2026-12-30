@@ -112,7 +112,7 @@ Description signature: 0f7016f5cfdcc824516ae9e64b5f51fcafdd7f82fc5e7aacc62487263
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+This does not change the damage of a combo.
 
 ### Primal Surge / Swipe
 
@@ -120,7 +120,7 @@ The reviewed patch description contains no damage, mitigation, shield, offensive
 - Disposition: out-of-scope
 - Coverage: out-of-scope
 - Template or handler: none
-- Reason: The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+- Reason: This does not change the damage of a combo.
 
 Human Form: Nidalee restores Health increased up to based on missing Health and grants them % Attack Speed for seconds.
 

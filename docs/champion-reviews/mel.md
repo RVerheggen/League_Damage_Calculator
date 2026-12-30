@@ -13,7 +13,7 @@ Description signature: 6cb71c32bc11cd800bd2da27c072fcfe1857b387a3eb04f35ced5b945
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-All values come from the patch data. All values come from the patch data. All values come from the patch data. All values come from the patch data.
+All values come from the patch data.
 
 ### Searing Brilliance - Extra Projectiles
 

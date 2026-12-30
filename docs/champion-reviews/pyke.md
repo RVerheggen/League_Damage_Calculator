@@ -13,7 +13,7 @@ Description signature: 46e1d0b685d21bfe327c3a4b58faf9d9c4051b1532f65e1df7f5b729e
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-All values come from the patch data. All values come from the patch data.
+All values come from the patch data.
 
 ### Gift of the Drowned Ones Attack damage
 
@@ -69,7 +69,7 @@ Description signature: 1ef603949c243533d0cd4ec86b7c3ccb92c8ec1350c3c160c7d49c81a
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+This does not change the damage of a combo.
 
 ### Ghostwater Dive
 
@@ -77,7 +77,7 @@ The reviewed patch description contains no damage, mitigation, shield, offensive
 - Disposition: out-of-scope
 - Coverage: out-of-scope
 - Template or handler: none
-- Reason: The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+- Reason: This does not change the damage of a combo.
 
 Pyke gains Camouflage and % Move Speed decaying over seconds.
 

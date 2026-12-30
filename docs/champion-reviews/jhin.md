@@ -13,7 +13,7 @@ Description signature: 624aeb0fd075d1a6dabc563cf823e7440310b5ea1669377c294aa941e
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-All values come from the patch data. All values come from the patch data. All values come from the patch data.
+All values come from the patch data.
 
 ### Whisper Attack damage
 

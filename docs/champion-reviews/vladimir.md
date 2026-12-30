@@ -13,7 +13,7 @@ Description signature: 723d0c63236bb2ac8d2ce90308b4be7bfd08ce72616233a7154e83df4
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-All values come from the patch data. All values come from the patch data.
+All values come from the patch data.
 
 ### Crimson Pact Max health
 

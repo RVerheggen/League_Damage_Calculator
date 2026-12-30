@@ -13,7 +13,7 @@ Description signature: 6869ae789279b74a0238c0c7662bd7dee7e6a591c7de2476345074a30
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Set "Mega Gnar" on the champion. All values come from the patch data. Set "Mega Gnar" on the champion. All values come from the patch data. Set "Mega Gnar" on the champion. All values come from the patch data. Set "Mega Gnar" on the champion. All values come from the patch data. All values come from the patch data.
+Set "Mega Gnar" on the champion. All values come from the patch data. All values come from the patch data.
 
 ### Rage Gene Max health
 

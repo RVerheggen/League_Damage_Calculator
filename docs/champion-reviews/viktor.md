@@ -89,7 +89,7 @@ Description signature: 2ab393e651b66726b4da1a351b8dbc935d5869b8a0349878e1f4a6edd
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+This does not change the damage of a combo.
 
 ### Gravity Field
 
@@ -97,7 +97,7 @@ The reviewed patch description contains no damage, mitigation, shield, offensive
 - Disposition: out-of-scope
 - Coverage: out-of-scope
 - Template or handler: none
-- Reason: The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+- Reason: This does not change the damage of a combo.
 
 Viktor deploys a gravitational imprisonment device for seconds, Slowing enemies inside it by %. Enemies who remain within its radius for 1.25 seconds are Stunned for seconds. Upgraded Passive: Viktor's Abilities Slow by % for 1 second.
 

@@ -13,7 +13,7 @@ Description signature: 56975a09745e9759244070304180def60bfcae596448016e8d129ca5e
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-All values come from the patch data. All values come from the patch data. All values come from the patch data. Set "Full Flow" on the champion. All values come from the patch data.
+All values come from the patch data. Set "Full Flow" on the champion. All values come from the patch data.
 
 ### Way of the Wanderer Attack damage
 
@@ -89,7 +89,7 @@ Description signature: 5d474872bd29c3c711958944781e675e43d9e3ee8b8f5668c04a8bfdb
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+This does not change the damage of a combo.
 
 ### Wind Wall
 
@@ -97,7 +97,7 @@ The reviewed patch description contains no damage, mitigation, shield, offensive
 - Disposition: out-of-scope
 - Coverage: out-of-scope
 - Template or handler: none
-- Reason: The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+- Reason: This does not change the damage of a combo.
 
 Yasuo creates a drifting wall of wind that blocks all enemy projectiles for 4 seconds.
 

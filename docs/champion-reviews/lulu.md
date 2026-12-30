@@ -59,7 +59,7 @@ Description signature: b975253c76b6399255b2089470b4c1ba593dd061f9339a3de765f0fdc
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+This does not change the damage of a combo.
 
 ### Whimsy
 
@@ -67,7 +67,7 @@ The reviewed patch description contains no damage, mitigation, shield, offensive
 - Disposition: out-of-scope
 - Coverage: out-of-scope
 - Template or handler: none
-- Reason: The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+- Reason: This does not change the damage of a combo.
 
 When used on an ally, Lulu grants Move Speed and % Attack Speed for seconds. When used on an enemy, Lulu Polymorphs them for seconds.
 
@@ -115,7 +115,7 @@ Description signature: 8a598f102676f3ab2a3577b6cace3813bceab2329a6a6f216c9702d64
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+This does not change the damage of a combo.
 
 ### Wild Growth
 
@@ -123,6 +123,6 @@ The reviewed patch description contains no damage, mitigation, shield, offensive
 - Disposition: out-of-scope
 - Coverage: out-of-scope
 - Template or handler: none
-- Reason: The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+- Reason: This does not change the damage of a combo.
 
 Lulu enlarges an ally, Knocking Up surrounding enemies for second. The enlarged ally gains max Health and Slows surrounding enemies by % for seconds.

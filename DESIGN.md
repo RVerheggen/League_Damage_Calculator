@@ -99,7 +99,7 @@ Near-neutral charcoal greys with one hot orange and one cool blue.
 - **Lines** (`border`, `input`): panel borders and dividers, then control borders.
 
 ### Status
-- **Warning Yellow** (`warning`): missing or incomplete effects.
+- **Warning Yellow** (`warning`): missing or incomplete effects, and steps a real game would not allow.
 - **Error Red** (`destructive`): errors.
 - **Focus** (`ring`): keyboard focus.
 
@@ -149,10 +149,10 @@ The Last Sliver: a health bar with one piece cut off, orange for the piece and c
 ## Components
 
 ### Verdict and health bar (signature)
-The headline says who survives with how much health, or who dies. One line below gives the damage, time and share of health, or the damage to spare. Each hit is its own segment with a 3px gap, sized by the health it took and split by damage type. Remaining health is on the left. A caption above says whose bar it is and how to read it, and the remaining piece shows the health left. Segments too narrow for a label show none; the combo list has the name and amount. The bar is a chart, not a control: no hover effect and no pointer. Sizes change over 420ms with `cubic-bezier(0.16, 1, 0.3, 1)`, and instantly when reduced motion is on.
+The headline says who survives with how much health, or who dies. One line below gives the damage, time and share of health, or the damage to spare. When a counted step is still on cooldown or has no skill points, a yellow line under it says so. Each hit is its own segment with a 3px gap, sized by the health it took and split by damage type. Remaining health is on the left. A caption above says whose bar it is and how to read it, and the remaining piece shows the health left. Segments too narrow for a label show none; the combo list has the name and amount. The bar is a chart, not a control: no hover effect and no pointer. Sizes change over 420ms with `cubic-bezier(0.16, 1, 0.3, 1)`, and instantly when reduced motion is on.
 
 ### Combo steps
-Slanted key (the game icon for a summoner spell), name and options, then the damage and the health left, then the controls. A switched-off step fades but stays readable.
+Slanted key (the game icon for a summoner spell), name and options, then the damage and the health left, then the controls. A switched-off step fades but stays readable. A step that a real game would not allow still counts, with the reason in yellow under its options.
 
 ### Panels
 Charcoal surface, 1px border, soft corners. Never a panel inside a panel.

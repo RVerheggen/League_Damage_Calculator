@@ -13,7 +13,7 @@ Description signature: 385d9edb0659beb0e19b6d412dc93b1174aa2db6fd570870c1ffe42ec
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-All values come from the patch data. All values come from the patch data. All values come from the patch data.
+All values come from the patch data.
 
 ### Living Forge Max health
 

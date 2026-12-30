@@ -13,7 +13,7 @@ Description signature: 7ccf9f1243bc47ecc599d68ca2b41375fb63dab46c99aa8a8bb2d22f2
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Set "Dismounted" on the champion. All values come from the patch data. Set "Dismounted" on the champion. All values come from the patch data. Set "Dismounted" on the champion. All values come from the patch data. All values come from the patch data.
+Set "Dismounted" on the champion. All values come from the patch data. All values come from the patch data.
 
 ### Skaarl, the Cowardly Lizard Armor
 

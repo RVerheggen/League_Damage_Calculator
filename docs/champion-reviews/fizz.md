@@ -59,7 +59,7 @@ Description signature: 8ac282fe4f436b0ce0277dd63314cb7438fdf2ece9aa03eac0eb64a51
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Seastone Trident applies a refreshable six-tick bleed, arms the next attack for four seconds, and empowers later attacks for five seconds after the armed hit. Kill-only mana and cooldown behavior is outside the supported same-target continuation.
+The bleed, the stronger next attack and the bonus on later attacks are included. What a kill gives back is not.
 
 ### Seastone Trident Bleed
 

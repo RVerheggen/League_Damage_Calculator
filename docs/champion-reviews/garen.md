@@ -36,7 +36,7 @@ Description signature: 9c2088bcd3c4d0667d9345454cfd8853b7ddcaaad572c365eec7340ff
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Decisive Strike is compiled as a timed single-use empowered attack.
+The next attack within 4.5 seconds deals the bonus damage.
 
 ### Decisive Strike
 

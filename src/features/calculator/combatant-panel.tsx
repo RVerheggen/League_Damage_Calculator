@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { ArrowUturnLeftIcon, ChevronRightIcon, PlusIcon, XMarkIcon } from "@heroicons/react/16/solid";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Badge } from "@/components/ui/badge";
@@ -20,7 +20,9 @@ import type {
   StatOverrides,
 } from "@/src/domain/model";
 import type { ChampionSummary } from "./use-game-data";
+import { ranksForLevel, skillOrder, spentPoints } from "@/src/domain/scenario";
 import { clientIcon } from "./client-icons";
+import { coverageLabel } from "./coverage";
 import { AbilityDetailsTooltipContent } from "./ability-details-tooltip";
 import { PassiveDetailsTooltipContent } from "./passive-details-tooltip";
 import { PickerDialog } from "./picker-dialog";
@@ -65,6 +67,8 @@ export function CombatantPanel({
 }) {
   const [picker, setPicker] = useState<"champion" | "item" | "rune" | null>(null);
   const [itemSlot, setItemSlot] = useState(0);
+  // Low levels make ranks equal, so the order is kept for when the level goes up again.
+  const skillPriority = useRef<readonly string[]>(["Q", "W", "E"]);
   const itemSlots = useMemo(() => Array.from({ length: 6 }, (_, index) => items.find((item) => item.id === config.itemIds[index])), [config.itemIds, items]);
   const selectedItems = useMemo(() => itemSlots.filter(Boolean) as ItemDefinition[], [itemSlots]);
   const runeIndex = useMemo(() => new Map(runes.map((rune) => [rune.id, rune])), [runes]);
@@ -93,8 +97,15 @@ export function CombatantPanel({
       .sort((left, right) => left.name.localeCompare(right.name, "en", { sensitivity: "base" }))
       .map((entry) => ({ id: entry.id, name: entry.name, icon: entry.icon, subtitle: entry.title, badge: entry.roles[0], categories: entry.roles }))
     : picker === "item"
-      ? items.map((item) => ({ id: item.id, name: item.name, icon: item.icon, subtitle: `${item.price.toLocaleString()} Gold`, badge: item.classification, item }))
+      ? items.map((item) => ({ id: item.id, name: item.name, icon: item.icon, subtitle: `${item.price.toLocaleString()} Gold`, badge: coverageLabel[item.classification], item }))
       : [];
+
+  const points = spentPoints(config.abilityRanks);
+  const setLevel = (level: number) => {
+    if (level === config.level) return;
+    skillPriority.current = skillOrder(config.abilityRanks, skillPriority.current);
+    onChange({ ...config, level, abilityRanks: ranksForLevel(level, config.abilityRanks, skillPriority.current) });
+  };
 
   const handlePick = (id: number) => {
     if (picker === "champion") {
@@ -130,11 +141,11 @@ export function CombatantPanel({
               min={1}
               max={18}
               value={config.level}
-              onChange={(event) => onChange({ ...config, level: Math.max(1, Math.min(18, Number(event.target.value) || 1)) })}
+              onChange={(event) => setLevel(Math.max(1, Math.min(18, Number(event.target.value) || 1)))}
               className="h-7 w-16 "
             />
           </div>
-          <Slider value={[config.level]} min={1} max={18} step={1} onValueChange={(value) => onChange({ ...config, level: Array.isArray(value) ? value[0] : value })} />
+          <Slider value={[config.level]} min={1} max={18} step={1} onValueChange={(value) => setLevel(Array.isArray(value) ? value[0] : value)} />
         </div>
       </div>
       <div className="space-y-5 p-4">
@@ -183,12 +194,13 @@ export function CombatantPanel({
                     min={0}
                     max={spell.key === "R" ? 3 : 5}
                     value={config.abilityRanks[spell.key] ?? 0}
-                    onChange={(event) => onChange({ ...config, abilityRanks: { ...config.abilityRanks, [spell.key]: Number(event.target.value) } })}
+                    onChange={(event) => onChange({ ...config, abilityRanks: { ...config.abilityRanks, [spell.key]: Math.max(0, Math.min(spell.key === "R" ? 3 : 5, Math.floor(Number(event.target.value) || 0))) } })}
                     className="ability-rank-input h-8 px-0 text-center leading-none tabular-nums [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
                   />
                 </div>
               ))}
             </div>
+            {points > config.level && <p className="mt-2 text-sm text-warning">{points} skill points used, level {config.level} gives {config.level}.</p>}
           </div>
         )}
 
@@ -292,7 +304,7 @@ export function CombatantPanel({
 
         <Accordion>
           <AccordionItem value="advanced" className="border-t border-border">
-            <AccordionTrigger className="text-sm text-muted-foreground">Advanced stats and overrides</AccordionTrigger>
+            <AccordionTrigger className="text-sm text-muted-foreground">Set stats yourself</AccordionTrigger>
             <AccordionContent className="space-y-4 pt-2">
               <div className="grid grid-cols-2 gap-2">
                 <div className="space-y-1 text-xs text-muted-foreground">
@@ -312,7 +324,7 @@ export function CombatantPanel({
                   </label>
                 ))}
               </div>
-              <Button variant="ghost" size="sm" onClick={() => onChange({ ...config, overrides: {} })}><ArrowUturnLeftIcon /> Reset Overrides</Button>
+              <Button variant="ghost" size="sm" onClick={() => onChange({ ...config, overrides: {} })}><ArrowUturnLeftIcon /> Clear these stats</Button>
             </AccordionContent>
           </AccordionItem>
         </Accordion>
@@ -322,7 +334,7 @@ export function CombatantPanel({
         open={picker === "champion" || picker === "item"}
         onOpenChange={(open) => { if (!open) setPicker(null); }}
         title={picker === "champion" ? "Choose Champion" : "Choose Item"}
-        description="Search the versioned live patch snapshot."
+        description="Type a name to search."
         entities={pickerEntities}
         onSelect={handlePick}
       />

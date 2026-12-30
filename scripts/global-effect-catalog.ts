@@ -120,7 +120,7 @@ export const runeModules: ReadonlyMap<number, RuneModule> = new Map<number, Rune
         }],
       },
     ])];
-    rune.coverageNote = "Melee and ranged stacks, their expiry and cap, and adaptive AD or AP are modeled. Full-stack healing is outside the current healing scope.";
+    rune.coverageNote = "The stacks for melee and ranged champions and their attack damage or ability power are included. The healing is not.";
   }],
   [8014, (rune, source) => {
     const active = "coup-de-grace-active";
@@ -161,6 +161,6 @@ export const runeModules: ReadonlyMap<number, RuneModule> = new Map<number, Rune
         { type: "set-state", key: "scorch-lockout", scope: "participant", value: literal(1), duration: literal(source.value("BurnlockoutDuration")), label: "Scorch Cooldown" },
       ],
     }])];
-    rune.coverageNote = "The first ability hit schedules its delayed magic damage, with its cooldown.";
+    rune.coverageNote = "The first ability hit deals the magic damage a moment later, with its cooldown.";
   }],
 ]);

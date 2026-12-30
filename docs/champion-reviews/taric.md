@@ -46,7 +46,7 @@ Description signature: 267b1bc7b730be0c94f802b101399a924e303174d87cb314323615ec0
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+This does not change the damage of a combo.
 
 ### Starlight's Touch
 
@@ -54,7 +54,7 @@ The reviewed patch description contains no damage, mitigation, shield, offensive
 - Disposition: out-of-scope
 - Coverage: out-of-scope
 - Template or handler: none
-- Reason: The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+- Reason: This does not change the damage of a combo.
 
 Passive: Gain a stack (max ) every seconds and when hitting a Bravado Attack. Active: Consume all stacks to restore Health per stack to nearby ally champions ( at stacks).
 
@@ -125,7 +125,7 @@ Description signature: a6502437784c9d654c49c7d8dc5778778948bea4e54587ec36796847d
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+This does not change the damage of a combo.
 
 ### Cosmic Radiance
 
@@ -133,6 +133,6 @@ The reviewed patch description contains no damage, mitigation, shield, offensive
 - Disposition: out-of-scope
 - Coverage: out-of-scope
 - Template or handler: none
-- Reason: The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+- Reason: This does not change the damage of a combo.
 
 Taric calls down protection from the heavens. After seconds, nearby ally champions become invulnerable for seconds.

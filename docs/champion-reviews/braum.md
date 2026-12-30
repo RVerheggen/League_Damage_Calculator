@@ -13,7 +13,7 @@ Description signature: f43c4ed09deea029c31c3ba5e6e30a2831c6b3d8c80d21cdcad49e1ed
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-All values come from the patch data. All values come from the patch data.
+All values come from the patch data.
 
 ### Concussive Blows - Stunned Target
 

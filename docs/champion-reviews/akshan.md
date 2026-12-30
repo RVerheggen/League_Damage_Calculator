@@ -13,7 +13,7 @@ Description signature: 7d231739fa875d6d62fe1f131f28325c38e17a3109ae12a0c452dec52
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Dirty Fighting uses generic multi-hit, per-target stacking, threshold damage, and shield-lockout programs with values read from the patch data.
+The second shot, the damage of every third hit and the shield are included.
 
 ### Second Shot
 
@@ -21,7 +21,7 @@ Dirty Fighting uses generic multi-hit, per-target stacking, threshold damage, an
 - Disposition: template
 - Coverage: modeled
 - Template or handler: multi-hit-action
-- Reason: The basic-attack action exposes a typed second-shot control.
+- Reason: Choose on the attack whether the second shot is fired.
 
 A basic attack fires a second physical attack for 50% total AD unless canceled.
 
@@ -33,7 +33,7 @@ Formula bindings: AkshanPassive.SecondAutoDamage
 - Disposition: template
 - Coverage: modeled
 - Template or handler: stacking-proc
-- Reason: Compiled by the generic stacking-proc template.
+- Reason: Every third hit on the same target deals the damage.
 
 Basic attacks and ability hits add expiring per-target stacks. Three stacks are consumed for level-scaled magic damage.
 
@@ -47,9 +47,9 @@ Value bindings: AkshanPassive.MaxStacks, AkshanPassive.DebuffDuration
 - Disposition: template
 - Coverage: modeled
 - Template or handler: shield-with-lockout
-- Reason: Compiled as a shield operation guarded by participant proc state.
+- Reason: The shield and its cooldown are included.
 
-A champion-target proc grants a level-scaled shield with a level-scaled lockout.
+Hitting a champion gives a shield that grows with level, with a cooldown.
 
 Formula bindings: AkshanPassive.TotalShieldAmount, AkshanPassive.PassiveCooldown
 
@@ -74,7 +74,7 @@ Description signature: b1476301db69d869c739d74732234c17d71f0ae5734ffc57c98a57a3a
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Avengerang direct damage and its outbound and return hits use a typed hit-count action. Movement speed is out of scope.
+The hits on the way out and back are included. Choose how many hit on the step.
 
 ### Avengerang Damage
 
@@ -107,7 +107,7 @@ Description signature: 7eff1ada9b74c0d472622a15ff9b241dc2fae35842d8b941624a04b26
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+This does not change the damage of a combo.
 
 ### Going Rogue
 
@@ -115,7 +115,7 @@ The reviewed patch description contains no damage, mitigation, shield, offensive
 - Disposition: out-of-scope
 - Coverage: out-of-scope
 - Template or handler: none
-- Reason: The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+- Reason: This does not change the damage of a combo.
 
 Passive: Enemy champions that kill Akshan's allies become Scoundrels for seconds. Takedowns on a Scoundrel within seconds of being damaged by Akshan grant him Gold, resurrects the slain allies, and removes all other Scoundrels. Active: Akshan becomes Camouflaged for seconds or indefinitely while he is near a wall or in brush. While Camouflaged in this way, Akshan also gains Move Speed and % missing Mana regen while moving towards Scoundrels.
 

@@ -59,7 +59,7 @@ Description signature: a23932243de76a47d5de2b34a795df627db4e93a6ece0ec002f612e4d
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+This does not change the damage of a combo.
 
 ### Move Quick
 
@@ -67,7 +67,7 @@ The reviewed patch description contains no damage, mitigation, shield, offensive
 - Disposition: out-of-scope
 - Coverage: out-of-scope
 - Template or handler: none
-- Reason: The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+- Reason: This does not change the damage of a combo.
 
 Passive: Teemo gains % Move Speed while he hasn't been damaged by a champion or turret in the last seconds. Active: Teemo sprints, gaining % Move Speed that is not lost when struck for seconds.
 

@@ -59,7 +59,7 @@ Description signature: c1298c82b79496006f0d899c538ee62ad56009fdc6737e918c4a2801f
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+This does not change the damage of a combo.
 
 ### Overdrive
 
@@ -67,7 +67,7 @@ The reviewed patch description contains no damage, mitigation, shield, offensive
 - Disposition: out-of-scope
 - Coverage: out-of-scope
 - Template or handler: none
-- Reason: The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+- Reason: This does not change the damage of a combo.
 
 Blitzcrank supercharges themself, gaining % decaying Move Speed and % Attack Speed for seconds. Afterwards, Blitzcrank is Slowed by % for seconds.
 
@@ -82,7 +82,7 @@ Description signature: ed408bf3d16b056b9b147ac77039791e8cda4e619c0ac59a8a61569db
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Power Fist is compiled as a timed single-use empowered attack.
+The next attack within 5 seconds deals the bonus damage.
 
 ### Power Fist
 

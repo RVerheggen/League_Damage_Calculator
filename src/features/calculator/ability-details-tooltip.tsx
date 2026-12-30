@@ -2,22 +2,9 @@
 
 import { TooltipContent } from "@/components/ui/tooltip";
 import type { SpellDefinition } from "@/src/domain/model";
+import { coverageLabel } from "./coverage";
 
 type TooltipSide = "top" | "right" | "bottom" | "left";
-
-const coverageCopy: Record<SpellDefinition["classification"], string> = {
-  modeled: "This ability has an explicit simulation module for its supported damage and combat state.",
-  partial: "The listed primary effect is available, but at least one combat-relevant behavior still needs a state module.",
-  "out-of-scope": "This ability has no effect on the supported one-on-one damage result.",
-  unsupported: "This ability matters to combat, but its damage structure is not simulated yet.",
-};
-
-const coverageLabel: Record<SpellDefinition["classification"], string> = {
-  modeled: "Modeled",
-  partial: "Partially Modeled",
-  "out-of-scope": "Out Of Scope",
-  unsupported: "Unsupported",
-};
 
 function formatNumber(value: number) {
   return Number.isInteger(value) ? value.toLocaleString() : Number(value.toFixed(2)).toLocaleString();
@@ -101,13 +88,13 @@ export function AbilityDetailsTooltipContent({
 
         {spell.effects?.length ? (
           <section className="border-t border-border/70 pt-3">
-            <h4 className="mb-2 text-xs text-muted-foreground">Effect Coverage</h4>
+            <h4 className="mb-2 text-xs text-muted-foreground">What it does</h4>
             <div className="space-y-2">
               {spell.effects.map((effect) => (
                 <div key={effect.id} className="rounded-md bg-background/50 p-2">
                   <div className="flex items-center justify-between gap-2">
                     <strong className="text-xs text-foreground">{effect.label}</strong>
-                    <span className="text-xs text-primary">{effect.coverage === "out-of-scope" ? "Out Of Scope" : effect.coverage === "partial" ? "Partially Modeled" : effect.coverage.charAt(0).toUpperCase() + effect.coverage.slice(1)}</span>
+                    <span className="text-xs text-primary">{coverageLabel[effect.coverage]}</span>
                   </div>
                   <p className="mt-1 text-xs leading-4 text-muted-foreground">{effect.description}</p>
                   {effect.formulaLabel && <p className="mt-1 text-xs leading-4 text-foreground">{effect.formulaLabel}</p>}
@@ -129,7 +116,7 @@ export function AbilityDetailsTooltipContent({
         </section>}
 
         <p className="border-t border-border/70 pt-2 text-xs leading-4 text-muted-foreground">
-          {coverageCopy[spell.classification]} {spell.coverageNote}
+          {spell.coverageNote}
         </p>
       </div>
     </TooltipContent>

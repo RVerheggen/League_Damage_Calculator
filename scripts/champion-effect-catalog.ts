@@ -247,14 +247,14 @@ function knownSources(): Map<string, KnownSource> {
 
   set(67, "P", {
     coverage: "out-of-scope",
-    components: [component("vayne-p-movement", "Night Hunter Movement", "Movement speed while chasing does not change damage, mitigation, shields, or cooldown state in a manually timed duel.", "out-of-scope", null, "Movement is outside the supported damage result.")],
+    components: [component("vayne-p-movement", "Night Hunter Movement", "Move speed does not change the damage of a combo.", "out-of-scope", null, "Move speed does not change the damage of a combo.")],
   });
   set(67, "Q", {
     coverage: "modeled",
-    coverageNote: "Tumble arms a timed next-attack program using patch-ranked total AD and AP formulas.",
+    coverageNote: "The next basic attack within three seconds deals the bonus damage.",
     effects: [{
       id: "vayne-q-tumble", label: "Empowered Next Attack", kind: "next-attack", coverage: "modeled",
-      description: "For 3 seconds, the next successful basic attack adds physical damage and consumes the state.",
+      description: "For 3 seconds, the next successful basic attack deals bonus physical damage.",
       damageType: "physical", formulaLabel: "75 / 85 / 95 / 105 / 115% total AD + 50% AP",
       formula: sum(product(ranked([0.75, 0.85, 0.95, 1.05, 1.15]), stat("totalAttackDamage")), stat("totalAbilityPower", 0.5)),
     }],
@@ -274,19 +274,19 @@ function knownSources(): Map<string, KnownSource> {
   set(67, "W", {
     coverage: "modeled",
     castable: false,
-    coverageNote: "Silver Bolts uses a per-target expiring counter and threshold damage program.",
+    coverageNote: "Every third hit on the same target deals the true damage.",
     effects: [{
       id: "vayne-w-silver-bolts", label: "Silver Bolts Third Hit", kind: "passive-proc", coverage: "modeled",
       description: "Basic attacks and Condemn add a stack that expires. The third stack consumes the counter and deals maximum-health true damage with a minimum.",
       damageType: "true",
     }],
-    components: [component("vayne-w-stacks", "Silver Bolts", "Basic attacks and Condemn add an expiring per-target stack. At three stacks, all stacks are consumed for true damage.", "modeled", "stacking-proc", "Compiled by the generic stacking-proc template.", { formulaBindings: ["VayneW.SilverBoltsDamage"], valueBindings: ["VayneW.StackDuration", "VayneW.MaxStacks"] })],
+    components: [component("vayne-w-stacks", "Silver Bolts", "Basic attacks and Condemn add an expiring per-target stack. At three stacks, all stacks are consumed for true damage.", "modeled", "stacking-proc", "Every third hit on the same target deals the damage.", { formulaBindings: ["VayneW.SilverBoltsDamage"], valueBindings: ["VayneW.StackDuration", "VayneW.MaxStacks"] })],
     programs: [boundProgram("champion:67:W:silver-bolts", "Silver Bolts", sourceId(67, "W"), "stacking-proc", "W")],
     spellPatch: { baseDamage: five(), ratioAD: 0, ratioAP: 0, scalings: [] },
   });
   set(67, "E", {
     coverage: "modeled",
-    coverageNote: "Condemn direct damage, terrain collision, and Silver Bolts application are modeled.",
+    coverageNote: "The damage, the extra damage against a wall and the Silver Bolts stack are included.",
     parameters: [{ id: "wallCollision", type: "boolean", label: "Hits Terrain", defaultValue: false }],
     components: [component("vayne-e-damage", "Condemn", "Physical damage applies one Silver Bolts stack. Terrain collision adds a separate bonus packet.", "modeled", "direct-damage", "The primary packet is generic and the terrain child packet is declarative.", { formulaBindings: ["VayneE.TotalDamage"] })],
     programs: [program("champion:67:E:terrain", "Condemn Terrain Collision", "champion", sourceId(67, "E"), "multi-hit-action", "E", [{
@@ -297,11 +297,11 @@ function knownSources(): Map<string, KnownSource> {
   });
   set(67, "R", {
     coverage: "modeled",
-    coverageNote: "Final Hour uses timed stat state and a declarative Tumble cooldown modifier.",
+    coverageNote: "The attack damage and the shorter Tumble cooldown are included while Final Hour lasts.",
     effects: [
       { id: "vayne-r-final-hour", label: "Final Hour Attack Damage", kind: "stat-buff", coverage: "modeled", description: "Grants rank-based attack damage for a rank-based duration.", formulaLabel: "+35 / 50 / 65 attack damage" },
       { id: "vayne-r-tumble-cooldown", label: "Tumble Cooldown", kind: "cooldown-modifier", coverage: "modeled", description: "Reduces Tumble cooldown while Final Hour is active.", formulaLabel: "30 / 40 / 50% cooldown reduction" },
-      { id: "vayne-r-utility", label: "Movement And Invisibility", kind: "utility", coverage: "out-of-scope", description: "Movement speed and invisibility do not alter the supported damage result." },
+      { id: "vayne-r-utility", label: "Movement And Invisibility", kind: "utility", coverage: "out-of-scope", description: "Move speed and invisibility do not change the damage of a combo." },
     ],
     components: [
       component("vayne-r-ad", "Final Hour Attack Damage", "Grants rank-based attack damage for 8 / 10 / 12 seconds.", "modeled", "timed-stat-modifier", "Compiled as timed state and a dynamic stat modifier."),
@@ -328,10 +328,10 @@ function knownSources(): Map<string, KnownSource> {
   for (const [championId, key, label, duration, damageType, formula, formulaLabel, options] of empowered) {
     set(championId, key, {
       coverage: "modeled",
-      coverageNote: `${label} is compiled as a timed single-use empowered attack.`,
+      coverageNote: `The next attack within ${duration} seconds deals the bonus damage.`,
       effects: [{
         id: `${sourceId(championId, key)}:next-hit`, label, kind: "next-attack", coverage: "modeled",
-        description: `For ${duration} seconds, the next qualifying hit adds damage and consumes the armed state.`,
+        description: `For ${duration} seconds, the next hit deals bonus damage.`,
         damageType, formulaLabel, formula,
       }],
       components: [component(`${sourceId(championId, key)}:next-hit`, label, `Arms the next qualifying hit for ${duration} seconds.`, "modeled", "arm-next-hit", "Compiled by the reusable arm-next-hit template.")],
@@ -343,7 +343,7 @@ function knownSources(): Map<string, KnownSource> {
 
   set(96, "W", {
     coverage: "modeled",
-    coverageNote: "Bio-Arcane Barrage applies its patch-ranked maximum-health magic damage to each successful basic attack for eight seconds. Bonus range and the monster cap are outside the champion-target calculation.",
+    coverageNote: "Every basic attack that hits within eight seconds deals the bonus damage. Range does not change the damage.",
     effects: [{
       id: "kogmaw-w-on-hit", label: "Bio-Arcane Barrage On-Hit", kind: "passive-proc", coverage: "modeled",
       description: "For eight seconds, successful basic attacks add magic damage based on the target's maximum health.",
@@ -362,7 +362,7 @@ function knownSources(): Map<string, KnownSource> {
 
   set(887, "E", {
     coverage: "modeled",
-    coverageNote: "Skip 'n Slash applies its four-second attack-speed and magic on-hit buffs, and the first successful attack refunds the patch-ranked share of E's total cooldown. Dash, range, and attack-timer reset behavior are outside manually timed damage.",
+    coverageNote: "Skip 'n Slash applies its four-second attack-speed and magic on-hit buffs, and the first attack that hits gives back part of its cooldown. You set the time between steps yourself, so the dash and the attack reset are left out.",
     effects: [
       { id: "gwen-e-on-hit", label: "Skip 'n Slash On-Hit", kind: "stat-buff", coverage: "modeled", description: "For four seconds, successful basic attacks add magic damage.", damageType: "magic", formulaLabel: "15 + 20% AP", formula: sum(literal(15), stat("totalAbilityPower", 0.2)) },
       { id: "gwen-e-attack-speed", label: "Skip 'n Slash Attack Speed", kind: "stat-buff", coverage: "modeled", description: "Grants rank-based attack speed for four seconds.", formulaLabel: "30 / 42.5 / 55 / 67.5 / 80% attack speed" },
@@ -395,7 +395,7 @@ function knownSources(): Map<string, KnownSource> {
 
   set(105, "W", {
     coverage: "modeled",
-    coverageNote: "Seastone Trident applies a refreshable six-tick bleed, arms the next attack for four seconds, and empowers later attacks for five seconds after the armed hit. Kill-only mana and cooldown behavior is outside the supported same-target continuation.",
+    coverageNote: "The bleed, the stronger next attack and the bonus on later attacks are included. What a kill gives back is not.",
     effects: [
       { id: "fizz-w-bleed", label: "Seastone Trident Bleed", kind: "passive-proc", coverage: "modeled", description: "Each successful basic attack applies six magic-damage ticks over three seconds. A later hit refreshes and replaces the remaining ticks.", damageType: "magic", formulaLabel: "30 / 45 / 60 / 75 / 90 + 25% AP total over six ticks", formula: sum(ranked([30, 45, 60, 75, 90]), stat("totalAbilityPower", 0.25)) },
       { id: "fizz-w-active", label: "Seastone Trident Active Attack", kind: "next-attack", coverage: "modeled", description: "Casting W arms the next successful basic attack within four seconds for bonus magic damage.", damageType: "magic", formulaLabel: "50 / 75 / 100 / 125 / 150 + 45% AP", formula: sum(ranked([50, 75, 100, 125, 150]), stat("totalAbilityPower", 0.45)) },
@@ -424,7 +424,7 @@ function knownSources(): Map<string, KnownSource> {
 
   set(11, "E", {
     coverage: "modeled",
-    coverageNote: "Wuju Style applies its patch-ranked true damage to every successful basic attack for five seconds. Missed attacks do not create a packet, and the timed state expires explicitly.",
+    coverageNote: "Every basic attack that hits within five seconds deals the bonus true damage.",
     effects: [{
       id: "masteryi-e-on-hit", label: "Wuju Style On-Hit", kind: "passive-proc", coverage: "modeled",
       description: "For five seconds, every successful basic attack adds true damage.",
@@ -439,7 +439,7 @@ function knownSources(): Map<string, KnownSource> {
 
   set(31, "E", {
     coverage: "modeled",
-    coverageNote: "Vorpal Spikes empowers the next three successful basic attacks for six seconds. Each hit uses the selected Feast stack input in its patch-ranked maximum-health magic damage. Slow, range, and monster-only behavior do not change champion-target damage.",
+    coverageNote: "The next three basic attacks that hit within six seconds deal the bonus damage, based on the Feast stacks you enter.",
     inputs: [{ id: "feastStacks", type: "number", label: "Feast Stacks", description: "Permanent Feast stacks used by Vorpal Spikes.", defaultValue: 0, min: 0, step: 1 }],
     effects: [{
       id: "chogath-e-attacks", label: "Vorpal Spikes", kind: "passive-proc", coverage: "modeled",
@@ -468,7 +468,7 @@ function knownSources(): Map<string, KnownSource> {
 
   set(875, "Q", {
     coverage: "modeled",
-    coverageNote: "Knuckle Down empowers the next two successful basic attacks for four seconds with patch-ranked flat and maximum-health physical damage. Movement speed does not change manually timed damage.",
+    coverageNote: "The next two basic attacks that hit within four seconds deal the bonus damage.",
     effects: [{
       id: "sett-q-attacks", label: "Knuckle Down", kind: "passive-proc", coverage: "modeled",
       description: "The next two successful basic attacks add flat and target maximum-health physical damage.",
@@ -486,7 +486,7 @@ function knownSources(): Map<string, KnownSource> {
 
   set(98, "Q", {
     coverage: "modeled",
-    coverageNote: "Twilight Assault grants three attacks for eight seconds. The typed Spirit Blade collision control selects the normal or champion-collision damage and the champion-collision attack-speed buff. Pull slow and attack range are outside manually selected damage.",
+    coverageNote: "Twilight Assault grants three attacks for eight seconds. Choose on the step whether the Spirit Blade passes through the target, which adds damage and attack speed.",
     parameters: [{ id: "bladeHitChampion", type: "boolean", label: "Blade Hits Champion", defaultValue: false }],
     effects: [
       { id: "shen-q-normal", label: "Twilight Assault", kind: "passive-proc", coverage: "modeled", description: "Three attacks add flat and target maximum-health magic damage.", damageType: "magic", formulaLabel: "Level-scaled flat damage + 2 / 2.5 / 3 / 3.5 / 4% target max health + 1.5% per 100 AP" },
@@ -584,11 +584,11 @@ function knownSources(): Map<string, KnownSource> {
 
   set(2, "R", {
     coverage: "modeled",
-    coverageNote: "Ragnarok passive defenses, active attack damage, expiry, and extensions use generic state and stat operations.",
+    coverageNote: "The resistances, the attack damage and the longer duration from hits are included.",
     effects: [
       { id: "olaf-r-passive", label: "Ragnarok Passive", kind: "stat-buff", coverage: "modeled", description: "An invested ultimate rank grants armor and magic resistance.", formulaLabel: "+10 / 15 / 20 armor and magic resistance" },
-      { id: "olaf-r-active", label: "Ragnarok Active", kind: "stat-buff", coverage: "modeled", description: "The cast grants attack damage for three seconds and qualifying hits extend the active state.", formulaLabel: "+10 / 20 / 30 + 25% total AD" },
-      { id: "olaf-r-utility", label: "Crowd Control And Movement", kind: "utility", coverage: "out-of-scope", description: "Crowd-control immunity and movement speed do not alter the supported damage result." },
+      { id: "olaf-r-active", label: "Ragnarok Active", kind: "stat-buff", coverage: "modeled", description: "Gives attack damage for three seconds. Hits make it last longer.", formulaLabel: "+10 / 20 / 30 + 25% total AD" },
+      { id: "olaf-r-utility", label: "Crowd Control And Movement", kind: "utility", coverage: "out-of-scope", description: "Crowd control immunity and move speed do not change the damage of a combo." },
     ],
     components: [
       component("olaf-r-passive", "Ragnarok Passive", "An invested ultimate rank grants armor and magic resistance.", "modeled", "timed-stat-modifier", "Applied at scenario start from rank data."),
@@ -612,12 +612,12 @@ function knownSources(): Map<string, KnownSource> {
 
   set(166, "P", {
     coverage: "modeled",
-    coverageNote: "Dirty Fighting uses generic multi-hit, per-target stacking, threshold damage, and shield-lockout programs with values read from the patch data.",
+    coverageNote: "The second shot, the damage of every third hit and the shield are included.",
     parameters: [{ id: "secondShot", type: "boolean", label: "Fire Second Shot", defaultValue: true }],
     components: [
-      component("akshan-p-second-shot", "Second Shot", "A basic attack fires a second physical attack for 50% total AD unless canceled.", "modeled", "multi-hit-action", "The basic-attack action exposes a typed second-shot control.", { formulaBindings: ["AkshanPassive.SecondAutoDamage"] }),
-      component("akshan-p-dirty-fighting", "Dirty Fighting", "Basic attacks and ability hits add expiring per-target stacks. Three stacks are consumed for level-scaled magic damage.", "modeled", "stacking-proc", "Compiled by the generic stacking-proc template.", { formulaBindings: ["AkshanPassive.PassiveProcDamage"], valueBindings: ["AkshanPassive.MaxStacks", "AkshanPassive.DebuffDuration"] }),
-      component("akshan-p-shield", "Dirty Fighting Shield", "A champion-target proc grants a level-scaled shield with a level-scaled lockout.", "modeled", "shield-with-lockout", "Compiled as a shield operation guarded by participant proc state.", { formulaBindings: ["AkshanPassive.TotalShieldAmount", "AkshanPassive.PassiveCooldown"] }),
+      component("akshan-p-second-shot", "Second Shot", "A basic attack fires a second physical attack for 50% total AD unless canceled.", "modeled", "multi-hit-action", "Choose on the attack whether the second shot is fired.", { formulaBindings: ["AkshanPassive.SecondAutoDamage"] }),
+      component("akshan-p-dirty-fighting", "Dirty Fighting", "Basic attacks and ability hits add expiring per-target stacks. Three stacks are consumed for level-scaled magic damage.", "modeled", "stacking-proc", "Every third hit on the same target deals the damage.", { formulaBindings: ["AkshanPassive.PassiveProcDamage"], valueBindings: ["AkshanPassive.MaxStacks", "AkshanPassive.DebuffDuration"] }),
+      component("akshan-p-shield", "Dirty Fighting Shield", "Hitting a champion gives a shield that grows with level, with a cooldown.", "modeled", "shield-with-lockout", "The shield and its cooldown are included.", { formulaBindings: ["AkshanPassive.TotalShieldAmount", "AkshanPassive.PassiveCooldown"] }),
       component("akshan-p-movement", "Canceled Shot Movement", "Canceling the second attack grants movement speed.", "out-of-scope", null, "Movement speed does not change a manually timed damage result."),
     ],
     programs: [boundProgram("champion:166:P:dirty-fighting", "Dirty Fighting", sourceId(166, "P"), "stacking-proc", "P")],
@@ -625,7 +625,7 @@ function knownSources(): Map<string, KnownSource> {
 
   set(166, "Q", {
     coverage: "modeled",
-    coverageNote: "Avengerang direct damage and its outbound and return hits use a typed hit-count action. Movement speed is out of scope.",
+    coverageNote: "The hits on the way out and back are included. Choose how many hit on the step.",
     parameters: [{ id: "hitCount", type: "number", label: "Hits", defaultValue: 1, min: 1, max: 2, step: 1 }],
     components: [
       component("akshan-q-damage", "Avengerang Damage", "Deals structured physical damage once outbound and optionally once on return.", "modeled", "multi-hit-action", "The typed hit-count parameter repeats the complete CommunityDragon formula."),
@@ -635,10 +635,10 @@ function knownSources(): Map<string, KnownSource> {
 
   set(131, "P", {
     coverage: "modeled",
-    coverageNote: "Moonsilver Blade uses generic timed attack stacks, threshold damage, and after-cast attack-speed state.",
+    coverageNote: "The damage of every third attack and the attack speed after an ability are included.",
     components: [
-      component("diana-p-cleave", "Moonsilver Blade Cleave", "Every third successful basic attack consumes the expiring counter and adds level-scaled magic damage.", "modeled", "stacking-proc", "Compiled by the generic stacking-proc template.", { formulaBindings: ["DianaPassive.CleaveDamage"] }),
-      component("diana-p-attack-speed", "Moonsilver Blade Attack Speed", "Diana has level-scaled bonus attack speed. Casting an ability triples it for five seconds.", "modeled", "timed-stat-modifier", "Compiled as permanent and timed additive attack-speed modifiers.", { formulaBindings: ["DianaPassive.BonusAS", "DianaPassive.EmpoweredAS"] }),
+      component("diana-p-cleave", "Moonsilver Blade Cleave", "Every third successful basic attack consumes the expiring counter and adds level-scaled magic damage.", "modeled", "stacking-proc", "Every third hit on the same target deals the damage.", { formulaBindings: ["DianaPassive.CleaveDamage"] }),
+      component("diana-p-attack-speed", "Moonsilver Blade Attack Speed", "Diana has level-scaled bonus attack speed. Casting an ability triples it for five seconds.", "modeled", "timed-stat-modifier", "The attack speed is included, and tripled after an ability.", { formulaBindings: ["DianaPassive.BonusAS", "DianaPassive.EmpoweredAS"] }),
       component("diana-p-monster", "Monster Multiplier", "The cleave deals increased damage to monsters.", "out-of-scope", null, "The supported target is a champion."),
     ],
     programs: [boundProgram("champion:131:P:moonsilver-blade", "Moonsilver Blade", sourceId(131, "P"), "stacking-proc", "P")],
@@ -669,12 +669,12 @@ function knownSources(): Map<string, KnownSource> {
 
   set(110, "Q", {
     coverage: "modeled",
-    coverageNote: "Piercing Arrow uses its structured minimum-charge packet plus a typed 0 to 100 charge parameter for additional physical damage and Blight amplification.",
+    coverageNote: "Choose the charge on the step. More charge adds damage, also to Blight.",
     parameters: [{ id: "chargePercent", type: "number", label: "Charge", defaultValue: 100, min: 0, max: 100, step: 5 }],
     components: [
       component("varus-q-damage", "Piercing Arrow Damage", "Deals minimum-charge physical damage and gains additional damage with charge time.", "modeled", "direct-damage", "The structured minimum formula and declarative charge packet preserve the full rank array.", { formulaBindings: ["VarusQ.TotalDamageMinTooltip", "VarusQ.TotalDamageMax"] }),
       component("varus-q-pierce", "Piercing Reduction", "Damage falls after passing through earlier enemies.", "out-of-scope", null, "A one-on-one calculation targets the first champion hit."),
-      component("varus-q-movement", "Charge Movement", "Charging slows Varus.", "out-of-scope", null, "Movement is outside the supported damage result."),
+      component("varus-q-movement", "Charge Movement", "Charging slows Varus.", "out-of-scope", null, "Move speed does not change the damage of a combo."),
     ],
     programs: [program("champion:110:Q:charge", "Piercing Arrow Charge", "champion", sourceId(110, "Q"), "direct-damage", "Q", [{
       id: "varus-q-charge-damage", event: "ability-hit", priority: 5,
@@ -724,7 +724,7 @@ function inferredTemplate(description: string): EffectTemplateId | null {
 function genericComponents(key: string, name: string, description: string, coverage: Coverage, hasFormula: boolean): ReviewedEffectComponent[] {
   const reviewedFamily = reviewedFamilyOverrides.get(key);
   if (coverage === "out-of-scope" && !reviewedFamily) {
-    return [component(`${key}:scope`, name, description, "out-of-scope", null, "The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.")];
+    return [component(`${key}:scope`, name, description, "out-of-scope", null, "This does not change the damage of a combo.")];
   }
   const template = reviewedFamily?.template ?? inferredTemplate(description);
   const components: ReviewedEffectComponent[] = [];
@@ -763,6 +763,8 @@ function effectKind({ template, coverage }: ReviewedEffectComponent): EffectKind
   if (template === "resistance-modifier") return "debuff";
   return coverage === "out-of-scope" ? "utility" : "passive-proc";
 }
+
+const joinedReasons = (components: ReviewedEffectComponent[]) => [...new Set(components.map((entry) => entry.reason))].join(" ");
 
 function aggregateCoverage(components: ReviewedEffectComponent[]): Coverage {
   const relevant = components.filter((entry) => entry.coverage !== "out-of-scope");
@@ -1345,7 +1347,7 @@ export function applyChampionCatalog(champion: ChampionLike, patch: string, sour
       description,
       icon: champion.passive.icon,
       classification: knownPassive?.coverage ?? aggregateCoverage(components),
-      coverageNote: knownPassive?.coverageNote ?? components.map((entry) => entry.reason).join(" "),
+      coverageNote: knownPassive?.coverageNote ?? joinedReasons(components),
       effects: knownPassive?.effects ?? components.map((entry) => ({ id: entry.id, label: entry.label, kind: effectKind(entry), coverage: entry.coverage, description: entry.description })),
       review: review(passiveSource, description, patch, components, sourceHashes),
     };
@@ -1381,7 +1383,7 @@ export function applyChampionCatalog(champion: ChampionLike, patch: string, sour
     spell.review = review(source, spell.description, patch, components, sourceHashes);
     if (!knownSpell) {
       spell.classification = aggregateCoverage(components);
-      spell.coverageNote = components.map((entry) => entry.reason).join(" ");
+      spell.coverageNote = joinedReasons(components);
     }
     if (spell.castable !== false) {
       const action: ActionDefinition = {

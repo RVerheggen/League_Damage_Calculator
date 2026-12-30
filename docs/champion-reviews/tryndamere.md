@@ -135,7 +135,7 @@ Description signature: 47ad53c90d020c526ecf2f268f3649023f99c121cdaa33297029bb5ca
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+This does not change the damage of a combo.
 
 ### Undying Rage
 
@@ -143,6 +143,6 @@ The reviewed patch description contains no damage, mitigation, shield, offensive
 - Disposition: out-of-scope
 - Coverage: out-of-scope
 - Template or handler: none
-- Reason: The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+- Reason: This does not change the damage of a combo.
 
 Tryndamere becomes completely immune to death for seconds, refusing to be reduced below Health, and instantly gains Fury.

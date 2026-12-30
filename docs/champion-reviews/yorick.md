@@ -69,7 +69,7 @@ Description signature: e3165206cc4e80619288b9e016a95ee95db9eb60fe095a6a5b7b0540a
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+This does not change the damage of a combo.
 
 ### Dark Procession
 
@@ -77,7 +77,7 @@ The reviewed patch description contains no damage, mitigation, shield, offensive
 - Disposition: out-of-scope
 - Coverage: out-of-scope
 - Template or handler: none
-- Reason: The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+- Reason: This does not change the damage of a combo.
 
 Yorick summons a wall of spirits blocking enemies' path, but not allies'. The wall has Health and disappears after seconds.
 

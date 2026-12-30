@@ -36,7 +36,7 @@ Description signature: 56cf3e807aa18fc30c9bec8493fcd360d056d204ec27d0f87cba9348f
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Knuckle Down empowers the next two successful basic attacks for four seconds with patch-ranked flat and maximum-health physical damage. Movement speed does not change manually timed damage.
+The next two basic attacks that hit within four seconds deal the bonus damage.
 
 ### Knuckle Down Attacks
 

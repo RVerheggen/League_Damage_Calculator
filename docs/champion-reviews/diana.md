@@ -13,7 +13,7 @@ Description signature: 2a361c6c76b45d051d5b9757b0d2874d695bbca8515b73e1ace4e30cc
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Moonsilver Blade uses generic timed attack stacks, threshold damage, and after-cast attack-speed state.
+The damage of every third attack and the attack speed after an ability are included.
 
 ### Moonsilver Blade Cleave
 
@@ -21,7 +21,7 @@ Moonsilver Blade uses generic timed attack stacks, threshold damage, and after-c
 - Disposition: template
 - Coverage: modeled
 - Template or handler: stacking-proc
-- Reason: Compiled by the generic stacking-proc template.
+- Reason: Every third hit on the same target deals the damage.
 
 Every third successful basic attack consumes the expiring counter and adds level-scaled magic damage.
 
@@ -33,7 +33,7 @@ Formula bindings: DianaPassive.CleaveDamage
 - Disposition: template
 - Coverage: modeled
 - Template or handler: timed-stat-modifier
-- Reason: Compiled as permanent and timed additive attack-speed modifiers.
+- Reason: The attack speed is included, and tripled after an ability.
 
 Diana has level-scaled bonus attack speed. Casting an ability triples it for five seconds.
 

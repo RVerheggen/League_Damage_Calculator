@@ -52,6 +52,8 @@ function SummonerSpellMenu({ spells, champion, onAdd }: { spells: SummonerSpellD
   );
 }
 
+const tooEarly = (seconds: number) => `${Math.max(0.1, Number(seconds.toFixed(1))).toLocaleString()} s`;
+
 export function ComboBuilder({
   combo,
   champion,
@@ -216,6 +218,7 @@ export function ComboBuilder({
                     );
                   })}
                 </div>
+                {step?.impossible && <p className="mt-1.5 text-sm text-warning">{step.impossible.reason === "unlearned" ? "No skill points yet" : `Still on cooldown, ${tooEarly(step.impossible.seconds)} too early`}</p>}
               </div>
               <div className="min-w-16 text-right">
                 {step && entry.kind !== "wait" && <>{entry.caster !== "defender" && <strong className="block text-lg leading-tight font-semibold">{Math.round(step.healthDamage).toLocaleString()}</strong>}{later >= 0.5 && <span className="block text-sm">+{Math.round(later).toLocaleString()} later</span>}<span className="text-sm text-muted-foreground">{Math.round(step.targetHealth).toLocaleString()} left</span></>}

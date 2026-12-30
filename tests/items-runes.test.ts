@@ -219,7 +219,7 @@ test("options of an item or rune appear on the steps they belong to, and shared 
 test("current data gives every item and rune a specific outcome", () => {
   for (const entry of [...current.items.values(), ...current.runes.values()]) {
     assert.ok(entry.coverageNote, entry.name);
-    assert.doesNotMatch(entry.coverageNote, /complete reviewed|Structured patch formula|undefined|NaN|\u2014/, entry.name);
+    assert.doesNotMatch(entry.coverageNote, /complete reviewed|Uses the numbers of this patch|undefined|NaN|\u2014/, entry.name);
     if (entry.classification === "partial") assert.match(entry.coverageNote, /Not counted yet/, entry.name);
     if (entry.classification === "modeled") assert.doesNotMatch(entry.coverageNote, /Not counted yet/, entry.name);
   }

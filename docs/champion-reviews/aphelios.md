@@ -13,7 +13,7 @@ Description signature: 4a9d59e9fce912e86b81dc6d0ff4710fb868606e161139f1f2a6c1b76
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-All values come from the patch data. All values come from the patch data. All values come from the patch data. Set "Infernum" on a combo step. All values come from the patch data. All values come from the patch data. All values come from the patch data. This does not change the damage of a combo.
+All values come from the patch data. Set "Infernum" on a combo step. All values come from the patch data. This does not change the damage of a combo.
 
 ### The Hitman and the Seer Attack damage
 
@@ -119,7 +119,7 @@ Description signature: 897069b11f67783ea0fd73d4d6a50b94196d5fcfcf2d0883683916e77
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+This does not change the damage of a combo.
 
 ### Phase
 
@@ -127,7 +127,7 @@ The reviewed patch description contains no damage, mitigation, shield, offensive
 - Disposition: out-of-scope
 - Coverage: out-of-scope
 - Template or handler: none
-- Reason: The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+- Reason: This does not change the damage of a combo.
 
 Swap main-hand and off-hand weapons, equipping Gravitum.
 

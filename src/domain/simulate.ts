@@ -20,6 +20,7 @@ import {
   type RuneDefinition,
   type ScenarioV2,
   type SimulationResult,
+  type SimulationStep,
   type SpellDefinition,
   type StepTrigger,
   type SummonerSpellDefinition,
@@ -59,6 +60,12 @@ function rankValue(values: number[], rank: number, fallback = 0) {
   if (!values.length) return fallback;
   return values[Math.max(0, Math.min(values.length - 1, rank - 1))] ?? fallback;
 }
+
+const tooEarly = (name: string, seconds: number) => `${name} is used ${seconds.toFixed(2)} seconds before its cooldown ends. It is counted anyway.`;
+
+/** An ultimate without damage of its own can be a change of form that a champion has from level 1. */
+const isUnlearned = (spell: SpellDefinition, rank = 1) => rank <= 0
+  && !(spell.key === "R" && (!spell.damageType || spell.damage?.parts.some((part) => part.freeRanks)));
 
 function runePageWarnings(label: string, runes: RuneDefinition[]) {
   if (!runes.length) return [];
@@ -713,6 +720,7 @@ export function simulate(
     const expired = expireRuntimeState(runtime, timestamp);
     const triggers: StepTrigger[] = [...expired];
     const stepWarnings: string[] = [];
+    let impossible: SimulationStep["impossible"];
     let attacker = applyRuntimeStatModifiers(baseAttacker, runtime, "attacker", timestamp);
     let defender = applyRuntimeResistanceModifiers(applyRuntimeStatModifiers(baseDefender, runtime, "defender", timestamp), runtime, "defender", timestamp);
     let pre = emptyDamage();
@@ -758,7 +766,7 @@ export function simulate(
     defender = applyRuntimeResistanceModifiers(applyRuntimeStatModifiers(baseDefender, runtime, "defender", timestamp), runtime, "defender", timestamp);
 
     if (action.kind === "wait") {
-      formula = `Advanced combat state by ${action.delay.toFixed(2)} seconds.`;
+      formula = `Waited ${action.delay.toFixed(2)} seconds.`;
     } else if (action.kind === "summoner") {
       const spell = summonerIndex.get(Number(action.actionId.split(":").at(-1)));
       const side = action.caster ?? "attacker";
@@ -769,7 +777,10 @@ export function simulate(
         const key = `${side}:${spell.id}`;
         const used = usedSummonerSpells.get(key) ?? [];
         const wait = summonerSpellWait(spell, used, timestamp, (side === "attacker" ? attacker : defender).summonerHaste);
-        if (wait > 0) stepWarnings.push(`${spell.name} was used ${wait.toFixed(2)} seconds before it was ready again. Sandbox execution continued.`);
+        if (wait > 0) {
+          impossible = { reason: "cooldown", seconds: wait };
+          stepWarnings.push(tooEarly(spell.name, wait));
+        }
         usedSummonerSpells.set(key, [...used, timestamp]);
         const shield = side === "attacker" && spell.stoppedBySpellShield ? runtime.spellShields.defender : undefined;
         if (shield) {
@@ -857,7 +868,7 @@ export function simulate(
       const rank = Math.max(1, scenario.attacker.abilityRanks[key] ?? 1);
       if (!definition || !spell) {
         formula = "Ability definition unavailable.";
-        stepWarnings.push(`${action.key} is not present in this champion snapshot.`);
+        stepWarnings.push(`${action.key} is not an ability of this champion.`);
       } else if (spell.castable === false) {
         formula = `${spell.name} is passive and cannot be cast.`;
       } else {
@@ -865,9 +876,15 @@ export function simulate(
         const cooldown = hastened(rankValue(spell.cooldown, rank), spell, attacker, scenario.attacker.inputs);
         const direction = spell.directions ? directionOf(source, action.parameters.direction, runtime.cooldownReadyAt, "first") : undefined;
         const readyAt = Math.max(runtime.cooldownReadyAt[source] ?? 0, direction ? runtime.cooldownReadyAt[direction] ?? 0 : 0);
-        // Damage that something else sets off is not a cast.
-        const continuesCast = action.causedBy !== undefined || (spell.damage?.recasts?.some((condition) => matchesCondition(condition, action.parameters, spell.actionParameters ?? [])) ?? false);
-        if (!continuesCast && timestamp < readyAt) stepWarnings.push(`${spell.name} was used ${(readyAt - timestamp).toFixed(2)} seconds before its modeled cooldown ended. Sandbox execution continued.`);
+        // Damage that something else sets off is not a cast, and neither is the later part of one, such as Q2.
+        const continuesCast = action.causedBy !== undefined || definition.key !== spell.key || (spell.damage?.recasts?.some((condition) => matchesCondition(condition, action.parameters, spell.actionParameters ?? [])) ?? false);
+        if (!continuesCast && isUnlearned(spell, scenario.attacker.abilityRanks[key])) {
+          impossible = { reason: "unlearned" };
+          stepWarnings.push(`${spell.name} has no skill points. It is counted as rank 1.`);
+        } else if (!continuesCast && timestamp < readyAt) {
+          impossible = { reason: "cooldown", seconds: readyAt - timestamp };
+          stepWarnings.push(tooEarly(spell.name, readyAt - timestamp));
+        }
         if (!continuesCast && definition.cooldownPolicy !== "consume-or-expire") runtime.cooldownReadyAt[source] = timestamp + cooldown;
         if (spell.directions && direction) runtime.cooldownReadyAt[direction] = timestamp + rankValue(spell.directions.cooldown, rank) / (1 + spell.directions.hastePerAttackSpeed * (attacker.bonusAttackSpeed ?? 0));
         const critChance = scenario.randomnessMode === "expected" ? Math.max(0, Math.min(100, attacker.critChance)) / 100 : null;
@@ -901,12 +918,12 @@ export function simulate(
         attacker = applyRuntimeStatModifiers(baseAttacker, runtime, "attacker", timestamp);
         defender = applyRuntimeResistanceModifiers(applyRuntimeStatModifiers(baseDefender, runtime, "defender", timestamp), runtime, "defender", timestamp);
         if (missed) {
-          formula = shield ? `${spell.name} was stopped by ${shield.label}.` : `${spell.name} was explicitly selected to miss.`;
+          formula = shield ? `${spell.name} was stopped by ${shield.label}.` : `${spell.name} missed.`;
         } else if (armsState || !spell.damageType) {
-          formula = armsState ? `${spell.name} armed a timed effect and dealt no immediate damage.` : `${spell.name} does not create an immediate damage packet.`;
+          formula = armsState ? `${spell.name} readies a later hit and deals no damage itself.` : `${spell.name} deals no damage itself.`;
           if (spell.classification === "unsupported" || spell.classification === "partial") stepWarnings.push(spell.coverageNote);
         } else if (spell.classification === "unsupported") {
-          formula = `${spell.name} has an unsupported damage structure.`;
+          formula = `The damage of ${spell.name} is not included yet.`;
           stepWarnings.push(spell.coverageNote);
         } else {
           const direct = strike(health);
@@ -1040,6 +1057,7 @@ export function simulate(
       overkill,
       triggers: resolvedTriggers,
       warnings: stepWarnings,
+      ...(impossible ? { impossible } : {}),
       formula,
     });
     // Damage that this step sets off at once.
@@ -1062,9 +1080,9 @@ export function simulate(
   ];
   if (outdated.length) warnings.push(`Changed since last review, so results may be out of date: ${[...new Set(outdated)].join(", ")}.`);
   const incompleteRunes = [...attackerRunes, ...defenderRunes].filter((rune) => rune.classification === "unsupported" || rune.classification === "partial");
-  if (incompleteRunes.length) warnings.push(`Partially modeled or unsupported rune effects: ${[...new Set(incompleteRunes.map((rune) => rune.name))].join(", ")}.`);
+  if (incompleteRunes.length) warnings.push(`Runes that are not fully included yet: ${[...new Set(incompleteRunes.map((rune) => rune.name))].join(", ")}.`);
   const incompleteItems = [...attackerItems, ...defenderItems].filter((item) => item.classification === "unsupported" || item.classification === "partial");
-  if (incompleteItems.length) warnings.push(`Partially modeled or unsupported item effects: ${[...new Set(incompleteItems.map((item) => item.name))].join(", ")}. Their structured stats are still applied.`);
+  if (incompleteItems.length) warnings.push(`Items that are not fully included yet: ${[...new Set(incompleteItems.map((item) => item.name))].join(", ")}. Their stats do count.`);
   return {
     steps,
     totals,

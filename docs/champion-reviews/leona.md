@@ -36,7 +36,7 @@ Description signature: 28562a6a11a036039ed9a2e13f1c04f098747760281a88a1bcaba10f1
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Shield of Daybreak is compiled as a timed single-use empowered attack.
+The next attack within 6 seconds deals the bonus damage.
 
 ### Shield of Daybreak
 

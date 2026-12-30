@@ -396,7 +396,7 @@ test("magic resist can be lowered by a share, but not by a cast that misses", ()
 });
 
 test("a cooldown refund makes the other ability ready again", () => {
-  const early = (steps: Step[]) => run(26, steps).steps.some((step) => step.id === `s${steps.length - 1}` && step.warnings.some((warning) => /before its modeled cooldown/.test(warning)));
+  const early = (steps: Step[]) => run(26, steps).steps.some((step) => step.id === `s${steps.length - 1}` && step.warnings.some((warning) => /before its cooldown/.test(warning)));
   assert.equal(early([["Q"], ["Q"]]), true);
   assert.equal(early([["Q"], ["W"], ["Q"]]), false);
 });

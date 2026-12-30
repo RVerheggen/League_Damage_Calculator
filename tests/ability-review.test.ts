@@ -30,7 +30,7 @@ function run(championId: number, steps: Step[], build: Build = {}) {
 type Result = ReturnType<typeof run>;
 const before = (result: Result) => result.steps.map((step) => step.preMitigation.total);
 const after = (result: Result) => result.steps.map((step) => step.postMitigation.total);
-const early = (result: Result) => result.steps.map((step) => step.warnings.some((warning) => /before its modeled cooldown ended/.test(warning)));
+const early = (result: Result) => result.steps.map((step) => step.warnings.some((warning) => /before its cooldown ends/.test(warning)));
 const sameAs = (actual: number[], expected: number[]) => { assert.equal(actual.length, expected.length); actual.forEach((value, index) => closeTo(value, expected[index])); };
 
 const patch = read<{ patch: string }>("../public/data/current.json").patch;

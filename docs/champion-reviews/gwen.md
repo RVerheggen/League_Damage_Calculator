@@ -102,7 +102,7 @@ Description signature: ae74346634f9440cb03c1cb67976a0d49e5d8329d359a59c77de21062
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Skip 'n Slash applies its four-second attack-speed and magic on-hit buffs, and the first successful attack refunds the patch-ranked share of E's total cooldown. Dash, range, and attack-timer reset behavior are outside manually timed damage.
+Skip 'n Slash applies its four-second attack-speed and magic on-hit buffs, and the first attack that hits gives back part of its cooldown. You set the time between steps yourself, so the dash and the attack reset are left out.
 
 ### Skip 'n Slash On-Hit
 

@@ -281,9 +281,9 @@ test("reviewed empowered attacks arm on cast and preserve every rank", () => {
     const rankOne = simulate(scenario, champions, new Map(), new Map());
     assert.equal(rankOne.steps[0].preMitigation.total, 0, `${attacker.name} cast damage`);
     damageCloseTo(rankOne.steps[1].preMitigation, fixture.rankOne);
-    assert.ok(nestedTriggers(rankOne.steps[0].triggers).some((trigger) => trigger.kind === "state" && trigger.label.endsWith("Armed")));
+    assert.ok(nestedTriggers(rankOne.steps[0].triggers).some((trigger) => trigger.kind === "state" && trigger.label.endsWith(" ready")));
     assert.ok(nestedTriggers(rankOne.steps[1].triggers).some((trigger) => trigger.kind === "damage" && trigger.label.endsWith("Bonus Damage")));
-    assert.ok(nestedTriggers(rankOne.steps[1].triggers).some((trigger) => trigger.kind === "state" && trigger.label.endsWith("Consumed")));
+    assert.ok(nestedTriggers(rankOne.steps[1].triggers).some((trigger) => trigger.kind === "state" && trigger.label.endsWith(" used up")));
 
     const rankFiveScenario = structuredClone(scenario);
     rankFiveScenario.attacker.abilityRanks[fixture.key] = 5;
@@ -308,14 +308,14 @@ test("empowered attacks survive misses, expire on time, and replace instead of s
   const missedResult = simulate(missed, champions, new Map(), new Map());
   assert.equal(missedResult.steps[1].preMitigation.total, 0);
   assert.equal(missedResult.steps[2].preMitigation.physical, 180);
-  assert.equal(nestedTriggers(missedResult.steps[1].triggers).some((trigger) => trigger.label.endsWith("Consumed")), false);
+  assert.equal(nestedTriggers(missedResult.steps[1].triggers).some((trigger) => trigger.label.endsWith(" used up")), false);
 
   const expired = duel(86, 900);
   expired.attacker.abilityRanks.Q = 1;
   expired.combo = [action("q", "ability", "Q"), action("wait", "wait", "WAIT", 4.5), action("hit", "attack", "AA", 0.1)];
   const expiredResult = simulate(expired, champions, new Map(), new Map());
   assert.equal(expiredResult.steps[2].preMitigation.physical, 100);
-  assert.ok(nestedTriggers(expiredResult.steps[1].triggers).some((trigger) => trigger.label === "Decisive Strike Expired"));
+  assert.ok(nestedTriggers(expiredResult.steps[1].triggers).some((trigger) => trigger.label === "Decisive Strike ended"));
 
   const replaced = duel(86, 900);
   replaced.attacker.abilityRanks.Q = 1;
@@ -389,19 +389,19 @@ test("Power Fist cooldown begins when its armed state resolves", () => {
     action("e-ready", "ability", "E"),
   ];
   const consumedResult = simulate(consumed, champions, new Map(), new Map());
-  assert.equal(consumedResult.steps.find((step) => step.id === "e-ready")!.warnings.some((warning) => warning.includes("before its modeled cooldown")), false);
+  assert.equal(consumedResult.steps.find((step) => step.id === "e-ready")!.warnings.some((warning) => warning.includes("before its cooldown")), false);
 
   const early = structuredClone(consumed);
   early.combo[3].delay = 6.9;
   const earlyResult = simulate(early, champions, new Map(), new Map());
-  assert.ok(earlyResult.steps.find((step) => step.id === "e-ready")!.warnings.some((warning) => warning.includes("0.10 seconds before its modeled cooldown ended")));
+  assert.ok(earlyResult.steps.find((step) => step.id === "e-ready")!.warnings.some((warning) => warning.includes("0.10 seconds before its cooldown ends")));
 
   const expired = duel(53, 900);
   expired.attacker.abilityRanks.E = 1;
   expired.combo = [action("e", "ability", "E"), action("expire", "wait", "WAIT", 5), action("cooldown", "wait", "WAIT", 7), action("e-ready", "ability", "E")];
   const expiredResult = simulate(expired, champions, new Map(), new Map());
-  assert.ok(nestedTriggers(expiredResult.steps[1].triggers).some((trigger) => trigger.label === "Power Fist Expired"));
-  assert.equal(expiredResult.steps[3].warnings.some((warning) => warning.includes("before its modeled cooldown")), false);
+  assert.ok(nestedTriggers(expiredResult.steps[1].triggers).some((trigger) => trigger.label === "Power Fist ended"));
+  assert.equal(expiredResult.steps[3].warnings.some((warning) => warning.includes("before its cooldown")), false);
 });
 
 test("empowered attack child packets expose their own mitigated damage", () => {
@@ -440,7 +440,7 @@ test("Vayne Tumble uses the selected rank, arms the next attack, and expires", (
   expired.combo[1].delay = 3;
   const afterExpiry = simulate(expired, champions, new Map(), new Map());
   assert.equal(afterExpiry.steps[1].preMitigation.physical, 100);
-  assert.ok(nestedTriggers(afterExpiry.steps[1].triggers).some((trigger) => trigger.label === "Tumble Expired"));
+  assert.ok(nestedTriggers(afterExpiry.steps[1].triggers).some((trigger) => trigger.label === "Tumble ended"));
 });
 
 test("Silver Bolts procs every third uninterrupted hit and respects minimum damage", () => {
@@ -467,7 +467,7 @@ test("Silver Bolts procs every third uninterrupted hit and respects minimum dama
   expired.combo = [action("one", "attack", "AA"), action("two", "attack", "AA", 0.1), action("wait", "wait", "WAIT", 3.5), action("three", "attack", "AA", 0.1)];
   const expiredResult = simulate(expired, champions, new Map(), new Map());
   assert.equal(expiredResult.steps[3].preMitigation.true, 0);
-  assert.ok(nestedTriggers(expiredResult.steps[2].triggers).some((trigger) => trigger.label === "Silver Bolts Expired"));
+  assert.ok(nestedTriggers(expiredResult.steps[2].triggers).some((trigger) => trigger.label === "Silver Bolts ended"));
 });
 
 test("Condemn applies bonus AD scaling, terrain damage, and a Silver Bolts stack", () => {
@@ -511,7 +511,7 @@ test("Final Hour changes later attacks and Tumble cooldown until expiry", () => 
   cooldown.attacker.abilityRanks.R = 3;
   cooldown.combo = [action("r", "ability", "R"), action("q1", "ability", "Q"), action("wait", "wait", "WAIT", 1), action("q2", "ability", "Q")];
   const cooldownResult = simulate(cooldown, champions, new Map(), new Map());
-  assert.equal(cooldownResult.steps[3].warnings.some((warning) => warning.includes("before its modeled cooldown")), false);
+  assert.equal(cooldownResult.steps[3].warnings.some((warning) => warning.includes("before its cooldown")), false);
 });
 
 test("Olaf Ragnarok supplies passive defenses, dynamic AD, and hit extensions", () => {
@@ -577,7 +577,7 @@ test("Conqueror applies melee and ranged stacks only to later actions and expire
   const meleeResult = simulate(melee, champions, new Map(), runes);
   assert.ok(Math.abs(meleeResult.steps[1].preMitigation.physical - 102.16) < 0.00001);
   assert.equal(meleeResult.steps[3].preMitigation.physical, 100);
-  assert.ok(nestedTriggers(meleeResult.steps[2].triggers).some((trigger) => trigger.label === "Conqueror Expired"));
+  assert.ok(nestedTriggers(meleeResult.steps[2].triggers).some((trigger) => trigger.label === "Conqueror ended"));
 
   const caster = champion(1, "Caster");
   champions.set(1, caster);
@@ -646,7 +646,7 @@ test("Akshan ordered hits preserve leftover stacks, shield lockout, expiry, and 
   ];
   const expiredResult = simulate(expired, champions, new Map(), new Map());
   assert.equal(expiredResult.steps[2].preMitigation.magic, 0);
-  assert.ok(nestedTriggers(expiredResult.steps[1].triggers).some((trigger) => trigger.label === "Dirty Fighting Expired"));
+  assert.ok(nestedTriggers(expiredResult.steps[1].triggers).some((trigger) => trigger.label === "Dirty Fighting ended"));
 });
 
 test("Diana Moonsilver Blade stacks, consumes, expires, and triples the level-scaled attack speed bonus after casting", () => {
@@ -658,7 +658,7 @@ test("Diana Moonsilver Blade stacks, consumes, expires, and triples the level-sc
   proc.combo = [action("one", "attack", "AA"), action("two", "attack", "AA", 0.1), action("three", "attack", "AA", 0.1)];
   const procResult = simulate(proc, champions, new Map(), new Map());
   assert.equal(procResult.steps[2].preMitigation.magic, 70);
-  assert.ok(nestedTriggers(procResult.steps[2].triggers).some((trigger) => trigger.label === "Moonsilver Blade Consumed"));
+  assert.ok(nestedTriggers(procResult.steps[2].triggers).some((trigger) => trigger.label === "Moonsilver Blade used up"));
   assert.ok(Math.abs((procResult.attackerStats.attackSpeed ?? 0) - diana.stats.attackSpeed - diana.stats.attackSpeedRatio! * 0.15) < 0.00001);
 
   const cast = duel(131, 900);
@@ -671,7 +671,7 @@ test("Diana Moonsilver Blade stacks, consumes, expires, and triples the level-sc
   expired.combo = [action("one", "attack", "AA"), action("two", "attack", "AA", 0.1), action("wait", "wait", "WAIT", 5), action("three", "attack", "AA")];
   const expiredResult = simulate(expired, champions, new Map(), new Map());
   assert.equal(expiredResult.steps[3].preMitigation.magic, 0);
-  assert.ok(nestedTriggers(expiredResult.steps[2].triggers).some((trigger) => trigger.label === "Moonsilver Blade Expired"));
+  assert.ok(nestedTriggers(expiredResult.steps[2].triggers).some((trigger) => trigger.label === "Moonsilver Blade ended"));
 });
 
 test("Varus Blighted Quiver applies on-hit damage, consumes isolated marks, scales Q charge, and reduces cooldown", () => {
@@ -693,8 +693,8 @@ test("Varus Blighted Quiver applies on-hit damage, consumes isolated marks, scal
   closeTo(result.steps[0].preMitigation.magic, 4 + 0.15 * duelBonusAttackDamage(varus));
   closeTo(result.steps[3].preMitigation.physical, 80 + 1.2 * duelBonusAttackDamage(varus));
   closeTo(result.steps[3].preMitigation.magic, 675);
-  assert.ok(nestedTriggers(result.steps[3].triggers).some((trigger) => trigger.label === "Blight Consumed"));
-  assert.equal(result.steps[5].warnings.some((warning) => warning.includes("before its modeled cooldown")), false);
+  assert.ok(nestedTriggers(result.steps[3].triggers).some((trigger) => trigger.label === "Blight used up"));
+  assert.equal(result.steps[5].warnings.some((warning) => warning.includes("before its cooldown")), false);
 
   const expired = duel(110, 900);
   expired.attacker.abilityRanks.W = 1;
@@ -702,7 +702,7 @@ test("Varus Blighted Quiver applies on-hit damage, consumes isolated marks, scal
   expired.combo = [action("one", "attack", "AA"), action("two", "attack", "AA", 0.1), action("three", "attack", "AA", 0.1), action("wait", "wait", "WAIT", 6), action("q", "ability", "Q", 0, { chargePercent: 0 })];
   const expiredResult = simulate(expired, champions, new Map(), new Map());
   assert.equal(expiredResult.steps[4].preMitigation.magic, 0);
-  assert.ok(nestedTriggers(expiredResult.steps[3].triggers).some((trigger) => trigger.label === "Blight Expired"));
+  assert.ok(nestedTriggers(expiredResult.steps[3].triggers).some((trigger) => trigger.label === "Blight ended"));
 });
 
 test("Kog'Maw Bio-Arcane Barrage applies ranked maximum-health on-hit damage, survives misses, mitigates, and expires", () => {
@@ -726,7 +726,7 @@ test("Kog'Maw Bio-Arcane Barrage applies ranked maximum-health on-hit damage, su
   closeTo(result.steps.find((step) => step.id === "hit")?.preMitigation.magic ?? 0, 225);
   closeTo(result.steps.find((step) => step.id === "hit")?.postMitigation.magic ?? 0, 112.5);
   assert.equal(result.steps.find((step) => step.id === "expired")?.preMitigation.magic, 0);
-  assert.ok(nestedTriggers(result.steps.find((step) => step.id === "wait")?.triggers ?? []).some((trigger) => trigger.label === "Bio-Arcane Barrage Expired"));
+  assert.ok(nestedTriggers(result.steps.find((step) => step.id === "wait")?.triggers ?? []).some((trigger) => trigger.label === "Bio-Arcane Barrage ended"));
 });
 
 test("Gwen Skip 'n Slash applies timed stats and on-hit damage, refunds E once, and expires", () => {
@@ -747,9 +747,9 @@ test("Gwen Skip 'n Slash applies timed stats and on-hit damage, refunds E once, 
   // 35 from Skip 'n Slash and 1.6% of the target's 5000 health from A Thousand Cuts.
   closeTo(result.steps.find((step) => step.id === "first")?.preMitigation.magic ?? 0, 115);
   closeTo(result.steps.find((step) => step.id === "second")?.preMitigation.magic ?? 0, 115);
-  assert.ok(nestedTriggers(result.steps.find((step) => step.id === "first")?.triggers ?? []).some((trigger) => trigger.label === "Skip 'n Slash Refund Consumed"));
+  assert.ok(nestedTriggers(result.steps.find((step) => step.id === "first")?.triggers ?? []).some((trigger) => trigger.label === "Skip 'n Slash Refund used up"));
   assert.equal(nestedTriggers(result.steps.find((step) => step.id === "second")?.triggers ?? []).some((trigger) => trigger.label === "Skip 'n Slash Cooldown Refund"), false);
-  assert.ok(result.steps.find((step) => step.id === "early-e")?.warnings.some((warning) => warning.includes("before its modeled cooldown")));
+  assert.ok(result.steps.find((step) => step.id === "early-e")?.warnings.some((warning) => warning.includes("before its cooldown")));
   closeTo(result.attackerStats.attackSpeed ?? 0, gwen.stats.attackSpeed * 1.8);
 
   const expired = duel(887, 900);
@@ -758,7 +758,7 @@ test("Gwen Skip 'n Slash applies timed stats and on-hit damage, refunds E once, 
   const expiredResult = simulate(expired, champions, new Map(), new Map());
   // Only A Thousand Cuts is left: 1% of 5000 health without ability power.
   closeTo(expiredResult.steps.find((step) => step.id === "attack")?.preMitigation.magic ?? 0, 50);
-  assert.ok(nestedTriggers(expiredResult.steps.find((step) => step.id === "wait")?.triggers ?? []).some((trigger) => trigger.label === "Skip 'n Slash Expired"));
+  assert.ok(nestedTriggers(expiredResult.steps.find((step) => step.id === "wait")?.triggers ?? []).some((trigger) => trigger.label === "Skip 'n Slash ended"));
 });
 
 test("Fizz Seastone Trident schedules refreshable bleed ticks and separates active and follow-up attacks", () => {
@@ -784,14 +784,14 @@ test("Fizz Seastone Trident schedules refreshable bleed ticks and separates acti
   const activeResult = simulate(active, champions, new Map(), new Map());
   closeTo(activeResult.steps.find((step) => step.id === "active")?.preMitigation.magic ?? 0, 95);
   closeTo(activeResult.steps.find((step) => step.id === "follow-up")?.preMitigation.magic ?? 0, 50);
-  assert.ok(nestedTriggers(activeResult.steps.find((step) => step.id === "active")?.triggers ?? []).some((trigger) => trigger.label === "Seastone Trident Armed State Consumed"));
+  assert.ok(nestedTriggers(activeResult.steps.find((step) => step.id === "active")?.triggers ?? []).some((trigger) => trigger.label === "Seastone Trident used up"));
 
   const expired = duel(105, 900);
   expired.attacker.abilityRanks.W = 1;
   expired.combo = [action("w", "ability", "W"), action("wait", "wait", "WAIT", 4), action("attack", "attack", "AA")];
   const expiredResult = simulate(expired, champions, new Map(), new Map());
   assert.equal(expiredResult.steps.find((step) => step.id === "attack")?.preMitigation.magic, 0);
-  assert.ok(nestedTriggers(expiredResult.steps.find((step) => step.id === "wait")?.triggers ?? []).some((trigger) => trigger.label === "Seastone Trident Expired"));
+  assert.ok(nestedTriggers(expiredResult.steps.find((step) => step.id === "wait")?.triggers ?? []).some((trigger) => trigger.label === "Seastone Trident ended"));
 });
 
 test("Master Yi Wuju Style applies repeated true damage for its full duration and expires", () => {
@@ -814,7 +814,7 @@ test("Master Yi Wuju Style applies repeated true damage for its full duration an
   closeTo(result.steps.find((step) => step.id === "first")?.preMitigation.true ?? 0, 20 + 0.35 * duelBonusAttackDamage(yi));
   closeTo(result.steps.find((step) => step.id === "second")?.preMitigation.true ?? 0, 20 + 0.35 * duelBonusAttackDamage(yi));
   assert.equal(result.steps.find((step) => step.id === "expired")?.preMitigation.true, 0);
-  assert.ok(nestedTriggers(result.steps.find((step) => step.id === "wait")?.triggers ?? []).some((trigger) => trigger.label === "Wuju Style Expired"));
+  assert.ok(nestedTriggers(result.steps.find((step) => step.id === "wait")?.triggers ?? []).some((trigger) => trigger.label === "Wuju Style ended"));
 });
 
 test("limited attack states preserve misses, consume one hit at a time, and expire", () => {
@@ -841,7 +841,7 @@ test("limited attack states preserve misses, consume one hit at a time, and expi
     closeTo(spikeResult.steps.find((step) => step.id === id)?.postMitigation.magic ?? 0, 125);
   }
   assert.equal(spikeResult.steps.find((step) => step.id === "spent")?.preMitigation.magic, 0);
-  assert.ok(nestedTriggers(spikeResult.steps.find((step) => step.id === "three")?.triggers ?? []).some((trigger) => trigger.label === "Vorpal Spikes Attack Consumed" && trigger.note?.includes("fully consumed")));
+  assert.ok(nestedTriggers(spikeResult.steps.find((step) => step.id === "three")?.triggers ?? []).some((trigger) => trigger.label === "Vorpal Spikes Attack used up" && trigger.note === "Fully used up."));
 
   const knuckle = duel(875, 900);
   knuckle.attacker.abilityRanks.Q = 1;
@@ -857,7 +857,7 @@ test("limited attack states preserve misses, consume one hit at a time, and expi
   expired.combo = [action("q", "ability", "Q"), action("wait", "wait", "WAIT", 4), action("attack", "attack", "AA")];
   const expiredResult = simulate(expired, new Map([[875, sett], [900, target]]), new Map(), new Map());
   closeTo(expiredResult.steps.find((step) => step.id === "attack")?.preMitigation.physical ?? 0, 100);
-  assert.ok(nestedTriggers(expiredResult.steps.find((step) => step.id === "wait")?.triggers ?? []).some((trigger) => trigger.label === "Knuckle Down Expired"));
+  assert.ok(nestedTriggers(expiredResult.steps.find((step) => step.id === "wait")?.triggers ?? []).some((trigger) => trigger.label === "Knuckle Down ended"));
 
   const preservedExpiry = duel(875, 900);
   preservedExpiry.attacker.abilityRanks.Q = 1;
@@ -929,7 +929,7 @@ test("Malphite Thunderclap separates the armed attack from timed follow-up after
   const firstChildren = nestedTriggers(result.steps.find((step) => step.id === "first")?.triggers ?? []);
   assert.ok(firstChildren.some((trigger) => trigger.label === "Thunderclap First Attack"));
   assert.ok(firstChildren.some((trigger) => trigger.label === "Thunderclap First Aftershock"));
-  assert.ok(nestedTriggers(result.steps.find((step) => step.id === "wait")?.triggers ?? []).some((trigger) => trigger.label === "Thunderclap Follow-Up Expired"));
+  assert.ok(nestedTriggers(result.steps.find((step) => step.id === "wait")?.triggers ?? []).some((trigger) => trigger.label === "Thunderclap Follow-Up ended"));
 });
 
 test("repeated attack audit keeps automatic, recurring, and cyclic sources visibly distinct", () => {
@@ -981,7 +981,7 @@ test("defender-side programs can create expiring shields before incoming damage"
   assert.equal(result.steps[0].shieldAbsorbed, 20);
   assert.equal(result.steps[0].healthDamage, 0);
   assert.ok(nestedTriggers(result.steps[0].triggers).some((trigger) => trigger.label === "Defensive Shield"));
-  assert.ok(nestedTriggers(result.steps[1].triggers).some((trigger) => trigger.label === "Defensive Shield Expired"));
+  assert.ok(nestedTriggers(result.steps[1].triggers).some((trigger) => trigger.label === "Defensive Shield ended"));
 });
 
 test("source-target state is isolated and effect program validation rejects malformed programs", () => {
@@ -994,7 +994,7 @@ test("source-target state is isolated and effect program validation rejects malf
     template: "stacking-proc",
     triggers: [
       { id: "fixture-stack", event: "basic-attack-hit", priority: 10, conditions: [], operations: [{ type: "increment-state", key: "fixture", amount: { type: "literal", value: 1 }, maximum: { type: "literal", value: 2 }, label: "Fixture Stack" }] },
-      { id: "fixture-proc", event: "basic-attack-hit", priority: 20, conditions: [{ type: "state-value", key: "fixture", operator: "gte", value: 2 }], operations: [{ type: "damage", label: "Fixture Proc", damageType: "true", formula: { type: "literal", value: 10 }, formulaLabel: "10" }, { type: "consume-state", key: "fixture", label: "Fixture Consumed" }] },
+      { id: "fixture-proc", event: "basic-attack-hit", priority: 20, conditions: [{ type: "state-value", key: "fixture", operator: "gte", value: 2 }], operations: [{ type: "damage", label: "Fixture Proc", damageType: "true", formula: { type: "literal", value: 10 }, formulaLabel: "10" }, { type: "consume-state", key: "fixture", label: "Fixture used up" }] },
     ],
   };
   const runtime = createEffectRuntimeState();

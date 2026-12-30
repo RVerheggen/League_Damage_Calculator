@@ -36,7 +36,7 @@ Description signature: 4cc87e1d1b3e168ce990c8b51bf8dde892f683e9e30caee714f727e2e
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Twilight Assault grants three attacks for eight seconds. The typed Spirit Blade collision control selects the normal or champion-collision damage and the champion-collision attack-speed buff. Pull slow and attack range are outside manually selected damage.
+Twilight Assault grants three attacks for eight seconds. Choose on the step whether the Spirit Blade passes through the target, which adds damage and attack speed.
 
 ### Twilight Assault Attacks
 
@@ -85,7 +85,7 @@ Description signature: 632b53582cf5518173cb693bd3968ebd04af3a0e9af632ea62ef999aa
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+This does not change the damage of a combo.
 
 ### Spirit's Refuge
 
@@ -93,7 +93,7 @@ The reviewed patch description contains no damage, mitigation, shield, offensive
 - Disposition: out-of-scope
 - Coverage: out-of-scope
 - Template or handler: none
-- Reason: The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+- Reason: This does not change the damage of a combo.
 
 Shen creates a defensive zone at his Spirit Blade for seconds. Attacks against allied champions in the zone are blocked. If there are no champions to protect in the zone when it starts, it will wait for up to seconds.
 

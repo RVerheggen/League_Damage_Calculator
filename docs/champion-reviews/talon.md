@@ -92,7 +92,7 @@ Description signature: 495c095bac62813d52e8941f12fe7d43aa7f808eaec0b5d261f4ed4fb
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+This does not change the damage of a combo.
 
 ### Assassin's Path
 
@@ -100,7 +100,7 @@ The reviewed patch description contains no damage, mitigation, shield, offensive
 - Disposition: out-of-scope
 - Coverage: out-of-scope
 - Template or handler: none
-- Reason: The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+- Reason: This does not change the damage of a combo.
 
 Talon vaults over the nearest terrain or structure. Talon cannot dash over the same terrain more than once every seconds.
 

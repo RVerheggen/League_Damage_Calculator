@@ -13,7 +13,7 @@ Description signature: 440fd5cf2d08a7e0664cfb14e327cc87d53faf99ba79460d616156278
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-All values come from the patch data. All values come from the patch data. All values come from the patch data. All values come from the patch data.
+All values come from the patch data.
 
 ### Way of the Hunter - Second Blade replaces the attack
 
@@ -122,7 +122,7 @@ Description signature: 73700a046209bb499005d1537e0d76ae94dadd5325a9560d6d50b3b86
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+This does not change the damage of a combo.
 
 ### Soul Unbound
 
@@ -130,7 +130,7 @@ The reviewed patch description contains no damage, mitigation, shield, offensive
 - Disposition: out-of-scope
 - Coverage: out-of-scope
 - Template or handler: none
-- Reason: The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+- Reason: This does not change the damage of a combo.
 
 Yone enters a spirit form for seconds, leaving his body behind for the duration and gaining % to % ramping Move Speed. When the spirit form ends, Yone snaps back to his body and repeats % of all Attack and Ability damage he dealt to champions during this time. You may Recast this ability during spirit form. Recast: End spirit form early.
 

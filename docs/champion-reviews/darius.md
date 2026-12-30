@@ -13,7 +13,7 @@ Description signature: a08988be67ef3b3856201a871be61885fc7022fe9f17d6a1e9b486f9c
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-All values come from the patch data. All values come from the patch data.
+All values come from the patch data.
 
 ### Hemorrhage
 
@@ -69,7 +69,7 @@ Description signature: 0890b2b65718b9dd7e84e70b96c0b32eb199e5a2fbb6a1dab326acd18
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Crippling Strike is compiled as a timed single-use empowered attack.
+The next attack within 4 seconds deals the bonus damage.
 
 ### Crippling Strike
 

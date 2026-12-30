@@ -467,12 +467,12 @@ function normalizeSpell(spell: any, binSpellData?: any) {
       : resolvedDamage
       ? `CommunityDragon calculation ${calculationName ?? "fallback effect values"} was preserved. Stateful and alternate effects require an explicit module.`
       : unsupported
-        ? "The tooltip identifies damage, but the current BIN calculation structure could not be reduced safely."
+        ? "This ability deals damage, but its numbers could not be read from the patch data."
         : missingText
           ? "The patch data has no readable description for this ability, so its effect is unknown."
         : combatRelevantNonDamage
-          ? "This cast changes combat state, but no complete state module is registered yet."
-          : "This cast has no damage-calculation effect in the current one-on-one scope.",
+          ? "This changes the fight, but it is not included yet."
+          : "This does not change the damage of a combo.",
     castable: true,
     scalings,
     calculations: Object.fromEntries(calculationEntries),
@@ -482,7 +482,7 @@ function normalizeSpell(spell: any, binSpellData?: any) {
       label: "Primary Damage",
       kind: "direct-damage",
       coverage: "partial",
-      description: "The primary CommunityDragon calculation is available. Additional stateful behavior may still require a module.",
+      description: "The main damage of this ability.",
       damageType: type,
       formula: parsedPrimaryCalculation?.formula,
     }] : [],
@@ -714,7 +714,7 @@ function runeClassification(name: string) {
 
 function runeCoverageNote(classification: string) {
   if (classification === "stat-only") return "This stat counts in full.";
-  if (classification === "out-of-scope") return "The reviewed effect changes healing, movement, economy, vision, resources, or crowd control without changing the supported damage result.";
+  if (classification === "out-of-scope") return "This does not change the damage of a combo.";
   return "This rune is new and was not reviewed yet, so it does not count.";
 }
 

@@ -13,7 +13,7 @@ Description signature: 2fdaf35f856cf4e6f4bf426dd61e8aad54b84d16e8ddeccc287ec5ee1
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Set "Overheated" on a combo step. All values come from the patch data. Set "Overheated" on a combo step. All values come from the patch data.
+Set "Overheated" on a combo step. All values come from the patch data.
 
 ### Junkyard Titan
 

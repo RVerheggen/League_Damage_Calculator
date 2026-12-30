@@ -59,7 +59,7 @@ Description signature: 5f4edf8a14cddf15816e059d5a6b707bc0ec15f379872e0b65c929426
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+This does not change the damage of a combo.
 
 ### Heightened Senses
 
@@ -67,7 +67,7 @@ The reviewed patch description contains no damage, mitigation, shield, offensive
 - Disposition: out-of-scope
 - Coverage: out-of-scope
 - Template or handler: none
-- Reason: The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+- Reason: This does not change the damage of a combo.
 
 Passive: Attacking a Harrier target grants Quinn % Attack Speed and % Move Speed for seconds. Active: Valor reveals a large area nearby for seconds.
 

@@ -59,7 +59,7 @@ Description signature: 1467b0b31ed3cf7508bba92b66a1487a696f7a515038f51f21bd511c1
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+This does not change the damage of a combo.
 
 ### Caretaker's Shrine
 
@@ -67,7 +67,7 @@ The reviewed patch description contains no damage, mitigation, shield, offensive
 - Disposition: out-of-scope
 - Coverage: out-of-scope
 - Template or handler: none
-- Reason: The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+- Reason: This does not change the damage of a combo.
 
 Bard creates a Health shrine that grants Move Speed decaying over seconds and restores at least Health to the first ally to enter. The shrine grows to restore Health after existing for seconds. Bard can have up to shrines at once. If an enemy champion enters a shrine, it is destroyed. This ability has charges. Current Active Shrines: /
 
@@ -82,7 +82,7 @@ Description signature: 26931b5c9ef3842ea00c675d6903d692d664349b2a0af025b548f19d0
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+This does not change the damage of a combo.
 
 ### Magical Journey
 
@@ -90,7 +90,7 @@ The reviewed patch description contains no damage, mitigation, shield, offensive
 - Disposition: out-of-scope
 - Coverage: out-of-scope
 - Template or handler: none
-- Reason: The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+- Reason: This does not change the damage of a combo.
 
 Bard opens a one-way portal through Terrain for seconds. Any champion can enter the portal by moving onto it while near the entrance.
 
@@ -105,7 +105,7 @@ Description signature: c67f56ad6b655a6ac142904cbdac6600b6d95b97c36eddc4954a8c573
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+This does not change the damage of a combo.
 
 ### Tempered Fate
 
@@ -113,6 +113,6 @@ The reviewed patch description contains no damage, mitigation, shield, offensive
 - Disposition: out-of-scope
 - Coverage: out-of-scope
 - Template or handler: none
-- Reason: The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+- Reason: This does not change the damage of a combo.
 
 Bard hurls magical protective energy to an area, placing all units and structures hit into Stasis for seconds.

@@ -13,7 +13,7 @@ Description signature: d8e25d779f4a4492a9ece74aa1466254b2ebc6ad1fe916b73a0b891e2
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-All values come from the patch data. All values come from the patch data. All values come from the patch data.
+All values come from the patch data.
 
 ### Ionian Fervor Attack speed
 

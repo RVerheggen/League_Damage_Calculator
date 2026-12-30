@@ -5,7 +5,10 @@ import {
   type AbilityDamageDefinition,
   type ActionDefinition,
   type ActionParameterDefinition,
+  type AmmoDefinition,
+  type AttackReset,
   type ChampionDefinition,
+  type ChampionStats,
   type DamageCondition,
   type DamageOverTime,
   type DamageOrigin,
@@ -35,6 +38,7 @@ import {
   expireRuntimeState,
   fadeRuntimeShields,
   healingShare,
+  optionIsReady,
   readySummonAttack,
   applyRuntimeDamageModifiers,
   applyRuntimeDamageTaken,
@@ -46,7 +50,7 @@ import { describeFormula } from "./describe-formula";
 import { formulaStats } from "./formula-stats";
 import { mitigateDamage } from "./mitigation";
 import { validateScenario } from "./scenario";
-import { resolveStats } from "./stats";
+import { growthMultiplier, resolveStats } from "./stats";
 
 function packet(type: DamageType | null, amount: number): DamageVector {
   if (type === "physical") return damageVector(amount, 0, 0);
@@ -59,6 +63,10 @@ function rankValue(values: number[], rank: number, fallback = 0) {
   if (!values.length) return fallback;
   return values[Math.max(0, Math.min(values.length - 1, rank - 1))] ?? fallback;
 }
+
+/** An ultimate without damage of its own can be a change of form that a champion has from level 1. */
+const isUnlearned = (spell: SpellDefinition, rank = 1) => rank <= 0
+  && !(spell.key === "R" && (!spell.damageType || spell.damage?.parts.some((part) => part.freeRanks)));
 
 function runePageWarnings(label: string, runes: RuneDefinition[]) {
   if (!runes.length) return [];
@@ -431,7 +439,7 @@ function singleDamageType(damage: DamageVector): DamageType | undefined {
   return types.length === 1 ? types[0] : undefined;
 }
 
-/** Seconds too early for a summoner spell that was already used at these moments. Haste does not shorten the time between two charges. */
+/** Seconds left for a summoner spell that was already used at these moments. Haste does not shorten the time between two charges. */
 function summonerSpellWait({ cooldown, charges }: SummonerSpellDefinition, used: number[], at: number, haste = 0) {
   if (!used.length) return 0;
   const recharge = (charges?.recharge ?? cooldown) * 100 / (100 + haste);
@@ -455,6 +463,14 @@ function copiedItem(item: ItemDefinition, sourceId: string) {
     use: only(starts).map((program) => ({ ...program, triggers: program.triggers.map((trigger) => ({ ...trigger, conditions: trigger.conditions.filter((condition) => condition.type !== "state-inactive") })) })),
     later: only((trigger) => !starts(trigger) && trigger.event !== "scenario-start"),
   };
+}
+
+/** Seconds to reload. Attack speed from levels and from everything else count differently. */
+function reloadTime({ reload, faster }: AmmoDefinition, stats: ChampionStats, level: number, bonusAttackSpeed: number) {
+  if (!faster) return reload;
+  const fromLevels = stats.attackSpeedPerLevel * growthMultiplier(level) / 100;
+  const other = Math.max(0, bonusAttackSpeed - fromLevels);
+  return 1 / (1 / reload + (faster.first - 1 / reload) * Math.min(1, other / faster.bonus) + (faster.last - faster.first) * fromLevels / faster.growth);
 }
 
 /** A step that another step sets off by itself. */
@@ -701,6 +717,60 @@ export function simulate(
     return { damage: addDamage(effects[0].damage, effects[1].damage), nodes: effects.flatMap((effect) => effect.nodes) };
   };
 
+  /** Damage that something else sets off is not a cast, and neither is the later part of one, such as Q2. */
+  const continuesCast = (action: QueuedAction, definition: ActionDefinition, spell: SpellDefinition) => action.causedBy !== undefined || definition.key !== spell.key
+    || (spell.damage?.recasts?.some((condition) => matchesCondition(condition, action.parameters, spell.actionParameters ?? [])) ?? false);
+
+  /** The moment a step can happen, which is now when nothing holds it back. */
+  const readyTime = (action: QueuedAction) => {
+    if (action.kind === "summoner") {
+      const spell = summonerIndex.get(Number(action.actionId.split(":").at(-1)));
+      const side = action.caster ?? "attacker";
+      return spell ? timestamp + summonerSpellWait(spell, usedSummonerSpells.get(`${side}:${spell.id}`) ?? [], timestamp, statsAt(timestamp)[side].summonerHaste) : timestamp;
+    }
+    if (action.kind === "attack") return Math.max(timestamp, timer.reloadedAt, attackReset(action) ? 0 : timer.readyAt);
+    if (action.kind !== "ability") return timestamp;
+    const definition = actionDefinition(attackerChampion, action.actionId, action.key, "ability");
+    const spell = definition && attackerChampion.spells.find((candidate) => candidate.key === sourceKey(definition.sourceId));
+    if (!definition || !spell || spell.castable === false || isUnlearned(spell, scenario.attacker.abilityRanks[spell.key]) || continuesCast(action, definition, spell)) return timestamp;
+    const direction = spell.directions ? directionOf(definition.sourceId, action.parameters.direction, runtime.cooldownReadyAt, "first") : undefined;
+    return Math.max(timestamp, runtime.cooldownReadyAt[definition.sourceId] ?? 0, direction ? runtime.cooldownReadyAt[direction] ?? 0 : 0);
+  };
+
+  const { attackSpeedLimits, ammo } = attackerChampion.stats;
+  const timer = { readyAt: 0, reloadedAt: 0, lastAt: 0, shots: ammo?.shots ?? 0, twice: false };
+  /** What makes the attack ready at once in this step: its ability, or an item it uses. */
+  const attackReset = (action: QueuedAction, spell?: SpellDefinition) => {
+    if (action.causedBy || action.kind === "summoner" || action.kind === "wait") return undefined;
+    const reset = spell?.resetsAttack;
+    if (reset && (!reset.when || matchesCondition(reset.when, action.parameters, spell!.actionParameters ?? []))) return reset;
+    if (ammo?.loadedBy) return undefined;
+    return attackerItems.flatMap((item) => item.actionParameters ?? []).map(({ definition }) => definition).find((option) => option.resetsAttack && action.parameters[option.id] === true
+      && optionIsReady(attackerPrograms, runtime, eventContext("action-start", timestamp, action, undefined, true, baseAttacker, baseDefender, health, scenario), option.id))?.resetsAttack;
+  };
+  const resetAttack = (reset: AttackReset, key?: string) => {
+    timer.readyAt = timestamp;
+    timer.twice = reset.twice ?? false;
+    if (!ammo || !key || !ammo.loadedBy?.includes(key)) return;
+    timer.shots = timer.reloadedAt > timestamp ? 1 : Math.min(ammo.shots, timer.shots + 1);
+    timer.reloadedAt = 0;
+  };
+  /** The attack of this step starts the wait for the next one, at the attack speed it leaves behind. */
+  const startAttackTimer = () => {
+    if (!attackSpeedLimits) return;
+    const stats = statsAt(timestamp).attacker;
+    const interval = 1 / Math.min(stats.attackSpeedCap ?? attackSpeedLimits.most, Math.max(attackSpeedLimits.least, stats.attackSpeed ?? 0));
+    timer.readyAt = timer.twice || ammo?.freeShots ? timestamp : timestamp + interval;
+    timer.twice = false;
+    if (!ammo) return;
+    if (ammo.idle && timestamp - timer.lastAt >= ammo.idle) timer.shots = ammo.shots;
+    timer.lastAt = timestamp;
+    timer.shots -= 1;
+    if (timer.shots > 0) return;
+    timer.shots = ammo.shots;
+    timer.reloadedAt = timestamp + reloadTime(ammo, attackerChampion.stats, scenario.attacker.level, stats.bonusAttackSpeed ?? 0);
+  };
+
   const queue: QueuedAction[] = [...scenario.combo];
   for (const [position, action] of queue.entries()) {
     if (!action.enabled) continue;
@@ -710,9 +780,22 @@ export function simulate(
     resolveScheduledPackets(timestamp);
     if (finished()) break;
     settleHealth(timestamp);
+    // Damage that lands during the wait can shorten it, so it goes from one hit to the next.
+    const planned = timestamp;
+    const waitedFor = action.kind !== "attack" ? "cooldown" : timer.reloadedAt > timestamp ? "reload" : "attack";
+    for (let ready = readyTime(action); ready > timestamp && !finished(); ready = readyTime(action)) {
+      timestamp = Math.min(ready, ...runtime.scheduledPackets.map((entry) => entry.executeAt).filter((at) => at > timestamp));
+      resolveScheduledPackets(timestamp);
+      settleHealth(timestamp);
+    }
+    if (finished()) break;
+    const waited = timestamp - planned;
     const expired = expireRuntimeState(runtime, timestamp);
     const triggers: StepTrigger[] = [...expired];
     const stepWarnings: string[] = [];
+    let unlearned = false;
+    const pickedReset = action.kind === "attack" ? attackReset(action) : undefined;
+    if (pickedReset) resetAttack(pickedReset);
     let attacker = applyRuntimeStatModifiers(baseAttacker, runtime, "attacker", timestamp);
     let defender = applyRuntimeResistanceModifiers(applyRuntimeStatModifiers(baseDefender, runtime, "defender", timestamp), runtime, "defender", timestamp);
     let pre = emptyDamage();
@@ -734,10 +817,11 @@ export function simulate(
       hitCount: Math.max(1, Number(action.parameters.hitCount ?? 1)),
       ranged: attackerChampion.stats.attackRange > 300,
       conquerorStacks: attackerChampion.stats.attackRange > 300 && action.kind === "attack" ? 1 : 2,
-      elapsed: Math.max(0, action.delay),
+      elapsed: Math.max(0, action.delay) + waited,
+      resetsAttack: Boolean(pickedReset && !pickedReset.withoutHail),
     };
 
-    if (action.delay > 0) {
+    if (action.delay > 0 || waited > 0) {
       const advanced = executeEffectEvent(attackerPrograms, runtime, eventContext("time-advanced", timestamp, action, undefined, false, attacker, defender, health, scenario, sharedEventValues));
       const defenderAdvanced = executeEffectEvent(defenderPrograms, runtime, defenderEventContext("time-advanced", timestamp, action, undefined, false, defender, attacker, scenario, sharedEventValues));
       pre = addDamage(pre, advanced.damage);
@@ -758,7 +842,7 @@ export function simulate(
     defender = applyRuntimeResistanceModifiers(applyRuntimeStatModifiers(baseDefender, runtime, "defender", timestamp), runtime, "defender", timestamp);
 
     if (action.kind === "wait") {
-      formula = `Advanced combat state by ${action.delay.toFixed(2)} seconds.`;
+      formula = `Waited ${action.delay.toFixed(2)} seconds.`;
     } else if (action.kind === "summoner") {
       const spell = summonerIndex.get(Number(action.actionId.split(":").at(-1)));
       const side = action.caster ?? "attacker";
@@ -768,8 +852,6 @@ export function simulate(
       } else {
         const key = `${side}:${spell.id}`;
         const used = usedSummonerSpells.get(key) ?? [];
-        const wait = summonerSpellWait(spell, used, timestamp, (side === "attacker" ? attacker : defender).summonerHaste);
-        if (wait > 0) stepWarnings.push(`${spell.name} was used ${wait.toFixed(2)} seconds before it was ready again. Sandbox execution continued.`);
         usedSummonerSpells.set(key, [...used, timestamp]);
         const shield = side === "attacker" && spell.stoppedBySpellShield ? runtime.spellShields.defender : undefined;
         if (shield) {
@@ -857,18 +939,21 @@ export function simulate(
       const rank = Math.max(1, scenario.attacker.abilityRanks[key] ?? 1);
       if (!definition || !spell) {
         formula = "Ability definition unavailable.";
-        stepWarnings.push(`${action.key} is not present in this champion snapshot.`);
+        stepWarnings.push(`${action.key} is not an ability of this champion.`);
       } else if (spell.castable === false) {
         formula = `${spell.name} is passive and cannot be cast.`;
+      } else if (action.causedBy === undefined && isUnlearned(spell, scenario.attacker.abilityRanks[key])) {
+        unlearned = true;
+        formula = `${spell.name} has no skill points, so it does nothing.`;
       } else {
         source = definition.sourceId;
         const cooldown = hastened(rankValue(spell.cooldown, rank), spell, attacker, scenario.attacker.inputs);
         const direction = spell.directions ? directionOf(source, action.parameters.direction, runtime.cooldownReadyAt, "first") : undefined;
-        const readyAt = Math.max(runtime.cooldownReadyAt[source] ?? 0, direction ? runtime.cooldownReadyAt[direction] ?? 0 : 0);
-        // Damage that something else sets off is not a cast.
-        const continuesCast = action.causedBy !== undefined || (spell.damage?.recasts?.some((condition) => matchesCondition(condition, action.parameters, spell.actionParameters ?? [])) ?? false);
-        if (!continuesCast && timestamp < readyAt) stepWarnings.push(`${spell.name} was used ${(readyAt - timestamp).toFixed(2)} seconds before its modeled cooldown ended. Sandbox execution continued.`);
-        if (!continuesCast && definition.cooldownPolicy !== "consume-or-expire") runtime.cooldownReadyAt[source] = timestamp + cooldown;
+        const continues = continuesCast(action, definition, spell);
+        const reset = attackReset(action, spell);
+        if (reset) resetAttack(reset, spell.key);
+        sharedEventValues.resetsAttack = Boolean(reset && !reset.withoutHail);
+        if (!continues && definition.cooldownPolicy !== "consume-or-expire") runtime.cooldownReadyAt[source] = timestamp + cooldown;
         if (spell.directions && direction) runtime.cooldownReadyAt[direction] = timestamp + rankValue(spell.directions.cooldown, rank) / (1 + spell.directions.hastePerAttackSpeed * (attacker.bonusAttackSpeed ?? 0));
         const critChance = scenario.randomnessMode === "expected" ? Math.max(0, Math.min(100, attacker.critChance)) / 100 : null;
         const strike = (targetHealth: number) => genericAbilityDamage(spell, rank, attacker, defender, targetHealth, scenario.attacker.level, Math.max(1, Number(action.parameters.hitCount ?? 1)), scenario.attacker.inputs, action.parameters, critChance, scenario.attacker.abilityRanks);
@@ -895,18 +980,18 @@ export function simulate(
         // Items and runes respond to such a cast as they do to an attack.
         const asAttack = spell.countsAsAttack ?? false;
         const casting = action.causedBy ? [] : asAttack ? attackerPrograms.filter((program) => program.owner === "champion") : attackerPrograms;
-        const cast = executeEffectEvent(shield ? casting.map((entry) => entry.sourceId === source ? { ...entry, triggers: entry.triggers.filter((trigger) => !touches(trigger)) } : entry) : casting, runtime, eventContext("cast", timestamp, action, source, !missed, attacker, defender, health, scenario, { ...sharedEventValues, startsCooldown: !continuesCast }));
+        const cast = executeEffectEvent(shield ? casting.map((entry) => entry.sourceId === source ? { ...entry, triggers: entry.triggers.filter((trigger) => !touches(trigger)) } : entry) : casting, runtime, eventContext("cast", timestamp, action, source, !missed, attacker, defender, health, scenario, { ...sharedEventValues, startsCooldown: !continues }));
         pre = addDamage(pre, cast.damage);
         triggers.push(...cast.nodes);
         attacker = applyRuntimeStatModifiers(baseAttacker, runtime, "attacker", timestamp);
         defender = applyRuntimeResistanceModifiers(applyRuntimeStatModifiers(baseDefender, runtime, "defender", timestamp), runtime, "defender", timestamp);
         if (missed) {
-          formula = shield ? `${spell.name} was stopped by ${shield.label}.` : `${spell.name} was explicitly selected to miss.`;
+          formula = shield ? `${spell.name} was stopped by ${shield.label}.` : `${spell.name} missed.`;
         } else if (armsState || !spell.damageType) {
-          formula = armsState ? `${spell.name} armed a timed effect and dealt no immediate damage.` : `${spell.name} does not create an immediate damage packet.`;
+          formula = armsState ? `${spell.name} readies a later hit and deals no damage itself.` : `${spell.name} deals no damage itself.`;
           if (spell.classification === "unsupported" || spell.classification === "partial") stepWarnings.push(spell.coverageNote);
         } else if (spell.classification === "unsupported") {
-          formula = `${spell.name} has an unsupported damage structure.`;
+          formula = `The damage of ${spell.name} is not included yet.`;
           stepWarnings.push(spell.coverageNote);
         } else {
           const direct = strike(health);
@@ -1027,6 +1112,7 @@ export function simulate(
       resolvedTriggers.push(...death.nodes);
     }
 
+    if (action.kind === "attack") startAttackTimer();
     steps.push({
       id: action.id,
       ...(action.causedBy ? { causedBy: action.causedBy } : {}),
@@ -1040,6 +1126,8 @@ export function simulate(
       overkill,
       triggers: resolvedTriggers,
       warnings: stepWarnings,
+      ...(waited > 0 ? { waited, waitedFor } : {}),
+      ...(unlearned ? { unlearned } : {}),
       formula,
     });
     // Damage that this step sets off at once.
@@ -1062,9 +1150,9 @@ export function simulate(
   ];
   if (outdated.length) warnings.push(`Changed since last review, so results may be out of date: ${[...new Set(outdated)].join(", ")}.`);
   const incompleteRunes = [...attackerRunes, ...defenderRunes].filter((rune) => rune.classification === "unsupported" || rune.classification === "partial");
-  if (incompleteRunes.length) warnings.push(`Partially modeled or unsupported rune effects: ${[...new Set(incompleteRunes.map((rune) => rune.name))].join(", ")}.`);
+  if (incompleteRunes.length) warnings.push(`Runes that are not fully included yet: ${[...new Set(incompleteRunes.map((rune) => rune.name))].join(", ")}.`);
   const incompleteItems = [...attackerItems, ...defenderItems].filter((item) => item.classification === "unsupported" || item.classification === "partial");
-  if (incompleteItems.length) warnings.push(`Partially modeled or unsupported item effects: ${[...new Set(incompleteItems.map((item) => item.name))].join(", ")}. Their structured stats are still applied.`);
+  if (incompleteItems.length) warnings.push(`Items that are not fully included yet: ${[...new Set(incompleteItems.map((item) => item.name))].join(", ")}. Their stats do count.`);
   return {
     steps,
     totals,

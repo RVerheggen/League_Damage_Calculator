@@ -79,7 +79,7 @@ Description signature: 332ae68fb9774764e6678053385135be5489862e69691242eb1382156
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+This does not change the damage of a combo.
 
 ### Frozen Domain
 
@@ -87,7 +87,7 @@ The reviewed patch description contains no damage, mitigation, shield, offensive
 - Disposition: out-of-scope
 - Coverage: out-of-scope
 - Template or handler: none
-- Reason: The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+- Reason: This does not change the damage of a combo.
 
 Trundle freezes an area for seconds. While inside he gains % Move Speed, % Attack Speed, and % increased healing.
 
@@ -102,7 +102,7 @@ Description signature: 5249d6694cded407b40a4f16a94813641538eecb8dc8a85811c263340
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+This does not change the damage of a combo.
 
 ### Pillar of Ice
 
@@ -110,7 +110,7 @@ The reviewed patch description contains no damage, mitigation, shield, offensive
 - Disposition: out-of-scope
 - Coverage: out-of-scope
 - Template or handler: none
-- Reason: The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+- Reason: This does not change the damage of a combo.
 
 Trundle creates an icy pillar for seconds, briefly Knocking Back enemies directly over it and Slowing nearby enemies by %.
 

@@ -59,7 +59,7 @@ Description signature: c5669d3d277251234185c3dbf64c13fe6f9861b358ae6b7609d6be8c2
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+This does not change the damage of a combo.
 
 ### Preparation
 
@@ -67,7 +67,7 @@ The reviewed patch description contains no damage, mitigation, shield, offensive
 - Disposition: out-of-scope
 - Coverage: out-of-scope
 - Template or handler: none
-- Reason: The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+- Reason: This does not change the damage of a combo.
 
 Katarina tosses a Dagger into the air and gains % Move Speed decaying over seconds.
 

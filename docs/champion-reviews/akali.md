@@ -59,7 +59,7 @@ Description signature: 322c53e1dbb329de6a902ed503fdb59d1c513b90ad3b9025f973d7c50
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+This does not change the damage of a combo.
 
 ### Twilight Shroud
 
@@ -67,7 +67,7 @@ The reviewed patch description contains no damage, mitigation, shield, offensive
 - Disposition: out-of-scope
 - Coverage: out-of-scope
 - Template or handler: none
-- Reason: The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+- Reason: This does not change the damage of a combo.
 
 Akali drops a smoke bomb, unleashing a spreading cover of smoke lasting seconds and granting herself % Move Speed decaying over seconds. Akali increases her max Energy by while the shroud is active. While inside the smoke, Akali is Invisible.
 

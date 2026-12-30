@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import test from "node:test";
+import { withoutAttackTimer } from "./champion-fixture";
 import { defaultScenario } from "../src/features/calculator/defaults";
 import { withGearOptions } from "../src/domain/gear-options";
 import type { ChampionDefinition, ItemDefinition, RuneDefinition } from "../src/domain/model";
@@ -11,7 +12,7 @@ const { patch } = read<{ patch: string }>("../public/data/current.json");
 const load = (folder: string) => ({
   items: new Map(read<ItemDefinition[]>(`${folder}/items.json`).map((item) => [item.id, item])),
   runes: new Map(read<RuneDefinition[]>(`${folder}/runes.json`).map((rune) => [rune.id, rune])),
-  champions: new Map([67, 81, 86, 103, 157, 427].filter((id) => existsSync(new URL(`${folder}/champions/${id}.json`, import.meta.url))).map((id) => [id, read<ChampionDefinition>(`${folder}/champions/${id}.json`)])),
+  champions: new Map([67, 81, 86, 103, 157, 427].filter((id) => existsSync(new URL(`${folder}/champions/${id}.json`, import.meta.url))).map((id) => [id, withoutAttackTimer(read<ChampionDefinition>(`${folder}/champions/${id}.json`))])),
 });
 const pinned = load("./fixtures/16.16");
 const current = load(`../public/data/${patch}`);
@@ -219,7 +220,7 @@ test("options of an item or rune appear on the steps they belong to, and shared 
 test("current data gives every item and rune a specific outcome", () => {
   for (const entry of [...current.items.values(), ...current.runes.values()]) {
     assert.ok(entry.coverageNote, entry.name);
-    assert.doesNotMatch(entry.coverageNote, /complete reviewed|Structured patch formula|undefined|NaN|\u2014/, entry.name);
+    assert.doesNotMatch(entry.coverageNote, /complete reviewed|Uses the numbers of this patch|undefined|NaN|\u2014/, entry.name);
     if (entry.classification === "partial") assert.match(entry.coverageNote, /Not counted yet/, entry.name);
     if (entry.classification === "modeled") assert.doesNotMatch(entry.coverageNote, /Not counted yet/, entry.name);
   }
@@ -272,8 +273,11 @@ test("a spell shield also stops the burn, the stacks and the comet of the abilit
   same(dealt(run(AHRI, [["Q", 0, { returnHit: false }, "miss"], ["Q", 10, { returnHit: false }]], {}, { items: [3102] })), [0, 0]);
 });
 
+/** Without cooldowns, so one ability can hit at any moment. */
+const quick = { ...pinned, champions: new Map([...pinned.champions].map(([id, entry]) => [id, { ...entry, spells: entry.spells.map((spell) => ({ ...spell, cooldown: [0, 0, 0, 0, 0] })) }])) };
+
 test("Bloodletter's Curse gives at most one stack every 0.3 seconds", () => {
-  const second = (delay: number) => dealt(run(AHRI, [oneOrb, ["Q", delay, { returnHit: false }], ["Q", 1, { returnHit: false }]], { items: [8010] }, { magicResist: 100 }));
+  const second = (delay: number) => dealt(run(AHRI, [oneOrb, ["Q", delay, { returnHit: false }], ["Q", 1, { returnHit: false }]], { items: [8010] }, { magicResist: 100 }, quick));
   const after = (stacks: number) => 35 * 100 / (200 - 7.5 * stacks);
   same(second(0.5), [0, 1, 2].map(after));
   same(second(0.1), [0, 1, 1].map(after));
@@ -282,7 +286,7 @@ test("Bloodletter's Curse gives at most one stack every 0.3 seconds", () => {
 test("Flesheater counts every attack, but one ability only once a second", () => {
   const after = (raw: number, stacks: number) => raw * 100 / (200 - 3 * stacks);
   same(dealt(run(VAYNE, attacks(3, 0.1), { items: [667112] }, { armor: 100 })), [0, 1, 2].map((stacks) => after(100, stacks)));
-  const orbs = (delay: number) => dealt(run(AHRI, [oneOrb, ["Q", delay, { returnHit: false }], ["Q", 0.1, { returnHit: false }]], { items: [667112] }, { magicResist: 100 }));
+  const orbs = (delay: number) => dealt(run(AHRI, [oneOrb, ["Q", delay, { returnHit: false }], ["Q", 0.1, { returnHit: false }]], { items: [667112] }, { magicResist: 100 }, quick));
   same(orbs(0.5), [0, 1, 1].map((stacks) => after(35, stacks)));
   same(orbs(1.1), [0, 1, 2].map((stacks) => after(35, stacks)));
 });
@@ -316,14 +320,15 @@ test("Immortal Path and Revitalize strengthen shields once health is low", () =>
 });
 
 test("Imperial Mandate shortens only the cooldown of a cast that immobilizes", () => {
-  const seconds = (parameters: Record<string, boolean>) => Number(run(AHRI, [["E", 0, parameters], ["E"]], { items: [4005] }).steps[1].warnings.join().match(/used ([\d.]+) seconds/)![1]);
+  const seconds = (parameters: Record<string, boolean>) => run(AHRI, [["E", 0, parameters], ["E"]], { items: [4005] }).steps[1].waited!;
   const haste = 100 * (seconds({}) / seconds({ passiveImmobilizes: true }) - 1) * (1 + (pinned.items.get(4005)!.stats.abilityHaste ?? 0) / 100);
   assert.ok(Math.abs(haste - 20) < 0.2, `${haste}`);
 });
 
 test("an attack reset gives Hail of Blades one more attack", () => {
-  const strong = (parameters: Record<string, boolean>) => dealt(run(VAYNE, [["AA"], ["Q", 0.1, parameters], ...attacks(4)], { runes: [9923] })).filter((amount, index) => index !== 1 && amount % 100 > 0.01).length;
-  assert.deepEqual([strong({}), strong({ passiveResetsTheAttack: true })], [3, 4]);
+  // Tumble resets the attack, and Condemn does not.
+  const strong = (key: string) => run(VAYNE, [["AA"], [key, 0.1], ...attacks(4)], { runes: [9923] }).steps.filter((step) => step.preMitigation.true > 0).length;
+  assert.deepEqual([strong("E"), strong("Q")], [3, 4]);
 });
 
 test("Plated Steelcaps lower basic attack damage of abilities, but no other ability, on-hit or true damage", () => {
@@ -390,7 +395,7 @@ test("Jack Of All Trades counts the attack damage of Sterak's Gage as a stat of 
 });
 
 test("bonus attack speed shortens the cooldown of Steel Tempest instead of haste", () => {
-  const ready = (delay: number, items: number[]) => run(YASUO, [["Q"], ["Q", delay]], { items, derived: true }).steps[1].warnings.every((warning) => !/cooldown/.test(warning));
+  const ready = (delay: number, items: number[]) => run(YASUO, [["Q"], ["Q", delay]], { items, derived: true }).steps[1].waited === undefined;
   assert.deepEqual([ready(3.9, []), ready(4.05, [])], [false, true]);
   assert.ok(ready(3.7, [1043]) && !ready(3, [1043]));
 });

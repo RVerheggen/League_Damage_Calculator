@@ -13,7 +13,7 @@ Description signature: 70962b19a80b62ea100283770f018009e5531cda37eacf658ce792a06
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-All values come from the patch data. All values come from the patch data.
+All values come from the patch data.
 
 ### Scalemail Armor
 

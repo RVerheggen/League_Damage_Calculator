@@ -13,7 +13,7 @@ Description signature: c6fa9658142a5aac816de3211e05a31d49bad8700364944a59583e1e8
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-All values come from the patch data. Set "Notes from allies" on a combo step. All values come from the patch data. All values come from the patch data.
+All values come from the patch data. Set "Notes from allies" on a combo step. All values come from the patch data.
 
 ### Stage Presence - Notes
 

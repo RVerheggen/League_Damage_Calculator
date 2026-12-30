@@ -82,7 +82,7 @@ Description signature: 09461e8131d560e94392ec5d066a996c43025219d187c7e82639fee61
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+This does not change the damage of a combo.
 
 ### Time Warp
 
@@ -90,7 +90,7 @@ The reviewed patch description contains no damage, mitigation, shield, offensive
 - Disposition: out-of-scope
 - Coverage: out-of-scope
 - Template or handler: none
-- Reason: The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+- Reason: This does not change the damage of a combo.
 
 Zilean Slows an enemy champion by % or grants an allied champion % Move Speed for seconds.
 
@@ -105,7 +105,7 @@ Description signature: 93469a3527b96697a6b715f7f9d39370ade7ee1d1c97312030a284956
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+This does not change the damage of a combo.
 
 ### Chronoshift
 
@@ -113,6 +113,6 @@ The reviewed patch description contains no damage, mitigation, shield, offensive
 - Disposition: out-of-scope
 - Coverage: out-of-scope
 - Template or handler: none
-- Reason: The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+- Reason: This does not change the damage of a combo.
 
 Zilean grants a protective time rune to an allied champion for seconds. If the target would die, the rune rewinds their timeline, putting them into Stasis for seconds, then reviving them and restoring Health.

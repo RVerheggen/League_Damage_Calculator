@@ -69,7 +69,7 @@ Description signature: f06c1dfe420bb4668caa85c282b835a215ce11eddd64d8706c2cd4d5c
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+This does not change the damage of a combo.
 
 ### Burrow / Un-burrow
 
@@ -77,7 +77,7 @@ The reviewed patch description contains no damage, mitigation, shield, offensive
 - Disposition: out-of-scope
 - Coverage: out-of-scope
 - Template or handler: none
-- Reason: The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+- Reason: This does not change the damage of a combo.
 
 Unburrowed: Rek'Sai burrows into the ground, gaining access to new Abilities but cannot Attack. She gains Move Speed, % reduced vision range, and nearby enemies that move and are otherwise unseen will have their positions revealed to Rek'sai and her allies.
 

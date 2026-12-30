@@ -122,7 +122,7 @@ Description signature: 35cdd51335c79eb26ae65374c67af2f33a062049656421b1dde4c4221
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+This does not change the damage of a combo.
 
 ### Kanmei's Steps | Untouchable Shadow
 
@@ -130,7 +130,7 @@ The reviewed patch description contains no damage, mitigation, shield, offensive
 - Disposition: out-of-scope
 - Coverage: out-of-scope
 - Template or handler: none
-- Reason: The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+- Reason: This does not change the damage of a combo.
 
 Yunara gains Move Speed, increased to Move Speed when moving toward an enemy champion, for seconds. Transcendent State - Untouchable Shadow: Yunara dashes in a direction.
 
@@ -145,7 +145,7 @@ Description signature: 8b72382017cd5bad951a9b8fc0a135b6a67902495de63d3ff83058fca
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+This does not change the damage of a combo.
 
 ### Transcend One's Self
 
@@ -153,6 +153,6 @@ The reviewed patch description contains no damage, mitigation, shield, offensive
 - Disposition: out-of-scope
 - Coverage: out-of-scope
 - Template or handler: none
-- Reason: The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+- Reason: This does not change the damage of a combo.
 
 Yunara enters a Transcendent State for seconds upgrading her basic Abilities for the duration.

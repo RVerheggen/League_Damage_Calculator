@@ -13,7 +13,7 @@ Description signature: d7c63547bb3008b7e5856659f4f1f1ce9ed2f7d9dfa9e5fc59a2eaa7e
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-All values come from the patch data. All values come from the patch data.
+All values come from the patch data.
 
 ### Damnation Ability power
 

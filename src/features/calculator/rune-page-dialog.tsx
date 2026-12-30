@@ -14,6 +14,7 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import type { RuneDefinition, RuneStyleDefinition } from "@/src/domain/model";
 import { cn } from "@/lib/utils";
+import { coverageLabel } from "./coverage";
 
 const styleAccents: Record<number, string> = {
   8000: "#f2c14e",
@@ -21,24 +22,6 @@ const styleAccents: Record<number, string> = {
   8200: "#9b7cff",
   8300: "#4abac4",
   8400: "#7fc46b",
-};
-
-const coverageLabel: Record<RuneDefinition["classification"], string> = {
-  modeled: "Modeled",
-  partial: "Partially Modeled",
-  "out-of-scope": "Out Of Scope",
-  unsupported: "Unsupported",
-  "stat-only": "Stat-Only",
-  irrelevant: "Out Of Scope",
-};
-
-const coverageCopy: Record<RuneDefinition["classification"], string> = {
-  modeled: "The damage-affecting state from this rune is included in the simulation.",
-  partial: "At least one damage-affecting part still needs a complete state module.",
-  "out-of-scope": "This reviewed effect does not change the supported one-on-one damage result.",
-  unsupported: "This effect can change the result but is not simulated yet.",
-  "stat-only": "Its structured stats are included without a separate proc.",
-  irrelevant: "This reviewed effect does not change the supported one-on-one damage result.",
 };
 
 function RuneOption({
@@ -56,7 +39,7 @@ function RuneOption({
     <Tooltip>
       <TooltipTrigger
         type="button"
-        aria-label={`${rune.name}, ${rune.classification}`}
+        aria-label={`${rune.name}, ${coverageLabel[rune.classification].toLowerCase()}`}
         aria-pressed={selected}
         onClick={onSelect}
         className={cn("rune-option", selected && "is-selected")}
@@ -83,7 +66,7 @@ function RuneOption({
         </div>
         <div className="space-y-2 p-3 text-left">
           <p className="text-xs leading-5 text-muted-foreground [overflow-wrap:anywhere]">{rune.description}</p>
-          <p className="border-t border-border/70 pt-2 text-xs leading-4 text-muted-foreground">{coverageCopy[rune.classification]} {rune.coverageNote}</p>
+          <p className="border-t border-border/70 pt-2 text-xs leading-4 text-muted-foreground">{rune.coverageNote}</p>
         </div>
       </TooltipContent>
     </Tooltip>

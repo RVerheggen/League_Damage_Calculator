@@ -135,7 +135,7 @@ Description signature: 3f3bfe03262d5e27c938a9e9b72a1bdbd4b956bdb6420199ae3ed1b24
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+This does not change the damage of a combo.
 
 ### Realm Warp
 
@@ -143,6 +143,6 @@ The reviewed patch description contains no damage, mitigation, shield, offensive
 - Disposition: out-of-scope
 - Coverage: out-of-scope
 - Template or handler: none
-- Reason: The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+- Reason: This does not change the damage of a combo.
 
 Passive: Overload damage bonus against targets with Flux increased to %. Active: Ryze opens a portal to another location. After seconds, all allies near the portal are teleported to that location.

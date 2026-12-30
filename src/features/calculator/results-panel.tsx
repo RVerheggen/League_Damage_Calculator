@@ -6,9 +6,8 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { decimal, whole as rounded } from "@/src/domain/format";
 import type { DamageVector, SimulationResult, StepTrigger } from "@/src/domain/model";
-
-const rounded = (value: number) => Math.round(value).toLocaleString();
 
 function DamageCells({ damage }: { damage: DamageVector }) {
   return (
@@ -51,7 +50,7 @@ function TriggerNode({ trigger, depth = 0 }: { trigger: StepTrigger; depth?: num
 }
 
 export function ResultsPanel({ result, error }: { result: SimulationResult | null; error?: string | null }) {
-  if (error) return <Alert variant="destructive"><ExclamationTriangleIcon /><AlertTitle>Calculation Paused</AlertTitle><AlertDescription>{error}</AlertDescription></Alert>;
+  if (error) return <Alert variant="destructive"><ExclamationTriangleIcon /><AlertTitle>This cannot be calculated</AlertTitle><AlertDescription>{error}</AlertDescription></Alert>;
   if (!result) return <section className="panel grid min-h-40 place-items-center p-4 text-sm text-muted-foreground">Loading the selected champions...</section>;
   const kill = result.steps.findIndex((step) => step.id === result.lethalStepId);
   return (
@@ -59,7 +58,7 @@ export function ResultsPanel({ result, error }: { result: SimulationResult | nul
       <h2 className="panel-title">Full breakdown</h2>
       <p className="mt-1 text-sm text-muted-foreground">Open a step to see its formula and everything it set off.</p>
       {result.warnings.length > 0 && (
-        <Alert className="mt-4"><ExclamationTriangleIcon /><AlertTitle>Not included in this result</AlertTitle><AlertDescription>{result.warnings.join(" ")}</AlertDescription></Alert>
+        <Alert className="mt-4"><ExclamationTriangleIcon /><AlertTitle>Check this result</AlertTitle><AlertDescription>{result.warnings.join(" ")}</AlertDescription></Alert>
       )}
       <div className="mt-4"><BreakdownTable before={result.totals.preMitigation} after={result.totals.postMitigation} /></div>
           <Accordion className="mt-4 border-t border-border">
@@ -69,7 +68,7 @@ export function ResultsPanel({ result, error }: { result: SimulationResult | nul
               <AccordionItem value={step.id} className="border-border">
                 <AccordionTrigger className="hover:no-underline">
                   <div className="grid w-full grid-cols-[3.5rem_minmax(0,1fr)_auto] items-center gap-2 pr-3">
-                    <span className="text-left font-normal text-muted-foreground">{step.timestamp.toFixed(2)}s</span>
+                    <span className="text-left font-normal text-muted-foreground">{decimal(step.timestamp)} s</span>
                     <span className="truncate text-left">{step.label}</span>
                     <strong className="text-sm">{rounded(step.healthDamage)}</strong>
                   </div>

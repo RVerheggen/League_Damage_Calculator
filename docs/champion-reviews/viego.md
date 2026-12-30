@@ -102,7 +102,7 @@ Description signature: 049ce0a734f35395044b05bff0f11a2e58be4b980b857302a70b5a002
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+This does not change the damage of a combo.
 
 ### Harrowed Path
 
@@ -110,7 +110,7 @@ The reviewed patch description contains no damage, mitigation, shield, offensive
 - Disposition: out-of-scope
 - Coverage: out-of-scope
 - Template or handler: none
-- Reason: The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+- Reason: This does not change the damage of a combo.
 
 Viego sends forth a spectre to haunt the first terrain hit, surrounding it with Mist for seconds. Viego gains Camouflage, Move Speed, and % Attack Speed while inside the Mist.
 

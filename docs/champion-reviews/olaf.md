@@ -145,7 +145,7 @@ Description signature: b93dda4b42daf366b13329dfca5ee7f0819b929596a14bdc52b86f44e
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Ragnarok passive defenses, active attack damage, expiry, and extensions use generic state and stat operations.
+The resistances, the attack damage and the longer duration from hits are included.
 
 ### Ragnarok Passive
 

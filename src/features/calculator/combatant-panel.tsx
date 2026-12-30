@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { ArrowUturnLeftIcon, ChevronRightIcon, PlusIcon, XMarkIcon } from "@heroicons/react/16/solid";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Badge } from "@/components/ui/badge";
@@ -20,7 +20,10 @@ import type {
   StatOverrides,
 } from "@/src/domain/model";
 import type { ChampionSummary } from "./use-game-data";
+import { whole } from "@/src/domain/format";
+import { ranksForLevel, skillOrder, spentPoints } from "@/src/domain/scenario";
 import { clientIcon } from "./client-icons";
+import { coverageLabel } from "./coverage";
 import { AbilityDetailsTooltipContent } from "./ability-details-tooltip";
 import { PassiveDetailsTooltipContent } from "./passive-details-tooltip";
 import { PickerDialog } from "./picker-dialog";
@@ -64,7 +67,12 @@ export function CombatantPanel({
   onChange: (next: CombatantConfig) => void;
 }) {
   const [picker, setPicker] = useState<"champion" | "item" | "rune" | null>(null);
+  // Stays the same while the picker closes, so its list does not change on the way out.
+  const [pickerList, setPickerList] = useState<"champion" | "item">("champion");
+  const openPicker = (list: "champion" | "item") => { setPickerList(list); setPicker(list); };
   const [itemSlot, setItemSlot] = useState(0);
+  // Low levels make ranks equal, so the order is kept for when the level goes up again.
+  const skillPriority = useRef<readonly string[]>(["Q", "W", "E"]);
   const itemSlots = useMemo(() => Array.from({ length: 6 }, (_, index) => items.find((item) => item.id === config.itemIds[index])), [config.itemIds, items]);
   const selectedItems = useMemo(() => itemSlots.filter(Boolean) as ItemDefinition[], [itemSlots]);
   const runeIndex = useMemo(() => new Map(runes.map((rune) => [rune.id, rune])), [runes]);
@@ -88,13 +96,18 @@ export function CombatantPanel({
     onChange({ ...config, overrides });
   };
 
-  const pickerEntities = picker === "champion"
+  const pickerEntities = pickerList === "champion"
     ? [...champions]
       .sort((left, right) => left.name.localeCompare(right.name, "en", { sensitivity: "base" }))
       .map((entry) => ({ id: entry.id, name: entry.name, icon: entry.icon, subtitle: entry.title, badge: entry.roles[0], categories: entry.roles }))
-    : picker === "item"
-      ? items.map((item) => ({ id: item.id, name: item.name, icon: item.icon, subtitle: `${item.price.toLocaleString()} Gold`, badge: item.classification, item }))
-      : [];
+    : items.map((item) => ({ id: item.id, name: item.name, icon: item.icon, subtitle: `${whole(item.price)} Gold`, badge: coverageLabel[item.classification], item }));
+
+  const points = spentPoints(config.abilityRanks);
+  const setLevel = (level: number) => {
+    if (level === config.level) return;
+    skillPriority.current = skillOrder(config.abilityRanks, skillPriority.current);
+    onChange({ ...config, level, abilityRanks: ranksForLevel(level, config.abilityRanks, skillPriority.current) });
+  };
 
   const handlePick = (id: number) => {
     if (picker === "champion") {
@@ -111,7 +124,7 @@ export function CombatantPanel({
   return (
     <section className="panel" aria-label={side === "attacker" ? "Attacker" : "Target"}>
       <div className="space-y-4 border-b border-border p-4">
-        <button className="group flex w-full items-center gap-3 rounded-md text-left outline-offset-4 outline-ring focus-visible:outline-2" onClick={() => setPicker("champion")}>
+        <button className="group flex w-full items-center gap-3 rounded-md text-left outline-offset-4 outline-ring focus-visible:outline-2" onClick={() => openPicker("champion")}>
           <div className="champion-frame size-16">
             {champion && <img src={champion.icon} alt="" className="size-full object-cover" />}
           </div>
@@ -130,24 +143,25 @@ export function CombatantPanel({
               min={1}
               max={18}
               value={config.level}
-              onChange={(event) => onChange({ ...config, level: Math.max(1, Math.min(18, Number(event.target.value) || 1)) })}
+              onChange={(event) => setLevel(Math.max(1, Math.min(18, Number(event.target.value) || 1)))}
               className="h-7 w-16 "
             />
           </div>
-          <Slider value={[config.level]} min={1} max={18} step={1} onValueChange={(value) => onChange({ ...config, level: Array.isArray(value) ? value[0] : value })} />
+          <Slider value={[config.level]} min={1} max={18} step={1} onValueChange={(value) => setLevel(Array.isArray(value) ? value[0] : value)} />
         </div>
       </div>
       <div className="space-y-5 p-4">
-        <div className="grid grid-cols-4 gap-2">
+        <div className="flex flex-wrap justify-between gap-2">
           {([
             ["Health", stats?.maxHealth, "health"],
             ["AD", stats?.attackDamage, "attackDamage"],
+            ["AP", stats?.abilityPower, "abilityPower"],
             ["Armor", stats?.armor, "armor"],
             ["MR", stats?.magicResist, "magicResist"],
           ] as const).map(([label, value, icon]) => (
             <div className="stat-cell" key={label}>
               <span><img src={clientIcon(patch, icon)} alt="" />{label}</span>
-              <strong>{typeof value === "number" ? Math.round(value).toLocaleString() : "..."}</strong>
+              <strong>{typeof value === "number" ? whole(value) : "..."}</strong>
             </div>
           ))}
         </div>
@@ -183,12 +197,13 @@ export function CombatantPanel({
                     min={0}
                     max={spell.key === "R" ? 3 : 5}
                     value={config.abilityRanks[spell.key] ?? 0}
-                    onChange={(event) => onChange({ ...config, abilityRanks: { ...config.abilityRanks, [spell.key]: Number(event.target.value) } })}
+                    onChange={(event) => onChange({ ...config, abilityRanks: { ...config.abilityRanks, [spell.key]: Math.max(0, Math.min(spell.key === "R" ? 3 : 5, Math.floor(Number(event.target.value) || 0))) } })}
                     className="ability-rank-input h-8 px-0 text-center leading-none tabular-nums [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
                   />
                 </div>
               ))}
             </div>
+            {points > config.level && <p className="mt-2 text-sm text-warning">{points} skill points used, level {config.level} gives {config.level}.</p>}
           </div>
         )}
 
@@ -202,7 +217,7 @@ export function CombatantPanel({
                   <Tooltip>
                     <TooltipTrigger
                       className="item-slot relative w-full overflow-hidden"
-                      onClick={() => { setItemSlot(index); setPicker("item"); }}
+                      onClick={() => { setItemSlot(index); openPicker("item"); }}
                       aria-label={item ? `Replace ${item.name}` : `Add Item ${index + 1}`}
                     >
                       {item ? <img src={item.icon} alt="" className="size-full object-cover" /> : <PlusIcon className="size-4" />}
@@ -219,7 +234,7 @@ export function CombatantPanel({
                         next.splice(index, 1);
                         onChange({ ...config, itemIds: next });
                       }}
-                      className="absolute -right-1.5 -top-1.5 z-10 grid size-5 place-items-center rounded-full border border-border bg-background text-muted-foreground shadow-md transition-colors hover:border-destructive/60 hover:bg-destructive hover:text-white focus-visible:border-destructive focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-destructive/35"
+                      className="absolute -right-1.5 -top-1.5 z-10 grid size-5 place-items-center after:absolute after:-inset-2 max-xl:size-6 rounded-full border border-border bg-background text-muted-foreground shadow-md transition-colors hover:border-destructive/60 hover:bg-destructive hover:text-white focus-visible:border-destructive focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-destructive/35"
                     >
                       <XMarkIcon className="size-4" />
                     </button>
@@ -292,7 +307,7 @@ export function CombatantPanel({
 
         <Accordion>
           <AccordionItem value="advanced" className="border-t border-border">
-            <AccordionTrigger className="text-sm text-muted-foreground">Advanced stats and overrides</AccordionTrigger>
+            <AccordionTrigger className="text-sm text-muted-foreground">Set stats yourself</AccordionTrigger>
             <AccordionContent className="space-y-4 pt-2">
               <div className="grid grid-cols-2 gap-2">
                 <div className="space-y-1 text-xs text-muted-foreground">
@@ -312,7 +327,7 @@ export function CombatantPanel({
                   </label>
                 ))}
               </div>
-              <Button variant="ghost" size="sm" onClick={() => onChange({ ...config, overrides: {} })}><ArrowUturnLeftIcon /> Reset Overrides</Button>
+              <Button variant="ghost" size="sm" onClick={() => onChange({ ...config, overrides: {} })}><ArrowUturnLeftIcon /> Clear these stats</Button>
             </AccordionContent>
           </AccordionItem>
         </Accordion>
@@ -321,8 +336,8 @@ export function CombatantPanel({
       <PickerDialog
         open={picker === "champion" || picker === "item"}
         onOpenChange={(open) => { if (!open) setPicker(null); }}
-        title={picker === "champion" ? "Choose Champion" : "Choose Item"}
-        description="Search the versioned live patch snapshot."
+        title={pickerList === "champion" ? "Choose Champion" : "Choose Item"}
+        description="Type a name to search."
         entities={pickerEntities}
         onSelect={handlePick}
       />

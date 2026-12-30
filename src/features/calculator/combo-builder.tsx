@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState, type ReactNode } from "react";
+import { useMemo, useState, type ComponentProps, type ReactNode } from "react";
 import { ArrowDownIcon, ArrowUpIcon, ChevronDownIcon, ClockIcon, PlusIcon, Square2StackIcon, TrashIcon } from "@heroicons/react/16/solid";
 import { Badge } from "@/components/ui/badge";
 import { DragHandleIcon } from "./drag-handle-icon";
@@ -9,6 +9,7 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem,
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Switch } from "@/components/ui/switch";
+import { decimal, whole } from "@/src/domain/format";
 import type { ActionDefinition, ActionParameterDefinition, ChampionDefinition, ComboAction, SimulationResult, SummonerSpellDefinition } from "@/src/domain/model";
 import { getActionControls, getActionDefinition, isParameterRelevant } from "./action-controls";
 import { action as createAction } from "./defaults";
@@ -49,6 +50,35 @@ function SummonerSpellMenu({ spells, champion, onAdd }: { spells: SummonerSpellD
         ))}
       </DropdownMenuContent>
     </DropdownMenu>
+  );
+}
+
+const seconds = (value: number) => `${decimal(value, 1)} s`;
+const waitsFor = { cooldown: "for its cooldown", attack: "for attack speed", reload: "to reload" };
+
+/** Number fields follow the language of the browser, so this one takes text to show 0.15 like every other number. A comma works too. */
+function SecondsInput({ value, onValueChange, ...props }: { value: number; onValueChange: (value: number) => void } & Omit<ComponentProps<typeof Input>, "value" | "onChange" | "type">) {
+  const [typed, setTyped] = useState<string | null>(null);
+  const step = (amount: number) => { setTyped(null); onValueChange(Number(Math.max(0, value + amount).toFixed(2))); };
+  return (
+    <Input
+      {...props}
+      type="text"
+      inputMode="decimal"
+      value={typed ?? String(value)}
+      onChange={(event) => {
+        const text = event.target.value.replace(",", ".");
+        if (!/^\d*\.?\d*$/.test(text)) return;
+        setTyped(text);
+        onValueChange(Number(text) || 0);
+      }}
+      onKeyDown={(event) => {
+        if (event.key !== "ArrowUp" && event.key !== "ArrowDown") return;
+        event.preventDefault();
+        step(event.key === "ArrowUp" ? 0.05 : -0.05);
+      }}
+      onBlur={() => setTyped(null)}
+    />
   );
 }
 
@@ -151,7 +181,7 @@ export function ComboBuilder({
                   setDraggedIndex(index);
                 }}
                 onDragEnd={() => setDraggedIndex(null)}
-                className="row-span-2 cursor-grab touch-none p-1 sm:row-span-1 text-muted-foreground active:cursor-grabbing"
+                className="row-span-2 cursor-grab touch-none p-1 max-xl:py-3.5 sm:row-span-1 text-muted-foreground active:cursor-grabbing"
                 aria-label={`Drag Action ${index + 1}`}
                 title="Drag To Reorder"
               ><DragHandleIcon className="size-4" /></button>
@@ -163,7 +193,7 @@ export function ComboBuilder({
                 </div>
                 <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
                   <div className="flex items-center gap-1 ">
-                    +<Input aria-label="Delay before action" type="number" min={0} step={0.05} value={entry.delay} onChange={(event) => update(entry.id, { delay: Math.max(0, Number(event.target.value)) })} className="h-7 w-16 px-1 text-xs" />s
+                    +<SecondsInput aria-label="Delay before action" value={entry.delay} onValueChange={(delay) => update(entry.id, { delay })} className="h-7 w-16 px-1 text-xs" />s
                   </div>
                   {entry.kind === "attack" && (
                     <Select value={entry.outcome} onValueChange={(value) => update(entry.id, { outcome: value as ComboAction["outcome"] })}>
@@ -216,9 +246,11 @@ export function ComboBuilder({
                     );
                   })}
                 </div>
+                {step?.unlearned && <p className="mt-1.5 text-sm text-warning">No skill points yet, does nothing</p>}
+                {(step?.waited ?? 0) >= 0.05 && <p className="mt-1.5 text-sm text-foreground">Waits {seconds(step!.waited!)} {waitsFor[step!.waitedFor ?? "cooldown"]}</p>}
               </div>
               <div className="min-w-16 text-right">
-                {step && entry.kind !== "wait" && <>{entry.caster !== "defender" && <strong className="block text-lg leading-tight font-semibold">{Math.round(step.healthDamage).toLocaleString()}</strong>}{later >= 0.5 && <span className="block text-sm">+{Math.round(later).toLocaleString()} later</span>}<span className="text-sm text-muted-foreground">{Math.round(step.targetHealth).toLocaleString()} left</span></>}
+                {step && entry.kind !== "wait" && <>{entry.caster !== "defender" && <strong className="block text-lg leading-tight font-semibold">{whole(step.healthDamage)}</strong>}{later >= 0.5 && <span className="block text-sm">+{whole(later)} later</span>}<span className="text-sm text-muted-foreground">{whole(step.targetHealth)} left</span></>}
                 {!step && result?.lethalStepId && entry.enabled && entry.kind !== "wait" && <span className="text-sm text-muted-foreground">After the kill</span>}
               </div>
               <div className="col-span-2 flex items-center justify-end gap-1 sm:col-span-1">

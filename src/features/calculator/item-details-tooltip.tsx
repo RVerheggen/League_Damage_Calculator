@@ -1,27 +1,11 @@
 "use client";
 
 import { TooltipContent } from "@/components/ui/tooltip";
+import { whole } from "@/src/domain/format";
 import type { ItemDefinition } from "@/src/domain/model";
+import { coverageLabel } from "./coverage";
 
 type TooltipSide = "top" | "right" | "bottom" | "left";
-
-const coverageCopy: Record<ItemDefinition["classification"], string> = {
-  modeled: "Stats and the combat effect are included in the simulation.",
-  partial: "The listed combat effect is only partially modeled. Omitted behavior is reported in results.",
-  "out-of-scope": "The effect does not change the supported one-on-one damage result.",
-  unsupported: "Stats are applied. The active or passive is visible but not simulated yet.",
-  "stat-only": "Structured stats are applied. No separate duel effect is required.",
-  irrelevant: "This effect does not change the supported duel calculation.",
-};
-
-const coverageLabel: Record<ItemDefinition["classification"], string> = {
-  modeled: "Modeled",
-  partial: "Partially Modeled",
-  "out-of-scope": "Out Of Scope",
-  unsupported: "Unsupported",
-  "stat-only": "Stat-Only",
-  irrelevant: "Out Of Scope",
-};
 
 const structuredStatLabels: Array<[keyof ItemDefinition["stats"], string, string]> = [
   ["health", "Health", ""],
@@ -74,7 +58,7 @@ export function ItemDetailsTooltipContent({
         <span className="min-w-0 flex-1 text-left">
           <strong className="block truncate text-sm text-foreground">{item.name}</strong>
           <span className="mt-1 block text-xs text-muted-foreground">
-            {item.price.toLocaleString()} Gold
+            {whole(item.price)} Gold
           </span>
         </span>
         <span className="rounded-full border border-primary/25 bg-primary/8 px-2 py-1 text-xs text-primary">
@@ -94,7 +78,7 @@ export function ItemDetailsTooltipContent({
               ))}
             </div>
           ) : (
-            <p className="text-xs text-muted-foreground">No structured stats in the patch data.</p>
+            <p className="text-xs text-muted-foreground">This item gives no stats.</p>
           )}
         </section>
 
@@ -106,7 +90,7 @@ export function ItemDetailsTooltipContent({
         </section>
 
         <p className="border-t border-border/70 pt-2 text-xs leading-4 text-muted-foreground">
-          {coverageCopy[item.classification]} {item.coverageNote}
+          {item.coverageNote}
         </p>
       </div>
     </TooltipContent>

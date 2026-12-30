@@ -13,7 +13,7 @@ Description signature: 3caea64183b1afd3feb2bd19a9b65512be48bd55e9ca1332c0e7ad516
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-All values come from the patch data. All values come from the patch data. This does not change the damage of a combo.
+All values come from the patch data. This does not change the damage of a combo.
 
 ### Leverage
 
@@ -79,7 +79,7 @@ Description signature: 0f417a74b1a49436eebdfd09366da6fb292bc675bbc6b578468f3a969
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+This does not change the damage of a combo.
 
 ### Bailout
 
@@ -87,7 +87,7 @@ The reviewed patch description contains no damage, mitigation, shield, offensive
 - Disposition: out-of-scope
 - Coverage: out-of-scope
 - Template or handler: none
-- Reason: The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+- Reason: This does not change the damage of a combo.
 
 Renata infuses an ally champion, granting Attack Speed and Move Speed towards enemies, increasing to Attack Speed and Move Speed over seconds. Takedowns refresh the duration of the buff. If the ally would die, they instead return to full Health, which then decays over 3 seconds. If they get a Takedown while decaying, they will be set to % max Health and stop decaying. The Champion's death can be delayed by healing or similar effects while in the decaying state, but cannot be prevented unless the Champion gets a Takedown. Champions can only delay their death once.
 
@@ -135,7 +135,7 @@ Description signature: 92b707b139d70ffff767bb933cd4b15f783ae8fd24201c40a99c95f16
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+This does not change the damage of a combo.
 
 ### Hostile Takeover
 
@@ -143,6 +143,6 @@ The reviewed patch description contains no damage, mitigation, shield, offensive
 - Disposition: out-of-scope
 - Coverage: out-of-scope
 - Template or handler: none
-- Reason: The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+- Reason: This does not change the damage of a combo.
 
 Renata sends out a wave of chemicals, Berserking enemies for seconds, causing them to Attack the nearest unit, prioritizing their allies. While Berserk, enemies gain % Attack Speed.

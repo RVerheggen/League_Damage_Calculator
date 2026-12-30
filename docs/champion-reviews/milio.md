@@ -59,7 +59,7 @@ Description signature: 2eb289c923912ff32d3f79353f1fa61d3116f719dc15ea42bcd703093
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+This does not change the damage of a combo.
 
 ### Cozy Campfire
 
@@ -67,7 +67,7 @@ The reviewed patch description contains no damage, mitigation, shield, offensive
 - Disposition: out-of-scope
 - Coverage: out-of-scope
 - Template or handler: none
-- Reason: The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+- Reason: This does not change the damage of a combo.
 
 Milio creates a hearth that follows ally champions for seconds. Ally champions nearby gain Attack Range and restore Health over the duration. The hearth also applies Fired Up! every seconds. Recast: Change the hearth's follow ally.
 
@@ -115,7 +115,7 @@ Description signature: b9cbf94689c9c74db4d1e253e89940a57e2a0580bc8fba7c6d7d72135
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+This does not change the damage of a combo.
 
 ### Breath of Life
 
@@ -123,6 +123,6 @@ The reviewed patch description contains no damage, mitigation, shield, offensive
 - Disposition: out-of-scope
 - Coverage: out-of-scope
 - Template or handler: none
-- Reason: The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+- Reason: This does not change the damage of a combo.
 
 Milio unleashes a wave of soothing flames on nearby ally champions, cleansing Disabling and Immobilizing effects, restoring Health, and granting % Tenacity for seconds.

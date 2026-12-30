@@ -13,7 +13,7 @@ Description signature: aec91321f64ca736df2f50e971c8e2028f2c976917bd6e34dfa603e13
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Movement is outside the supported damage result.
+Move speed does not change the damage of a combo.
 
 ### Night Hunter Movement
 
@@ -21,9 +21,9 @@ Movement is outside the supported damage result.
 - Disposition: out-of-scope
 - Coverage: out-of-scope
 - Template or handler: none
-- Reason: Movement is outside the supported damage result.
+- Reason: Move speed does not change the damage of a combo.
 
-Movement speed while chasing does not change damage, mitigation, shields, or cooldown state in a manually timed duel.
+Move speed does not change the damage of a combo.
 
 ## Q - Tumble
 
@@ -36,7 +36,7 @@ Description signature: 86951d26661bd77d1a6946a415d1f0e2f56bbce0d7be778611ba956b2
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Tumble arms a timed next-attack program using patch-ranked total AD and AP formulas.
+The next basic attack within three seconds deals the bonus damage.
 
 ### Tumble Next Attack
 
@@ -63,7 +63,7 @@ Description signature: 9b34954220a5922299025a882c8a16c4196eb54b860af14ecab232232
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Silver Bolts uses a per-target expiring counter and threshold damage program.
+Every third hit on the same target deals the true damage.
 
 ### Silver Bolts
 
@@ -71,7 +71,7 @@ Silver Bolts uses a per-target expiring counter and threshold damage program.
 - Disposition: template
 - Coverage: modeled
 - Template or handler: stacking-proc
-- Reason: Compiled by the generic stacking-proc template.
+- Reason: Every third hit on the same target deals the damage.
 
 Basic attacks and Condemn add an expiring per-target stack. At three stacks, all stacks are consumed for true damage.
 
@@ -90,7 +90,7 @@ Description signature: b94e11992b7c3116a4a84d85321ab5a0e9d5fdcd742c6aacd2de5bfc7
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Condemn direct damage, terrain collision, and Silver Bolts application are modeled.
+The damage, the extra damage against a wall and the Silver Bolts stack are included.
 
 ### Condemn
 
@@ -115,7 +115,7 @@ Description signature: 1952b9c2455039d8461300a77109f51d1c23326962dd64faa0bf557bc
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Final Hour uses timed stat state and a declarative Tumble cooldown modifier.
+The attack damage and the shorter Tumble cooldown are included while Final Hour lasts.
 
 ### Final Hour Attack Damage
 

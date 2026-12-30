@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
+import { withoutAttackTimer } from "./champion-fixture";
 import { stackThenProc } from "../scripts/effect-templates";
 import { abilitiesApplyingOnHit, crowdControlWithoutDamage } from "../scripts/wiki-values";
 import { defaultScenario } from "../src/features/calculator/defaults";
@@ -11,19 +12,21 @@ import { prefersAbilityPower } from "../src/domain/stats";
 const read = <T,>(path: string) => JSON.parse(readFileSync(new URL(path, import.meta.url), "utf8")) as T;
 const items = new Map(read<ItemDefinition[]>("./fixtures/16.16/items.json").map((item) => [item.id, item]));
 const runes = new Map(read<RuneDefinition[]>("./fixtures/16.16/runes.json").map((rune) => [rune.id, rune]));
-const champions = new Map([67, 81, 103, 2, 41, 45, 22].map((id) => [id, read<ChampionDefinition>(`./fixtures/16.16/champions/${id}.json`)]));
+const champions = new Map([67, 81, 103, 2, 41, 45, 22].map((id) => [id, withoutAttackTimer(read<ChampionDefinition>(`./fixtures/16.16/champions/${id}.json`))]));
 const closeTo = (actual: number, expected: number) => assert.ok(Math.abs(actual - expected) < 0.01, `${actual} is not close to ${expected}`);
 
 type Step = [key: string, delay?: number, outcome?: "normal" | "miss" | "crit", parameters?: Record<string, boolean | number | string>];
 /** Level 1 against 1000 health without resistances, so every number in a test can be checked by hand. */
-function run(championId: number, steps: Step[], build: { items?: number[]; runes?: number[]; ad?: number; ap?: number; health?: number; armor?: number; magicResist?: number; derived?: boolean } = {}) {
+function run(championId: number, steps: Step[], build: { items?: number[]; runes?: number[]; ad?: number; ap?: number; health?: number; armor?: number; magicResist?: number; derived?: boolean; quick?: boolean } = {}) {
   const scenario = defaultScenario("16.16");
   const base = champions.get(championId)!.stats.attackDamage;
-  Object.assign(scenario.attacker, { championId, level: 1, itemIds: build.items ?? [], runeIds: build.runes ?? [], shardIds: [null, null, null], abilityRanks: { Q: 1, W: 0, E: 0, R: 0 }, overrides: build.derived ? {} : { attackDamage: build.ad ?? base, abilityPower: build.ap ?? 0 } });
+  Object.assign(scenario.attacker, { championId, level: 1, itemIds: build.items ?? [], runeIds: build.runes ?? [], shardIds: [null, null, null], abilityRanks: { Q: 1, W: 0, E: 1, R: 1 }, overrides: build.derived ? {} : { attackDamage: build.ad ?? base, abilityPower: build.ap ?? 0 } });
   Object.assign(scenario.defender, { championId: 67, level: 1, itemIds: [], runeIds: [], shardIds: [null, null, null], currentHealth: build.health, overrides: { maxHealth: 1000, armor: build.armor ?? 0, magicResist: build.magicResist ?? 0 } });
   scenario.settings.continueAfterLethal = true;
   scenario.combo = steps.map(([key, delay = 0, outcome = "normal", parameters = {}], index) => ({ id: `s${index}`, actionId: `unresolved:${key}`, kind: key === "AA" ? "attack" : key === "WAIT" ? "wait" : "ability", key, delay, enabled: true, outcome, parameters }));
-  const result = simulate(scenario, champions, items, runes);
+  // Without cooldowns, one ability can be used at any moment.
+  const used = build.quick ? new Map([...champions].map(([id, entry]) => [id, { ...entry, spells: entry.spells.map((spell) => ({ ...spell, cooldown: [0, 0, 0, 0, 0] })) }])) : champions;
+  const result = simulate(scenario, used, items, runes);
   return { steps: result.steps, stats: result.attackerStats, base };
 }
 
@@ -36,7 +39,7 @@ test("the shared pattern rejects unusable stack values", () => {
 test("Spellblade empowers one hit after a cast, then waits for its cooldown", () => {
   for (const [id, type, bonus] of [[3057, "physical", (base: number) => base], [3078, "physical", (base: number) => 2 * base], [6662, "physical", (base: number) => 1.5 * base], [3100, "magic", (base: number, ap: number) => 0.75 * base + 0.45 * ap]] as const) {
     const plain = run(67, [["AA"]], { ap: 100 });
-    const { steps, base } = run(67, [["R", 0, "miss"], ["AA", 0.2], ["AA", 0.2], ["R", 0.2, "miss"], ["AA", 0.2], ["R", 1.5, "miss"], ["AA", 0.2]], { items: [id], ap: 100 });
+    const { steps, base } = run(67, [["R", 0, "miss"], ["AA", 0.2], ["AA", 0.2], ["R", 0.2, "miss"], ["AA", 0.2], ["R", 1.5, "miss"], ["AA", 0.2]], { items: [id], ap: 100, quick: true });
     const extra = [1, 2, 4, 6].map((index) => steps[index].preMitigation.total - plain.steps[0].preMitigation.total);
     // Final Hour adds attack damage in every step, so compare against the unempowered second attack.
     closeTo(extra[0] - extra[1], bonus(base, 100));
@@ -173,7 +176,7 @@ test("critical strikes use the champion's own value and Infinity Edge adds to it
 
 test("Rabadon's Deathcap raises total ability power, including power gained during the fight", () => {
   closeTo(run(103, [], { items: [3089], derived: true }).stats.abilityPower, 130 * 1.3);
-  const magic = (ids: number[], runeIds: number[]) => run(103, [["Q"], ["AA", 0.5], ["AA", 0.5], ["Q", 0.5]], { items: ids, runes: runeIds, derived: true }).steps.at(-1)!.preMitigation.magic;
+  const magic = (ids: number[], runeIds: number[]) => run(103, [["Q"], ["AA", 0.5], ["AA", 0.5], ["Q", 0.5]], { items: ids, runes: runeIds, derived: true, quick: true }).steps.at(-1)!.preMitigation.magic;
   closeTo((magic([3089], [8010]) - magic([3089], [])) / (magic([3135], [8010]) - magic([3135], [])), 1.3);
 });
 

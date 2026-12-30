@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import test from "node:test";
+import { withoutAttackTimer } from "./champion-fixture";
 import { passiveCatalog, passivesWithoutDamage } from "../scripts/passive-catalog";
 import { isModeled } from "../scripts/champion-effect-catalog";
 import { bonus, compilePassive } from "../scripts/passive-effects";
@@ -12,7 +13,7 @@ import { simulate } from "../src/domain/simulate";
 
 const read = <T,>(path: string) => JSON.parse(readFileSync(new URL(path, import.meta.url), "utf8")) as T;
 const currentPatch = read<{ patch: string }>("../public/data/current.json").patch;
-const champion = (id: number) => read<ChampionDefinition>(`./fixtures/16.16/champions/${id}.json`);
+const champion = (id: number) => withoutAttackTimer(read<ChampionDefinition>(`./fixtures/16.16/champions/${id}.json`));
 const items = new Map(read<ItemDefinition[]>("./fixtures/16.16/items.json").map((item) => [item.id, item]));
 const closeTo = (actual: number, expected: number) => assert.ok(Math.abs(actual - expected) < 0.01, `${actual} is not close to ${expected}`);
 
@@ -62,7 +63,7 @@ test("attack counters fire on their last attack and start over", () => {
 });
 
 test("empowered attacks after a cast use up their charges", () => {
-  sameAs(totals(run(92, [["Q"], ["Q"], ["AA"], ["AA"], ["AA"]])).slice(2), [130, 130, 100]);
+  sameAs(totals(run(92, [["Q"], ["Q", 0.1, "normal", { recast: true }], ["AA"], ["AA"], ["AA"]])).slice(2), [130, 130, 100]);
   // Three basic abilities ready the Power Chord, and Hymn of Valor as the last one makes it stronger. The Melody of Hymn of Valor adds 10.
   sameAs(totals(run(37, [["Q"], ["W"], ["E"], ["AA"], ["AA"]]), "magic").slice(3), [30, 0]);
   sameAs(totals(run(37, [["W"], ["E"], ["Q"], ["AA"], ["AA"]]), "magic").slice(3), [40, 0]);
@@ -396,7 +397,7 @@ test("magic resist can be lowered by a share, but not by a cast that misses", ()
 });
 
 test("a cooldown refund makes the other ability ready again", () => {
-  const early = (steps: Step[]) => run(26, steps).steps.some((step) => step.id === `s${steps.length - 1}` && step.warnings.some((warning) => /before its modeled cooldown/.test(warning)));
+  const early = (steps: Step[]) => run(26, steps).steps.some((step) => step.id === `s${steps.length - 1}` && Boolean(step.waited));
   assert.equal(early([["Q"], ["Q"]]), true);
   assert.equal(early([["Q"], ["W"], ["Q"]]), false);
 });
@@ -711,11 +712,10 @@ test("Gatling Gun reaches its full resistance reduction after four ticks", () =>
 
 test("attack speed shortens Yone's cooldowns down to their limit, and ability haste does not", () => {
   const recurveBow = 1043;
-  /** Seconds until the ability is ready, read from the warning of a second cast right away. */
+  /** Seconds until the ability is ready, which a second cast right away has to wait. */
   const cooldown = (key: string, itemIds: number[]) => {
     const result = run(777, [[key], [key, 0]], { items: itemIds });
-    const early = result.steps.at(-1)!.warnings.map((text) => /used ([\d.]+) seconds before/.exec(text)).find(Boolean);
-    return { seconds: Number(early![1]), speed: result.openingStats.attacker.bonusAttackSpeed! };
+    return { seconds: result.steps.at(-1)!.waited!, speed: result.openingStats.attacker.bonusAttackSpeed! };
   };
   const { seconds, speed } = cooldown("W", [recurveBow]);
   assert.ok(speed > 0 && speed < 0.9);

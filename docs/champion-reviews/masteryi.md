@@ -92,7 +92,7 @@ Description signature: 52587089498ab7a2b006c18c688f1006c42d86967ef05545c5337c161
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Wuju Style applies its patch-ranked true damage to every successful basic attack for five seconds. Missed attacks do not create a packet, and the timed state expires explicitly.
+Every basic attack that hits within five seconds deals the bonus true damage.
 
 ### Wuju Style On-Hit
 

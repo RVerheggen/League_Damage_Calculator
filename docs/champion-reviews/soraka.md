@@ -59,7 +59,7 @@ Description signature: eba99cfe0b28ca5f713e680d117aae4dfa988f5a218386fb8449880fe
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+This does not change the damage of a combo.
 
 ### Astral Infusion
 
@@ -67,7 +67,7 @@ The reviewed patch description contains no damage, mitigation, shield, offensive
 - Disposition: out-of-scope
 - Coverage: out-of-scope
 - Template or handler: none
-- Reason: The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+- Reason: This does not change the damage of a combo.
 
 Soraka restores Health to another allied champion. If Soraka is affected by Rejuvenation, the Health cost will be reduced by %, and the target will gain Rejuvenation for seconds.
 
@@ -105,7 +105,7 @@ Description signature: 5d299793d0a143b69cb39b537d47e5fb52e9a38b06be6f2072dc5a7e0
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+This does not change the damage of a combo.
 
 ### Wish
 
@@ -113,6 +113,6 @@ The reviewed patch description contains no damage, mitigation, shield, offensive
 - Disposition: out-of-scope
 - Coverage: out-of-scope
 - Template or handler: none
-- Reason: The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+- Reason: This does not change the damage of a combo.
 
 Soraka calls upon divine powers, restoring Health to all allied champions, regardless of distance. Healing is increased to on targets below 40% Health.

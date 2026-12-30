@@ -23,12 +23,8 @@ function run(championId: number, steps: Step[], build: { items?: number[]; input
   scenario.combo = steps.map(([key, delay = 0, parameters = {}, outcome = undefined], index) => ({ id: `s${index}`, kind: key === "WAIT" ? "wait" : "ability", actionId: `unresolved:${key}`, key, delay, enabled: true, outcome: outcome ?? "normal", parameters }));
   return simulate(scenario, champions, items, new Map());
 }
-/** Seconds the last step came too early, or 0 when its ability was ready. */
-const wait = (...given: Parameters<typeof run>) => {
-  const last = run(...given).steps.filter((step) => /^s\d+$/.test(step.id)).at(-1)!;
-  return Number(last.warnings.map((text) => /used ([\d.]+) seconds before/.exec(text)?.[1]).find(Boolean) ?? 0);
-};
-// The warning shows two decimals.
+/** Seconds the last step waited, or 0 when its ability was ready. */
+const wait = (...given: Parameters<typeof run>) => run(...given).steps.filter((step) => /^s\d+$/.test(step.id)).at(-1)!.waited ?? 0;
 const closeTo = (actual: number, expected: number) => assert.ok(Math.abs(actual - expected) < 0.0051, `${actual} is not close to ${expected}`);
 
 test("the items used here give what the tests count with", () => {
@@ -73,7 +69,11 @@ test("All Out makes Ntofo Strikes ready at once after two hits", () => {
   closeTo(after(["Q"], ["Q", 6.5]), 3.4);
   // A fourth strike starts over, and All Out takes the stacks away.
   closeTo(after(["Q"], ["Q", 3.5], ["Q", 3.5], ["Q", 3.5]), 3.4);
+  const quickUltimate = { ...champions.get(KSANTE)!, spells: champions.get(KSANTE)!.spells.map((spell) => spell.key === "R" ? { ...spell, cooldown: [0, 0, 0, 0, 0] } : spell) };
+  const normal = champions.get(KSANTE)!;
+  champions.set(KSANTE, quickUltimate);
   closeTo(after(["Q"], ["Q", 3.5], ["R"], ["Q", 3.5]), 3.4);
+  champions.set(KSANTE, normal);
 });
 
 test("K'Sante keeps the shorter cooldown of his bonus resistances while All Out", () => {

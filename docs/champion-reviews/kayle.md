@@ -13,7 +13,7 @@ Description signature: 1ff2fae3b94d123b9968ee2aa181b85199848629891d26115aaf82e70
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-All values come from the patch data. All values come from the patch data. All values come from the patch data.
+All values come from the patch data.
 
 ### Divine Ascent - Fire Wave
 
@@ -99,7 +99,7 @@ Description signature: e600da107816128fa02fc73848ceb1307d86f46e6fcf8d66cfb449ba9
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+This does not change the damage of a combo.
 
 ### Celestial Blessing
 
@@ -107,7 +107,7 @@ The reviewed patch description contains no damage, mitigation, shield, offensive
 - Disposition: out-of-scope
 - Coverage: out-of-scope
 - Template or handler: none
-- Reason: The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+- Reason: This does not change the damage of a combo.
 
 Kayle infuses herself and an allied champion with light, restoring Health and granting Move Speed for seconds.
 

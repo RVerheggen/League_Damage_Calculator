@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { CircleStackIcon, LinkIcon, ShareIcon, Square3Stack3DIcon } from "@heroicons/react/16/solid";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
@@ -24,7 +24,7 @@ import { BrandMark } from "./brand-mark";
 import { ResultsPanel } from "./results-panel";
 import { StolenUltimatePicker } from "./stolen-ultimate-picker";
 import { useGameData } from "./use-game-data";
-import { Verdict } from "./verdict";
+import { Verdict, VerdictLine } from "./verdict";
 
 const STORAGE_KEY = "all-in:scenario-v2";
 
@@ -66,6 +66,16 @@ export function DamageLab() {
       setRestorationComplete(true);
     }, 0);
     return () => window.clearTimeout(timer);
+  }, []);
+
+  // On small screens a short version of the result takes over once the full one is scrolled away.
+  const verdictRef = useRef<HTMLDivElement>(null);
+  const [verdictGone, setVerdictGone] = useState(false);
+  useEffect(() => {
+    if (!verdictRef.current) return;
+    const observer = new IntersectionObserver(([entry]) => setVerdictGone(!entry.isIntersecting), { rootMargin: "-56px 0px 0px" });
+    observer.observe(verdictRef.current);
+    return () => observer.disconnect();
   }, []);
 
   useEffect(() => {
@@ -137,6 +147,12 @@ export function DamageLab() {
   const attackerStats = attackerChampion ? calculation.result?.openingStats.attacker ?? resolveStats(scenario.attacker, attackerChampion, itemIndex, runeIndex) : null;
   const defenderStats = defenderChampion ? calculation.result?.openingStats.defender ?? resolveStats(scenario.defender, defenderChampion, itemIndex, runeIndex) : null;
 
+  /** Once a shared setup is changed it is the visitor's own, so a reload must not bring the link back. */
+  const edit = (change: (current: ScenarioV2) => ScenarioV2) => {
+    if (window.location.hash) window.history.replaceState(null, "", `${window.location.pathname}${window.location.search}`);
+    setScenario(change);
+  };
+
   const share = async () => {
     const fragment = encodeScenario(activeScenario);
     window.history.replaceState(null, "", `${window.location.pathname}${window.location.search}#${fragment}`);
@@ -147,22 +163,22 @@ export function DamageLab() {
 
   const settings = (
     <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-muted-foreground">
-      <Select value={scenario.randomnessMode} onValueChange={(randomnessMode) => setScenario((current) => ({ ...current, randomnessMode: randomnessMode as ScenarioV2["randomnessMode"] }))}>
+      <Select value={scenario.randomnessMode} onValueChange={(randomnessMode) => edit((current) => ({ ...current, randomnessMode: randomnessMode as ScenarioV2["randomnessMode"] }))}>
         <SelectTrigger size="sm" className="w-40" aria-label="How critical strikes count">
-          <SelectValue>{(value) => value === "expected" ? "Expected value" : "Deterministic"}</SelectValue>
+          <SelectValue>{(value) => value === "expected" ? "Average crits" : "Crits as chosen"}</SelectValue>
         </SelectTrigger>
-        <SelectContent><SelectItem value="deterministic">Deterministic</SelectItem><SelectItem value="expected">Expected value</SelectItem></SelectContent>
+        <SelectContent><SelectItem value="deterministic">Crits as chosen</SelectItem><SelectItem value="expected">Average crits</SelectItem></SelectContent>
       </Select>
-      <div className="flex items-center gap-2"><Switch size="sm" aria-label="Continue after lethal" checked={scenario.settings.continueAfterLethal} onCheckedChange={(continueAfterLethal) => setScenario((current) => ({ ...current, settings: { ...current.settings, continueAfterLethal } }))} /> Continue after lethal</div>
+      <div className="flex items-center gap-2"><Switch size="sm" aria-label="Keep going after the kill" checked={scenario.settings.continueAfterLethal} onCheckedChange={(continueAfterLethal) => edit((current) => ({ ...current, settings: { ...current.settings, continueAfterLethal } }))} /> Keep going after the kill</div>
     </div>
   );
   const attackerPanel = (
-    <CombatantPanel side="attacker" config={scenario.attacker} champion={attackerChampion} champions={data.champions} items={data.items} runes={data.runes} runeStyles={data.runeStyles} patch={data.patch} stats={attackerStats} onChange={(attacker) => setScenario((current) => ({ ...current, attacker }))} />
+    <CombatantPanel side="attacker" config={scenario.attacker} champion={attackerChampion} champions={data.champions} items={data.items} runes={data.runes} runeStyles={data.runeStyles} patch={data.patch} stats={attackerStats} onChange={(attacker) => edit((current) => ({ ...current, attacker }))} />
   );
   const targetPanel = (
-    <CombatantPanel side="target" config={scenario.defender} champion={defenderChampion} champions={data.champions} items={data.items} runes={data.runes} runeStyles={data.runeStyles} patch={data.patch} stats={defenderStats} onChange={(defender) => setScenario((current) => ({ ...current, defender }))} />
+    <CombatantPanel side="target" config={scenario.defender} champion={defenderChampion} champions={data.champions} items={data.items} runes={data.runes} runeStyles={data.runeStyles} patch={data.patch} stats={defenderStats} onChange={(defender) => edit((current) => ({ ...current, defender }))} />
   );
-  const chooseUltimate = (championId: number) => setScenario((current) => {
+  const chooseUltimate = (championId: number) => edit((current) => {
     const inputs = { ...current.attacker.inputs, [stolenUltimateInput(current.attacker.championId)]: championId };
     if (championId === current.defender.championId) delete inputs[stolenUltimateInput(current.attacker.championId)];
     return { ...current, attacker: { ...current.attacker, inputs } };
@@ -175,13 +191,13 @@ export function DamageLab() {
       onSelect={chooseUltimate}
     />
   );
-  const comboPanel = <ComboBuilder combo={activeScenario.combo} champion={comboChampion} summonerSpells={data.summonerSpells} result={calculation.result} settings={settings} ultimatePicker={ultimatePicker} onChange={(combo) => setScenario((current) => ({ ...current, combo }))} />;
+  const comboPanel = <ComboBuilder combo={activeScenario.combo} champion={comboChampion} summonerSpells={data.summonerSpells} result={calculation.result} settings={settings} ultimatePicker={ultimatePicker} onChange={(combo) => edit((current) => ({ ...current, combo }))} />;
   const resultsPanel = <ResultsPanel result={calculation.result} error={calculation.error ?? championError ?? data.error} />;
 
   return (
-    <main className="min-h-screen overflow-hidden bg-background text-foreground">
+    <main className="min-h-screen overflow-x-clip bg-background text-foreground">
       <header className="border-b border-border">
-        <div className="mx-auto flex max-w-[1740px] items-center justify-between gap-4 px-4 py-3 lg:px-8">
+        <div className="mx-auto flex max-w-[1740px] items-center justify-between gap-2 px-4 py-3 sm:gap-4 lg:px-8">
           <div className="flex items-center gap-3">
             <BrandMark className="h-7 w-auto" />
             <div>
@@ -189,21 +205,20 @@ export function DamageLab() {
               <p className="text-sm text-muted-foreground"><span className="hidden sm:inline">LoL combo damage calculator, </span>patch {data.patch || "..."}</p>
             </div>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex items-center sm:gap-2">
             <Sheet>
-              <SheetTrigger render={<Button variant="ghost" size="sm" />}><Square3Stack3DIcon /> Coverage</SheetTrigger>
+              <SheetTrigger render={<Button variant="ghost" size="sm" />}><Square3Stack3DIcon /> What counts</SheetTrigger>
               <SheetContent className="border-border bg-popover sm:max-w-md">
-                <SheetHeader><SheetTitle>Patch Coverage</SheetTitle><SheetDescription>Every imported effect carries an explicit coverage classification.</SheetDescription></SheetHeader>
+                <SheetHeader><SheetTitle>What counts</SheetTitle><SheetDescription>What the calculator includes on patch {data.patch}. The same words appear next to every ability, item and rune.</SheetDescription></SheetHeader>
                 <div className="space-y-4 overflow-y-auto px-4 pb-6">
                   <Card><CardContent className="grid grid-cols-3 gap-2 pt-5 text-center">
                     <div><strong className="block text-xl">{data.manifest?.championCount ?? 0}</strong><span className="text-xs text-muted-foreground">Champions</span></div>
                     <div><strong className="block text-xl">{data.manifest?.itemCount ?? 0}</strong><span className="text-xs text-muted-foreground">Items</span></div>
-                    <div><strong className="block text-xl">{data.manifest?.runeCount ?? 0}</strong><span className="text-xs text-muted-foreground">Perks</span></div>
+                    <div><strong className="block text-xl">{data.manifest?.runeCount ?? 0}</strong><span className="text-xs text-muted-foreground">Runes</span></div>
                   </CardContent></Card>
-                  <Alert><CircleStackIcon /><AlertTitle>Immutable Source Snapshot</AlertTitle><AlertDescription>CommunityDragon definitions and Riot static base stats are hashed and stored under patch {data.patch}. Share links keep that patch ID.</AlertDescription></Alert>
                   {data.manifest?.notModeled?.length ? (
                     <div className="rounded-lg border border-warning/30 bg-warning/5 p-3">
-                      <p className="mb-2 text-xs font-semibold text-warning">New champions, not fully modeled yet: {data.manifest.notModeled.length}</p>
+                      <p className="mb-2 text-xs font-semibold text-warning">New champions, not fully included yet: {data.manifest.notModeled.length}</p>
                       <p className="text-xs text-muted-foreground">{data.manifest.notModeled.map((entry) => entry.name).join(", ")}. Only the main damage of their abilities counts.</p>
                     </div>
                   ) : null}
@@ -215,22 +230,22 @@ export function DamageLab() {
                   ) : null}
                   {data.manifest?.unsupportedSpells.length ? (
                     <div className="rounded-lg border border-warning/30 bg-warning/5 p-3">
-                      <p className="mb-2 text-xs font-semibold text-warning">Visible exceptions: {data.manifest.unsupportedSpells.length}</p>
+                      <p className="mb-2 text-xs font-semibold text-warning">Abilities that are not included yet: {data.manifest.unsupportedSpells.length}</p>
                       <div className="space-y-2 text-xs text-muted-foreground">
                         {data.manifest.unsupportedSpells.map((spell) => <p key={`${spell.champion}-${spell.key}`}><strong className="text-foreground">{spell.champion} {spell.key}</strong> - {spell.name}</p>)}
                       </div>
                     </div>
                   ) : null}
                   <div className="space-y-3 text-sm text-muted-foreground">
-                    <p><Badge className="mr-2 bg-primary/10 text-primary">Modeled</Badge> The engine has an explicit packet or state hook.</p>
-                    <p><Badge variant="secondary" className="mr-2">Partially Modeled</Badge> The primary formula is preserved, but at least one combat-relevant behavior still needs an explicit state module.</p>
-                    <p><Badge variant="outline" className="mr-2">Stat-Only</Badge> Stats are applied, but no separate combat proc exists.</p>
-                    <p><Badge variant="outline" className="mr-2">Out Of Scope</Badge> The reviewed effect does not change the supported one-on-one damage result.</p>
-                    <p><Badge variant="outline" className="mr-2 border-warning/40 text-warning">Unsupported</Badge> The effect matters to the duel, but is not simulated yet. Its tooltip remains visible and the result shows a warning.</p>
+                    <p><Badge className="mr-2 bg-primary/10 text-primary">Included</Badge> Everything that changes the damage counts.</p>
+                    <p><Badge variant="secondary" className="mr-2">Partly included</Badge> The main damage counts, but a part is still missing.</p>
+                    <p><Badge variant="outline" className="mr-2">Stats only</Badge> Only the listed stats change the damage, and they count.</p>
+                    <p><Badge variant="outline" className="mr-2">No effect on damage</Badge> It does something else, such as healing or movement.</p>
+                    <p><Badge variant="outline" className="mr-2 border-warning/40 text-warning">Not included yet</Badge> It would change the damage, but does not count yet. The result shows a warning.</p>
                   </div>
                   <div className="grid grid-cols-2 gap-2 text-center text-xs">
-                    <div className="rounded-lg border border-border bg-background/25 p-3"><strong className="block text-lg text-warning">{(data.manifest?.itemCoverage.unsupported ?? 0) + (data.manifest?.itemCoverage.partial ?? 0)}</strong>item effects need more modeling</div>
-                    <div className="rounded-lg border border-border bg-background/25 p-3"><strong className="block text-lg text-warning">{(data.manifest?.runeCoverage.unsupported ?? 0) + (data.manifest?.runeCoverage.partial ?? 0)}</strong>rune effects need more modeling</div>
+                    <div className="rounded-lg border border-border bg-background/25 p-3"><strong className="block text-lg text-warning">{(data.manifest?.itemCoverage.unsupported ?? 0) + (data.manifest?.itemCoverage.partial ?? 0)}</strong>items not fully included</div>
+                    <div className="rounded-lg border border-border bg-background/25 p-3"><strong className="block text-lg text-warning">{(data.manifest?.runeCoverage.unsupported ?? 0) + (data.manifest?.runeCoverage.partial ?? 0)}</strong>runes not fully included</div>
                   </div>
                 </div>
               </SheetContent>
@@ -241,12 +256,12 @@ export function DamageLab() {
       </header>
 
       <div className="relative z-10 mx-auto max-w-[1740px] px-4 py-6 lg:px-8">
-        {data.loading && <Alert className="mb-5"><CircleStackIcon /><AlertTitle>Loading Patch Snapshot</AlertTitle><AlertDescription>Preparing champion, item, and rune indexes.</AlertDescription></Alert>}
-        {incompatibleScenario && <Alert className="mb-5"><LinkIcon /><AlertTitle>Incompatible Shared Scenario</AlertTitle><AlertDescription>This link uses an older scenario schema and was not imported. A new schema 2 scenario has been opened instead.</AlertDescription></Alert>}
+        {data.loading && <Alert className="mb-5"><CircleStackIcon /><AlertTitle>Loading game data</AlertTitle><AlertDescription>Getting the champions, items and runes of this patch.</AlertDescription></Alert>}
+        {incompatibleScenario && <Alert className="mb-5"><LinkIcon /><AlertTitle>This link no longer works</AlertTitle><AlertDescription>It was made with an older version of All In. The standard setup is shown instead.</AlertDescription></Alert>}
 
-        {data.unavailablePatch && <Alert className="mb-5"><LinkIcon /><AlertTitle>Shared Patch No Longer Available</AlertTitle><AlertDescription>This link was made on patch {data.unavailablePatch}. It now uses patch {data.patch}, so results may differ from what was shared.</AlertDescription></Alert>}
+        {data.unavailablePatch && <Alert className="mb-5"><LinkIcon /><AlertTitle>That patch is no longer available</AlertTitle><AlertDescription>This link was made on patch {data.unavailablePatch}. It now uses patch {data.patch}, so results may differ from what was shared.</AlertDescription></Alert>}
 
-        <Verdict result={calculation.result} combo={activeScenario.combo} attackerName={attackerChampion?.name} attackerLevel={scenario.attacker.level} targetName={defenderChampion?.name} />
+        <div ref={verdictRef}><Verdict result={calculation.result} combo={activeScenario.combo} attackerName={attackerChampion?.name} attackerLevel={scenario.attacker.level} targetName={defenderChampion?.name} /></div>
 
         <div className="hidden grid-cols-[minmax(270px,0.78fr)_minmax(540px,1.5fr)_minmax(270px,0.78fr)] items-start gap-4 xl:grid">
           {attackerPanel}
@@ -255,18 +270,21 @@ export function DamageLab() {
         </div>
 
         <Tabs defaultValue="attacker" className="xl:hidden">
-          <TabsList className="sticky top-2 z-30 grid h-11 w-full grid-cols-4 border border-border bg-card p-1">
+          <div className="sticky top-14 z-30 -mx-4 bg-background px-4 pb-2 lg:-mx-8 lg:px-8">
+            {verdictGone && <div className="absolute inset-x-0 bottom-full h-14 bg-background px-4 lg:px-8" aria-hidden="true"><VerdictLine result={calculation.result} combo={activeScenario.combo} targetName={defenderChampion?.name} /></div>}
+            <TabsList className="grid w-full grid-cols-4 border border-border bg-card p-1">
             <TabsTrigger value="attacker">Attacker</TabsTrigger><TabsTrigger value="target">Target</TabsTrigger><TabsTrigger value="combo">Combo</TabsTrigger><TabsTrigger value="results">Results</TabsTrigger>
-          </TabsList>
-          <TabsContent value="attacker" className="pt-3">{attackerPanel}</TabsContent>
-          <TabsContent value="target" className="pt-3">{targetPanel}</TabsContent>
-          <TabsContent value="combo" className="pt-3">{comboPanel}</TabsContent>
-          <TabsContent value="results" className="pt-3">{resultsPanel}</TabsContent>
+            </TabsList>
+          </div>
+          <TabsContent value="attacker" className="pt-1">{attackerPanel}</TabsContent>
+          <TabsContent value="target" className="pt-1">{targetPanel}</TabsContent>
+          <TabsContent value="combo" className="pt-1">{comboPanel}</TabsContent>
+          <TabsContent value="results" className="pt-1">{resultsPanel}</TabsContent>
         </Tabs>
 
         <footer className="mt-8 flex flex-col justify-between gap-4 border-t border-border/60 py-6 text-xs leading-5 text-muted-foreground sm:flex-row">
           <div><p className="text-foreground">All In is a free, unaffiliated fan project.</p><p>League of Legends and Riot Games are trademarks or registered trademarks of Riot Games, Inc. This project is not endorsed by Riot Games.</p></div>
-          <div className="sm:text-right"><p>Game definitions and functional icons from <a className="text-foreground underline underline-offset-4" href="https://communitydragon.org/" target="_blank" rel="noreferrer">CommunityDragon</a>.</p><p>Snapshot generated {data.manifest ? new Date(data.manifest.generatedAt).toLocaleDateString() : "..."}.</p></div>
+          <div className="sm:text-right"><p>Game definitions and functional icons from <a className="text-foreground underline underline-offset-4" href="https://communitydragon.org/" target="_blank" rel="noreferrer">CommunityDragon</a>.</p><p>Game data from {data.manifest ? new Date(data.manifest.generatedAt).toLocaleDateString("en-US", { dateStyle: "long" }) : "..."}.</p></div>
         </footer>
       </div>
     </main>

@@ -2,7 +2,7 @@
   "schemaVersion": 3,
   "patch": "16.24",
   "gameVersion": "16.24.8469498+branch.releases-16-24.content.release",
-  "generatedAt": "2026-12-30T21:08:21.646Z",
+  "generatedAt": "2026-12-30T22:56:11.200Z",
   "locale": "en_US",
   "championCount": 173,
   "itemCount": 226,
@@ -28,9 +28,9 @@
   "reviewedChampionSourceCount": 865,
   "unreviewedChampionSourceCount": 0,
   "reviewDisposition": {
-    "out-of-scope": 197,
+    "out-of-scope": 196,
     "template": 1140,
-    "custom": 17
+    "custom": 18
   },
   "effectFamilies": {
     "direct-damage": 488,

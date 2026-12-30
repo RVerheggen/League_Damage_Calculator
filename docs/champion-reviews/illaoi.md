@@ -92,7 +92,7 @@ Description signature: 86d29563f27d036774d7cbdec231230711e1c784554d19c38e656f240
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+This does not change the damage of a combo.
 
 ### Test of Spirit
 
@@ -100,7 +100,7 @@ The reviewed patch description contains no damage, mitigation, shield, offensive
 - Disposition: out-of-scope
 - Coverage: out-of-scope
 - Template or handler: none
-- Reason: The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+- Reason: This does not change the damage of a combo.
 
 Illaoi pulls the spirit from an enemy champion for seconds. The spirit can be damaged like a champion, with of that damage echoing to its owner. If the spirit dies or the target leaves its range, the target becomes marked for seconds and is Slowed by % for seconds. Marked enemies spawn Tentacles if possible. Tentacles will automatically Slam at spirits and marked enemies once every seconds.
 

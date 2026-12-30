@@ -2,13 +2,7 @@
 
 import { TooltipContent } from "@/components/ui/tooltip";
 import type { PassiveDefinition } from "@/src/domain/model";
-
-const labels: Record<PassiveDefinition["classification"], string> = {
-  modeled: "Modeled",
-  partial: "Partially Modeled",
-  unsupported: "Unsupported",
-  "out-of-scope": "Out Of Scope",
-};
+import { coverageLabel } from "./coverage";
 
 export function PassiveDetailsTooltipContent({ passive }: { passive: PassiveDefinition }) {
   return (
@@ -16,18 +10,16 @@ export function PassiveDetailsTooltipContent({ passive }: { passive: PassiveDefi
       <div className="flex items-center gap-3 border-b border-border/70 bg-background/35 p-3">
         <span className="relative size-12 shrink-0 overflow-hidden border border-primary/30 bg-muted p-0.5"><img src={passive.icon} alt="" className="size-full object-cover" /><span className="absolute bottom-0 right-0 grid size-4 place-items-center bg-background/90 text-xs font-bold text-primary">P</span></span>
         <span className="min-w-0 flex-1"><strong className="block truncate text-sm text-foreground">{passive.name}</strong><span className="mt-1 block text-xs text-muted-foreground">Champion Passive</span></span>
-        <span className="rounded-full border border-primary/25 bg-primary/8 px-2 py-1 text-xs text-primary">{labels[passive.classification]}</span>
+        <span className="rounded-full border border-primary/25 bg-primary/8 px-2 py-1 text-xs text-primary">{coverageLabel[passive.classification]}</span>
       </div>
       <div className="space-y-3 p-3 text-left">
         <p className="text-xs leading-5 text-muted-foreground">{passive.description}</p>
         <section className="border-t border-border/70 pt-3">
-          <h4 className="mb-2 text-xs text-muted-foreground">Effect Coverage</h4>
+          <h4 className="mb-2 text-xs text-muted-foreground">What it does</h4>
           <div className="space-y-2">{passive.review.components.map((component) => (
             <div key={component.id} className="rounded-md bg-background/50 p-2">
-              <div className="flex items-center justify-between gap-2"><strong className="text-xs text-foreground">{component.label}</strong><span className="text-xs text-primary">{labels[component.coverage]}</span></div>
+              <div className="flex items-center justify-between gap-2"><strong className="text-xs text-foreground">{component.label}</strong><span className="text-xs text-primary">{coverageLabel[component.coverage]}</span></div>
               <p className="mt-1 text-xs leading-4 text-muted-foreground">{component.description}</p>
-              <p className="mt-1 text-xs leading-4 text-foreground">{component.reason}</p>
-              <p className="mt-1 text-xs text-muted-foreground">{component.template ?? component.customHandlerId ?? component.disposition}</p>
             </div>
           ))}</div>
         </section>

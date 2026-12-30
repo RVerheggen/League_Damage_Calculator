@@ -125,7 +125,7 @@ Description signature: 252a1e879a6e3d0dc598e08c1854abeb679b893648692a3f445f78bf4
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+This does not change the damage of a combo.
 
 ### Monsoon
 
@@ -133,6 +133,6 @@ The reviewed patch description contains no damage, mitigation, shield, offensive
 - Disposition: out-of-scope
 - Coverage: out-of-scope
 - Template or handler: none
-- Reason: The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+- Reason: This does not change the damage of a combo.
 
 Janna summons a magical monsoon, Knocking Back nearby enemies then healing nearby allies for Health over seconds. Moving or using an Ability ends the monsoon early.

@@ -92,7 +92,7 @@ Description signature: fdd4221362955c129698036edb8c8f2c64962a6c821dfbb60023ac299
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+This does not change the damage of a combo.
 
 ### Spell Shield
 
@@ -100,7 +100,7 @@ The reviewed patch description contains no damage, mitigation, shield, offensive
 - Disposition: out-of-scope
 - Coverage: out-of-scope
 - Template or handler: none
-- Reason: The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+- Reason: This does not change the damage of a combo.
 
 Sivir creates a magical barrier for seconds that blocks the next incoming enemy Ability. If an ability is blocked, Sivir restores health and triggers Fleet of Foot.
 

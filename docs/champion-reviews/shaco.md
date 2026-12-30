@@ -13,7 +13,7 @@ Description signature: 8b182f0da43613e8ed33a33f7148e873ab85dbebd6590aaea0882075b
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Set "From behind" on a combo step. All values come from the patch data. Set "From behind" on a combo step. All values come from the patch data. Set "From behind" on a combo step. All values come from the patch data.
+Set "From behind" on a combo step. All values come from the patch data.
 
 ### Backstab
 

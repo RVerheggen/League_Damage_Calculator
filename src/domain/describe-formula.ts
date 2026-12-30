@@ -1,6 +1,6 @@
 import { evaluateFormula, type FormulaNode } from "./formula.ts";
 
-const UNDESCRIBED = "Structured patch formula";
+const UNDESCRIBED = "Uses the numbers of this patch";
 
 const statLabels: Record<string, string> = {
   AttackDamage: "AD",
@@ -132,9 +132,12 @@ export function describeFormula(node: FormulaNode, percent = false, scale = 1): 
     case "event": return node.key === "criticalMultiplier" ? "critical strike multiplier" : node.key === "critShare" ? "critical strike chance" : UNDESCRIBED;
     case "ranked-level-interpolation": return `${numbers(node.starts, scale, percent)} to ${numbers(node.ends, scale, percent)} by level`;
     case "clamp": return describeFormula(node.node, percent, scale);
-    case "counter": return "collected stacks";
+    case "counter": {
+      const amount = (node.coefficient ?? 1) * scale;
+      return amount === 1 && !percent ? "collected stacks" : `${round(amount * (percent ? 100 : 1))}${percent ? "%" : ""} per collected stack`;
+    }
     case "state": return "number of stacks";
-    case "level-interpolation": return `${numbers([node.start], scale, percent)} to ${numbers([node.end], scale, percent)} by level`;
+    case "level-interpolation": return round(node.start * scale) === round(node.end * scale) ? numbers([node.start], scale, percent) : `${numbers([node.start], scale, percent)} to ${numbers([node.end], scale, percent)} by level`;
     case "breakpoints": return `${numbers(node.values.map((entry) => entry.value), scale, percent)} by level`;
     case "level-breakpoints": {
       const atLevel = (championLevel: number) => numbers([evaluateFormula(node, { spellRank: 1, championLevel, effects: {}, named: {}, stats: {}, conditions: {} })], scale, percent);

@@ -13,7 +13,7 @@ Description signature: 29ea239bd179a198944dba25cd9bf1e80fcda8f4d33e70734132524cb
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-All values come from the patch data. All values come from the patch data.
+All values come from the patch data.
 
 ### Death in Lavender  Attack speed
 
@@ -33,7 +33,7 @@ All values come from the patch data. All values come from the patch data.
 - Template or handler: arm-next-hit
 - Reason: All values come from the patch data.
 
-20% to 20% by level
+20%
 
 ## Q - Void Surge
 

@@ -13,7 +13,7 @@ Description signature: b0ef9363f68def144e395d710a577c5defdcdf56d8d443143b843365e
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Set "Frost Armor ready" on the champion. All values come from the patch data. Set "Frost Armor ready" on the champion. All values come from the patch data. Set "Stunned target" on a combo step. All values come from the patch data.
+Set "Frost Armor ready" on the champion. All values come from the patch data. Set "Stunned target" on a combo step. All values come from the patch data.
 
 ### Fury of the North Armor
 

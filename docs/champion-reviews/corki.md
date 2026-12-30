@@ -102,7 +102,7 @@ All damage parts come from the patch data.
 - Template or handler: resistance-modifier
 - Reason: All values come from the patch data.
 
-Structured patch formula
+Uses the numbers of this patch
 
 ### Gatling Gun Magic Resist Reduction
 
@@ -112,7 +112,7 @@ Structured patch formula
 - Template or handler: resistance-modifier
 - Reason: All values come from the patch data.
 
-Structured patch formula
+Uses the numbers of this patch
 
 ## R - Missile Barrage
 

@@ -82,7 +82,7 @@ Description signature: 1b7f4bad39b110b6013af32ed931b95023afe0d0af288cc9fce871379
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+This does not change the damage of a combo.
 
 ### Event Horizon
 
@@ -90,7 +90,7 @@ The reviewed patch description contains no damage, mitigation, shield, offensive
 - Disposition: out-of-scope
 - Coverage: out-of-scope
 - Template or handler: none
-- Reason: The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+- Reason: This does not change the damage of a combo.
 
 Veigar twists the edges of space, creating a cage that Stuns enemies that pass through for seconds. The cage lasts for 3 seconds.
 

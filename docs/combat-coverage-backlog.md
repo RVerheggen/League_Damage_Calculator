@@ -123,7 +123,14 @@ On 30 December 2026 the base stats, cooldowns and damage numbers of 16 random ch
 - Dr. Mundo R raises his base health by a share of his missing health, which raises the attack damage of his E. The target counts as the nearby champion of rank 3.
 - Volibear R gives bonus health, which raises the damage of his W.
 
-The attack speed cap of 3.003 is not included. It is not in the champion files.
+## Time between steps
+
+A step that comes too early waits until it is ready, and shows how long. Rules checked against the wiki:
+
+- Two attacks are at least one attack interval apart, at the attack speed right after the first one. The limits are 0.2 and 3.003 attacks per second. Bel'Veth, Hail of Blades, Jinx P, Kennen E and Varus P raise the upper limit.
+- `attackResets` in `scripts/wiki-values.ts` lists the abilities that make the next attack ready at once. Titanic Hydra and Hextech Rocketbelt do the same. Hail of Blades gives its extra attack for them by itself.
+- Jhin reloads after four shots. Graves reloads after two, and Quickdraw loads one. The wiki only has measured reload times for Graves and nothing about the time between his two shells, so those come without a wait.
+- Not included: the windup of attacks and the cast time of abilities, resets that are not a cast (Sap Magic, Power Chord, Daredevil Impulse, the empowered Shield Vault and the recast of Primal Howl), and the limits of Sion and Zeri.
 
 ## Summoner spells
 
@@ -206,7 +213,7 @@ Varus R adds its Blight stacks one by one after the hit.
 - Gwen Skip 'n Slash: four-second magic on-hit and attack-speed buffs, first-successful-hit cooldown refund, one-use consumption, misses, expiry, and dynamic later-action stats.
 - Fizz Seastone Trident: refreshable six-tick bleed scheduling, four-second armed attack, consumption, five-second follow-up on-hit state, expiry, timing, and mitigation.
 
-Kog'Maw's bonus range and monster cap, Gwen's dash, range, and attack reset, and Fizz's attack reset and kill-only mana and cooldown branch are visibly Out Of Scope for manually timed champion-target damage. Fizz's passive reapplication replaces only unresolved ticks, while already resolved ticks remain in the result history.
+Kog'Maw's bonus range and monster cap, Gwen's dash and range, and Fizz's kill-only mana and cooldown branch are visibly Out Of Scope for manually timed champion-target damage. Fizz's passive reapplication replaces only unresolved ticks, while already resolved ticks remain in the result history.
 
 ## Repeated attack family delivered
 

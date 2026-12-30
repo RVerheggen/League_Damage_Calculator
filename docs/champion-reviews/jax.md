@@ -59,7 +59,7 @@ Description signature: 20f2bb77c7b700a39394b066678c408664bfb97fadfdbf8d973c53ee6
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Empower is compiled as a timed single-use empowered attack.
+The next attack within 10 seconds deals the bonus damage.
 
 ### Empower
 

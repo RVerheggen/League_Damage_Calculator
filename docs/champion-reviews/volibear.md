@@ -13,7 +13,7 @@ Description signature: 543acd7a44f41f8b4deacd954cf3c2acb8d4320ca540f3db10f4b03be
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-All values come from the patch data. All values come from the patch data.
+All values come from the patch data.
 
 ### The Relentless Storm
 

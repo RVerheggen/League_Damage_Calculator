@@ -13,7 +13,7 @@ Description signature: 0e4a4fdae8fad36c6288fe288f7c884fedd1ccb5271a10485cf98277c
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-All values come from the patch data. All values come from the patch data. All values come from the patch data. All values come from the patch data. All values come from the patch data.
+All values come from the patch data.
 
 ### Dragon Practice - Super Scorcher Breath
 

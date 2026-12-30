@@ -13,7 +13,7 @@ Description signature: 3d333d851301092554e5da678e46aebd04cedace29fdc97fa4028ee13
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-All values come from the patch data. Set "Fully charged" on a combo step. All values come from the patch data. All values come from the patch data.
+All values come from the patch data. Set "Fully charged" on a combo step. All values come from the patch data.
 
 ### Living Battery - Uncharged replaces the attack
 

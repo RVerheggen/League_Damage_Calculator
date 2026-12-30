@@ -13,7 +13,7 @@ Description signature: cce256c9baf09688b4a8031441f153af4dba51854d9108a68783ccaa2
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-All values come from the patch data. All values come from the patch data.
+All values come from the patch data.
 
 ### Darkness Rise
 
@@ -125,7 +125,7 @@ Description signature: 7d9a5aa792fab69eeda510b6d5eb4c3a8a71da3fb290db56b7508d36c
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+This does not change the damage of a combo.
 
 ### Realm of Death
 
@@ -133,6 +133,6 @@ The reviewed patch description contains no damage, mitigation, shield, offensive
 - Disposition: out-of-scope
 - Coverage: out-of-scope
 - Template or handler: none
-- Reason: The reviewed patch description contains no damage, mitigation, shield, offensive stat, resistance, or cooldown behavior that changes the supported duel result.
+- Reason: This does not change the damage of a combo.
 
 Mordekaiser banishes a champion to the Death Realm with him for s, stealing % of their core stats for the duration. If Mordekaiser kills that enemy in the Death Realm he consumes their soul, keeping the stats he stole until the target respawns.

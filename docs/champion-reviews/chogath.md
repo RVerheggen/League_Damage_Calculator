@@ -82,7 +82,7 @@ Description signature: 478d4ac06d8efd4316ef3e902e858f0c891c7b808df0e08b435895c29
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Vorpal Spikes empowers the next three successful basic attacks for six seconds. Each hit uses the selected Feast stack input in its patch-ranked maximum-health magic damage. Slow, range, and monster-only behavior do not change champion-target damage.
+The next three basic attacks that hit within six seconds deal the bonus damage, based on the Feast stacks you enter.
 
 ### Vorpal Spikes Attacks
 

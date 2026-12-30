@@ -4,9 +4,8 @@ Generated from the machine-readable patch 16.24 review catalog. The catalog cont
 
 ## Coverage
 
-- modeled: 730
+- modeled: 735
 - out-of-scope: 130
-- partial: 5
 
 ## Effect families
 
@@ -15,7 +14,7 @@ Generated from the machine-readable patch 16.24 review catalog. The catalog cont
 - limited-attack-state: 87
 - on-hit: 71
 - shield-with-lockout: 64
-- cooldown-modifier: 52
+- cooldown-modifier: 53
 - conditional-amplifier: 41
 - stacking-proc: 31
 - resistance-modifier: 27

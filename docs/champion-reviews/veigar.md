@@ -50,7 +50,7 @@ All damage parts come from the patch data.
 
 ## W - Dark Matter
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 8164a896875f418c26d93e11c313017896b5bc72caca4f3745a7d8bdc16a385f
 
@@ -59,7 +59,7 @@ Description signature: 8164a896875f418c26d93e11c313017896b5bc72caca4f3745a7d8bdc
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Every hit of this ability can be chosen. Not included yet: The cooldown, which gets shorter with Phenomenal Evil, is not included.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
 ### Dark Matter Damage
 
@@ -67,19 +67,9 @@ Every hit of this ability can be chosen. Not included yet: The cooldown, which g
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: Every hit of this ability can be chosen.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
 All damage parts come from the patch data.
-
-### Dark Matter Other Effects
-
-- Relevance: attacker
-- Disposition: custom
-- Coverage: unsupported
-- Template or handler: champion:45:W:review-required
-- Reason: Not included yet: The cooldown, which gets shorter with Phenomenal Evil, is not included.
-
-The cooldown, which gets shorter with Phenomenal Evil, is not included.
 
 ## E - Event Horizon
 

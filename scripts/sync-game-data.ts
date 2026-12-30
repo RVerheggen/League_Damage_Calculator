@@ -12,6 +12,7 @@ import { evaluateFormula } from "../src/domain/formula.ts";
 import type { DamageType, ItemDefinition, RuneDefinition, SummonerSpellDefinition } from "../src/domain/model.ts";
 import { itemModules, runeModules, type PatchSource } from "./global-effect-catalog.ts";
 import { compileSummonerSpell, summonerCatalog } from "./summoner-catalog.ts";
+import { applyCooldownRule } from "./cooldown-catalog.ts";
 import { abilitiesApplyingOnHit, basicDamage, cooldownsByAttackSpeed, copiedActives, copiedUltimates, crowdControlWithoutDamage, innateStatKinds } from "./wiki-values.ts";
 import { validateReviewCatalog } from "./catalog-validation.ts";
 import { compareEvidence, spellValues, type EvidenceFile, type Ledger, type SourceEvidence } from "./review-ledger.ts";
@@ -568,6 +569,7 @@ function applyAbilityDamage(key: string, spell: any, detail: any, binSpell: any,
       calculation: values.calculation,
       data: (name) => values.data(name)?.slice(0, ranks) ?? null,
     });
+    applyCooldownRule(key, spell, values.data);
     const first = damage.parts[0];
     const plain = { championLevel: 1, effects: {}, named: {}, stats: {}, targetStats: {}, inputs: Object.fromEntries(parameters.map((entry) => [entry.id, entry.defaultValue])), conditions: {} };
     spell.damage = damage;
@@ -898,12 +900,14 @@ async function main() {
         ? { ...spell, dynamicDescription: resolveTextPointers(spell.dynamicDescription, localizedStringData) }
         : spell);
       const normalizedSpells = detailSpells.map((spell: any, spellIndex: number) => normalizeSpell(spell, binSpells[spellIndex]));
+      for (const [spellIndex, spell] of normalizedSpells.entries()) if (binSpells[spellIndex]?.mCooldownNotAffectedByCDR) spell.cooldownIgnoresHaste = true;
       // With a single charge, the time to get it back is the real cooldown.
       for (const [spellIndex, spell] of normalizedSpells.entries()) {
         const { mMaxAmmo, mAmmoRechargeTime } = binSpells[spellIndex] ?? {};
         if (Array.isArray(mMaxAmmo) && Array.isArray(mAmmoRechargeTime) && mMaxAmmo.every((amount: number) => amount === 1)) {
           const recharge = rankedBinValues(mAmmoRechargeTime);
           spell.cooldown = spell.cooldown.map((cooldown: number, rank: number) => Math.max(cooldown, recharge[rank] ?? 0));
+          delete spell.cooldownIgnoresHaste;
         }
       }
       // Some cooldowns follow attack speed instead of ability haste.

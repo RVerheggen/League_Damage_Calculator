@@ -398,6 +398,16 @@ export type SpellDefinition = {
   cooldown: number[];
   /** Bonus attack speed shortens this cooldown instead of ability haste: the share per 100% bonus attack speed, and the largest share. */
   cooldownByAttackSpeed?: { share: number; most: number };
+  /** Ability haste does not shorten this cooldown. */
+  cooldownIgnoresHaste?: boolean;
+  /** Bonus armor and magic resist shorten this cooldown, down to the least at this much of both together. */
+  cooldownByResistance?: { least: number; at: number };
+  /** Every full set of stacks takes this share off the cooldown that is left. */
+  cooldownByStacks?: { input: string; per: number; share: number };
+  /** Each direction has a cooldown of its own. Every 1% bonus attack speed counts as this much haste for it. */
+  directions?: { cooldown: number[]; hastePerAttackSpeed: number };
+  /** A hit makes one direction of this ability ready again. */
+  refreshesDirectionOf?: string;
   /** The damage of the cast is basic attack damage: always, or with one of these options. */
   basicDamage?: true | { parameter: string; values: string[] };
   classification: Coverage;

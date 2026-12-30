@@ -37,7 +37,7 @@ All values come from the patch data. All values come from the patch data.
 
 ## Q - Void Surge
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 0552469c361dbaa08e2baf6c64fa93142a5fec720460a60855e3a2c3e358fb4d
 
@@ -46,7 +46,7 @@ Description signature: 0552469c361dbaa08e2baf6c64fa93142a5fec720460a60855e3a2c3e
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Every hit of this ability can be chosen. Not included yet: The separate cooldown of each direction is not included.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
 ### Void Surge Damage
 
@@ -54,23 +54,13 @@ Every hit of this ability can be chosen. Not included yet: The separate cooldown
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: Every hit of this ability can be chosen.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
 All damage parts come from the patch data.
 
-### Void Surge Other Effects
-
-- Relevance: attacker
-- Disposition: custom
-- Coverage: unsupported
-- Template or handler: champion:200:Q:review-required
-- Reason: Not included yet: The separate cooldown of each direction is not included.
-
-The separate cooldown of each direction is not included.
-
 ## W - Above and Below
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 5345d8fd1df311425907bbccec11e1ca5f250dfbd49e14a2f4b6a92355041af9
 
@@ -79,7 +69,7 @@ Description signature: 5345d8fd1df311425907bbccec11e1ca5f250dfbd49e14a2f4b6a9235
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Every hit of this ability can be chosen. Not included yet: It makes one direction of Void Surge ready again. The separate cooldowns of those directions are not included.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
 ### Above and Below Damage
 
@@ -87,19 +77,9 @@ Every hit of this ability can be chosen. Not included yet: It makes one directio
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: Every hit of this ability can be chosen.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
 All damage parts come from the patch data.
-
-### Above and Below Other Effects
-
-- Relevance: attacker
-- Disposition: custom
-- Coverage: unsupported
-- Template or handler: champion:200:W:review-required
-- Reason: Not included yet: It makes one direction of Void Surge ready again. The separate cooldowns of those directions are not included.
-
-It makes one direction of Void Surge ready again. The separate cooldowns of those directions are not included.
 
 ## E - Royal Maelstrom
 

@@ -19,12 +19,12 @@ Schema 3 contains review records for all 865 primary champion sources:
 - 692 Q, W, E, and R sources
 - 865 reviewed sources
 - 0 unreviewed sources
-- 730 Modeled sources
-- 5 Partially Modeled sources
+- 735 Modeled sources
+- 0 Partially Modeled sources
 - 0 Unsupported sources
 - 130 Out Of Scope sources
 
-Ability-only coverage is 610 Modeled, 5 Partially Modeled, 0 Unsupported, and 77 Out Of Scope. Passive coverage is 120 Modeled, 0 Partially Modeled, 0 Unsupported, and 53 Out Of Scope.
+Ability-only coverage is 615 Modeled, 0 Partially Modeled, 0 Unsupported, and 77 Out Of Scope. Passive coverage is 120 Modeled, 0 Partially Modeled, 0 Unsupported, and 53 Out Of Scope.
 
 Each generated record includes stable source IDs, attacker and defender relevance, template, custom, or out-of-scope disposition, exact retained behavior text, exclusions, a specific coverage reason, patch and source signatures, validation notes, and formula or value bindings where reviewed. A conservative record retains the full remaining behavior as Unsupported when it has not yet been split into executable components. Complete review coverage does not imply complete modeling coverage.
 
@@ -97,11 +97,19 @@ The runtime supports counters, refresh, consumption, expiry, buffs, debuffs, shi
 - Later minigun stacks of Jinx Q are worth half of the first, and feathers of Xayah E stop losing damage at 10%.
 - The wiki gives 2 seconds for the tether of Zac Q, the game files 2.5. The files are used.
 
-## Abilities that stay Partially Modeled
+## Cooldowns with their own rule
 
-5 abilities are left. Each shows its own note in the app and on its review page:
+No ability is Partially Modeled anymore. The last five needed a cooldown that follows another number. `scripts/cooldown-catalog.ts` names those numbers in the patch data, and the wiki confirmed the rules:
 
-- Cooldowns that depend on another stat: Olaf Q, Veigar W, K'Sante Q, and Bel'Veth Q and W.
+- Veigar W: every 50 stacks of Phenomenal Evil take 10% off what is left, before ability haste.
+- K'Sante Q: from 3.5 seconds down to 2 at 120 bonus armor and magic resist together.
+- Olaf Q: ready 2.5 seconds after the axe lands when Olaf picks it up. The flight of the axe is not counted, so the app has it ready up to about a second early.
+- Bel'Veth Q: each of the four directions waits for itself. Every 1% bonus attack speed counts as 0.2 ability haste for that wait. Ability haste itself does not count, because neither source mentions it.
+- Bel'Veth W: a hit makes one direction ready again. Without a choice that is the direction of the last dash.
+
+The files mark abilities that ability haste does not shorten: K'Sante Q, Amumu Q, Samira R, Yone Q and W, and a few with a very short cooldown. That mark is used for every champion.
+
+Not included: K'Sante's Q is ready at once when he had 2 stacks before All Out.
 
 ## Summoner spells
 

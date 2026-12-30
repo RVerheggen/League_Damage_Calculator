@@ -271,16 +271,31 @@ function actionDefinition(champion: ChampionDefinition, actionId: string, key: s
 }
 
 /** Ability haste never reaches a full reduction: 100 haste halves the cooldown. */
-function hastened(cooldown: number, { key, cooldownByAttackSpeed: bySpeed }: SpellDefinition, stats: ResolvedStats) {
+function hastened(seconds: number, { key, cooldownByAttackSpeed: bySpeed, cooldownByResistance: byResistance, cooldownByStacks: byStacks, cooldownIgnoresHaste }: SpellDefinition, stats: ResolvedStats, inputs: ScenarioV2["attacker"]["inputs"]) {
+  let cooldown = seconds;
+  if (byResistance) cooldown -= (cooldown - byResistance.least) * Math.min(1, ((stats.bonusArmor ?? 0) + (stats.bonusMagicResist ?? 0)) / byResistance.at);
+  if (byStacks) cooldown *= (1 - byStacks.share) ** Math.floor(Math.max(0, Number(inputs[byStacks.input] ?? 0)) / byStacks.per);
   if (bySpeed) return cooldown * (1 - Math.min(bySpeed.most, bySpeed.share * (stats.bonusAttackSpeed ?? 0)));
+  if (cooldownIgnoresHaste) return cooldown;
   return cooldown * 100 / (100 + (stats.abilityHaste ?? 0) + ((key === "R" ? stats.ultimateHaste : stats.basicHaste) ?? 0));
 }
 
-function cooldownValues(champion: ChampionDefinition, ranks: Record<string, number>, stats: ResolvedStats) {
+function cooldownValues(champion: ChampionDefinition, { abilityRanks: ranks, inputs }: ScenarioV2["attacker"], stats: ResolvedStats) {
   return Object.fromEntries(champion.spells.flatMap((spell) => {
     const seconds = rankValue(spell.cooldown, Math.max(1, ranks[spell.key] ?? 1));
-    return [[`cooldown:${spell.key}`, hastened(seconds, spell, stats)], [`base-cooldown:${spell.key}`, seconds]];
+    const real = hastened(seconds, spell, stats, inputs);
+    return [[`cooldown:${spell.key}`, real], [`base-cooldown:${spell.key}`, seconds], [`cooldown-share:${spell.key}`, seconds > 0 ? real / seconds : 1]];
   }));
+}
+
+const DIRECTIONS = ["up", "right", "down", "left"];
+/** The direction a step names, or else the one that is ready first for a cast and last for a refresh. */
+function directionOf(ability: string, chosen: unknown, readyAt: Record<string, number>, pick: "first" | "last") {
+  const keys = DIRECTIONS.map((direction) => `${ability}:${direction}`);
+  const named = keys[DIRECTIONS.indexOf(String(chosen))];
+  if (named) return named;
+  const order = [...keys].sort((left, right) => (readyAt[left] ?? 0) - (readyAt[right] ?? 0));
+  return order.at(pick === "first" ? 0 : -1)!;
 }
 
 function applyMultipliers(damage: DamageVector, state: EffectRuntimeState, timestamp: number, from?: DamageOrigin) {
@@ -715,7 +730,7 @@ export function simulate(
     let attackValues: Record<string, number> = {};
     const sharedEventValues: Record<string, boolean | number | string> = {
       averaged: scenario.randomnessMode === "expected",
-      ...cooldownValues(attackerChampion, scenario.attacker.abilityRanks, attacker),
+      ...cooldownValues(attackerChampion, scenario.attacker, attacker),
       hitCount: Math.max(1, Number(action.parameters.hitCount ?? 1)),
       ranged: attackerChampion.stats.attackRange > 300,
       conquerorStacks: attackerChampion.stats.attackRange > 300 && action.kind === "attack" ? 1 : 2,
@@ -847,12 +862,14 @@ export function simulate(
         formula = `${spell.name} is passive and cannot be cast.`;
       } else {
         source = definition.sourceId;
-        const cooldown = hastened(rankValue(spell.cooldown, rank), spell, attacker);
-        const readyAt = runtime.cooldownReadyAt[source] ?? 0;
+        const cooldown = hastened(rankValue(spell.cooldown, rank), spell, attacker, scenario.attacker.inputs);
+        const direction = spell.directions ? directionOf(source, action.parameters.direction, runtime.cooldownReadyAt, "first") : undefined;
+        const readyAt = Math.max(runtime.cooldownReadyAt[source] ?? 0, direction ? runtime.cooldownReadyAt[direction] ?? 0 : 0);
         // Damage that something else sets off is not a cast.
         const continuesCast = action.causedBy !== undefined || (spell.damage?.recasts?.some((condition) => matchesCondition(condition, action.parameters, spell.actionParameters ?? [])) ?? false);
         if (!continuesCast && timestamp < readyAt) stepWarnings.push(`${spell.name} was used ${(readyAt - timestamp).toFixed(2)} seconds before its modeled cooldown ended. Sandbox execution continued.`);
         if (!continuesCast && definition.cooldownPolicy !== "consume-or-expire") runtime.cooldownReadyAt[source] = timestamp + cooldown;
+        if (spell.directions && direction) runtime.cooldownReadyAt[direction] = timestamp + rankValue(spell.directions.cooldown, rank) / (1 + spell.directions.hastePerAttackSpeed * (attacker.bonusAttackSpeed ?? 0));
         const critChance = scenario.randomnessMode === "expected" ? Math.max(0, Math.min(100, attacker.critChance)) / 100 : null;
         const strike = (targetHealth: number) => genericAbilityDamage(spell, rank, attacker, defender, targetHealth, scenario.attacker.level, Math.max(1, Number(action.parameters.hitCount ?? 1)), scenario.attacker.inputs, action.parameters, critChance, scenario.attacker.abilityRanks);
         // Effects of the cast that already reach the target.
@@ -870,6 +887,7 @@ export function simulate(
         };
         const shield = action.outcome !== "miss" && runtime.spellShields.defender && reaches() ? runtime.spellShields.defender : undefined;
         const missed = action.outcome === "miss" || Boolean(shield);
+        if (spell.refreshesDirectionOf && !missed) runtime.cooldownReadyAt[directionOf(source.replace(/[^:]+$/, spell.refreshesDirectionOf), action.parameters.direction, runtime.cooldownReadyAt, "last")] = timestamp;
         if (shield) {
           delete runtime.spellShields.defender;
           triggers.push({ source: shield.source, label: shield.label, kind: "state", preMitigation: emptyDamage(), postMitigation: emptyDamage(), note: `Stopped ${spell.name} and everything it would have started.` });

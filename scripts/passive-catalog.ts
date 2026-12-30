@@ -11,6 +11,11 @@ const attackDamage = stat("totalAttackDamage");
 const floor = (node: FormulaNode): FormulaNode => ({ type: "floor", node });
 const per = (context: PassiveContext, name: string) => literal(1 / context.number(name));
 const chosen = (key: string, fallback: number): FormulaNode => ({ type: "input", key, fallback });
+/** The direction of a dash. `src/domain/simulate.ts` keeps a cooldown for each of them. */
+const direction = (free: string, summary: string): PassiveFragment => custom((context) => ({
+  summary, template: "cooldown-modifier", triggers: [],
+  parameters: [{ on: [context.key.split(":").at(-1)!], definition: { id: "direction", type: "select", label: "Direction", defaultValue: "any", options: [["any", free], ["up", "Up"], ["right", "Right"], ["down", "Down"], ["left", "Left"]].map(([value, label]) => ({ value, label })) } }],
+}));
 const bonusMoveSpeed = enter("Bonus move speed", "Move speed above the champion's base value.", { id: "BonusMoveSpeed", max: 1000, step: 5 });
 /** Doubled critical strike chance with weaker critical strikes, where chance above 100% becomes attack damage. */
 const intent = (attackDamageName: string): PassiveFragment[] => [
@@ -481,7 +486,15 @@ export const abilityStateCatalog: Record<string, PassiveFragment[]> = {
     ] };
   })],
   "1:E": [guard("ShieldBlockTotal", { setting: used, lasts: "ShieldDuration" })],
-  "2:Q": [afterwards(shred("armor", "ShredAmount", "DebuffDuration", { on: ["Q"] }))],
+  "2:Q": [
+    afterwards(shred("armor", "ShredAmount", "DebuffDuration", { on: ["Q"] })),
+    // The files give the wait after the pickup. The wiki adds that it counts from the landing of the axe, so any early pickup ends the same.
+    custom((context) => ({
+      summary: `${context.name} Cooldown: ready after ${context.number("MinimumCooldown")} seconds when Olaf picks up the axe`, template: "cooldown-modifier",
+      parameters: [{ on: ["Q"], definition: { id: "passiveAxePickedUp", type: "boolean", label: "Axe picked up", defaultValue: false } }],
+      triggers: at(context, "pickup", ["cast:Q"], 15, [{ type: "cooldown-modifier", sourceId: context.key, mode: "at-most", formula: product(context.value("MinimumCooldown"), event("cooldown-share:Q")), label: `${context.name} Cooldown` }], [picked("passiveAxePickedUp")]),
+    })),
+  ],
   "2:W": [
     gain("attackSpeed", "Attackspeed", { on: ["cast:W"], within: "Duration" }),
     guard((context) => ({ type: "min", nodes: [context.value("MaxShieldCalc"), sum(context.value("BaseShield"), product(context.value("ShieldPercMissingHP"), stat("missingHealthShare"), ownMaxHealth))] }), { setting: used, lasts: "ShieldDuration" }),
@@ -1051,6 +1064,8 @@ export const abilityStateCatalog: Record<string, PassiveFragment[]> = {
   ],
   "18:E": [aside("The passive part only hits enemies around a target that dies.")],
   "20:R": [guard("TotalShieldAmount", { setting: { ...used, description: "Has just started the channel." }, lasts: "ChannelDuration" })],
+  "200:Q": [direction("Any that is ready", "Every direction has a cooldown of its own")],
+  "200:W": [direction("That of the last dash", "A hit makes one direction of Void Surge ready again")],
   "200:E": [reduction("DRPercent", "TotalDuration")],
   "200:R": [
     custom((context) => {

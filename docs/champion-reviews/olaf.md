@@ -27,7 +27,7 @@ All values come from the patch data.
 
 ## Q - Undertow
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 6a047d5fb1707c28b87068ec203bd68994f9226afe0b1554542f9061a87a628a
 
@@ -36,7 +36,7 @@ Description signature: 6a047d5fb1707c28b87068ec203bd68994f9226afe0b1554542f9061a
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Every hit of this ability can be chosen. Not included yet: The shorter cooldown after picking up the axe is not included. All values come from the patch data.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. All values come from the patch data. Set "Axe picked up" on a combo step. All values come from the patch data.
 
 ### Undertow Damage
 
@@ -44,19 +44,9 @@ Every hit of this ability can be chosen. Not included yet: The shorter cooldown 
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: Every hit of this ability can be chosen.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
 All damage parts come from the patch data.
-
-### Undertow Other Effects
-
-- Relevance: attacker
-- Disposition: custom
-- Coverage: unsupported
-- Template or handler: champion:2:Q:review-required
-- Reason: Not included yet: The shorter cooldown after picking up the axe is not included.
-
-The shorter cooldown after picking up the axe is not included.
 
 ### Undertow Armor Reduction
 
@@ -67,6 +57,16 @@ The shorter cooldown after picking up the axe is not included.
 - Reason: All values come from the patch data.
 
 20%
+
+### Undertow Cooldown
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: cooldown-modifier
+- Reason: Set "Axe picked up" on a combo step. All values come from the patch data.
+
+ready after 2.5 seconds when Olaf picks up the axe
 
 ## W - Tough It Out
 

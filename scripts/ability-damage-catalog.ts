@@ -1,4 +1,4 @@
-import { byMissingHealth, charge, choose, covered, either, extra, fused, gap, hit, option, recast, repeat, repeatable, reviewed, seconds, stacks, type Fragment, type Over } from "./ability-damage.ts";
+import { byMissingHealth, charge, choose, covered, either, extra, fused, hit, option, recast, repeat, repeatable, reviewed, seconds, stacks, type Fragment, type Over } from "./ability-damage.ts";
 import { chargeStartsAt, missingHealthStopsAt, onHitShares } from "./wiki-values.ts";
 
 /**
@@ -276,13 +276,13 @@ export const abilityDamageCatalog: Record<string, Fragment[]> = {
   "18:E": [...fused("ActiveDamage", "ActiveDuration"), stacks("ActiveDamage*ActivePerStackAmp", "Bomb stacks", "ActiveMaxStacks", { label: "Bomb stacks", over: { afterInput: "seconds" } })],
   "19:Q": [hit("BaseBiteDamage + TargetPercentHPDamage%max"), reviewed()],
   "19:R": [hit("DamageCumulative", { onHit: 1, over: { lasts: "RDuration", ticks: /attacks that champion (\d) times/ } }), reviewed()],
-  "2:Q": [hit("TotalDamage"), reviewed("The shorter cooldown after picking up the axe is not included.")],
+  "2:Q": [hit("TotalDamage"), reviewed()],
   "2:E": [hit("TotalDamage")],
   "20:W": [charge("NoImpactSnowballDamage", "MaximumSnowballDamage")],
   "20:E": [repeat("TotalSnowballDamage", "Snowballs", 9), extra("root", "Final root", "TotalRootDamage", true, { over: { after: "TotalSpellDuration" } })],
   "20:R": [charge("MinDamage", "MaximumDamage", "Charge", { type: "magic", over: { charged: "ChannelDuration" } })],
-  "200:Q": [hit("BaseDamage", { crit: "BaseDamage*#totalCritDamage" }), reviewed("The separate cooldown of each direction is not included.")],
-  "200:W": [hit("Damage"), reviewed("It makes one direction of Void Surge ready again. The separate cooldowns of those directions are not included.")],
+  "200:Q": [hit("BaseDamage", { crit: "BaseDamage*#totalCritDamage" }), reviewed()],
+  "200:W": [hit("Damage"), reviewed()],
   "200:E": [repeat("DamagePerStrike", "Strikes", "TotalStrikes", { to: "MaxDamagePerStrikeTooltip", onHit: "OnHitRatio", onHitTo: "OnHitRatio*^MissingHealthMult", over: { lasts: "TotalDuration" } })],
   "200:R": [hit("TotalExplosionDamage + MissingHealthDamage%missing")],
   "202:R": [choose("shot", "Shot", [{ value: "first", label: "First", parts: [byMissingHealth("DamageCalc", "MaxIncreaseCalc")] }, { value: "next", label: "Second or third", parts: [byMissingHealth("DamageCalc", "MaxIncreaseCalc")], recast: true }, { value: "fourth", label: "Fourth", parts: [byMissingHealth("DamageCalc*FourthShotMultiplier", "MaxIncreaseCalc*FourthShotMultiplier")], recast: true }])],
@@ -387,7 +387,7 @@ export const abilityDamageCatalog: Record<string, Fragment[]> = {
   "429:E": [repeat("AdditionalDamage", "Spears", "MaxSpears", { first: "NormalDamage", start: 1 })],
   "43:W": [hit("InitialDamage"), extra("tether", "Tether completes", "InitialDamage", true, { over: { after: "TetherDuration" } })],
   "43:R": [option("field", "Inner Flame field detonates", true)],
-  "45:W": [hit("TotalDamage", { over: { after: "ImpactDelay" } }), reviewed("The cooldown, which gets shorter with Phenomenal Evil, is not included.")],
+  "45:W": [hit("TotalDamage", { over: { after: "ImpactDelay" } }), reviewed()],
   "45:R": [byMissingHealth("MinDamage", "MaxDamage", /below (\d+)% Health/)],
   "48:R": [hit("TotalPercentHPDamage%max", { over: { lasts: "DurationOfDrainForTooltip", ticks: "NumberOfTicks", upfront: "PercentOfDamageAndShredUpfront" } })],
   "498:Q": [repeat("TotalDamage", "Daggers", /throws (\w+) daggers/)],
@@ -554,7 +554,7 @@ export const abilityDamageCatalog: Record<string, Fragment[]> = {
   "893:Q": [recast([hit("Damage")], [byMissingHealth("{f7c018c7}", "Q2DamageMax", undefined, { type: "magic" })])],
   "895:Q": [hit("DamageCalc")],
   "895:R": [hit("DamagePerTickCalcTooltip", { over: { ticks: "NumTicks", every: "TickDelay", now: true } }), extra("burst", "Final burst", "DamageCalc", true, { over: { after: /over (\d) second/ } })],
-  "897:Q": [hit("BaseDamage"), gap("The cooldown also gets shorter with armor and magic resist. That is not included.")],
+  "897:Q": [hit("BaseDamage"), reviewed()],
   "897:W": [
     hit("BaseDamage + TotalMaxHealthDamage%max"), option("passiveAllOut", "All Out", false), {
       options: [{ id: "chargePercent", type: "number", label: "Charge", min: 0, max: 100, step: 5, defaultValue: 100, when: [{ parameter: "passiveAllOut", values: [true] }] }],

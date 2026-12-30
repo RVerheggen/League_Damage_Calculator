@@ -37,7 +37,7 @@ All values come from the patch data. Set "All Out" on a combo step. All values c
 
 ## Q - Ntofo Strikes
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 4223fbf71d1794a8d7bb93a44b438ad74a95fc2cad3e8cbf08ff1d5750d0713d
 
@@ -46,7 +46,7 @@ Description signature: 4223fbf71d1794a8d7bb93a44b438ad74a95fc2cad3e8cbf08ff1d575
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Every hit of this ability can be chosen. Not included yet: The cooldown also gets shorter with armor and magic resist. That is not included. All values come from the patch data.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. All values come from the patch data.
 
 ### Ntofo Strikes Damage
 
@@ -54,19 +54,9 @@ Every hit of this ability can be chosen. Not included yet: The cooldown also get
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: Every hit of this ability can be chosen.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
 All damage parts come from the patch data.
-
-### Ntofo Strikes Other Effects
-
-- Relevance: attacker
-- Disposition: custom
-- Coverage: unsupported
-- Template or handler: champion:897:Q:review-required
-- Reason: Not included yet: The cooldown also gets shorter with armor and magic resist. That is not included.
-
-The cooldown also gets shorter with armor and magic resist. That is not included.
 
 ### Ntofo Strikes Cooldown
 

@@ -2921,7 +2921,7 @@
         "ImpactDelay": "1.2",
         "BaseCooldown": "8",
         "formula:TotalDamage": "sum(ranked,product({\"type\":\"stat\",\"key\":\"totalAbilityPower\"},ranked))",
-        "Cooldown": "0"
+        "Cooldown": "8"
       }
     },
     "champion:45:R": {

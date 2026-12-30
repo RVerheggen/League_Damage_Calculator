@@ -60,7 +60,7 @@ Also open: on-hit effects at reduced strength.
 
 ## W - Meditate
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: 743f466be8b3c0d4d198201e25d80d9f0d949090ec4be94e186944fddff3a053
 
@@ -69,17 +69,17 @@ Description signature: 743f466be8b3c0d4d198201e25d80d9f0d949090ec4be94e186944fdd
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
+Set "Meditate" on the champion. All values come from the patch data.
 
-### Meditate Remaining Combat Behavior
+### Meditate Damage Reduction
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
+- Coverage: modeled
 - Template or handler: conditional-amplifier
-- Reason: The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
+- Reason: Set "Meditate" on the champion. All values come from the patch data.
 
-Master Yi channels, restoring Health over seconds. This healing is increased by up to % based on Master Yi's missing Health. While channeling and for seconds afterwards, he takes reduced damage, decreased to % after the first seconds.
+less damage taken while channeling, most of all in the first moment
 
 ## E - Wuju Style
 
@@ -110,7 +110,7 @@ Value bindings: WujuStyle.BaseDamage, WujuStyle.ADRatio, WujuStyle.Duration
 
 ## R - Highlander
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: 1e60d40b3eaf5659f36f8d2bb4cb6263fa73975578346e36e60b4bb35a3440f1
 
@@ -119,14 +119,24 @@ Description signature: 1e60d40b3eaf5659f36f8d2bb4cb6263fa73975578346e36e60b4bb35
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the timed-stat-modifier family, but a complete reviewed binding has not been compiled yet.
+All values come from the patch data. The rest needs a champion takedown.
 
-### Highlander Remaining Combat Behavior
+### Highlander Attack speed
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
+- Coverage: modeled
 - Template or handler: timed-stat-modifier
-- Reason: The full patch description is retained and assigned to the timed-stat-modifier family, but a complete reviewed binding has not been compiled yet.
+- Reason: All values come from the patch data.
 
-Passive: Champion takedowns reduce the remaining Cooldown of Master Yi's basic Abilities by %. Active: Master Yi enters a trance, gaining % Move Speed, % Attack Speed, and immunity to Slows for seconds. Champion takedowns extend the duration of this Ability by seconds.
+25 / 45 / 65 / 85 / 105%
+
+### Highlander
+
+- Relevance: neither
+- Disposition: out-of-scope
+- Coverage: out-of-scope
+- Template or handler: none
+- Reason: This does not change the damage of a combo.
+
+The rest needs a champion takedown.

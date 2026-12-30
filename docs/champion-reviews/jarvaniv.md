@@ -60,7 +60,7 @@ Jarvan extends his lance, dealing physical damage and removing % Armor for secon
 
 ## W - Golden Aegis
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: 550560ea054ef51ac1cbec98adc4e57b0bca66d343664b194f763af4353ae89d
 
@@ -69,17 +69,17 @@ Description signature: 550560ea054ef51ac1cbec98adc4e57b0bca66d343664b194f763af43
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet.
+Set "Golden Aegis" on the champion. All values come from the patch data.
 
-### Golden Aegis Remaining Combat Behavior
+### Golden Aegis Shield
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
+- Coverage: modeled
 - Template or handler: shield-with-lockout
-- Reason: The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet.
+- Reason: Set "Golden Aegis" on the champion. All values come from the patch data.
 
-Jarvan summons an aegis, Slowing nearby enemies by % for seconds and granting him a Shield, increased by for each enemy champion hit.
+60 / 80 / 100 / 120 / 140 + 70% bonus AD + 1.3% total health
 
 ## E - Demacian Standard
 

@@ -103,7 +103,7 @@ Lucian fires a shot that explodes at the end of its range or on the first enemy 
 
 ## E - Relentless Pursuit
 
-Coverage: unsupported
+Coverage: out-of-scope
 
 Description signature: 84a2040fc8e2edb1b4df12d38965721cfbe4df0e0764c4ad23d4ba4b3d3a2b35
 
@@ -112,17 +112,17 @@ Description signature: 84a2040fc8e2edb1b4df12d38965721cfbe4df0e0764c4ad23d4ba4b3
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the cooldown-modifier family, but a complete reviewed binding has not been compiled yet.
+It only dashes. The empowered attack that follows belongs to the passive.
 
-### Relentless Pursuit Remaining Combat Behavior
+### Relentless Pursuit
 
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: cooldown-modifier
-- Reason: The full patch description is retained and assigned to the cooldown-modifier family, but a complete reviewed binding has not been compiled yet.
+- Relevance: neither
+- Disposition: out-of-scope
+- Coverage: out-of-scope
+- Template or handler: none
+- Reason: This does not change the damage of a combo.
 
-Lucian dashes. Cooldown is reduced by second whenever Lucian hits an enemy with Lightslinger ( seconds for champions).
+It only dashes. The empowered attack that follows belongs to the passive.
 
 ## R - The Culling
 

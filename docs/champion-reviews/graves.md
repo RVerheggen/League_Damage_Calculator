@@ -83,7 +83,7 @@ Graves creates a cloud of black smoke for 4 seconds, Slowing enemies inside by %
 
 ## E - Quickdraw
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: 4cf45a09672e02c19f9abe85a7a1b10eba01ae94ba85aa77dafe4a3d2a86acac
 
@@ -92,17 +92,37 @@ Description signature: 4cf45a09672e02c19f9abe85a7a1b10eba01ae94ba85aa77dafe4a3d2
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the resistance-modifier family, but a complete reviewed binding has not been compiled yet.
+All values come from the patch data.
 
-### Quickdraw Remaining Combat Behavior
+### Quickdraw Armor
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: resistance-modifier
-- Reason: The full patch description is retained and assigned to the resistance-modifier family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: All values come from the patch data.
 
-Graves dashes and reloads one Shell into his shotgun. He also gains a stack for seconds (max stacks) or two stacks if he dashes towards an enemy champion. Stacks grant him Armor and Magic Resist. Stacks are refreshed when damaging a non-minion. Each bullet hit from Graves' Attacks reduces this Ability's Cooldown by seconds.
+(number of true grit) x 7 / 10 / 13 / 16 / 19
+
+### Quickdraw Magic resist
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: All values come from the patch data.
+
+(number of true grit) x 3.5 / 5 / 6.5 / 8 / 9.5
+
+### Quickdraw Cooldown
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: cooldown-modifier
+- Reason: All values come from the patch data.
+
+E is ready 0.5 seconds sooner per hit
 
 ## R - Collateral Damage
 

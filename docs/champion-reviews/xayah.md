@@ -50,7 +50,7 @@ All damage parts come from the patch data.
 
 ## W - Deadly Plumage
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: 42d6480a4fdef54cbf44e3d72576a1b4161e942f69a1410c1e9802630c0deac3
 
@@ -59,37 +59,27 @@ Description signature: 42d6480a4fdef54cbf44e3d72576a1b4161e942f69a1410c1e9802630
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Deadly Plumage is damage-relevant and mapped to timed-on-hit plus multi-hit-action behavior. Each attack during the buff fires a secondary blade and gains attack speed.
+All values come from the patch data.
 
-### Deadly Plumage Secondary Blades
+### Deadly Plumage Attack speed
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: timed-on-hit
-- Reason: The runtime needs a repeated secondary attack packet with explicit proc policy before this can compile.
-
-For the buff duration, each basic attack fires a secondary blade for a share of attack damage.
-
-### Deadly Plumage Attack Speed
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
+- Coverage: modeled
 - Template or handler: timed-stat-modifier
-- Reason: The attack-speed value and duration still need reviewed patch bindings.
+- Reason: All values come from the patch data.
 
-The cast grants timed attack speed.
+35 / 40 / 45 / 50 / 55%
 
-### Deadly Plumage Movement
+### Deadly Plumage - Second Blade
 
-- Relevance: neither
-- Disposition: out-of-scope
-- Coverage: out-of-scope
-- Template or handler: none
-- Reason: Movement does not change manually selected hit timing or damage.
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: on-hit
+- Reason: All values come from the patch data.
 
-Hitting a champion grants movement speed.
+25% total AD
 
 ## E - Bladecaller
 

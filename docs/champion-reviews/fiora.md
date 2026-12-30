@@ -93,7 +93,7 @@ Fiora parries all incoming damage, disables, and negative effects for seconds, t
 
 ## E - Bladework
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: f92dd03e511b2774fe5ac8c4c5dc673cf57c6b215cf2ce308c3cf7bc70c1d8cf
 
@@ -102,21 +102,31 @@ Description signature: f92dd03e511b2774fe5ac8c4c5dc673cf57c6b215cf2ce308c3cf7bc7
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The next two attacks have distinct first and second outcomes. The source is assigned to the limited-attack-state family, but a complete reviewed binding has not been compiled yet.
+All values come from the patch data.
 
-### Bladework Remaining Combat Behavior
+### Bladework - First Attack
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
+- Coverage: modeled
 - Template or handler: limited-attack-state
-- Reason: The next two attacks have distinct first and second outcomes. The source is assigned to the limited-attack-state family, but a complete reviewed binding has not been compiled yet.
+- Reason: All values come from the patch data.
 
-Fiora gains % Attack Speed for her next two Attacks. The first Attack Slows by % for second. The second Attack always critically strikes for % damage.
+100% total AD
+
+### Bladework - Second Attack
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: limited-attack-state
+- Reason: All values come from the patch data.
+
+160 / 170 / 180 / 190 / 200% total AD. Bladework - Second Attack attack speed: 50 / 60 / 70 / 80 / 90%
 
 ## R - Grand Challenge
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: dd0f9d357511d7053663bdd0cf2320a44cf3f2eb331035412c02ea3af8987c6e
 
@@ -125,14 +135,14 @@ Description signature: dd0f9d357511d7053663bdd0cf2320a44cf3f2eb331035412c02ea3af
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the scheduled-damage family, but a complete reviewed binding has not been compiled yet.
+Turn on "Hits a vital" for every hit on one of the four Vitals.
 
-### Grand Challenge Remaining Combat Behavior
+### Grand Challenge
 
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: scheduled-damage
-- Reason: The full patch description is retained and assigned to the scheduled-damage family, but a complete reviewed binding has not been compiled yet.
+- Relevance: both
+- Disposition: custom
+- Coverage: modeled
+- Template or handler: none
+- Reason: Turn on "Hits a vital" for every hit on one of the four Vitals.
 
-Passive: Duelist's Dance Move Speed bonus is increased to %. Active: Fiora reveals all four Vitals on a champion for a max of max Health true damage and gains Duelist's Dance's Move Speed bonus while near the target. If Fiora strikes all four Vitals within seconds or if the target dies after she has hit at least one, Fiora restores Health per second to surrounding allied champions for seconds.
+Turn on "Hits a vital" for every hit on one of the four Vitals.

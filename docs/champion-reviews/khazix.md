@@ -116,7 +116,7 @@ Kha'Zix leaps, dealing physical damage upon landing.
 
 ## R - Void Assault
 
-Coverage: unsupported
+Coverage: out-of-scope
 
 Description signature: 39b155125b75c458bec73c96e8345bb9c690217ffe912c3494ecebe399e4416e
 
@@ -125,14 +125,14 @@ Description signature: 39b155125b75c458bec73c96e8345bb9c690217ffe912c3494ecebe39
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the cooldown-modifier family, but a complete reviewed binding has not been compiled yet.
+It only turns invisible. Turn on "Unseen by the target" on the attack that follows.
 
-### Void Assault Remaining Combat Behavior
+### Void Assault
 
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: cooldown-modifier
-- Reason: The full patch description is retained and assigned to the cooldown-modifier family, but a complete reviewed binding has not been compiled yet.
+- Relevance: neither
+- Disposition: out-of-scope
+- Coverage: out-of-scope
+- Template or handler: none
+- Reason: This does not change the damage of a combo.
 
-Active: Kha'Zix becomes Invisible for seconds and gains % Move Speed. Kha'zix may Recast this Ability once within seconds. Passive: Leveling up this Ability allows Kha'zix to Evolve one of his Abilities, granting it additional effects.Taste Their Fear: Gain Ability range, Attack range, and lowers Cooldown by % against Isolated targets.Void Spike: Fires 3 spikes and Slows by %, increased against Isolated targets.Leap: Increased range and refreshes Cooldown on champion takedown.Void Assault: Invisibility duration lasts seconds and gains second Recast.
+It only turns invisible. Turn on "Unseen by the target" on the attack that follows.

@@ -27,7 +27,7 @@ All values come from the patch data.
 
 ## Q - Three Talon Strike
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: 9b2cfd13b8cdc6d5e652eb8e25331236b8d0cc6600d607c81c0490f1f4c129ae
 
@@ -36,17 +36,27 @@ Description signature: 9b2cfd13b8cdc6d5e652eb8e25331236b8d0cc6600d607c81c0490f1f
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Three attacks add damage and cooldown reduction, with a separate third-hit result. The source is assigned to the limited-attack-state family, but a complete reviewed binding has not been compiled yet.
+All values come from the patch data.
 
-### Three Talon Strike Remaining Combat Behavior
+### Three Talon Strike
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
+- Coverage: modeled
 - Template or handler: limited-attack-state
-- Reason: Three attacks add damage and cooldown reduction, with a separate third-hit result. The source is assigned to the limited-attack-state family, but a complete reviewed binding has not been compiled yet.
+- Reason: All values come from the patch data.
 
-Xin Zhao's next 3 Attacks deal an additional physical damage and reduces his other Ability's Cooldowns by 1 second. The third Attack also Knocks Up for seconds.
+15 / 30 / 45 / 60 / 75 + 45% bonus AD
+
+### Three Talon Strike Cooldown
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: cooldown-modifier
+- Reason: All values come from the patch data.
+
+W, E, R are ready 1 seconds sooner
 
 ## W - Wind Becomes Lightning
 

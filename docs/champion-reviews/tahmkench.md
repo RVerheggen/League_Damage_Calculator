@@ -93,7 +93,7 @@ Dive down and then re-appear at target location, dealing magic damage and Knock 
 
 ## E - Thick Skin
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: 160f1b8aa2a4ed61792a7ec87f49e6109cf1ea298e3fff7b20379ce46f98a81e
 
@@ -102,17 +102,17 @@ Description signature: 160f1b8aa2a4ed61792a7ec87f49e6109cf1ea298e3fff7b20379ce46
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet.
+All values come from the patch data.
 
-### Thick Skin Remaining Combat Behavior
+### Thick Skin Shield
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
+- Coverage: modeled
 - Template or handler: shield-with-lockout
-- Reason: The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet.
+- Reason: All values come from the patch data.
 
-Passive: % of damage Tahm Kench takes is stored by his Thick Skin, increased to % if there are at least nearby enemy champions. If Kench has not taken damage within seconds, Thick Skin will rapidly be consumed to heal Tahm for of its value. Active: Convert all your stored Thick Skin into a Shield, lasting seconds.
+number of grey health
 
 ## R - Devour
 

@@ -83,7 +83,7 @@ Gangplank consumes a large amount of citrus fruit, removing all Disabling effect
 
 ## E - Powder Keg
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: 75b0c1436bc5a023ccb1a3fde88a4ba2f2ef27c64965dd0bf73e1841a74cb4b7
 
@@ -92,17 +92,17 @@ Description signature: 75b0c1436bc5a023ccb1a3fde88a4ba2f2ef27c64965dd0bf73e1841a
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
+Set "Hits through a powder keg" on a combo step. All values come from the patch data.
 
-### Powder Keg Remaining Combat Behavior
+### Exploding Keg
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: stacking-proc
-- Reason: The full patch description is retained and assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: limited-attack-state
+- Reason: Set "Hits through a powder keg" on a combo step. All values come from the patch data.
 
-Gangplank places a powder keg that can be attacked by Gangplank and enemy champions for seconds. When an enemy destroys it, the keg is defused. When Gangplank destroys it, it explodes, Slowing by % for seconds and dealing the Attack's damage, ignoring % Armor. Champions take an additional physical damage. Keg health decays every seconds. Keg explosions detonate other kegs with overlapping blast zones, but don't deal damage to the same target more than once. Keg explosions triggered by Parrrley will grant the bonus gold for targets killed.
+the attack or Parrrley that sets it off deals extra physical damage and ignores part of the target's armor
 
 ## R - Cannon Barrage
 

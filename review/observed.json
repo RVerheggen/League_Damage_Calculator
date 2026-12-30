@@ -37,6 +37,22 @@
         "formula:MaxLifeSteal": "sum({\"type\":\"level-interpolation\",\"start\":0.08,\"end\":0.25})"
       }
     },
+    "champion:2:W": {
+      "name": "Olaf W - Tough It Out",
+      "binding": "bound",
+      "description": "Olaf gains % Attack Speed for seconds, and plus % missing Health Shield (up to a maximum of Shield below % Health) for seconds.",
+      "values": {
+        "Attackspeed": "0.4 / 0.5 / 0.6 / 0.7 / 0.8",
+        "Duration": "5",
+        "ShieldPercMissingHP": "0.175",
+        "ShieldDuration": "2.5",
+        "BaseShield": "10 / 40 / 70 / 100 / 130",
+        "ThresholdForMax": "0.3",
+        "formula:ShieldCalc": "sum(ranked,product({\"type\":\"stat\",\"key\":\"totalUnknownStat16\"},product({\"type\":\"stat\",\"key\":\"totalMaxHealth\"},ranked)))",
+        "formula:MaxShieldCalc": "sum(ranked,product({\"type\":\"stat\",\"key\":\"totalMaxHealth\"},product(ranked,sum({\"type\":\"literal\",\"value\":1},product({\"type\":\"literal\",\"value\":-1},ranked)))))",
+        "Cooldown": "16 / 15 / 14 / 13 / 12"
+      }
+    },
     "champion:2:R": {
       "name": "Olaf R - Ragnarok",
       "binding": "bound",
@@ -129,6 +145,20 @@
         "Cooldown": "6"
       }
     },
+    "champion:4:E": {
+      "name": "Twisted Fate E - Stacked Deck",
+      "binding": "bound",
+      "description": "Passive: Twisted Fate gains % Attack Speed and every 4th Attack deals an additional magic damage.",
+      "values": {
+        "AttackSpeedBonus": "15 / 25 / 35 / 45 / 55",
+        "Damage": "65 / 90 / 115 / 140 / 165",
+        "APRatio": "0.4",
+        "BonusADRatio": "0.2",
+        "TowerEffectiveness": "0.5",
+        "formula:BonusDamage": "sum(ranked,product({\"type\":\"stat\",\"key\":\"bonusAttackDamage\"},ranked),product({\"type\":\"stat\",\"key\":\"totalAbilityPower\"},ranked))",
+        "Cooldown": "0"
+      }
+    },
     "champion:5:P": {
       "name": "Xin Zhao P - Determination",
       "binding": "bound",
@@ -138,6 +168,18 @@
         "formula:TotalHealing": "sum(product({\"type\":\"stat\",\"key\":\"totalMaxHealth\"},sum({\"type\":\"level-breakpoints\",\"base\":0.02,\"initialPerLevel\":0,\"breakpoints\":[{\"level\":6,\"perLevel\":0,\"bonus\":0.015},{\"level\":11,\"perLevel\":0,\"bonus\":0.015}]})),product({\"type\":\"stat\",\"key\":\"totalAbilityPower\"},sum({\"type\":\"level-breakpoints\",\"base\":0.4,\"initialPerLevel\":0,\"breakpoints\":[{\"level\":6,\"perLevel\":0,\"bonus\":0.1},{\"level\":11,\"perLevel\":0,\"bonus\":0.2}]})))",
         "formula:HealHPRatio": "sum({\"type\":\"level-breakpoints\",\"base\":0.02,\"initialPerLevel\":0,\"breakpoints\":[{\"level\":6,\"perLevel\":0,\"bonus\":0.015},{\"level\":11,\"perLevel\":0,\"bonus\":0.015}]})",
         "formula:HealAPRatio": "sum({\"type\":\"level-breakpoints\",\"base\":0.4,\"initialPerLevel\":0,\"breakpoints\":[{\"level\":6,\"perLevel\":0,\"bonus\":0.1},{\"level\":11,\"perLevel\":0,\"bonus\":0.2}]})"
+      }
+    },
+    "champion:5:Q": {
+      "name": "Xin Zhao Q - Three Talon Strike",
+      "binding": "bound",
+      "description": "Xin Zhao's next 3 Attacks deal an additional physical damage and reduces his other Ability's Cooldowns by 1 second. The third Attack also Knocks Up for seconds.",
+      "values": {
+        "BADRatio": "0.45",
+        "BaseDamage": "15 / 30 / 45 / 60 / 75",
+        "KnockUpDuration": "0.75",
+        "formula:BonusDamage": "sum(ranked,product({\"type\":\"stat\",\"key\":\"bonusAttackDamage\"},ranked))",
+        "Cooldown": "7 / 6.5 / 6 / 5.5 / 5"
       }
     },
     "champion:5:W": {
@@ -403,6 +445,27 @@
         "Cooldown": "20 / 19.5 / 19 / 18.5 / 18"
       }
     },
+    "champion:11:W": {
+      "name": "Master Yi W - Meditate",
+      "binding": "bound",
+      "description": "Master Yi channels, restoring Health over seconds. This healing is increased by up to % based on Master Yi's missing Health. While channeling and for seconds afterwards, he takes reduced damage, decreased to % after the first seconds.",
+      "values": {
+        "BaseHeal": "120 / 200 / 280 / 360 / 440",
+        "HealDuration": "4",
+        "MaxMissingHealthPercent": "1",
+        "TickFrequency": "0.5",
+        "DamageReduction": "0.45 / 0.475 / 0.5 / 0.525 / 0.55",
+        "DamageReductionTowerMod": "0.5",
+        "BaseManaCost": "40",
+        "PercentManaCostPerSecond": "0.06",
+        "InitialExtraDR": "0.25 / 0.225 / 0.2 / 0.175 / 0.15",
+        "InitialExtraDRDuration": "0.5",
+        "DRLinger": "0.5",
+        "formula:TotalHeal": "sum(ranked,{\"type\":\"stat\",\"key\":\"totalAbilityPower\",\"coefficient\":1})",
+        "formula:InitialDR": "sum(sum(ranked,ranked))",
+        "Cooldown": "10"
+      }
+    },
     "champion:11:E": {
       "name": "Master Yi E - Wuju Style",
       "binding": "bound",
@@ -414,6 +477,19 @@
         "LegacySwordVFXDuration": "3",
         "formula:TotalDamage": "sum(ranked,product({\"type\":\"stat\",\"key\":\"bonusAttackDamage\"},ranked))",
         "Cooldown": "14"
+      }
+    },
+    "champion:11:R": {
+      "name": "Master Yi R - Highlander",
+      "binding": "bound",
+      "description": "Passive: Champion takedowns reduce the remaining Cooldown of Master Yi's basic Abilities by %. Active: Master Yi enters a trance, gaining % Move Speed, % Attack Speed, and immunity to Slows for seconds. Champion takedowns extend the duration of this Ability by seconds.",
+      "values": {
+        "RDuration": "7",
+        "RASBonus": "25 / 45 / 65 / 85 / 105",
+        "RMSBonus": "40 / 50 / 60 / 70 / 80",
+        "RKillAssistExtension": "7",
+        "RCooldownRefund": "0.7",
+        "Cooldown": "85"
       }
     },
     "champion:12:E": {
@@ -434,6 +510,16 @@
         "formula:TotalDamage": "sum(ranked,product({\"type\":\"stat\",\"key\":\"totalAbilityPower\"},ranked))",
         "formula:AttackBonusDamage": "sum({\"type\":\"level-breakpoints\",\"base\":20,\"initialPerLevel\":15,\"breakpoints\":[]})",
         "Cooldown": "12 / 11.5 / 11 / 10.5 / 10"
+      }
+    },
+    "champion:12:R": {
+      "name": "Alistar R - Unbreakable Will",
+      "binding": "bound",
+      "description": "Alistar immediately cleanses all Disabling effects and takes % reduced damage for seconds.",
+      "values": {
+        "RDuration": "7",
+        "RDamageReduction": "55 / 65 / 75 / 85 / 95",
+        "Cooldown": "120 / 100 / 80 / 120 / 120"
       }
     },
     "champion:13:P": {
@@ -520,6 +606,39 @@
         "Cooldown": "10 / 9.5 / 9 / 8.5 / 8"
       }
     },
+    "champion:15:W": {
+      "name": "Sivir W - Ricochet",
+      "binding": "bound",
+      "description": "For the next seconds, Sivir gains % Attack Speed and her auto attacks are empowered to bounce to additional surrounding enemies dealing physical damage each bounce for up to bounces. These bounces critically strike if the attack generating them does.",
+      "values": {
+        "BounceADRatio": "0.4 / 0.425 / 0.45 / 0.475 / 0.5",
+        "BounceAttacks": "3",
+        "BuffDuration": "4",
+        "MaxBounces": "8",
+        "RicochetAttackSpeed": "0.2 / 0.25 / 0.3 / 0.35 / 0.4",
+        "formula:BounceDamage": "sum(product({\"type\":\"stat\",\"key\":\"totalAttackDamage\"},ranked))",
+        "formula:FirstTargetDamage": "sum({\"type\":\"stat\",\"key\":\"totalAttackDamage\",\"coefficient\":1})",
+        "formula:TotalMaxDamage": "sum(sum({\"type\":\"stat\",\"key\":\"totalAttackDamage\",\"coefficient\":1},product(ranked,product({\"type\":\"stat\",\"key\":\"totalAttackDamage\"},ranked))))",
+        "Cooldown": "12"
+      }
+    },
+    "champion:15:R": {
+      "name": "Sivir R - On The Hunt",
+      "binding": "bound",
+      "description": "Sivir rallies her nearby allies, granting them % Move Speed for seconds. Sivir's attacks against champions while On The Hunt reduce the cooldown of her basic abilities by seconds. Takedowns on recently damaged enemies refreshes the duration of the hunt.",
+      "values": {
+        "HuntAttackSpeed": "0.05 / 0.06 / 0.07 / 0.08 / 0.09",
+        "MaxMS": "0.2 / 0.25 / 0.3 / 0.35 / 0.4",
+        "MinMS": "0.3 / 0.35 / 0.4 / 0.45 / 0.5",
+        "MaxMSDuration": "2 / 3 / 4 / 5 / 6",
+        "UltDuration": "8 / 10 / 12 / 14 / 16",
+        "AuraRange": "1000",
+        "BuffExtension": "8 / 10 / 12 / 14 / 16",
+        "DamagedMarkerDuration": "3",
+        "AttackCooldownRefund": "0.5",
+        "Cooldown": "120 / 100 / 80 / 90 / 90"
+      }
+    },
     "champion:17:P": {
       "name": "Teemo P - Guerrilla Warfare",
       "binding": "bound",
@@ -565,6 +684,36 @@
         "ADRatio": "0.15",
         "APRatio": "0.1",
         "formula:OnHitDamage": "sum({\"type\":\"level-interpolation\",\"start\":6,\"end\":55},product({\"type\":\"stat\",\"key\":\"bonusAttackDamage\"},ranked),product({\"type\":\"stat\",\"key\":\"totalAbilityPower\"},ranked))"
+      }
+    },
+    "champion:19:W": {
+      "name": "Warwick W - Blood Hunt",
+      "binding": "bound",
+      "description": "Passive: Warwick can sense champions below 50% Health, gaining % Move Speed towards them. Spells and attacks against enemies below 50% Health grant % Attack Speed. These effects are increased by 200% against enemies below 25% Health. Active: Warwick can briefly sense all enemies, and gains this Ability's passive effect against the closest champion for 8 seconds, regardless of Health. If no champions are found, this Ability's cooldown is reduced by 30%.",
+      "values": {
+        "PassiveASBonus": "70 / 80 / 90 / 100 / 110",
+        "Duration": "8",
+        "MoveSpeedBonus": "15 / 20 / 25 / 30 / 35",
+        "PassiveMSBonus": "35 / 42.5 / 50 / 57.5 / 65",
+        "NoTargetCDReduction": "0.7",
+        "PassiveASDuration": "1.25",
+        "FirstHPThreshold": "0.5",
+        "SecondHPThreshold": "0.25",
+        "MSBonus": "35 / 42.5 / 50 / 57.5 / 65",
+        "ASBonus": "70 / 80 / 90 / 100 / 110",
+        "Cooldown": "80 / 70 / 60 / 50 / 40"
+      }
+    },
+    "champion:19:E": {
+      "name": "Warwick E - Primal Howl",
+      "binding": "bound",
+      "description": "Warwick gains % damage reduction for seconds. After it ends, Warwick howls, Fearing nearby enemies for second. Warwick can Recast to end the Ability early.",
+      "values": {
+        "DRAmount": "35 / 40 / 45 / 50 / 55",
+        "DRDuration": "2.75",
+        "RecastDelay": "1",
+        "FearDuration": "1",
+        "Cooldown": "15 / 14 / 13 / 12 / 11"
       }
     },
     "champion:20:P": {
@@ -670,6 +819,22 @@
         "formula:TotalDamage": "sum(product({\"type\":\"stat\",\"key\":\"totalAttackDamage\"},{\"type\":\"level-breakpoints\",\"base\":0.5,\"initialPerLevel\":0,\"breakpoints\":[{\"level\":4,\"perLevel\":0,\"bonus\":0.1},{\"level\":7,\"perLevel\":0,\"bonus\":0.1},{\"level\":9,\"perLevel\":0,\"bonus\":0.1},{\"level\":11,\"perLevel\":0,\"bonus\":0.1},{\"level\":13,\"perLevel\":0,\"bonus\":0.1},{\"level\":20,\"perLevel\":0,\"bonus\":0.1},{\"level\":25,\"perLevel\":0,\"bonus\":0.1},{\"level\":30,\"perLevel\":0,\"bonus\":0.1}]}))"
       }
     },
+    "champion:21:W": {
+      "name": "Miss Fortune W - Strut",
+      "binding": "bound",
+      "description": "Passive: After seconds of not taking damage, Miss Fortune gains Move Speed. After another seconds, this increases to . Active: Gain the passive effect's full Move Speed bonus and % Attack Speed for seconds. Love Taps reduce the Cooldown of this Ability by seconds.",
+      "values": {
+        "PassiveBaseMS": "30 / 35 / 40 / 45 / 50",
+        "PassiveMaxMS": "60 / 70 / 80 / 90 / 100",
+        "LoveTapBaseRefund": "2",
+        "ActiveAS": "0.4 / 0.55 / 0.7 / 0.85 / 1",
+        "ActiveDuration": "4",
+        "PassiveBaseMSOOC": "4",
+        "PassiveMaxMSExtraOOC": "3",
+        "formula:LoveTapRefund": "product(sum(ranked),{\"type\":\"stat\",\"key\":\"cooldownMultiplier\"})",
+        "Cooldown": "12"
+      }
+    },
     "champion:21:E": {
       "name": "Miss Fortune E - Make It Rain",
       "binding": "bound",
@@ -716,6 +881,23 @@
         "formula:DamageBonus": "sum({\"type\":\"literal\",\"value\":1},product({\"type\":\"stat\",\"key\":\"totalCritChance\"},sum({\"type\":\"literal\",\"value\":1},{\"type\":\"stat\",\"key\":\"bonusCritDamage\",\"coefficient\":1})))"
       }
     },
+    "champion:22:Q": {
+      "name": "Ashe Q - Ranger's Focus",
+      "binding": "bound",
+      "description": "Passive: Ashe's Attacks grant a stack for seconds. At stacks, she may activate this Ability. Active: Ashe gains % Attack Speed and her Attacks deal damage instead for seconds.",
+      "values": {
+        "DamagePerStrike": "1.1 / 1.15 / 1.2 / 1.25 / 1.3",
+        "ShotsPerStrike": "5",
+        "StackDuration": "4",
+        "MaxStacks": "4",
+        "BuffDuration": "6",
+        "BonusAS": "20 / 30 / 40 / 50 / 60",
+        "TimerDuration": "1",
+        "StackFalloffDuration": "1",
+        "formula:EmpoweredDamage": "sum(product({\"type\":\"stat\",\"key\":\"totalAttackDamage\"},ranked))",
+        "Cooldown": "0"
+      }
+    },
     "champion:23:P": {
       "name": "Tryndamere P - Battle Fury",
       "binding": "bound",
@@ -723,6 +905,35 @@
       "values": {
         "CherryFuryModifier": "1.5",
         "formula:PassiveCritConversionTooltip": "sum({\"type\":\"literal\",\"value\":0.5})"
+      }
+    },
+    "champion:23:Q": {
+      "name": "Tryndamere Q - Bloodlust",
+      "binding": "bound",
+      "description": "Passive: Tryndamere thirsts for blood, gaining up to Attack Damage based on his missing Health. Active: Tryndamere consumes his Fury, restoring plus Health per Fury (max: ).",
+      "values": {
+        "BaseHealing": "30 / 40 / 50 / 60 / 70",
+        "BonusHealPerFury": "0.5 / 0.95 / 1.4 / 1.85 / 2.3",
+        "APRatio": "0.3",
+        "APRatioPerFury": "0.012",
+        "MaximumBonusAD": "20 / 35 / 50 / 65 / 80",
+        "RemainingHealthThreshold": "0.1",
+        "formula:BaseHeal": "sum(ranked,product({\"type\":\"stat\",\"key\":\"totalAbilityPower\"},ranked))",
+        "formula:HealPerFury": "sum(ranked,product({\"type\":\"stat\",\"key\":\"totalAbilityPower\"},ranked))",
+        "formula:MaximumHeal": "sum(ranked,product({\"type\":\"stat\",\"key\":\"totalAbilityPower\"},ranked),product({\"type\":\"stat\",\"key\":\"resource4Formula0\",\"coefficient\":1},sum(ranked,product({\"type\":\"stat\",\"key\":\"totalAbilityPower\"},ranked))))",
+        "Cooldown": "12"
+      }
+    },
+    "champion:23:W": {
+      "name": "Tryndamere W - Mocking Shout",
+      "binding": "bound",
+      "description": "Tryndamere hurls insults, reducing champions' Attack Damage by for seconds and Slowing by % while cowering from him for seconds.",
+      "values": {
+        "ADReduction": "-20 / -35 / -50 / -65 / -80",
+        "SlowPotency": "-0.3 / -0.35 / -0.4 / -0.45 / -0.5",
+        "ReductionDuration": "4",
+        "SlowDuration": "3.25",
+        "Cooldown": "14"
       }
     },
     "champion:24:P": {
@@ -811,6 +1022,27 @@
         "Cooldown": "12"
       }
     },
+    "champion:25:E": {
+      "name": "Morgana E - Black Shield",
+      "binding": "bound",
+      "description": "Morgana grants an ally champion Magic Shield for seconds. The shield prevents Disabling and Immobilizing effects until it breaks.",
+      "values": {
+        "ShieldStrength": "100 / 155 / 210 / 265 / 320",
+        "ShieldDuration": "5",
+        "formula:TotalShieldStrength": "sum(ranked,{\"type\":\"stat\",\"key\":\"totalAbilityPower\",\"coefficient\":0.7})",
+        "Cooldown": "26 / 23.5 / 21 / 18.5 / 16"
+      }
+    },
+    "champion:26:W": {
+      "name": "Zilean W - Rewind",
+      "binding": "bound",
+      "description": "Zilean turns time, reducing his other basic Ability Cooldowns by seconds.",
+      "values": {
+        "CooldownReduction": "10",
+        "ManaCost": "35",
+        "Cooldown": "14 / 12 / 10 / 8 / 6"
+      }
+    },
     "champion:27:Q": {
       "name": "Singed Q - Poison Trail",
       "binding": "bound",
@@ -826,6 +1058,18 @@
         "formula:DamagePerSecond": "sum(ranked,product({\"type\":\"stat\",\"key\":\"totalAbilityPower\"},ranked))",
         "formula:ApproximateTotalDamageTooltip": "product(sum(ranked,product({\"type\":\"stat\",\"key\":\"totalAbilityPower\"},ranked)),{\"type\":\"literal\",\"value\":4.75})",
         "Cooldown": "0"
+      }
+    },
+    "champion:27:R": {
+      "name": "Singed R - Insanity Potion",
+      "binding": "bound",
+      "description": "Singed drinks a potent brew of chemicals, granting him Ability Power, Armor, Magic Resist, Move Speed, Health Regen, and Mana Regen for seconds. During this effect, Singed's Poison Trail also applies % Grievous Wounds for second.",
+      "values": {
+        "StatAmount": "25 / 55 / 85 / 115 / 145",
+        "Duration": "25",
+        "GrievousAmount": "0.4",
+        "GrievousDuration": "1",
+        "Cooldown": "100"
       }
     },
     "champion:28:Q": {
@@ -892,6 +1136,22 @@
         "formula:DamageMaxTotal": "product(sum({\"type\":\"level-breakpoints\",\"base\":1,\"initialPerLevel\":0,\"breakpoints\":[{\"level\":5,\"perLevel\":0,\"bonus\":1},{\"level\":9,\"perLevel\":0,\"bonus\":1},{\"level\":13,\"perLevel\":0,\"bonus\":1},{\"level\":17,\"perLevel\":0,\"bonus\":1},{\"level\":21,\"perLevel\":0,\"bonus\":1},{\"level\":25,\"perLevel\":0,\"bonus\":1},{\"level\":29,\"perLevel\":0,\"bonus\":1}]},product({\"type\":\"stat\",\"key\":\"totalAbilityPower\"},ranked)),product(ranked,ranked))"
       }
     },
+    "champion:29:Q": {
+      "name": "Twitch Q - Ambush",
+      "binding": "bound",
+      "description": "Twitch Camouflages and gains % Move Speed for seconds. The Move Speed increases to % while near an enemy champion that can't see him. After exiting Camouflage, Twitch gains % Attack Speed for seconds. When an enemy champion dies while afflicted with Venom, this Ability's Cooldown is refreshed.",
+      "values": {
+        "AttackSpeedMod": "0.4 / 0.45 / 0.5 / 0.55 / 0.6",
+        "AttackSpeedDuration": "6",
+        "StealthDuration": "10 / 11 / 12 / 13 / 14",
+        "MaxFadeTime": "1",
+        "StealthDetectionRange": "500",
+        "MoveSpeedMod": "10",
+        "HiddenSpeed": "30",
+        "MoveBonusRange": "1000",
+        "Cooldown": "16"
+      }
+    },
     "champion:29:E": {
       "name": "Twitch E - Contaminate",
       "binding": "bound",
@@ -909,6 +1169,21 @@
         "Cooldown": "12 / 11 / 10 / 9 / 8"
       }
     },
+    "champion:29:R": {
+      "name": "Twitch R - Spray and Pray",
+      "binding": "bound",
+      "description": "Twitch unleashes his crossbow, gaining Attack Range and Attack Damage, and causing his Attacks to become piercing bolts for seconds. These bolts hit all enemies they pass through, but deal % less damage to subsequent targets, down to a minimum of % damage.",
+      "values": {
+        "BonusRange": "300",
+        "FallOffDamage": "0.1",
+        "MinimumFallOffDamage": "0.6",
+        "BonusAD": "30 / 45 / 60 / 75 / 90",
+        "Duration": "6",
+        "OvershootMult": "0.3",
+        "OvershootMin": "250",
+        "Cooldown": "90"
+      }
+    },
     "champion:30:Q": {
       "name": "Karthus Q - Lay Waste",
       "binding": "bound",
@@ -919,6 +1194,19 @@
         "formula:QDamage": "sum(ranked,product({\"type\":\"stat\",\"key\":\"totalAbilityPower\"},ranked))",
         "formula:QSingleTargetDamage": "product(sum(ranked,product({\"type\":\"stat\",\"key\":\"totalAbilityPower\"},ranked)),{\"type\":\"literal\",\"value\":2})",
         "Cooldown": "0"
+      }
+    },
+    "champion:30:W": {
+      "name": "Karthus W - Wall of Pain",
+      "binding": "bound",
+      "description": "Karthus creates a wall that lasts for seconds. Enemies that pass through lose % Magic Resist for seconds and are Slowed by % decaying over the duration.",
+      "values": {
+        "MagicResistShred": "25",
+        "TT_WallWidth": "800 / 900 / 1000 / 1100 / 1200",
+        "SlowPercent": "40 / 50 / 60 / 70 / 80",
+        "WallDuration": "5",
+        "DebuffDuration": "5",
+        "Cooldown": "15"
       }
     },
     "champion:30:E": {
@@ -1179,6 +1467,48 @@
         "formula:AccelerandoAHCurrent": "sum(product({\"type\":\"counter\",\"key\":\"{1705b20f}\"},ranked))"
       }
     },
+    "champion:37:W": {
+      "name": "Sona W - Aria of Perseverance",
+      "binding": "bound",
+      "description": "Active: Sona restores Health to herself and a nearby allied champion, prioritizing the most wounded. She then begins a new Melody. Melody: Sona gains an aura for seconds, granting allied champions Shield for seconds. Gain a stack of Accelerando whenever you heal another injured ally and every time you protect another ally from at least damage with this shield. Power Chord - Diminuendo: Power Chord also reduces physical and magic damage dealt by the target by for seconds.",
+      "values": {
+        "BaseHeal": "30 / 45 / 60 / 75 / 90",
+        "BaseShield": "25 / 45 / 65 / 85 / 105",
+        "AuraDuration": "3",
+        "AuraRange": "400",
+        "BaseGlobalCD": "0.5",
+        "DiminuendoDuration": "3",
+        "HealRange": "1000",
+        "ShieldDuration": "1.5",
+        "AccelerandoShieldBreakpoint": "25 / 45 / 65 / 85 / 105",
+        "HealRatio": "0.3",
+        "ShieldRatio": "0.25",
+        "formula:TotalHeal": "sum(ranked,product({\"type\":\"stat\",\"key\":\"totalAbilityPower\"},ranked))",
+        "formula:TotalShield": "sum(ranked,product({\"type\":\"stat\",\"key\":\"totalAbilityPower\"},ranked))",
+        "formula:TotalDiminuendoWeakenPercent": "sum({\"type\":\"literal\",\"value\":0.25},{\"type\":\"stat\",\"key\":\"totalAbilityPower\",\"coefficient\":0.0004})",
+        "Cooldown": "10"
+      }
+    },
+    "champion:37:E": {
+      "name": "Sona E - Song of Celerity",
+      "binding": "bound",
+      "description": "Active: She begins a new Melody and grants herself Move Speed for seconds, extended to up to seconds if she doesn't take damage. Melody: Sona gains an aura for seconds that grants allied champions Move Speed for seconds. Power Chord - Tempo: Power Chord also Slows the target by for seconds.",
+      "values": {
+        "SelfBaseMovementSpeed": "0.2",
+        "AllyBaseMovementSpeed": "0.1 / 0.12 / 0.14 / 0.16 / 0.18",
+        "SelfMovementSpeedDurationMin": "3",
+        "SelfMovementSpeedDurationMax": "7",
+        "AllyMovementSpeedDuration": "3",
+        "AuraRange": "400",
+        "AuraDuration": "3",
+        "BaseGlobalCD": "0.5",
+        "TempoDuration": "2",
+        "formula:TotalSelfMovementSpeed": "sum(ranked,{\"type\":\"stat\",\"key\":\"totalAbilityPower\",\"coefficient\":0.0002})",
+        "formula:TotalAllyMovementSpeed": "sum(ranked,{\"type\":\"stat\",\"key\":\"totalAbilityPower\",\"coefficient\":0.0002})",
+        "formula:TotalTempoMoveSpeedSlow": "sum({\"type\":\"literal\",\"value\":0.5},{\"type\":\"stat\",\"key\":\"totalAbilityPower\",\"coefficient\":0.0004})",
+        "Cooldown": "14"
+      }
+    },
     "champion:38:P": {
       "name": "Kassadin P - Void Stone",
       "binding": "bound",
@@ -1325,6 +1655,24 @@
         "Cooldown": "8 / 7.5 / 7 / 6.5 / 6"
       }
     },
+    "champion:40:E": {
+      "name": "Janna E - Eye Of The Storm",
+      "binding": "bound",
+      "description": "Janna grants an ally champion or turret Shield for seconds. While shielded, they gain Attack Damage. Janna refunds % of the cooldown whenever she impairs an enemy champion's movement with an Ability.",
+      "values": {
+        "ECDRefundforCC": "0.2",
+        "EmpowerDuration": "5",
+        "DecayGracePeriod": "4",
+        "BaseShield": "80 / 120 / 160 / 200 / 240",
+        "ShieldAPRatio": "0.55",
+        "BonusAD": "10 / 15 / 20 / 25 / 30",
+        "ADAPRatio": "0.1",
+        "ShieldDuration": "4",
+        "formula:TotalShield": "sum(ranked,product({\"type\":\"stat\",\"key\":\"totalAbilityPower\"},ranked))",
+        "formula:TotalAD": "sum(ranked,product({\"type\":\"stat\",\"key\":\"totalAbilityPower\"},ranked))",
+        "Cooldown": "16 / 15 / 14 / 13 / 12"
+      }
+    },
     "champion:41:P": {
       "name": "Gangplank P - Trial by Fire",
       "binding": "bound",
@@ -1336,6 +1684,25 @@
         "ADRatio": "1",
         "formula:TotalDamage": "sum({\"type\":\"level-interpolation\",\"start\":50,\"end\":250},product({\"type\":\"stat\",\"key\":\"bonusAttackDamage\"},ranked))",
         "formula:MoveSpeed": "sum({\"type\":\"level-interpolation\",\"start\":0.15,\"end\":0.3})"
+      }
+    },
+    "champion:41:E": {
+      "name": "Gangplank E - Powder Keg",
+      "binding": "bound",
+      "description": "Gangplank places a powder keg that can be attacked by Gangplank and enemy champions for seconds. When an enemy destroys it, the keg is defused. When Gangplank destroys it, it explodes, Slowing by % for seconds and dealing the Attack's damage, ignoring % Armor. Champions take an additional physical damage. Keg health decays every seconds. Keg explosions detonate other kegs with overlapping blast zones, but don't deal damage to the same target more than once. Keg explosions triggered by Parrrley will grant the bonus gold for targets killed.",
+      "values": {
+        "BarrelSlow": "40 / 50 / 60 / 70 / 80",
+        "MaxBarrels": "3 / 3 / 4 / 4 / 5",
+        "DebuffDuration": "2",
+        "BonusDamageToChampions": "75 / 95 / 115 / 135 / 155",
+        "BarrelDuration": "25",
+        "BarrelBaseDecay": "2",
+        "BarrelEnemyGoldBounty": "10",
+        "CooldownBetweenBarrels": "0.5",
+        "BarrelArmorPenetration": "40",
+        "formula:FinalSlowAmount": "sum(ranked)",
+        "formula:BarrelDecayTime": "sum({\"type\":\"level-breakpoints\",\"base\":2,\"initialPerLevel\":0,\"breakpoints\":[{\"level\":7,\"perLevel\":0,\"bonus\":-1},{\"level\":13,\"perLevel\":0,\"bonus\":-0.5}]})",
+        "Cooldown": "0"
       }
     },
     "champion:41:R": {
@@ -1408,6 +1775,20 @@
         "Cooldown": "12"
       }
     },
+    "champion:43:E": {
+      "name": "Karma E - Inspire",
+      "binding": "bound",
+      "description": "Karma grants an allied champion Shield for s and % Move Speed for s.",
+      "values": {
+        "BaseShield": "80 / 130 / 180 / 230 / 280",
+        "ShieldRatio": "0.6",
+        "ShieldDuration": "2.5",
+        "MoveSpeed": "0.4",
+        "MoveSpeedDuration": "2",
+        "formula:TotalShield": "sum(ranked,product({\"type\":\"stat\",\"key\":\"totalAbilityPower\"},ranked))",
+        "Cooldown": "10 / 9.5 / 9 / 8.5 / 8"
+      }
+    },
     "champion:43:R": {
       "name": "Karma R - Mantra",
       "binding": "bound",
@@ -1444,6 +1825,20 @@
         "ArmorDamageValue": "0.15",
         "formula:TotalDamage": "sum(product({\"type\":\"level-interpolation\",\"start\":25,\"end\":93},ranked),product({\"type\":\"stat\",\"key\":\"bonusArmor\"},ranked))",
         "formula:CDR": "sum(sum({\"type\":\"literal\",\"value\":1},sum({\"type\":\"literal\",\"value\":1},product({\"type\":\"stat\",\"key\":\"cooldownMultiplier\"},{\"type\":\"literal\",\"value\":-1}))))"
+      }
+    },
+    "champion:44:W": {
+      "name": "Taric W - Bastion",
+      "binding": "bound",
+      "description": "Passive: Taric gains Armor and forms a tether between him and the ally bound by this Ability. As long as they are near each other, the ally gains Armor and Taric casts all his Abilities from both himself and his linked ally. Active: Taric binds to an ally champion, granting a % max Health Shield for seconds.",
+      "values": {
+        "ArmorBonusPercentage": "0.06 / 0.07 / 0.08 / 0.09 / 0.1",
+        "ShieldHPRatio": "7 / 8 / 9 / 10 / 11",
+        "ShieldDuration": "2.5",
+        "LeashBreakWarningRange": "1000",
+        "LeashBreakActualRange": "1300",
+        "formula:BonusArmor": "sum(product({\"type\":\"stat\",\"key\":\"totalArmor\"},ranked))",
+        "Cooldown": "15"
       }
     },
     "champion:44:E": {
@@ -1810,6 +2205,17 @@
         "formula:TooltipCooldown": "sum({\"type\":\"level-breakpoints\",\"base\":6,\"initialPerLevel\":0,\"breakpoints\":[{\"level\":6,\"perLevel\":0,\"bonus\":-1},{\"level\":11,\"perLevel\":0,\"bonus\":-1},{\"level\":16,\"perLevel\":0,\"bonus\":-1}]})"
       }
     },
+    "champion:59:W": {
+      "name": "Jarvan IV W - Golden Aegis",
+      "binding": "bound",
+      "description": "Jarvan summons an aegis, Slowing nearby enemies by % for seconds and granting him a Shield, increased by for each enemy champion hit.",
+      "values": {
+        "BaseSlowAmount": "0.15 / 0.2 / 0.25 / 0.3 / 0.35",
+        "formula:TotalShield": "sum(ranked,{\"type\":\"stat\",\"key\":\"bonusAttackDamage\",\"coefficient\":0.7})",
+        "formula:BonusShield": "sum({\"type\":\"stat\",\"key\":\"totalMaxHealth\",\"coefficient\":0.013})",
+        "Cooldown": "9"
+      }
+    },
     "champion:60:P": {
       "name": "Elise P - Spider Queen",
       "binding": "bound",
@@ -1949,6 +2355,22 @@
         "Cooldown": "10 / 9 / 8 / 7 / 6"
       }
     },
+    "champion:64:W": {
+      "name": "Lee Sin W - Safeguard / Iron Will",
+      "binding": "bound",
+      "description": "Lee Sin dashes to an ally or ward. If the target is a champion, Lee Sin grants them and himself Shield for seconds. Lee Sin may Recast for the next seconds. Recast: Lee Sin gains % Omnivamp for seconds.",
+      "values": {
+        "LifestealAndSpellVamp": "10 / 14 / 18 / 22 / 26",
+        "ShieldValue": "60 / 105 / 150 / 195 / 240",
+        "ShieldDuration": "2",
+        "DashSpeed": "1350",
+        "W1ReactivateTime": "3",
+        "W1CooldownRecovered": "0.5",
+        "LifestealAndSpellVampTime": "4",
+        "formula:ShieldAmount": "sum(ranked,{\"type\":\"stat\",\"key\":\"totalAbilityPower\",\"coefficient\":0.8})",
+        "Cooldown": "8"
+      }
+    },
     "champion:67:Q": {
       "name": "Vayne Q - Tumble",
       "binding": "bound",
@@ -2037,6 +2459,24 @@
         "Cooldown": "10 / 9 / 8 / 7 / 6"
       }
     },
+    "champion:68:W": {
+      "name": "Rumble W - Scrap Shield",
+      "binding": "bound",
+      "description": "Rumble tosses up a barrier, gaining Shield for seconds and % Move Speed for second. Danger Zone: The barrier grants Shield and Move Speed instead.",
+      "values": {
+        "HeatCost": "20",
+        "BaseShield": "25 / 55 / 85 / 115 / 145",
+        "HealthShield": "0.04",
+        "MoveSpeed": "0.1 / 0.15 / 0.2 / 0.25 / 0.3",
+        "APRatio": "0.3",
+        "ShieldDuration": "1.5",
+        "MoveSpeedDuration": "1",
+        "formula:TotalShield": "sum(ranked,product({\"type\":\"stat\",\"key\":\"totalAbilityPower\"},ranked),product({\"type\":\"stat\",\"key\":\"totalMaxHealth\"},ranked))",
+        "formula:EmpoweredShield": "product(sum(ranked,product({\"type\":\"stat\",\"key\":\"totalAbilityPower\"},ranked),product({\"type\":\"stat\",\"key\":\"totalMaxHealth\"},ranked)),{\"type\":\"literal\",\"value\":1.5})",
+        "formula:EmpoweredMS": "product(sum(ranked),{\"type\":\"literal\",\"value\":1.5})",
+        "Cooldown": "6"
+      }
+    },
     "champion:68:E": {
       "name": "Rumble E - Electro Harpoon",
       "binding": "bound",
@@ -2109,6 +2549,25 @@
         "Duration": "4",
         "TickFrequency": "0.5",
         "formula:PercentHealthDamage": "product(sum({\"type\":\"level-interpolation\",\"start\":5,\"end\":9}),{\"type\":\"literal\",\"value\":0.01})"
+      }
+    },
+    "champion:72:Q": {
+      "name": "Skarner Q - Shattered Earth / Upheaval",
+      "binding": "bound",
+      "description": "Skarner rips a boulder from the ground, empowering his next 3 Attacks with % Attack Speed and dealing physical damage to surrounding enemies. His final Attack will deal an additional % max Health physical damage and Slow affected foes by % for s. Recast: Skarner ends this Ability and throws his boulder, dealing + % max Health physical damage, and additionally Slowing the first enemy hit - and any other surrounding enemies - by % for s.",
+      "values": {
+        "RockHoldDuration": "5",
+        "AttackRadius": "300",
+        "BaseDamage": "10 / 20 / 30 / 40 / 50",
+        "MaxHPPercent": "0.11",
+        "SlowDuration": "1",
+        "SlowPercent": "0.4",
+        "AttackRange": "25",
+        "AttackSpeed": "0.2 / 0.25 / 0.3 / 0.35 / 0.4",
+        "BonusHealthRatio": "0.03",
+        "ADRatio": "0.9",
+        "formula:AbilityDamage": "sum(ranked,product({\"type\":\"stat\",\"key\":\"bonusAttackDamage\"},ranked),product({\"type\":\"stat\",\"key\":\"bonusMaxHealth\"},ranked))",
+        "Cooldown": "8 / 6.75 / 5.5 / 4.25 / 3"
       }
     },
     "champion:74:W": {
@@ -2230,6 +2689,94 @@
         "formula:AttackSpeed": "sum({\"type\":\"literal\",\"value\":0.3})",
         "formula:UltCD": "product(sum({\"type\":\"level-breakpoints\",\"base\":50,\"initialPerLevel\":0,\"breakpoints\":[{\"level\":6,\"perLevel\":0,\"bonus\":-10},{\"level\":11,\"perLevel\":0,\"bonus\":-10},{\"level\":16,\"perLevel\":0,\"bonus\":-10}]}),ranked)",
         "formula:LightningDamage": "sum({\"type\":\"literal\",\"value\":0},{\"type\":\"stat\",\"key\":\"totalAttackDamage\",\"coefficient\":0.1},{\"type\":\"stat\",\"key\":\"totalAbilityPower\",\"coefficient\":0.2})"
+      }
+    },
+    "champion:77:Q": {
+      "name": "Udyr Q - Wilding Claw",
+      "binding": "bound",
+      "description": "Claw Stance: Udyr gains % Attack Speed and his Attacks deal physical damage %i:OnHit% On-Hit for seconds. Additionally, Udyr's next two Attacks in this stance deal a bonus max Health physical damage and gain range. Awaken: Increase bonus Attack Speed to and max Health damage to . Additionally, Udyr's next two Attacks call lightning six times, dealing a total of max Health magic damage to isolated targets (strikes bounce to other nearby targets when possible).",
+      "values": {
+        "AttackSpeedBase": "0.2 / 0.32 / 0.44 / 0.56 / 0.68",
+        "AttackSpeedDurationBase": "4",
+        "AttackSpeedDurationEmpowered": "4",
+        "MaxHPOnHitBase": "0.03 / 0.04 / 0.05 / 0.06 / 0.07",
+        "RepeatBouncePenalty": "1",
+        "LightningAPRatio": "0.00006",
+        "Bounces": "6",
+        "BounceRange": "450",
+        "BaseDamage": "6 / 12 / 18 / 24 / 30",
+        "MaxHPADRatio": "0.00035",
+        "Q2MaxHPADRatio": "0.0005",
+        "AttackRange": "50",
+        "LightningDamageLevel1": "0.015",
+        "LightningDamageLevel18": "0.03",
+        "EmpoweredBonusASLevel1": "0.2",
+        "EmpoweredBonusASLevel18": "0.7",
+        "OnHitBonusHPRatio": "0.01 / 0.012 / 0.014 / 0.016 / 0.018",
+        "formula:EmpoweredTotalAS": "sum(ranked,{\"type\":\"ranked-level-interpolation\",\"starts\":[0.2,0.2,0.2,0.2,0.2],\"ends\":[0.7,0.7,0.7,0.7,0.7]})",
+        "formula:MaxHPOnHit1": "sum(ranked,product({\"type\":\"stat\",\"key\":\"bonusAttackDamage\"},ranked))",
+        "formula:EmpoweredLightningBonus": "sum({\"type\":\"ranked-level-interpolation\",\"starts\":[0.015,0.015,0.015,0.015,0.015],\"ends\":[0.03,0.03,0.03,0.03,0.03]},product({\"type\":\"stat\",\"key\":\"totalAbilityPower\"},ranked))",
+        "formula:EmpoweredLightningBonusMax": "sum(product(sum(product({\"type\":\"stat\",\"key\":\"totalAbilityPower\"},ranked),{\"type\":\"ranked-level-interpolation\",\"starts\":[0.015,0.015,0.015,0.015,0.015],\"ends\":[0.03,0.03,0.03,0.03,0.03]}),sum({\"type\":\"literal\",\"value\":1},product(sum(ranked,{\"type\":\"literal\",\"value\":-1}),ranked))))",
+        "formula:OnHitDamage": "sum(ranked,{\"type\":\"stat\",\"key\":\"bonusAttackDamage\",\"coefficient\":0.2},product({\"type\":\"stat\",\"key\":\"bonusMaxHealth\"},ranked))",
+        "formula:Q2TotalOnHitHPDamage": "sum(ranked,{\"type\":\"level-interpolation\",\"start\":0.02,\"end\":0.04},product({\"type\":\"stat\",\"key\":\"bonusAttackDamage\"},ranked),{\"type\":\"stat\",\"key\":\"bonusMaxHealth\",\"coefficient\":0.00001})",
+        "Cooldown": "6"
+      }
+    },
+    "champion:77:W": {
+      "name": "Udyr W - Iron Mantle",
+      "binding": "bound",
+      "description": "Mantle Stance: Udyr gains Shield for seconds. Additionally, Udyr's next two Attacks gain % Life Steal and restore Health. Awaken: Gain Shield, restore Health over seconds, and Udyr's next two Attacks instead have % Life Steal and restore Health.",
+      "values": {
+        "ShieldDuration": "4",
+        "ShieldBase": "45 / 65 / 85 / 105 / 125",
+        "LifeOnHitHPRatio": "0.012",
+        "ShieldPercentHealth": "0.02 / 0.023 / 0.026 / 0.029 / 0.032",
+        "LifeSteal": "0.15 / 0.16 / 0.17 / 0.18 / 0.19",
+        "HealAttackMult": "2",
+        "ShieldAPRatio": "0.4",
+        "OnHitHealAPRatio": "0.08",
+        "PercentOfShieldHealAmount": "0.5",
+        "formula:TotalShield": "sum(ranked,product({\"type\":\"stat\",\"key\":\"totalMaxHealth\"},ranked),product({\"type\":\"stat\",\"key\":\"totalAbilityPower\"},ranked),{\"type\":\"stat\",\"key\":\"bonusAttackDamage\",\"coefficient\":0.5})",
+        "formula:LifeOnHit": "sum(product({\"type\":\"stat\",\"key\":\"totalMaxHealth\"},ranked),product({\"type\":\"stat\",\"key\":\"totalAbilityPower\"},ranked))",
+        "formula:HealPerSecond": "sum({\"type\":\"stat\",\"key\":\"totalMaxHealth\",\"coefficient\":0.05})",
+        "formula:Omnivamp": "sum({\"type\":\"literal\",\"value\":0.25})",
+        "formula:RecastShield": "sum({\"type\":\"level-interpolation\",\"start\":20,\"end\":150},ranked,{\"type\":\"stat\",\"key\":\"totalAbilityPower\",\"coefficient\":0.65},{\"type\":\"stat\",\"key\":\"totalMaxHealth\",\"coefficient\":0.08},{\"type\":\"stat\",\"key\":\"bonusAttackDamage\",\"coefficient\":1})",
+        "formula:RecastHeal": "product(sum({\"type\":\"level-interpolation\",\"start\":20,\"end\":150},ranked,{\"type\":\"stat\",\"key\":\"totalAbilityPower\",\"coefficient\":0.65},{\"type\":\"stat\",\"key\":\"totalMaxHealth\",\"coefficient\":0.08},{\"type\":\"stat\",\"key\":\"bonusAttackDamage\",\"coefficient\":1}),ranked)",
+        "formula:LifeOnHitAwakened": "product(sum(product({\"type\":\"stat\",\"key\":\"totalMaxHealth\"},ranked),product({\"type\":\"stat\",\"key\":\"totalAbilityPower\"},ranked)),ranked)",
+        "Cooldown": "6"
+      }
+    },
+    "champion:77:E": {
+      "name": "Udyr E - Blazing Stampede",
+      "binding": "bound",
+      "description": "Stampede Stance: Udyr gains Move Speed, decaying over seconds. Additionally, Udyr's Attacks dash him to the target and Stun for seconds ( second Cooldown per target). Awaken: Grants immunity to Immobilizing and Disabling effects and an additional Move Speed for seconds.",
+      "values": {
+        "ICD": "6 / 5.6 / 5.2 / 4.8 / 4.4",
+        "BaseMoveSpeed": "0.25 / 0.31 / 0.37 / 0.43 / 0.49",
+        "MoveSpeedDuration": "4",
+        "StunDuration": "0.75",
+        "EmpoweredBonusRange": "75",
+        "UnstoppableDuration": "1.5",
+        "formula:MoveSpeedBonus": "sum({\"type\":\"level-interpolation\",\"start\":0.3,\"end\":0.4},{\"type\":\"stat\",\"key\":\"bonusAttackDamage\",\"coefficient\":0.001})",
+        "formula:MoveSpeed": "sum(ranked,{\"type\":\"stat\",\"key\":\"bonusAttackDamage\",\"coefficient\":0.0005})",
+        "Cooldown": "6"
+      }
+    },
+    "champion:77:R": {
+      "name": "Udyr R - Wingborne Storm",
+      "binding": "bound",
+      "description": "Storm Stance: Udyr surrounds himself in a glacial storm for seconds, dealing magic damage per second to nearby enemies and Slowing them by %. Additionally, Udyr's next two Attacks in this stance deal magic damage to enemies in the storm. Awaken: Unleash the storm, causing it to follow Udyr's last Attacked enemy, deal an additional max Health magic damage over the duration, and Slow by an additional .",
+      "values": {
+        "BuffDuration": "4",
+        "SlowPotency": "0.15 / 0.18 / 0.21 / 0.24 / 0.27",
+        "SlowDuration": "2",
+        "StormBaseDamage": "20 / 36 / 52 / 68 / 84",
+        "StormAPRatio": "0.00035",
+        "formula:PercentHPBlast": "sum({\"type\":\"level-interpolation\",\"start\":0.08,\"end\":0.14},product({\"type\":\"stat\",\"key\":\"totalAbilityPower\"},ranked))",
+        "formula:StormDamage": "sum(ranked,{\"type\":\"stat\",\"key\":\"totalAbilityPower\",\"coefficient\":0.35})",
+        "formula:EmpoweredSlow": "sum({\"type\":\"literal\",\"value\":0.05})",
+        "formula:PulseDamage": "sum({\"type\":\"level-interpolation\",\"start\":10,\"end\":40},{\"type\":\"stat\",\"key\":\"totalAbilityPower\",\"coefficient\":0.35})",
+        "Cooldown": "6"
       }
     },
     "champion:78:P": {
@@ -2470,6 +3017,25 @@
         "Cooldown": "8 / 7 / 6 / 5 / 4"
       }
     },
+    "champion:82:W": {
+      "name": "Mordekaiser W - Indestructible",
+      "binding": "bound",
+      "description": "Passive: Mordekaiser stores % of the damage he deals and % of the damage he takes. Active: Mordekaiser gains the stored damage as Shield. He may Recast this Ability to restore % of the remaining Shield as Health. Minimum Shield: Maximum Shield:",
+      "values": {
+        "Duration": "5",
+        "DamageConversion": "0.45",
+        "BaseShield": "0.05",
+        "HealingPercent": "0.35 / 0.375 / 0.4 / 0.425 / 0.45",
+        "DamageTakenConversion": "0.075",
+        "MaxHealthCap": "0.3",
+        "TimeBeforeDecay": "1",
+        "DecayPerSecond": "0.005",
+        "formula:HealthDecay": "sum(product({\"type\":\"stat\",\"key\":\"baseMaxHealth\"},ranked))",
+        "formula:MaxHealthTooltip": "sum({\"type\":\"stat\",\"key\":\"totalMaxHealth\",\"coefficient\":0.3})",
+        "formula:MinHealthTooltip": "sum({\"type\":\"stat\",\"key\":\"totalMaxHealth\",\"coefficient\":0.05})",
+        "Cooldown": "12 / 11 / 10 / 9 / 8"
+      }
+    },
     "champion:83:P": {
       "name": "Yorick P - Shepherd of Souls",
       "binding": "bound",
@@ -2561,6 +3127,21 @@
         "Cooldown": "120 / 90 / 60 / 60 / 60"
       }
     },
+    "champion:85:W": {
+      "name": "Kennen W - Electrical Surge",
+      "binding": "bound",
+      "description": "Passive: Every 5th Attack deals an additional magic damage %i:OnHit% On-Hit. Active: Kennen sends out a blast of electricity, dealing magic damage to nearby enemies affected by Mark of the Storm.",
+      "values": {
+        "bADRatio": "0.8 / 0.9 / 1 / 1.1 / 1.2",
+        "BaseOnHitDamage": "35 / 45 / 55 / 65 / 75",
+        "BaseDamageActive": "70 / 95 / 120 / 145 / 170",
+        "APRatioActive": "0.8",
+        "formula:TotalDamagePassive": "sum(ranked,{\"type\":\"stat\",\"key\":\"totalAbilityPower\",\"coefficient\":0.35},product({\"type\":\"stat\",\"key\":\"bonusAttackDamage\"},ranked))",
+        "formula:TotalDamageActive": "sum(ranked,product({\"type\":\"stat\",\"key\":\"totalAbilityPower\"},ranked))",
+        "formula:TotalDamagePassiveCrit": "product(sum(ranked,{\"type\":\"stat\",\"key\":\"totalAbilityPower\",\"coefficient\":0.35},product({\"type\":\"stat\",\"key\":\"bonusAttackDamage\"},ranked)),sum({\"type\":\"literal\",\"value\":1.4},{\"type\":\"stat\",\"key\":\"bonusCritDamage\",\"coefficient\":0.4}))",
+        "Cooldown": "13 / 11.25 / 9.5 / 7.75 / 6"
+      }
+    },
     "champion:86:Q": {
       "name": "Garen Q - Decisive Strike",
       "binding": "bound",
@@ -2574,6 +3155,26 @@
         "tADRatio": "1.5",
         "formula:TotalDamage": "sum(ranked,product({\"type\":\"stat\",\"key\":\"totalAttackDamage\"},ranked))",
         "Cooldown": "8"
+      }
+    },
+    "champion:86:W": {
+      "name": "Garen W - Courage",
+      "binding": "bound",
+      "description": "Passive: Garen has bonus Armor and bonus Magic Resist. Killing units permanently grants resists, up to a max of . Active: Garen steels his courage for seconds, reducing incoming damage by %. He also gains Shield and % Tenacity for seconds.",
+      "values": {
+        "BuffCounterPerKill": "1",
+        "ResistGainOnKill": "0.2",
+        "ResistGainOnKillTooltip": "0.2",
+        "ResistMax": "30",
+        "DRPercent": "0.25 / 0.29 / 0.33 / 0.37 / 0.41",
+        "DRDuration": "4",
+        "UpfrontTenacity": "0.6",
+        "UpfrontDuration": "0.75",
+        "ShieldHealthRatio": "0.18",
+        "BaseShield": "65 / 85 / 105 / 125 / 145",
+        "formula:TotalShield": "sum(ranked,product({\"type\":\"stat\",\"key\":\"bonusMaxHealth\"},ranked))",
+        "formula:ResistsForTooltip": "sum(product({\"type\":\"counter\",\"key\":\"{9e10ce18}\"},ranked))",
+        "Cooldown": "22 / 19.5 / 17 / 14.5 / 12"
       }
     },
     "champion:86:E": {
@@ -2742,6 +3343,18 @@
         "Cooldown": "13"
       }
     },
+    "champion:92:E": {
+      "name": "Riven E - Valor",
+      "binding": "bound",
+      "description": "Riven quickly dashes and gains Shield for 1.5 seconds.",
+      "values": {
+        "ShieldAmount": "70 / 95 / 120 / 145 / 170",
+        "BaseShieldAmount": "70 / 95 / 120 / 145 / 170",
+        "ShieldDuration": "1.5",
+        "formula:TotalShield": "sum(ranked,{\"type\":\"stat\",\"key\":\"bonusAttackDamage\",\"coefficient\":1.1})",
+        "Cooldown": "10 / 9 / 8 / 7 / 6"
+      }
+    },
     "champion:92:R": {
       "name": "Riven R - Blade of the Exile",
       "binding": "bound",
@@ -2819,6 +3432,25 @@
         "Cooldown": "8 / 7.25 / 6.5 / 5.75 / 5"
       }
     },
+    "champion:98:R": {
+      "name": "Shen R - Stand United",
+      "binding": "bound",
+      "description": "Shen grants an allied champion anywhere on the map between and Shield based on their missing Health for seconds (max Shield at 60% missing Health). After channeling for seconds, Shen teleports to his ally's location with his Spirit Blade.",
+      "values": {
+        "ArrivalPersonalSpace": "175",
+        "ArrivalCheckRadiusVisible": "2000",
+        "ArrivalCheckRadiusInvisible": "600",
+        "BaseShieldAmount": "120 / 220 / 320 / 420 / 520",
+        "ShieldAPRatio": "1.35",
+        "MaxShieldThreshold": "0.4",
+        "MaxShieldMult": "1.6",
+        "ShieldDuration": "5",
+        "ChannelDuration": "3",
+        "formula:Shield": "sum(ranked,{\"type\":\"stat\",\"key\":\"bonusMaxHealth\",\"coefficient\":0.15},product({\"type\":\"stat\",\"key\":\"totalAbilityPower\"},ranked))",
+        "formula:MaxShield": "product(sum(ranked,{\"type\":\"stat\",\"key\":\"bonusMaxHealth\",\"coefficient\":0.15},product({\"type\":\"stat\",\"key\":\"totalAbilityPower\"},ranked)),ranked)",
+        "Cooldown": "200 / 180 / 160 / 160 / 160"
+      }
+    },
     "champion:99:P": {
       "name": "Lux P - Illumination",
       "binding": "bound",
@@ -2827,6 +3459,18 @@
         "DebuffDuration": "6",
         "APRatio": "0.35",
         "formula:TotalDamage": "sum({\"type\":\"level-table\",\"values\":[20,30,40,50,60,70,80,90,100,110,120,130,140,150,160,170,180,190,200,210,220,230,240,250,260,270,280,290,300,310,320]},product({\"type\":\"stat\",\"key\":\"totalAbilityPower\"},ranked))"
+      }
+    },
+    "champion:99:W": {
+      "name": "Lux W - Prismatic Barrier",
+      "binding": "bound",
+      "description": "Lux throws her wand, granting Shield for seconds to allies it passes through. Then it returns, granting the same Shield on its return.",
+      "values": {
+        "BaseShieldAmount": "40 / 55 / 70 / 85 / 100",
+        "APRatio": "0.4",
+        "ShieldDuration": "2.5",
+        "formula:TotalShieldTT": "sum(ranked,product({\"type\":\"stat\",\"key\":\"totalAbilityPower\"},ranked))",
+        "Cooldown": "12 / 11.5 / 11 / 10.5 / 10"
       }
     },
     "champion:101:W": {
@@ -2874,6 +3518,28 @@
         "Stacks_Per_Champion": "3",
         "formula:Calc_Bonus_Armor": "sum(product({\"type\":\"counter\",\"key\":\"{bba88b2a}\"},ranked))",
         "formula:Calc_Bonus_MR": "sum(product({\"type\":\"counter\",\"key\":\"{bba88b2a}\"},ranked))"
+      }
+    },
+    "champion:102:Q": {
+      "name": "Shyvana Q - Emberstrike",
+      "binding": "bound",
+      "description": "Passive: Shyvana's Attacks deal max Health magic damage %i:OnHit% On-Hit and reduce this Ability's Cooldown by seconds. Active: Shyvana's next Attack strikes the target and the surrounding area dealing physical damage. This Ability may be Recast after an Attack or short delay within the next seconds. Dragon Form: Shyvana gains an additional Recast, causing her to bite the target of her next Attack dealing true damage.",
+      "values": {
+        "EnhanceDuration": "6",
+        "RecastDuration": "4",
+        "LockoutDuration": "1.5",
+        "Q1Length": "450",
+        "Q2Radius": "275",
+        "Cooldown_Reduction": "0.5",
+        "Max_Health_Damage": "0.01",
+        "Max_Health_AD_Ratio": "0.00011",
+        "Base_Damage": "10 / 15 / 20 / 25 / 30",
+        "Damage_AD_Ratio": "1.1",
+        "Bonus_Attack_Range": "50",
+        "formula:Calc_Max_Health_Damage": "sum(ranked,product({\"type\":\"stat\",\"key\":\"bonusAttackDamage\"},ranked))",
+        "formula:Calc_Damage": "sum(ranked,product({\"type\":\"stat\",\"key\":\"totalAttackDamage\"},ranked),{\"type\":\"stat\",\"key\":\"totalAbilityPower\",\"coefficient\":0.3})",
+        "formula:Calc_Dragon_Form_Damage": "product(sum(ranked,product({\"type\":\"stat\",\"key\":\"totalAttackDamage\"},ranked),{\"type\":\"stat\",\"key\":\"totalAbilityPower\",\"coefficient\":0.3}),{\"type\":\"literal\",\"value\":1.5})",
+        "Cooldown": "10 / 9 / 8 / 7 / 6"
       }
     },
     "champion:102:E": {
@@ -2982,6 +3648,24 @@
         "formula:TotalDamage": "sum(ranked,product({\"type\":\"stat\",\"key\":\"bonusAttackDamage\"},ranked))",
         "formula:TotalDetonationDamage": "sum(ranked,product({\"type\":\"stat\",\"key\":\"bonusAttackDamage\"},ranked))",
         "Cooldown": "13 / 11.25 / 9.5 / 7.75 / 6"
+      }
+    },
+    "champion:104:E": {
+      "name": "Graves E - Quickdraw",
+      "binding": "bound",
+      "description": "Graves dashes and reloads one Shell into his shotgun. He also gains a stack for seconds (max stacks) or two stacks if he dashes towards an enemy champion. Stacks grant him Armor and Magic Resist. Stacks are refreshed when damaging a non-minion. Each bullet hit from Graves' Attacks reduces this Ability's Cooldown by seconds.",
+      "values": {
+        "ArmorPerStack": "7 / 10 / 13 / 16 / 19",
+        "MRGrantPercent": "0.5",
+        "BuffDuration": "4",
+        "CooldownPerHit": "0.5",
+        "MaxStacks": "8",
+        "DashSpeed": "750",
+        "DashMaxDistance": "375",
+        "DashMinDistance": "275",
+        "DashAngle": "60",
+        "formula:MRGrant": "product(sum(ranked),ranked)",
+        "Cooldown": "16 / 15 / 14 / 13 / 12"
       }
     },
     "champion:105:P": {
@@ -3148,6 +3832,26 @@
         "formula:EmpoweredMS": "sum({\"type\":\"level-breakpoints\",\"base\":0.3,\"initialPerLevel\":0,\"breakpoints\":[{\"level\":7,\"perLevel\":0,\"bonus\":0.1},{\"level\":13,\"perLevel\":0,\"bonus\":0.1},{\"level\":19,\"perLevel\":0,\"bonus\":0.1},{\"level\":25,\"perLevel\":0,\"bonus\":0.1}]})"
       }
     },
+    "champion:107:Q": {
+      "name": "Rengar Q - Savagery",
+      "binding": "bound",
+      "description": "Rengar's next 2 Attacks gain % Attack Speed. The first Attack deals physical damage. Max Ferocity: The first Attack deals physical damage and grants Rengar Attack Speed for seconds.",
+      "values": {
+        "BaseDamage": "20 / 55 / 90 / 125 / 160",
+        "BaseADRatio": "0.05",
+        "BaseADRatioTooltip": "5",
+        "EmpoweredADRatio": "0.2",
+        "TowerMod": "0.6",
+        "ASDuration": "5",
+        "ASBonus": "40",
+        "BuffDuration": "3",
+        "formula:EmpoweredQAS": "product(sum({\"type\":\"level-breakpoints\",\"base\":50,\"initialPerLevel\":3,\"breakpoints\":[]}),{\"type\":\"literal\",\"value\":0.01})",
+        "formula:QBonusDamage": "sum(ranked,product({\"type\":\"stat\",\"key\":\"totalAttackDamage\"},ranked))",
+        "formula:QTotalDamage": "sum(ranked,{\"type\":\"stat\",\"key\":\"totalAttackDamage\",\"coefficient\":1},product({\"type\":\"stat\",\"key\":\"totalAttackDamage\"},ranked))",
+        "formula:EmpoweredQTotalDamage": "sum({\"type\":\"level-breakpoints\",\"base\":35,\"initialPerLevel\":15,\"breakpoints\":[{\"level\":9,\"perLevel\":10}]},{\"type\":\"stat\",\"key\":\"totalAttackDamage\",\"coefficient\":1},product({\"type\":\"stat\",\"key\":\"totalAttackDamage\"},ranked))",
+        "Cooldown": "6 / 5.5 / 5 / 4.5 / 4"
+      }
+    },
     "champion:107:W": {
       "name": "Rengar W - Battle Roar",
       "binding": "bound",
@@ -3161,7 +3865,7 @@
         "CCImmuneDuration": "1.5",
         "formula:TotalDamage": "sum(ranked,product({\"type\":\"stat\",\"key\":\"totalAbilityPower\"},ranked))",
         "formula:TotalDamageEmpowered": "sum({\"type\":\"level-table\",\"values\":[0,50,60,70,80,90,100,110,120,130,140,150,160,170,180,190,200,210,220,230,240,250,260,270,280,290,300,310,320,330,340]},product({\"type\":\"stat\",\"key\":\"totalAbilityPower\"},ranked))",
-        "Cooldown": "0.25"
+        "Cooldown": "16 / 14.5 / 13 / 11.5 / 10"
       }
     },
     "champion:107:E": {
@@ -3176,7 +3880,7 @@
         "BonusADRatio": "0.8",
         "formula:TotalDamage": "sum(ranked,product({\"type\":\"stat\",\"key\":\"bonusAttackDamage\"},ranked))",
         "formula:TotalEmpoweredDamage": "sum({\"type\":\"level-breakpoints\",\"base\":50,\"initialPerLevel\":15,\"breakpoints\":[]},product({\"type\":\"stat\",\"key\":\"bonusAttackDamage\"},ranked))",
-        "Cooldown": "0.25"
+        "Cooldown": "10"
       }
     },
     "champion:110:P": {
@@ -3246,6 +3950,21 @@
         "formula:BonusDamage": "sum({\"type\":\"level-table\",\"values\":[8,14,20,26,32,38,44,50,56,62,68,74,80,86,92,98,104,110,116,122,128,134,140,146,152,158,164,170,176,182,188]})",
         "formula:TotalDamageTooltip": "sum({\"type\":\"level-table\",\"values\":[8,14,20,26,32,38,44,50,56,62,68,74,80,86,92,98,104,110,116,122,128,134,140,146,152,158,164,170,176,182,188]},{\"type\":\"stat\",\"key\":\"totalAttackDamage\",\"coefficient\":1})",
         "formula:RootDuration": "sum({\"type\":\"level-breakpoints\",\"base\":0.75,\"initialPerLevel\":0,\"breakpoints\":[{\"level\":6,\"perLevel\":0,\"bonus\":0.25},{\"level\":11,\"perLevel\":0,\"bonus\":0.25},{\"level\":16,\"perLevel\":0,\"bonus\":0.25},{\"level\":21,\"perLevel\":0,\"bonus\":0.25},{\"level\":26,\"perLevel\":0,\"bonus\":0.25}]})"
+      }
+    },
+    "champion:111:W": {
+      "name": "Nautilus W - Titan's Wrath",
+      "binding": "bound",
+      "description": "Nautilus gains a Shield for seconds. While the Shield persists, Nautilus' Attacks deal an additional magic damage over 2 seconds to his target and all surrounding enemies.",
+      "values": {
+        "ShieldBase": "50 / 60 / 70 / 80 / 90",
+        "ShieldHealthRatio": "0.08 / 0.09 / 0.1 / 0.11 / 0.12",
+        "ShieldDuration": "6",
+        "DotDamageBase": "30 / 40 / 50 / 60 / 70",
+        "DotDamageAPRatio": "0.4",
+        "formula:DotDamageCalc": "sum(ranked,product({\"type\":\"stat\",\"key\":\"totalAbilityPower\"},ranked))",
+        "formula:ShieldCalc": "sum(ranked,product({\"type\":\"stat\",\"key\":\"totalMaxHealth\"},ranked))",
+        "Cooldown": "12"
       }
     },
     "champion:111:E": {
@@ -3374,6 +4093,38 @@
         "formula:RDamageTotal": "product(sum(ranked,product({\"type\":\"stat\",\"key\":\"bonusAttackDamage\"},ranked)),{\"type\":\"literal\",\"value\":4})"
       }
     },
+    "champion:114:E": {
+      "name": "Fiora E - Bladework",
+      "binding": "bound",
+      "description": "Fiora gains % Attack Speed for her next two Attacks. The first Attack Slows by % for second. The second Attack always critically strikes for % damage.",
+      "values": {
+        "BuffDuration": "3",
+        "SlowDuration": "1",
+        "SlowPercent": "-0.3",
+        "ASPercent": "0.5 / 0.6 / 0.7 / 0.8 / 0.9",
+        "AttackOnePercentTAD": "1",
+        "AttackTwoPercentTAD": "1.6 / 1.7 / 1.8 / 1.9 / 2",
+        "Cooldown": "11 / 10 / 9 / 8 / 7"
+      }
+    },
+    "champion:114:R": {
+      "name": "Fiora R - Grand Challenge",
+      "binding": "bound",
+      "description": "Passive: Duelist's Dance Move Speed bonus is increased to %. Active: Fiora reveals all four Vitals on a champion for a max of max Health true damage and gains Duelist's Dance's Move Speed bonus while near the target. If Fiora strikes all four Vitals within seconds or if the target dies after she has hit at least one, Fiora restores Health per second to surrounding allied champions for seconds.",
+      "values": {
+        "MarkDuration": "8",
+        "PassiveAS": "0.3 / 0.4 / 0.5 / 0.6 / 0.7",
+        "PercentMS": "0.3 / 0.4 / 0.5 / 0.6 / 0.7",
+        "MSRingRadius": "500",
+        "HealDuration": "5",
+        "HealPerSecond": "80 / 105 / 130 / 155 / 180",
+        "HealRingRadius": "600",
+        "HealDurationExtension": "1",
+        "Ratio": "0.7",
+        "formula:HealPerSecondCalc": "sum(ranked,{\"type\":\"stat\",\"key\":\"bonusAttackDamage\",\"coefficient\":0.7})",
+        "Cooldown": "110 / 90 / 70 / 10 / 10"
+      }
+    },
     "champion:115:P": {
       "name": "Ziggs P - Short Fuse",
       "binding": "bound",
@@ -3444,6 +4195,36 @@
         "formula:TotalDamage": "sum(ranked,product({\"type\":\"stat\",\"key\":\"totalAbilityPower\"},ranked))",
         "formula:BonusMissileDamage": "product(sum(ranked,product({\"type\":\"stat\",\"key\":\"totalAbilityPower\"},ranked)),ranked)",
         "Cooldown": "7"
+      }
+    },
+    "champion:119:Q": {
+      "name": "Draven Q - Spinning Axe",
+      "binding": "bound",
+      "description": "Draven readies a Spinning Axe, causing his next Attack to deal an additional physical damage and ricochet into the air. If Draven catches it, he readies another Spinning Axe. Draven can hold two Spinning Axes at once.",
+      "values": {
+        "BaseDamage": "40 / 45 / 50 / 55 / 60",
+        "ADScaling": "0.75 / 0.85 / 0.95 / 1.05 / 1.15",
+        "DurationTOOLTIP": "6",
+        "AxeDuration": "5.75",
+        "formula:TotalDamage": "sum(ranked,product({\"type\":\"stat\",\"key\":\"bonusAttackDamage\"},ranked))",
+        "Cooldown": "12 / 11 / 10 / 9 / 8"
+      }
+    },
+    "champion:119:W": {
+      "name": "Draven W - Blood Rush",
+      "binding": "bound",
+      "description": "Draven becomes Ghosted, gains % Move Speed decaying over seconds and % Attack Speed for seconds. When Draven catches a Spinning Axe, this Ability's Cooldown is refreshed.",
+      "values": {
+        "AttackSpeed": "0.2 / 0.25 / 0.3 / 0.35 / 0.4",
+        "AttackSpeedDuration": "3",
+        "MoveSpeed": "0.5 / 0.55 / 0.6 / 0.65 / 0.7",
+        "MoveSpeedDuration": "1.5",
+        "Temp_MSMod": "50 / 55 / 60 / 65 / 70",
+        "Temp_MSDuration": "1.5",
+        "Temp_AS": "20 / 25 / 30 / 35 / 40",
+        "Temp_ASDuration": "3",
+        "Temp_MSDecay": "-0.062 / -0.069 / -0.075 / -0.081 / -0.087",
+        "Cooldown": "12"
       }
     },
     "champion:119:R": {
@@ -3531,6 +4312,23 @@
         "Cooldown": "4"
       }
     },
+    "champion:121:R": {
+      "name": "Kha'Zix R - Void Assault",
+      "binding": "bound",
+      "description": "Active: Kha'Zix becomes Invisible for seconds and gains % Move Speed. Kha'zix may Recast this Ability once within seconds. Passive: Leveling up this Ability allows Kha'zix to Evolve one of his Abilities, granting it additional effects.Taste Their Fear: Gain Ability range, Attack range, and lowers Cooldown by % against Isolated targets.Void Spike: Fires 3 spikes and Slows by %, increased against Isolated targets.Leap: Increased range and refreshes Cooldown on champion takedown.Void Assault: Invisibility duration lasts seconds and gains second Recast.",
+      "values": {
+        "StealthDuration": "1.25",
+        "RecastWindow": "12",
+        "BonusMovementSpeedPercent": "0.4",
+        "EvolutionsAvailable": "1 / 2 / 3 / 3 / 3",
+        "EvolvedStealthDuration": "2",
+        "RecastCD": "2",
+        "NumberOfCasts": "2",
+        "EvolvedNumberOfCasts": "3",
+        "formula:IsEvolved": "{\"type\":\"conditional\",\"condition\":\"{ba2719ef}\",\"whenTrue\":{\"type\":\"sum\",\"nodes\":[{\"type\":\"literal\",\"value\":1}]},\"whenFalse\":{\"type\":\"sum\",\"nodes\":[{\"type\":\"literal\",\"value\":0}]}}",
+        "Cooldown": "100 / 85 / 70 / 70 / 70"
+      }
+    },
     "champion:122:P": {
       "name": "Darius P - Hemorrhage",
       "binding": "bound",
@@ -3569,6 +4367,17 @@
         "SlowDuration": "1",
         "formula:EmpoweredAttackDamage": "sum(product({\"type\":\"stat\",\"key\":\"totalAttackDamage\"},ranked))",
         "Cooldown": "5"
+      }
+    },
+    "champion:122:E": {
+      "name": "Darius E - Apprehend",
+      "binding": "bound",
+      "description": "Passive: Darius gains % Armor Penetration. Active: Darius hooks with his axe, Pulling, and Knocking Up and Slowing by % for second.",
+      "values": {
+        "PassivePercentArmorPen": "20 / 25 / 30 / 35 / 40",
+        "SlowPercent": "40",
+        "SlowDuration": "1",
+        "Cooldown": "26 / 23.5 / 21 / 18.5 / 16"
       }
     },
     "champion:122:R": {
@@ -3702,6 +4511,25 @@
         "Cooldown": "3"
       }
     },
+    "champion:136:W": {
+      "name": "Aurelion Sol W - Astral Flight",
+      "binding": "bound",
+      "description": "Aurelion Sol flies in a direction. While flying, Breath of Light has no Cooldown, no max channel duration, and its flat damage is increased by %. Takedowns on champions within seconds of damaging them refunds % of this Ability's Cooldown. Recast: End flight early.",
+      "values": {
+        "TrueDamageBonus": "0.08 / 0.09 / 0.1 / 0.11 / 0.12",
+        "BaseMS": "340",
+        "BaseCruiseMS": "340",
+        "DistancePerMass": "7.5",
+        "ResetWindow": "3",
+        "TakedownCooldownMultiplier": "0.1",
+        "TooltipTakedownCooldownMultiplier": "90",
+        "FakeCastTime": "0.375",
+        "OverrideECastRange": "1100",
+        "CD": "22 / 20.5 / 19 / 17.5 / 16",
+        "formula:DashSpeed": "sum(ranked,{\"type\":\"stat\",\"key\":\"totalMoveSpeed\",\"coefficient\":1})",
+        "Cooldown": "22 / 20 / 18 / 16 / 14"
+      }
+    },
     "champion:136:E": {
       "name": "Aurelion Sol E - Singularity",
       "binding": "bound",
@@ -3764,6 +4592,24 @@
         "formula:DarkinPercentDamage": "product(sum(ranked,product({\"type\":\"stat\",\"key\":\"bonusAttackDamage\"},ranked)),{\"type\":\"literal\",\"value\":0.01})",
         "formula:DarkinFlatDamage": "sum({\"type\":\"stat\",\"key\":\"totalAttackDamage\",\"coefficient\":0.65})",
         "Cooldown": "7 / 6.5 / 6 / 5.5 / 5"
+      }
+    },
+    "champion:141:E": {
+      "name": "Kayn E - Shadow Step",
+      "binding": "bound",
+      "description": "Kayn gains % Move Speed, becomes Ghosted, and can move through Terrain for seconds. When he first enters terrain, he restores Health. Being Immobilized and spending more than consecutive seconds outside of Terrain ends this Ability early. Shadow Assassin: Gain % Move Speed, Slow immunity, and reduce the Cooldown to seconds.",
+      "values": {
+        "AssassinCDReduction": "10",
+        "AssMS": "70",
+        "MS": "40",
+        "WallWalkDuration": "7 / 7.5 / 8 / 8.5 / 9",
+        "LingerTime": "1.5",
+        "WarningParticleRange": "1250",
+        "MaxInCombatTime": "1.5",
+        "HealAmount": "90 / 100 / 110 / 120 / 130",
+        "HealBADRatio": "0.45",
+        "formula:TotalHealing": "sum(ranked,{\"type\":\"stat\",\"key\":\"bonusAttackDamage\",\"coefficient\":0.45})",
+        "Cooldown": "21 / 19 / 17 / 15 / 13"
       }
     },
     "champion:141:R": {
@@ -3862,6 +4708,38 @@
         "Cooldown": "10 / 9 / 8 / 7 / 6"
       }
     },
+    "champion:145:E": {
+      "name": "Kai'Sa E - Supercharge",
+      "binding": "bound",
+      "description": "Kai'Sa supercharges her void energy, gaining Move Speed and becoming Ghosted while charging, then gaining % Attack Speed for seconds. Attacks reduce this Ability's Cooldown by seconds. Evolved: Kai'Sa also becomes Invisible for seconds. Current: %/% Bonus Attack Speed",
+      "values": {
+        "Effect1": "0.55 / 0.6 / 0.65 / 0.7 / 0.75",
+        "Effect2": "4",
+        "Effect3": "1.2",
+        "Effect4": "0.5",
+        "Effect5": "0.4 / 0.5 / 0.6 / 0.7 / 0.8",
+        "Effect6": "100",
+        "Effect7": "0.5",
+        "Effect8": "0.6",
+        "formula:TotalMovespeed": "product(sum({\"type\":\"clamp\",\"node\":{\"type\":\"sum\",\"nodes\":[{\"type\":\"stat\",\"key\":\"bonusAttackSpeed\",\"coefficient\":1},{\"type\":\"literal\",\"value\":1}]},\"min\":1,\"max\":2}),ranked)",
+        "formula:TotalCastTime": "sum({\"type\":\"clamp\",\"node\":{\"type\":\"sum\",\"nodes\":[{\"type\":\"ranked\",\"values\":[1.2,1.2,1.2,1.2,1.2]},{\"type\":\"stat\",\"key\":\"totalAttackSpeed\",\"coefficient\":-0.4}]},\"min\":0.6,\"max\":9007200000000000})",
+        "Cooldown": "16 / 14.5 / 13 / 11.5 / 10"
+      }
+    },
+    "champion:145:R": {
+      "name": "Kai'Sa R - Killer Instinct",
+      "binding": "bound",
+      "description": "Kai'Sa warps near an enemy champion affected by Plasma and gains Shield for seconds.",
+      "values": {
+        "RBaseValue": "100 / 150 / 200 / 250 / 300",
+        "RRange": "2000 / 2500 / 3000 / 3500 / 4000",
+        "RShieldDuration": "2",
+        "RTotalADRatio": "0.9 / 1.35 / 1.8 / 2.25 / 2.7",
+        "RAPRatio": "1.2",
+        "formula:RCalculatedShieldValue": "sum(ranked,product({\"type\":\"stat\",\"key\":\"totalAttackDamage\"},ranked),product({\"type\":\"stat\",\"key\":\"totalAbilityPower\"},ranked))",
+        "Cooldown": "130 / 100 / 70 / 70 / 70"
+      }
+    },
     "champion:147:P": {
       "name": "Seraphine P - Stage Presence",
       "binding": "bound",
@@ -3892,6 +4770,28 @@
         "formula:ExplosionDamage": "sum(ranked,product({\"type\":\"stat\",\"key\":\"totalAbilityPower\"},ranked))",
         "formula:TotalEmpoweredDamage": "product(sum(ranked,product({\"type\":\"stat\",\"key\":\"totalAbilityPower\"},ranked)),{\"type\":\"literal\",\"value\":1.75})",
         "Cooldown": "8 / 7.5 / 7 / 6.5 / 6"
+      }
+    },
+    "champion:147:W": {
+      "name": "Seraphine W - Surround Sound",
+      "binding": "bound",
+      "description": "Seraphine spurs her nearby allied champions in song, granting them Move Speed, herself decaying Move Speed and both Shield for seconds. If Seraphine is already Shielded, she calls out to her allies to join her, restoring % missing Health to them after a second delay.",
+      "values": {
+        "ShieldDuration": "2.5",
+        "ShieldStrength": "60 / 80 / 100 / 120 / 140",
+        "ShieldAPRatio": "0.2",
+        "WMSBonus": "0.2",
+        "WMSBonusAPRatio": "0.0002",
+        "HasteValueForAllies": "0.4",
+        "WMissingHPBase": "8 / 10 / 12 / 14 / 16",
+        "WHealSplitDelay": "2.5",
+        "ShieldAmpForSeraphine": "1",
+        "formula:TotalShieldStrength": "sum(ranked,product({\"type\":\"stat\",\"key\":\"totalAbilityPower\"},ranked))",
+        "formula:WMSBonusTotal": "sum(ranked,product({\"type\":\"stat\",\"key\":\"totalAbilityPower\"},ranked))",
+        "formula:WMissingHPHeal": "sum(ranked)",
+        "formula:HasteValueAllies": "product(sum(ranked,product({\"type\":\"stat\",\"key\":\"totalAbilityPower\"},ranked)),ranked)",
+        "formula:ShieldValueSeraphine": "product(sum(ranked,product({\"type\":\"stat\",\"key\":\"totalAbilityPower\"},ranked)),ranked)",
+        "Cooldown": "22"
       }
     },
     "champion:150:P": {
@@ -3932,6 +4832,25 @@
         "formula:MiniTotalDamage": "sum(ranked,{\"type\":\"stat\",\"key\":\"totalAttackDamage\",\"coefficient\":1.35})",
         "formula:MegaTotalDamage": "sum(ranked,{\"type\":\"stat\",\"key\":\"totalAttackDamage\",\"coefficient\":1.5})",
         "Cooldown": "16 / 14.5 / 13 / 11.5 / 10"
+      }
+    },
+    "champion:150:W": {
+      "name": "Gnar W - Hyper / Wallop",
+      "binding": "bound",
+      "description": "Mini Gnar Passive: Every third Attack or Ability on the same enemy deals an additional plus % max Health magic damage and grants % Move Speed decaying over seconds.",
+      "values": {
+        "MiniBaseDamage": "0 / 10 / 20 / 30 / 40",
+        "MiniPercentHPDamage": "0.06 / 0.08 / 0.1 / 0.12 / 0.14",
+        "MiniHasteDuration": "3",
+        "MiniMarkDuration": "3.5",
+        "MegaBaseDamage": "45 / 75 / 105 / 135 / 165",
+        "MegaStunDuration": "1.25",
+        "MegaLength": "550",
+        "MegaWidth": "200",
+        "MiniMaxStacks": "2",
+        "formula:MiniTotalDamage": "sum(ranked,{\"type\":\"stat\",\"key\":\"totalAbilityPower\",\"coefficient\":1})",
+        "formula:MegaTotalDamage": "sum(ranked,{\"type\":\"stat\",\"key\":\"totalAttackDamage\",\"coefficient\":1})",
+        "Cooldown": "7"
       }
     },
     "champion:150:E": {
@@ -4184,6 +5103,17 @@
         "Cooldown": "12 / 11.5 / 11 / 10.5 / 10"
       }
     },
+    "champion:164:R": {
+      "name": "Camille R - The Hextech Ultimatum",
+      "binding": "bound",
+      "description": "Camille briefly becomes Untargetable and leaps onto an enemy champion, interrupting channels and locking them into an area they cannot escape by any means for seconds. Other nearby enemies are Knocked Away. Her Attacks against the trapped enemy deal an additional % current Health magic damage.",
+      "values": {
+        "RPercentCurrentHPDamage": "4 / 6 / 8 / 10 / 12",
+        "RDuration": "2.5 / 3.25 / 4 / 4.75 / 5.5",
+        "RCircleRadius": "425",
+        "Cooldown": "140 / 115 / 90 / 0 / 0"
+      }
+    },
     "champion:166:P": {
       "name": "Akshan P - Dirty Fighting",
       "binding": "bound",
@@ -4332,6 +5262,36 @@
         "formula:StunDuration": "sum({\"type\":\"level-breakpoints\",\"base\":1.25,\"initialPerLevel\":0,\"breakpoints\":[{\"level\":7,\"perLevel\":0,\"bonus\":0.25},{\"level\":13,\"perLevel\":0,\"bonus\":0.25}]})"
       }
     },
+    "champion:201:W": {
+      "name": "Braum W - Stand Behind Me",
+      "binding": "bound",
+      "description": "Braum leaps to an allied champion or minion. On arrival, Braum grants the target Armor and Magic Resist for seconds. Braum grants himself Armor and Magic Resist for the same duration.",
+      "values": {
+        "RangedDamageThreshold": "400",
+        "AllyArmorPercent": "0.12",
+        "BraumArmorPercent": "0.36",
+        "BaseResists": "20 / 25 / 30 / 35 / 40",
+        "Duration": "3",
+        "BonusDashSpeed": "750",
+        "formula:GrantedAllyArmor": "sum(ranked,product({\"type\":\"stat\",\"key\":\"bonusArmor\"},ranked))",
+        "formula:GrantedAllyMR": "sum(ranked,product({\"type\":\"stat\",\"key\":\"bonusMagicResist\"},ranked))",
+        "formula:GrantedBraumArmor": "sum(ranked,product({\"type\":\"stat\",\"key\":\"bonusArmor\"},ranked))",
+        "formula:GrantedBraumMR": "sum(ranked,product({\"type\":\"stat\",\"key\":\"bonusMagicResist\"},ranked))",
+        "Cooldown": "12 / 11 / 10 / 9 / 8"
+      }
+    },
+    "champion:201:E": {
+      "name": "Braum E - Unbreakable",
+      "binding": "bound",
+      "description": "Braum raises his shield for seconds, intercepting enemy missiles from the chosen direction, causing them to hit Braum and then be destroyed. The first missile Braum blocks deals no damage, and subsequent projectiles deal % reduced damage. Braum gains % Move Speed while his shield is raised.",
+      "values": {
+        "RangedReflect": "0.15",
+        "ShieldHoldDuration": "3 / 3.25 / 3.5 / 3.75 / 4",
+        "ShieldFacingDRAmount": "35 / 40 / 45 / 50 / 55",
+        "MoveSpeedPercent": "10",
+        "Cooldown": "16 / 14 / 12 / 10 / 8"
+      }
+    },
     "champion:202:P": {
       "name": "Jhin P - Whisper",
       "binding": "bound",
@@ -4462,6 +5422,31 @@
         "Cooldown": "12 / 11 / 10 / 9 / 8"
       }
     },
+    "champion:221:E": {
+      "name": "Zeri E - Spark Surge",
+      "binding": "bound",
+      "description": "Zeri dashes a short distance and vaults over any terrain she touches, greatly extending the dash range. For the next seconds, her shots of Burst Fire pierce dealing % damage to enemies after the first and an additional magic damage On-Hit to the first target struck. Hitting an enemy with an Attack reduces this Ability's cooldown by seconds. Critical strikes reduce the cooldown by seconds instead.",
+      "values": {
+        "MaxDistance": "300",
+        "MaxDistanceOverWalls": "3000",
+        "BuffDuration": "5",
+        "NumberOfPierceShots": "3",
+        "PenDamagePercent": "0.8 / 0.85 / 0.9 / 0.95 / 1",
+        "CDReductionPerHit": "0.5",
+        "ShortHopAnimCutoff": "250",
+        "MediumHopAnimCutoff": "550",
+        "RevealRangeOverWalls": "1500",
+        "BonusDamageBase": "22 / 24 / 26 / 28 / 30",
+        "BonusAPRatio": "0.2",
+        "IndicatorRevealTime": "0.75",
+        "CritScalingMod": "1",
+        "CritCDReductionPerHit": "1.5",
+        "CDReductionModNonChamp": "1",
+        "formula:DashSpeed": "sum({\"type\":\"literal\",\"value\":600},{\"type\":\"stat\",\"key\":\"totalMoveSpeed\",\"coefficient\":1})",
+        "formula:BonusDamageTotal": "product(sum(ranked,product({\"type\":\"stat\",\"key\":\"totalAbilityPower\"},ranked)),sum({\"type\":\"literal\",\"value\":1},product(product({\"type\":\"stat\",\"key\":\"totalCritChance\"},ranked),sum({\"type\":\"stat\",\"key\":\"totalCritDamage\",\"coefficient\":1},{\"type\":\"literal\",\"value\":-1}))))",
+        "Cooldown": "24 / 22.5 / 21 / 19.5 / 18"
+      }
+    },
     "champion:222:P": {
       "name": "Jinx P - Get Excited!",
       "binding": "bound",
@@ -4499,6 +5484,23 @@
         "PerStackDecayTimer": "1",
         "APRatioPer100BonusHP": "0.0125",
         "formula:TotalDamage": "sum({\"type\":\"level-breakpoints\",\"base\":5,\"initialPerLevel\":5,\"breakpoints\":[{\"level\":12,\"perLevel\":0,\"bonus\":5}]},{\"type\":\"stat\",\"key\":\"bonusMaxHealth\",\"coefficient\":0.04},product({\"type\":\"stat\",\"key\":\"totalAbilityPower\"},product(product({\"type\":\"stat\",\"key\":\"bonusMaxHealth\"},ranked),{\"type\":\"literal\",\"value\":0.01})))"
+      }
+    },
+    "champion:223:E": {
+      "name": "Tahm Kench E - Thick Skin",
+      "binding": "bound",
+      "description": "Passive: % of damage Tahm Kench takes is stored by his Thick Skin, increased to % if there are at least nearby enemy champions. If Kench has not taken damage within seconds, Thick Skin will rapidly be consumed to heal Tahm for of its value. Active: Convert all your stored Thick Skin into a Shield, lasting seconds.",
+      "values": {
+        "ShieldDuration": "2.5",
+        "OOCTimer": "4",
+        "GreyHealthRatio": "0.15 / 0.23 / 0.31 / 0.39 / 0.47",
+        "MaxHPHealRatio": "0.1",
+        "GreyHealthRatioEnhanced": "0.42 / 0.44 / 0.46 / 0.48 / 0.5",
+        "EnhancedThreshold": "2",
+        "ThresholdRadius": "2400",
+        "formula:GreyHealthHealingRatio": "sum({\"type\":\"level-interpolation\",\"start\":0.6,\"end\":1})",
+        "formula:GreyHealthMaximum": "sum({\"type\":\"stat\",\"key\":\"totalMaxHealth\",\"coefficient\":3})",
+        "Cooldown": "3"
       }
     },
     "champion:223:R": {
@@ -4542,6 +5544,31 @@
         "formula:BleedDamageOverDurationTooltip": "product(sum({\"type\":\"level-interpolation\",\"start\":2,\"end\":10},{\"type\":\"stat\",\"key\":\"bonusAttackDamage\",\"coefficient\":0.1}),ranked)",
         "formula:BleedMaxDamageOverDurationTooltip": "product(sum({\"type\":\"level-interpolation\",\"start\":2,\"end\":10},{\"type\":\"stat\",\"key\":\"bonusAttackDamage\",\"coefficient\":0.1}),product(ranked,{\"type\":\"literal\",\"value\":2}))",
         "formula:TotalHealPerMissingHPPercentTooltip": "product(sum(ranked,{\"type\":\"stat\",\"key\":\"bonusMaxHealth\",\"coefficient\":0.00025}),{\"type\":\"literal\",\"value\":100})"
+      }
+    },
+    "champion:233:W": {
+      "name": "Briar W - Blood Frenzy / Snack Attack",
+      "binding": "bound",
+      "description": "Briar leaps and enters a Blood Frenzy, self-taunting to the nearest enemy for seconds, prioritizing Champions. While in Blood Frenzy she gains % Attack Speed and % Move Speed, and her Attacks deal physical damage to enemies surrounding her target. Briar can Recast this Ability to empower her next Attack. It deals + % missing Health physical damage and heals Briar for + % of the damage dealt.",
+      "values": {
+        "TauntRange": "1000",
+        "MinDashDistance": "75",
+        "MaxDashDistance": "300",
+        "MaxRangeOverWalls": "650",
+        "DashSpeed": "1200",
+        "BerserkDuration": "5",
+        "BerserkAS": "0.55 / 0.65 / 0.75 / 0.85 / 0.95",
+        "BerserkMS": "0.24 / 0.33 / 0.42 / 0.51 / 0.6",
+        "AttackBonusDamage": "5 / 20 / 35 / 50 / 65",
+        "AttackPercentMissingHealth": "9",
+        "AttackHealPercent": "0.24 / 0.28 / 0.32 / 0.36 / 0.4",
+        "AoEAttackRadius": "275",
+        "AoEAttackDamagePercent": "0.6 / 0.7 / 0.8 / 0.9 / 1",
+        "formula:TotalAttackBonusDamage": "sum(ranked,{\"type\":\"stat\",\"key\":\"totalAttackDamage\",\"coefficient\":1.05})",
+        "formula:TotalAoEDamage": "sum(product({\"type\":\"stat\",\"key\":\"totalAttackDamage\"},ranked))",
+        "formula:TotalAttackPercentMissingHealth": "sum(ranked,{\"type\":\"stat\",\"key\":\"bonusAttackDamage\",\"coefficient\":0.025})",
+        "formula:AttackMaxHPHeal": "sum({\"type\":\"stat\",\"key\":\"totalMaxHealth\",\"coefficient\":0.05})",
+        "Cooldown": "14 / 13 / 12 / 11 / 10"
       }
     },
     "champion:233:E": {
@@ -4665,6 +5692,19 @@
         "formula:PassiveTotalDamage": "sum(ranked,{\"type\":\"stat\",\"key\":\"totalAttackDamage\",\"coefficient\":0.15})"
       }
     },
+    "champion:236:E": {
+      "name": "Lucian E - Relentless Pursuit",
+      "binding": "bound",
+      "description": "Lucian dashes. Cooldown is reduced by second whenever Lucian hits an enemy with Lightslinger ( seconds for champions).",
+      "values": {
+        "CDRefundBase": "1",
+        "CDRefundChampion": "2",
+        "MaxDistance": "425",
+        "MinDistance": "200",
+        "DashSpeed": "1350",
+        "Cooldown": "16 / 15.5 / 15 / 14.5 / 14"
+      }
+    },
     "champion:236:R": {
       "name": "Lucian R - The Culling",
       "binding": "bound",
@@ -4746,6 +5786,22 @@
         "formula:TotalYankDamage": "product(sum(ranked,{\"type\":\"stat\",\"key\":\"bonusAttackDamage\",\"coefficient\":0.6}),ranked)",
         "formula:DismountedQDamage": "sum(ranked,{\"type\":\"stat\",\"key\":\"bonusAttackDamage\",\"coefficient\":0.65})",
         "Cooldown": "11 / 10 / 9 / 8 / 7"
+      }
+    },
+    "champion:240:W": {
+      "name": "Kled W - Violent Tendencies",
+      "binding": "bound",
+      "description": "Passive: Kled's next Attack grants % Attack Speed for four Attacks or seconds. The fourth hit deals an additional plus max Health physical damage.",
+      "values": {
+        "WCooldown": "13 / 12 / 11 / 10 / 9",
+        "ChampCooldownRefund": "1.5",
+        "NonChampCooldownRefund": "0.5",
+        "AttackSpeed": "1.5",
+        "4HitMaxHealthDamage": "4.5 / 5 / 5.5 / 6 / 6.5",
+        "BaseFlatDamage": "20 / 30 / 40 / 50 / 60",
+        "ActiveDuration": "4",
+        "formula:PercentDamage": "product(sum(ranked,{\"type\":\"stat\",\"key\":\"bonusAttackDamage\",\"coefficient\":0.02},{\"type\":\"stat\",\"key\":\"bonusMaxHealth\",\"coefficient\":0.004}),{\"type\":\"literal\",\"value\":0.01})",
+        "Cooldown": "13 / 12 / 11 / 10 / 9"
       }
     },
     "champion:240:E": {
@@ -4853,6 +5909,28 @@
         "Cooldown": "7"
       }
     },
+    "champion:246:W": {
+      "name": "Qiyana W - Terrashape",
+      "binding": "bound",
+      "description": "Passive: While Qiyana's weapon is Enchanted, she gains % Attack Speed and her Attacks deal an additional magic damage. She also gains % Move Speed while out of combat near the corresponding terrain type. Active: Qiyana dashes towards a nearby brush, terrain, or river and Enchants her weapon with that particular terrain type. This refreshes Elemental Wrath / Edge of Ixtal's Cooldown.",
+      "values": {
+        "BaseDamage": "8 / 16 / 24 / 32 / 40",
+        "StealthDuration": "3",
+        "SlowDuration": "1.5",
+        "Range": "425",
+        "AttackSpeed": "0.15 / 0.2 / 0.25 / 0.3 / 0.35",
+        "TremorBonus": "0.35",
+        "PassiveMS": "0.03 / 0.05 / 0.07 / 0.09 / 0.11",
+        "TravelDistance": "300",
+        "DashSpeed": "440",
+        "OnHitAPRatio": "0.45",
+        "OnHitADRatio": "0.2",
+        "formula:CleaveDamage": "sum(ranked,{\"type\":\"stat\",\"key\":\"bonusAttackDamage\",\"coefficient\":1})",
+        "formula:TremorDamage": "product(sum(ranked,{\"type\":\"stat\",\"key\":\"bonusAttackDamage\",\"coefficient\":1}),ranked)",
+        "formula:OnHitDamage": "sum(ranked,product({\"type\":\"stat\",\"key\":\"totalAbilityPower\"},ranked),product({\"type\":\"stat\",\"key\":\"bonusAttackDamage\"},ranked))",
+        "Cooldown": "7"
+      }
+    },
     "champion:246:R": {
       "name": "Qiyana R - Supreme Display of Talent",
       "binding": "bound",
@@ -4941,6 +6019,45 @@
         "Cooldown": "18 / 16.5 / 15 / 13.5 / 12"
       }
     },
+    "champion:266:R": {
+      "name": "Aatrox R - World Ender",
+      "binding": "bound",
+      "description": "Aatrox reveals his true demonic form, Fearing nearby minions for seconds and gaining % Move Speed decaying over seconds. He also gains % Attack Damage and increases self-healing by % for the duration. Champion takedowns extend the duration of this effect by seconds and refresh the Move Speed effect.",
+      "values": {
+        "RDuration": "10",
+        "RERechargeBonus": "0.5",
+        "RMovementSpeed": "0.15 / 0.2 / 0.25 / 0.3 / 0.35",
+        "RMovementSpeedBonus": "0.6 / 0.8 / 1 / 1.2 / 1.4",
+        "RTotalADAmp": "0.2 / 0.3 / 0.4 / 0.5 / 0.6",
+        "RBonusADRange": "75",
+        "RSpeedMinDuration": "3",
+        "RFXExtraDuration": "0.6",
+        "RPercentBloodWellToBoostToMax": "0.8",
+        "RHealingAmp": "0.5 / 0.75 / 1 / 1.25 / 1.5",
+        "RExtension": "5",
+        "RFearRadius": "600",
+        "RChampionFearDuration": "1",
+        "Cooldown": "120 / 100 / 80 / 80 / 80"
+      }
+    },
+    "champion:267:E": {
+      "name": "Nami E - Tidecaller's Blessing",
+      "binding": "bound",
+      "description": "Nami empowers an allied champion's next Attacks and Abilities for seconds, causing them to Slow their targets by for s and deal an additional magic damage.",
+      "values": {
+        "BaseDamage": "20 / 35 / 50 / 65 / 80",
+        "DamageRatio": "0.2",
+        "BaseSlow": "15 / 20 / 25 / 30 / 35",
+        "SlowRatio": "0.05",
+        "SlowDuration": "1",
+        "HitCount": "3",
+        "BuffDuration": "6",
+        "formula:AoeMod": "sum({\"type\":\"level-interpolation\",\"start\":0.33,\"end\":0.66})",
+        "formula:TotalDamage": "sum(ranked,product({\"type\":\"stat\",\"key\":\"totalAbilityPower\"},ranked))",
+        "formula:TotalSlow": "product(sum(ranked,product({\"type\":\"stat\",\"key\":\"totalAbilityPower\"},ranked)),{\"type\":\"literal\",\"value\":0.01})",
+        "Cooldown": "11"
+      }
+    },
     "champion:350:Q": {
       "name": "Yuumi Q - Prowling Projectile",
       "binding": "bound",
@@ -4967,6 +6084,41 @@
         "formula:TotalMissileDamageEmpowered": "sum(ranked,product({\"type\":\"stat\",\"key\":\"totalAbilityPower\"},ranked))",
         "formula:OnHitDamageCalc": "sum({\"type\":\"stat\",\"key\":\"totalAbilityPower\",\"coefficient\":0.05},ranked)",
         "Cooldown": "6.5"
+      }
+    },
+    "champion:350:W": {
+      "name": "Yuumi W - You and Me!",
+      "binding": "bound",
+      "description": "Passive: While on her Best Friend, Yuumi gains an additional % Heal & Shield Power and her ally also restores health On-Hit %i:OnHit%. Active: Yuumi dashes to an ally champion and Attaches to them. While Yuumi is Attached, she follows her partner's movement and is Untargetable except from towers. Immobilizing effects on Yuumi place this Ability on a second Cooldown.",
+      "values": {
+        "DashSpeed": "1300 / 1350 / 1400 / 1450 / 1500",
+        "CastForgivenessRange": "200",
+        "CastRange": "700",
+        "MaxBonusHealShieldPower": "0.15",
+        "BaseHealthOnHit": "3 / 4 / 5 / 6 / 7",
+        "HealAndShieldPower": "0.04 / 0.05 / 0.06 / 0.07 / 0.08",
+        "MinBonusHealShieldPower": "0.05",
+        "formula:AttachCooldown": "sum({\"type\":\"level-breakpoints\",\"base\":10,\"initialPerLevel\":0,\"breakpoints\":[{\"level\":6,\"perLevel\":0,\"bonus\":-5},{\"level\":11,\"perLevel\":0,\"bonus\":-5}]})",
+        "formula:CCAttachLockout": "sum({\"type\":\"literal\",\"value\":5})",
+        "formula:HealthOnHit": "sum(ranked,{\"type\":\"stat\",\"key\":\"totalAbilityPower\",\"coefficient\":0.03})",
+        "Cooldown": "0"
+      }
+    },
+    "champion:350:E": {
+      "name": "Yuumi E - Zoomies",
+      "binding": "bound",
+      "description": "Yuumi shields herself, blocking damage and gains % Attack Speed for seconds. While the shield persists, the target also gains % Move Speed. If Yuumi is Attached, this Ability affects her ally instead and also restores Mana to them, increased by up to % based on the target's missing Mana.",
+      "values": {
+        "MSDuration": "3",
+        "MSAmount": "20",
+        "AttackSpeedAmount": "25 / 27.5 / 30 / 32.5 / 35",
+        "BaseShielding": "65 / 90 / 115 / 140 / 165",
+        "ManaRestore": "20 / 24 / 28 / 32 / 36",
+        "MaxManaPercIncrease": "1",
+        "APRatio": "0.4",
+        "formula:TotalShielding": "sum(ranked,product({\"type\":\"stat\",\"key\":\"totalAbilityPower\"},ranked))",
+        "formula:TotalAttackSpeed": "sum(ranked,{\"type\":\"stat\",\"key\":\"totalAbilityPower\",\"coefficient\":0.08})",
+        "Cooldown": "10"
       }
     },
     "champion:350:R": {
@@ -5036,6 +6188,19 @@
         "formula:CurrentSoulBonus": "sum(product({\"type\":\"counter\",\"key\":\"{5fbfbf13}\"},ranked))"
       }
     },
+    "champion:412:W": {
+      "name": "Thresh W - Dark Passage",
+      "binding": "bound",
+      "description": "Thresh throws his lantern, allowing an ally to click on it to dash to Thresh. The lantern also grants Shield for seconds to Thresh and the first ally champion to come in contact with it.",
+      "values": {
+        "ShieldPerSoul": "2",
+        "LanternDuration": "6",
+        "BaseShieldValue": "50 / 70 / 90 / 110 / 130",
+        "ShieldDuration": "4",
+        "formula:TotalShield": "sum(ranked,product({\"type\":\"counter\",\"key\":\"{5fbfbf13}\"},ranked))",
+        "Cooldown": "21 / 20 / 19 / 18 / 17"
+      }
+    },
     "champion:412:E": {
       "name": "Thresh E - Flay",
       "binding": "bound",
@@ -5073,6 +6238,27 @@
         "formula:SpawnCD": "sum({\"type\":\"level-interpolation\",\"start\":18,\"end\":7})"
       }
     },
+    "champion:421:Q": {
+      "name": "Rek'Sai Q - Queen's Wrath / Prey Seeker",
+      "binding": "bound",
+      "description": "Unburrowed: Rek'Sai's next 3 Attacks within seconds gain % Attack Speed and deal an additional physical damage to nearby enemies. Attacks refresh the duration of this Ability.",
+      "values": {
+        "BuffDuration": "3",
+        "UnburrowedBaseDamage": "5 / 10 / 15 / 20 / 25",
+        "UnburrowedADRatio": "0.3 / 0.35 / 0.4 / 0.45 / 0.5",
+        "AoERange": "300",
+        "AttackSpeed": "0.35",
+        "BurrowedBaseDamage": "50 / 80 / 110 / 140 / 170",
+        "BurrowedBonusADRatio": "0.25",
+        "BurrowedAPRatio": "0.7",
+        "BurrowedCooldown": "12 / 11.5 / 11 / 10.5 / 10",
+        "BurrowedAoE": "200",
+        "BurrowedDebuffDuration": "5",
+        "formula:TotalDamageTooltip": "sum(product({\"type\":\"stat\",\"key\":\"totalAttackDamage\"},ranked))",
+        "formula:BurrowDamageTooltip": "sum(ranked,product({\"type\":\"stat\",\"key\":\"bonusAttackDamage\"},ranked),product({\"type\":\"stat\",\"key\":\"totalAbilityPower\"},ranked))",
+        "Cooldown": "4 / 3.5 / 3 / 2.5 / 2"
+      }
+    },
     "champion:421:E": {
       "name": "Rek'Sai E - Furious Bite / Tunnel",
       "binding": "bound",
@@ -5094,6 +6280,36 @@
         "formula:EmpoweredDamageCalculation": "product(sum(ranked,product({\"type\":\"stat\",\"key\":\"bonusAttackDamage\"},ranked)),ranked)",
         "formula:DashSpeed": "sum(ranked,product({\"type\":\"stat\",\"key\":\"totalMoveSpeed\"},ranked))",
         "Cooldown": "6"
+      }
+    },
+    "champion:427:W": {
+      "name": "Ivern W - Brushmaker",
+      "binding": "bound",
+      "description": "Passive: While in brush and for seconds after leaving, Ivern's Attacks deal an additional magic damage. Nearby allies will gain this effect for seconds and deal magic damage. Active: Ivern grows a patch of Brush, revealing the area for seconds. The Brush persists until Ivern's team loses vision within it, or up to seconds.",
+      "values": {
+        "BuffDuration": "3",
+        "AllyBuffDuration": "1.5",
+        "BaseDamage": "20 / 30 / 40 / 50 / 60",
+        "AllyBaseDamage": "10 / 15 / 20 / 25 / 30",
+        "RevealDuration": "8",
+        "MaxBrushDuration": "45",
+        "BrushRadius": "190",
+        "BrushSpacing": "90",
+        "formula:TotalDamage": "sum(ranked,{\"type\":\"stat\",\"key\":\"totalAbilityPower\",\"coefficient\":0.3})",
+        "formula:TotalAllyDamage": "sum(ranked,{\"type\":\"stat\",\"key\":\"totalAbilityPower\",\"coefficient\":0.1})",
+        "Cooldown": "0.5"
+      }
+    },
+    "champion:429:W": {
+      "name": "Kalista W - Sentinel",
+      "binding": "bound",
+      "description": "Passive: When Kalista and her Oathsworn both Attack the same target, she deals % max Health magic damage. This effect has a second Cooldown per target and a cap of to non-champions. Active: Kalista sends a ghost to patrol an area for three laps. Champions spotted are revealed for 4 seconds. This ability has 2 charges ( second refresh).",
+      "values": {
+        "MarkDuration": "4",
+        "MaxHealthDamage": "0.1 / 0.12 / 0.14 / 0.16 / 0.18",
+        "PerTargetCooldown": "10",
+        "AmmoRechargeTooltip": "90 / 80 / 70 / 60 / 50",
+        "Cooldown": "30"
       }
     },
     "champion:429:E": {
@@ -5152,6 +6368,20 @@
         "formula:ShieldCooldown": "sum({\"type\":\"level-breakpoints\",\"base\":40,\"initialPerLevel\":-1.5,\"breakpoints\":[{\"level\":19,\"perLevel\":-0.875}]})"
       }
     },
+    "champion:497:E": {
+      "name": "Rakan E - Battle Dance",
+      "binding": "bound",
+      "description": "Rakan dashes to an allied champion, granting them Shield for seconds. Rakan can Recast this Ability once within seconds.",
+      "values": {
+        "BaseShield": "50 / 75 / 100 / 125 / 150",
+        "RecastWindow": "5",
+        "Duration": "3",
+        "Cooldown": "0",
+        "BonusDashSpeed": "1150",
+        "XayahBonusDashSpeed": "1250",
+        "formula:TotalShield": "sum(ranked,{\"type\":\"stat\",\"key\":\"totalAbilityPower\",\"coefficient\":0.7})"
+      }
+    },
     "champion:498:Q": {
       "name": "Xayah Q - Double Daggers",
       "binding": "bound",
@@ -5169,6 +6399,20 @@
         "formula:TotalDamage": "sum(ranked,{\"type\":\"stat\",\"key\":\"bonusAttackDamage\",\"coefficient\":0.5})",
         "formula:MultiHitDamage": "product(sum(ranked,{\"type\":\"stat\",\"key\":\"bonusAttackDamage\",\"coefficient\":0.5}),ranked)",
         "Cooldown": "10 / 9.5 / 9 / 8.5 / 8"
+      }
+    },
+    "champion:498:W": {
+      "name": "Xayah W - Deadly Plumage",
+      "binding": "bound",
+      "description": "Xayah creates a storm of blades for seconds that grants her % Attack Speed and cause her Attacks to fire a secondary blade that deals % damage. When the secondary blade hits a champion, she grants herself % Move Speed for seconds. If Rakan is nearby he will also gain the effects of this Ability, except he gains Move Speed when Xayah strikes a target.",
+      "values": {
+        "BonusDamagePercent": "25",
+        "WAttackSpeedAmount": "35 / 40 / 45 / 50 / 55",
+        "WAttackSpeedDuration": "4",
+        "WMoveSpeedAmount": "30",
+        "WMoveSpeedDuration": "1.5",
+        "WRakanSeekDistance": "1000",
+        "Cooldown": "18 / 17 / 16 / 15 / 14"
       }
     },
     "champion:516:P": {
@@ -5263,6 +6507,19 @@
         "Cooldown": "10 / 9 / 8 / 7 / 6"
       }
     },
+    "champion:517:R": {
+      "name": "Sylas R - Hijack",
+      "binding": "bound",
+      "description": "Sylas hijacks an enemy champion, allowing him to cast a copy of their ultimate Ability, based on his Ultimate level and using his stats. Hijacking an enemy places a Cooldown on them for % (modified by Sylas' Ability Haste) of the enemy's ultimate's Cooldown, with a minimum of seconds, during which time Sylas cannot hijack them again.",
+      "values": {
+        "EnemyCooldownPercent": "2",
+        "EnemyCooldownTooltip": "200",
+        "MinimumEnemyCooldown": "40",
+        "UltHoldDuration": "90",
+        "formula:PerTargetCooldown": "sum(product({\"type\":\"stat\",\"key\":\"cooldownMultiplier\"},{\"type\":\"literal\",\"value\":200}))",
+        "Cooldown": "80 / 55 / 30 / 10 / 10"
+      }
+    },
     "champion:518:Q": {
       "name": "Neeko Q - Blooming Burst",
       "binding": "bound",
@@ -5276,6 +6533,24 @@
         "formula:ExplosionDamage": "sum(ranked,{\"type\":\"stat\",\"key\":\"totalAbilityPower\",\"coefficient\":0.6})",
         "formula:SecondDamage": "sum(ranked,{\"type\":\"stat\",\"key\":\"totalAbilityPower\",\"coefficient\":0.25})",
         "Cooldown": "9 / 8.5 / 8 / 7.5 / 7"
+      }
+    },
+    "champion:518:W": {
+      "name": "Neeko W - Shapesplitter",
+      "binding": "bound",
+      "description": "Passive: Every 3rd Attack deals an additional bonus magic damage and increases Neeko's Move Speed by % for second. Active: Neeko becomes invisible for seconds and projects a clone that lasts seconds. Neeko and the clone gain % Move Speed for seconds. The clone can be controlled using the Move Pet Click hotkey or by Recasting this Ability. The clone mirrors her spellcasts, emotes, and recall.",
+      "values": {
+        "CloneDuration": "3",
+        "StealthDuration": "0.5",
+        "CloneDamageTimer": "0.75",
+        "Haste": "20 / 25 / 30 / 35 / 40",
+        "HasteDuration": "3",
+        "PassiveDamage": "30 / 65 / 100 / 135 / 170",
+        "PassiveHaste": "10 / 17.5 / 25 / 32.5 / 40",
+        "PassiveHasteDuration": "1",
+        "APRatio": "0.6",
+        "formula:PassiveBonusDamageCalc": "sum(ranked,product({\"type\":\"stat\",\"key\":\"totalAbilityPower\"},ranked),{\"type\":\"stat\",\"key\":\"bonusAttackDamage\",\"coefficient\":0.3})",
+        "Cooldown": "16 / 15 / 14 / 13 / 12"
       }
     },
     "champion:523:P": {
@@ -5293,6 +6568,22 @@
         "formula:AttackDamageMax": "sum(product(ranked,ranked))",
         "formula:ArPenBonus": "sum(product({\"type\":\"counter\",\"key\":\"{f79080ae}\"},ranked))",
         "formula:ArPenBonusMax": "sum(product(ranked,ranked))"
+      }
+    },
+    "champion:523:Q": {
+      "name": "Aphelios Q - Weapon Abilites",
+      "binding": "bound",
+      "description": "",
+      "values": {
+        "Cooldown": "9"
+      }
+    },
+    "champion:523:E": {
+      "name": "Aphelios E - Weapon Queue System",
+      "binding": "bound",
+      "description": "",
+      "values": {
+        "Cooldown": "0"
       }
     },
     "champion:526:P": {
@@ -5571,6 +6862,32 @@
         "formula:Calc_Damage_Amp": "sum({\"type\":\"literal\",\"value\":0.1},{\"type\":\"stat\",\"key\":\"totalAbilityPower\",\"coefficient\":0.001})"
       }
     },
+    "champion:804:Q": {
+      "name": "Yunara Q - Cultivation of Spirit",
+      "binding": "bound",
+      "description": "Passive: Yunara deal magic damage %i:OnHit% On-Hit and attacking grants Unleash ( Unleash for champions). Active: Yunara consumes Unleash and for seconds gains Attack Speed and deals an additional magic damage %i:OnHit% On-Hit. During this time, her Attacks spread to nearby enemies dealing them physical damage. Transcendent State: This Ability is instantly activated for seconds.",
+      "values": {
+        "Resource_Max": "8",
+        "Resource_Champion": "2",
+        "Resource_Nonchampion": "1",
+        "Resource_Loss": "1",
+        "Resource_Loss_Interval": "0.5",
+        "Resource_Duration": "6",
+        "Buff_Duration": "5",
+        "Spread_Radius": "300",
+        "Spread_AD_Ratio": "0.3",
+        "Spread_Lifesteal_Efficacy": "1",
+        "Spread_Onhit_Efficacy": "0.3",
+        "Attack_Speed": "0.2 / 0.3 / 0.4 / 0.5 / 0.6",
+        "Damage": "3 / 8 / 13 / 18 / 23",
+        "Damage_Passive": "3 / 8 / 13 / 18 / 23",
+        "formula:Calc_Passive_Damage": "sum(ranked,{\"type\":\"stat\",\"key\":\"totalAbilityPower\",\"coefficient\":0.2})",
+        "formula:Calc_Attack_Speed": "sum(ranked)",
+        "formula:Calc_Damage": "sum(ranked,{\"type\":\"stat\",\"key\":\"totalAbilityPower\",\"coefficient\":0.2})",
+        "formula:Calc_Damage_Spread": "sum(product({\"type\":\"stat\",\"key\":\"totalAttackDamage\"},ranked))",
+        "Cooldown": "0"
+      }
+    },
     "champion:804:W": {
       "name": "Yunara W - Arc of Judgment | Arc of Ruin",
       "binding": "bound",
@@ -5819,6 +7136,24 @@
         "Cooldown": "6.5 / 5.75 / 5 / 4.25 / 3.5"
       }
     },
+    "champion:887:W": {
+      "name": "Gwen W - Hallowed Mist",
+      "binding": "bound",
+      "description": "Gwen summons the Hallowed Mist, making her Untargetable to all enemies (except towers) outside the zone for seconds or until she leaves it. While in the Mist, Gwen gains Armor and Magic Resist. Gwen can Recast this Ability once to call the Mist to her. This will automatically Recast the first time Gwen attempts to leave the zone.",
+      "values": {
+        "ZoneDuration": "4",
+        "ZoneRadius": "370",
+        "ZonePullSpeed": "2000",
+        "PullOffset": "75",
+        "ZoneWallOffset": "-100",
+        "NewDashCooldown": "2",
+        "RecastDelay": "0.5",
+        "BaseResists": "22 / 24 / 26 / 28 / 30",
+        "DashTargetForgiveness": "125",
+        "formula:TotalResists": "sum(ranked,{\"type\":\"stat\",\"key\":\"totalAbilityPower\",\"coefficient\":0.07})",
+        "Cooldown": "22 / 21 / 20 / 19 / 18"
+      }
+    },
     "champion:887:E": {
       "name": "Gwen E - Skip 'n Slash",
       "binding": "bound",
@@ -5899,6 +7234,33 @@
         "Cooldown": "9 / 8.5 / 8 / 7.5 / 7"
       }
     },
+    "champion:893:W": {
+      "name": "Aurora W - Across the Veil",
+      "binding": "bound",
+      "description": "Hop in a direction. Upon landing, enter the spirit realm, becoming Invisible for seconds and entering Realm Hopper, gaining % Move Speed. Scoring a takedown on an enemy champion resets this Ability's Cooldown.",
+      "values": {
+        "InvisDuration": "1 / 1.15 / 1.3 / 1.45 / 1.6",
+        "DashBonusSpeed": "350",
+        "JumpDistance": "300",
+        "WallCheatDistance": "450",
+        "MoveSpeedBonus": "20 / 25 / 30 / 35 / 40",
+        "Cooldown": "22 / 21 / 20 / 19 / 18"
+      }
+    },
+    "champion:895:W": {
+      "name": "Nilah W - Jubilant Veil",
+      "binding": "bound",
+      "description": "Nilah envelops herself in mist for seconds, becoming Ghosted, gaining % Move Speed, dodging Attacks, and reducing magic damage taken by %. While active, touching allied champions envelops them in mist, granting the same benefits for seconds.",
+      "values": {
+        "MoveSpeedPercent": "0.15 / 0.175 / 0.2 / 0.225 / 0.25",
+        "BaseDuration": "2.25",
+        "ShareBaseDuration": "1.5",
+        "ExtensionBonus": "0.75",
+        "AreaTriggerSize": "150",
+        "MagicDamageReduction": "0.25",
+        "Cooldown": "26 / 25 / 24 / 23 / 22"
+      }
+    },
     "champion:895:R": {
       "name": "Nilah R - Apotheosis",
       "binding": "bound",
@@ -5968,6 +7330,28 @@
         "RDamageReduction": "0.7",
         "formula:TotalMaxHealthDamage": "sum(ranked,product({\"type\":\"stat\",\"key\":\"bonusArmor\"},ranked),product({\"type\":\"stat\",\"key\":\"bonusMagicResist\"},ranked))",
         "Cooldown": "14 / 13 / 12 / 11 / 10"
+      }
+    },
+    "champion:897:E": {
+      "name": "K'Sante E - Footwork",
+      "binding": "bound",
+      "description": "K'Sante dashes, gaining Shield for seconds. If dashing to an ally, the distance of the dash is significantly increased and the ally is also Shielded. All Out: Cooldown is decreased by % and dash speed is increased.",
+      "values": {
+        "DashDistance": "550",
+        "TargetingForgiveness": "150",
+        "ShieldDuration": "2",
+        "FreeTargetRangeBase": "250",
+        "FreeTargetSpeedBase": "550",
+        "AllySpeedBase": "1100",
+        "FreeTargetRangeAO": "400",
+        "FreeTargetSpeedAO": "1250",
+        "AllySpeedAO": "1400",
+        "ShieldBaseAmountFast": "70 / 112.5 / 155 / 197.5 / 240",
+        "DashArrivial": "500",
+        "ShieldHealthRatio": "0.135",
+        "CooldownModAO": "0.5",
+        "formula:TotalShield": "sum(ranked,product({\"type\":\"stat\",\"key\":\"bonusMaxHealth\"},ranked))",
+        "Cooldown": "10 / 9.5 / 9 / 8.5 / 8"
       }
     },
     "champion:897:R": {
@@ -6100,6 +7484,19 @@
         "Cooldown": "120 / 110 / 100 / 100 / 100"
       }
     },
+    "champion:902:E": {
+      "name": "Milio E - Warm Hugs",
+      "binding": "bound",
+      "description": "Milio wraps an ally champion in protective flames, granting Shield and % Move Speed for seconds. This ability has 2 charges and the effects stack on repeat targets.",
+      "values": {
+        "MoveSpeedAmount": "0.12 / 0.14 / 0.16 / 0.18 / 0.2",
+        "MoveSpeedDuration": "2.5",
+        "ShieldBase": "45 / 75 / 105 / 135 / 165",
+        "DecayDelay": "0.15",
+        "formula:ShieldCalc": "sum(ranked,{\"type\":\"stat\",\"key\":\"totalAbilityPower\",\"coefficient\":0.45})",
+        "Cooldown": "0.5"
+      }
+    },
     "champion:904:P": {
       "name": "Zaahen P - Cultivation of War",
       "binding": "bound",
@@ -6119,6 +7516,24 @@
         "formula:ReviveCooldownCalc": "sum({\"type\":\"level-breakpoints\",\"base\":300,\"initialPerLevel\":0,\"breakpoints\":[{\"level\":6,\"perLevel\":0,\"bonus\":-60},{\"level\":11,\"perLevel\":0,\"bonus\":-60},{\"level\":16,\"perLevel\":0,\"bonus\":-60}]})",
         "formula:RevivePercentCalc": "sum({\"type\":\"level-breakpoints\",\"base\":0.3,\"initialPerLevel\":0,\"breakpoints\":[{\"level\":6,\"perLevel\":0,\"bonus\":0.15},{\"level\":11,\"perLevel\":0,\"bonus\":0.15},{\"level\":16,\"perLevel\":0,\"bonus\":0.15}]})",
         "formula:PercentBonusADCalc": "sum({\"type\":\"ranked-level-interpolation\",\"starts\":[0.015,0.015,0.015,0.015,0.015],\"ends\":[0.028,0.028,0.028,0.028,0.028]})"
+      }
+    },
+    "champion:904:Q": {
+      "name": "Zaahen Q - The Darkin Glaive",
+      "binding": "bound",
+      "description": "Zaahen slashes twice on his next Attack, dealing bonus physical damage and restoring % of his max Health. Recast: Zaahen's next Attack deals bonus physical damage and Knocks the target Up for seconds.",
+      "values": {
+        "Q1BaseDamage": "15 / 30 / 45 / 60 / 75",
+        "KnockUpDuration": "0.75",
+        "RecastWindow": "4",
+        "TimeBetweenAttacks": "1.5",
+        "HealPercent": "0.05 / 0.06 / 0.07 / 0.08 / 0.09",
+        "Q2BaseDamage": "30 / 60 / 90 / 120 / 150",
+        "QBonusRange": "25",
+        "QCoeff": "0.2 / 0.25 / 0.3 / 0.35 / 0.4",
+        "formula:InitialDamage": "sum(ranked,product({\"type\":\"stat\",\"key\":\"bonusAttackDamage\"},ranked))",
+        "formula:SecondHitDamage": "sum(ranked,product({\"type\":\"stat\",\"key\":\"bonusAttackDamage\"},ranked))",
+        "Cooldown": "8 / 7.5 / 7 / 6.5 / 6"
       }
     },
     "champion:904:W": {
@@ -6180,6 +7595,23 @@
         "formula:Tooltip_QEDamage": "sum(ranked,{\"type\":\"stat\",\"key\":\"totalAbilityPower\",\"coefficient\":0.3})",
         "formula:Tooltip_QEDamagePerSecond": "sum(ranked,{\"type\":\"stat\",\"key\":\"totalAbilityPower\",\"coefficient\":0.24})",
         "Cooldown": "10 / 9 / 8 / 7 / 6"
+      }
+    },
+    "champion:910:W": {
+      "name": "Hwei W - Subject: Serenity",
+      "binding": "bound",
+      "description": "Hwei paints visions of serenity that provide utility for himself and allied champions. Fleeting Current Hwei launches a current of swift waters in a line that grants allies Move Speed. Pool of Reflection Hwei forms a protective pool that grants Shields over time to allied champions inside reduced by % for allies. Stirring Lights Hwei creates three swirling lights that empower his next three Abilities or Attacks to deal an additional magic damage and restore Mana each.",
+      "values": {
+        "Tooltip_WQBaseMoveSpeed": "30 / 32.5 / 35 / 37.5 / 40",
+        "Tooltip_WQAreaDuration": "4 / 4.5 / 5 / 5.5 / 6",
+        "Tooltip_WWShieldAmountBase": "100 / 140 / 180 / 220 / 260",
+        "Tooltip_WEBaseOnHitDamage": "20 / 30 / 40 / 50 / 60",
+        "Tooltip_WEOnHitManaRestore": "45 / 50 / 55 / 60 / 65",
+        "formula:Tooltip_WQMoveSpeed": "product(sum(ranked,{\"type\":\"stat\",\"key\":\"totalAbilityPower\",\"coefficient\":0.03}),{\"type\":\"literal\",\"value\":0.01})",
+        "formula:Tooltip_WWShieldAmount": "sum(ranked,{\"type\":\"stat\",\"key\":\"totalAbilityPower\",\"coefficient\":0.6})",
+        "formula:Tooltip_WWStartShieldAmount": "product(sum(ranked,{\"type\":\"stat\",\"key\":\"totalAbilityPower\",\"coefficient\":0.6}),{\"type\":\"literal\",\"value\":0.5})",
+        "formula:Tooltip_WEOnHitDamage": "sum(ranked,{\"type\":\"stat\",\"key\":\"totalAbilityPower\",\"coefficient\":0.15})",
+        "Cooldown": "18 / 17.5 / 17 / 16.5 / 16"
       }
     },
     "champion:910:E": {
@@ -6275,6 +7707,22 @@
         "Cooldown": "9 / 8.5 / 8 / 7.5 / 7"
       }
     },
+    "champion:950:W": {
+      "name": "Naafiri W - The Call of the Pack",
+      "binding": "bound",
+      "description": "Naafiri becomes Untargetable for second and prepares to hunt, spawning additional Packmates and gaining Attack Damage and % Move Speed for seconds. Packmates become Untargetable and are recalled to Naafiri.",
+      "values": {
+        "PackmatesToAdd": "2",
+        "Duration": "5",
+        "MoveSpeedAmount": "0.2 / 0.225 / 0.25 / 0.275 / 0.3",
+        "MoveSpeedDuration": "5",
+        "PackmateSpawnRateIncrease": "0.5",
+        "NaafiriADPercentBoost": "0.22",
+        "UntargetableDuration": "1",
+        "formula:BonusAD": "sum(product({\"type\":\"stat\",\"key\":\"totalAttackDamage\"},ranked))",
+        "Cooldown": "26 / 24 / 22 / 20 / 18"
+      }
+    },
     "champion:950:E": {
       "name": "Naafiri E - Eviscerate",
       "binding": "bound",
@@ -6292,6 +7740,14 @@
         "formula:TotalDamageFirstSlash": "sum(ranked,product({\"type\":\"stat\",\"key\":\"bonusAttackDamage\"},ranked))",
         "formula:TotalDamageSecondSlash": "sum(ranked,product({\"type\":\"stat\",\"key\":\"bonusAttackDamage\"},ranked))",
         "Cooldown": "11 / 10 / 9 / 8 / 7"
+      }
+    },
+    "champion:950:R": {
+      "name": "Naafiri R - Hounds' Pursuit",
+      "binding": "bound",
+      "description": "Naafiri dashes at an enemy champion, dealing physical damage and briefly Slowing them. Packmates become Untargetable and dash alongside Naafiri, dealing physical damage per Packmate. If Naafiri scores a Takedown within seconds she reveals nearby enemies and can recast this Ability once. The second cast grants Shield for seconds.",
+      "values": {
+        "Cooldown": "110 / 95 / 80 / 80 / 80"
       }
     },
     "item:8020": {

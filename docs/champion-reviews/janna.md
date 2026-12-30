@@ -83,7 +83,7 @@ Also open: its passive part, scaling with a stat the calculator does not track.
 
 ## E - Eye Of The Storm
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: 2ce60cf04623d781094959312d86f337ad2699eecac72abc281c546922ce1018
 
@@ -92,17 +92,27 @@ Description signature: 2ce60cf04623d781094959312d86f337ad2699eecac72abc281c54692
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet.
+All values come from the patch data. Set "Eye Of The Storm" on the champion. All values come from the patch data.
 
-### Eye Of The Storm Remaining Combat Behavior
+### Eye Of The Storm Attack damage
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: shield-with-lockout
-- Reason: The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: All values come from the patch data.
 
-Janna grants an ally champion or turret Shield for seconds. While shielded, they gain Attack Damage. Janna refunds % of the cooldown whenever she impairs an enemy champion's movement with an Ability.
+10 / 15 / 20 / 25 / 30 + 10% AP
+
+### Eye Of The Storm Shield
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: shield-with-lockout
+- Reason: Set "Eye Of The Storm" on the champion. All values come from the patch data.
+
+80 / 120 / 160 / 200 / 240 + 55% AP
 
 ## R - Monsoon
 

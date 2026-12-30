@@ -27,7 +27,7 @@ All values come from the patch data.
 
 ## Q - Wilding Claw
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: 0fa34d94efa5b886fc3629dbeb6969ed2f74d924b7eebf3a24ae60d26d362cf5
 
@@ -36,21 +36,71 @@ Description signature: 0fa34d94efa5b886fc3629dbeb6969ed2f74d924b7eebf3a24ae60d26
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Claw Stance has both a timed repeated on-hit and separate next-two-attacks damage. The source is assigned to the limited-attack-state family, but a complete reviewed binding has not been compiled yet.
+All values come from the patch data.
 
-### Wilding Claw Remaining Combat Behavior
+### Wilding Claw Attack speed
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: limited-attack-state
-- Reason: Claw Stance has both a timed repeated on-hit and separate next-two-attacks damage. The source is assigned to the limited-attack-state family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: All values come from the patch data.
 
-Claw Stance: Udyr gains % Attack Speed and his Attacks deal physical damage %i:OnHit% On-Hit for seconds. Additionally, Udyr's next two Attacks in this stance deal a bonus max Health physical damage and gain range. Awaken: Increase bonus Attack Speed to and max Health damage to . Additionally, Udyr's next two Attacks call lightning six times, dealing a total of max Health magic damage to isolated targets (strikes bounce to other nearby targets when possible).
+20 / 32 / 44 / 56 / 68%
+
+### Wilding Claw Attack speed
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: All values come from the patch data.
+
+20 / 32 / 44 / 56 / 68% + 20% to 70% by level
+
+### Wilding Claw - On-Hit
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: on-hit
+- Reason: All values come from the patch data.
+
+6 / 12 / 18 / 24 / 30 + 20% bonus AD + 1 / 1.2 / 1.4 / 1.6 / 1.8% bonus health
+
+### Wilding Claw - Next Attacks
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: limited-attack-state
+- Reason: All values come from the patch data.
+
+(3 / 4 / 5 / 6 / 7% + 3.5% per 100 bonus AD) target max health
+
+### Wilding Claw - Awakened Attacks
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: limited-attack-state
+- Reason: All values come from the patch data.
+
+(3 / 4 / 5 / 6 / 7% + 2% to 4% by level + 5% per 100 bonus AD + 0.1% per 100 bonus health) target max health
+
+### Wilding Claw - Lightning
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: limited-attack-state
+- Reason: All values come from the patch data.
+
+(3.6% per 100 AP + 9% to 18% by level) target max health
 
 ## W - Iron Mantle
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: 0433cbb220c3bf17ab2c5bffc7af1bbb419f4d71de83942247da7bb55876ef59
 
@@ -59,21 +109,31 @@ Description signature: 0433cbb220c3bf17ab2c5bffc7af1bbb419f4d71de83942247da7bb55
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet.
+Set "Iron Mantle" on the champion. All values come from the patch data. Set "Iron Mantle Awakened" on the champion. All values come from the patch data.
 
-### Iron Mantle Remaining Combat Behavior
+### Iron Mantle Shield
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
+- Coverage: modeled
 - Template or handler: shield-with-lockout
-- Reason: The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet.
+- Reason: Set "Iron Mantle" on the champion. All values come from the patch data.
 
-Mantle Stance: Udyr gains Shield for seconds. Additionally, Udyr's next two Attacks gain % Life Steal and restore Health. Awaken: Gain Shield, restore Health over seconds, and Udyr's next two Attacks instead have % Life Steal and restore Health.
+45 / 65 / 85 / 105 / 125 + 2 / 2.3 / 2.6 / 2.9 / 3.2% total health + 40% AP + 50% bonus AD
+
+### Iron Mantle Awakened Shield
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: shield-with-lockout
+- Reason: Set "Iron Mantle Awakened" on the champion. All values come from the patch data.
+
+20 to 150 by level + 45 / 65 / 85 / 105 / 125 + 65% AP + 8% total health + 100% bonus AD
 
 ## E - Blazing Stampede
 
-Coverage: unsupported
+Coverage: out-of-scope
 
 Description signature: 055560a3d2e2d1f493db8d7518c7413fd01c27823f347a078d57fc5f0efe86f4
 
@@ -82,21 +142,21 @@ Description signature: 055560a3d2e2d1f493db8d7518c7413fd01c27823f347a078d57fc5f0
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the cooldown-modifier family, but a complete reviewed binding has not been compiled yet.
+It only stuns, moves and protects against crowd control.
 
-### Blazing Stampede Remaining Combat Behavior
+### Blazing Stampede
 
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: cooldown-modifier
-- Reason: The full patch description is retained and assigned to the cooldown-modifier family, but a complete reviewed binding has not been compiled yet.
+- Relevance: neither
+- Disposition: out-of-scope
+- Coverage: out-of-scope
+- Template or handler: none
+- Reason: This does not change the damage of a combo.
 
-Stampede Stance: Udyr gains Move Speed, decaying over seconds. Additionally, Udyr's Attacks dash him to the target and Stun for seconds ( second Cooldown per target). Awaken: Grants immunity to Immobilizing and Disabling effects and an additional Move Speed for seconds.
+It only stuns, moves and protects against crowd control.
 
 ## R - Wingborne Storm
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: 21b96866ea58ae3f9301375dad7fbaa08578f1fb0be2e53ab4dec4943ede7317
 
@@ -105,14 +165,24 @@ Description signature: 21b96866ea58ae3f9301375dad7fbaa08578f1fb0be2e53ab4dec4943
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Storm Stance grants separate damage to the next two attacks. The source is assigned to the limited-attack-state family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. All values come from the patch data.
 
-### Wingborne Storm Remaining Combat Behavior
+### Wingborne Storm Damage
 
 - Relevance: attacker
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: limited-attack-state
-- Reason: Storm Stance grants separate damage to the next two attacks. The source is assigned to the limited-attack-state family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: direct-damage
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-Storm Stance: Udyr surrounds himself in a glacial storm for seconds, dealing magic damage per second to nearby enemies and Slowing them by %. Additionally, Udyr's next two Attacks in this stance deal magic damage to enemies in the storm. Awaken: Unleash the storm, causing it to follow Udyr's last Attacked enemy, deal an additional max Health magic damage over the duration, and Slow by an additional .
+All damage parts come from the patch data.
+
+### Wingborne Storm - Pulse
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: limited-attack-state
+- Reason: All values come from the patch data.
+
+10 to 40 by level + 35% AP

@@ -27,7 +27,7 @@ It only restores health or mana.
 
 ## Q - Queen's Wrath / Prey Seeker
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: 133b8cc4c0b8bcde86693522d27dae10624640a4804e21e5c9a98debd3e1c599
 
@@ -36,17 +36,27 @@ Description signature: 133b8cc4c0b8bcde86693522d27dae10624640a4804e21e5c9a98debd
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The unburrowed form grants three attacks whose duration refreshes on each attack. The source is assigned to the limited-attack-state family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. All values come from the patch data.
 
-### Queen's Wrath / Prey Seeker Remaining Combat Behavior
+### Queen's Wrath / Prey Seeker Damage
 
 - Relevance: attacker
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: limited-attack-state
-- Reason: The unburrowed form grants three attacks whose duration refreshes on each attack. The source is assigned to the limited-attack-state family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: direct-damage
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-Unburrowed: Rek'Sai's next 3 Attacks within seconds gain % Attack Speed and deal an additional physical damage to nearby enemies. Attacks refresh the duration of this Ability.
+All damage parts come from the patch data.
+
+### Queen's Wrath / Prey Seeker
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: limited-attack-state
+- Reason: All values come from the patch data.
+
+30 / 35 / 40 / 45 / 50% total AD. Queen's Wrath / Prey Seeker attack speed: 35%
 
 ## W - Burrow / Un-burrow
 

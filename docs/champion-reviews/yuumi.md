@@ -60,7 +60,7 @@ Also open: critical strikes.
 
 ## W - You and Me!
 
-Coverage: unsupported
+Coverage: out-of-scope
 
 Description signature: d541ee3ca14f06cd3fb96fc9b5bb861744c40ef8ca392757f62dbe9d6a156543
 
@@ -69,21 +69,21 @@ Description signature: d541ee3ca14f06cd3fb96fc9b5bb861744c40ef8ca392757f62dbe9d6
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet.
+It only attaches to an ally, who gets the benefits.
 
-### You and Me! Remaining Combat Behavior
+### You and Me!
 
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: timed-on-hit
-- Reason: The full patch description is retained and assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet.
+- Relevance: neither
+- Disposition: out-of-scope
+- Coverage: out-of-scope
+- Template or handler: none
+- Reason: This does not change the damage of a combo.
 
-Passive: While on her Best Friend, Yuumi gains an additional % Heal & Shield Power and her ally also restores health On-Hit %i:OnHit%. Active: Yuumi dashes to an ally champion and Attaches to them. While Yuumi is Attached, she follows her partner's movement and is Untargetable except from towers. Immobilizing effects on Yuumi place this Ability on a second Cooldown.
+It only attaches to an ally, who gets the benefits.
 
 ## E - Zoomies
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: ce33103957f257b8c6f9db982b45edf38d844d61b3bc0215fb895095657587d8
 
@@ -92,17 +92,27 @@ Description signature: ce33103957f257b8c6f9db982b45edf38d844d61b3bc0215fb8950956
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet.
+All values come from the patch data. Set "Zoomies" on the champion. All values come from the patch data.
 
-### Zoomies Remaining Combat Behavior
+### Zoomies Attack speed
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: shield-with-lockout
-- Reason: The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: All values come from the patch data.
 
-Yuumi shields herself, blocking damage and gains % Attack Speed for seconds. While the shield persists, the target also gains % Move Speed. If Yuumi is Attached, this Ability affects her ally instead and also restores Mana to them, increased by up to % based on the target's missing Mana.
+25 / 27.5 / 30 / 32.5 / 35% + 8% per 100 AP
+
+### Zoomies Shield
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: shield-with-lockout
+- Reason: Set "Zoomies" on the champion. All values come from the patch data.
+
+65 / 90 / 115 / 140 / 165 + 40% AP
 
 ## R - Final Chapter
 

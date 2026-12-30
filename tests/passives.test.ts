@@ -13,14 +13,14 @@ const champion = (id: number) => read<ChampionDefinition>(`./fixtures/16.16/cham
 const items = new Map(read<ItemDefinition[]>("./fixtures/16.16/items.json").map((item) => [item.id, item]));
 const closeTo = (actual: number, expected: number) => assert.ok(Math.abs(actual - expected) < 0.01, `${actual} is not close to ${expected}`);
 
-type Step = [key: string, delay?: number, outcome?: "normal" | "miss" | "crit", parameters?: Record<string, boolean | number>];
-type Build = { inputs?: Record<string, boolean | number>; targetInputs?: Record<string, boolean | number>; target?: number; items?: number[]; own?: boolean; health?: number };
+type Step = [key: string, delay?: number, outcome?: "normal" | "miss" | "crit", parameters?: Record<string, boolean | number | string>];
+type Build = { inputs?: Record<string, boolean | number>; targetInputs?: Record<string, boolean | number>; target?: number; items?: number[]; own?: boolean; health?: number; armor?: number; magicResist?: number; ranks?: Partial<Record<"Q" | "W" | "E" | "R", number>> };
 /** Level 1 with 100 attack damage against 1000 health without resistances, so every number can be checked by hand. */
 function run(championId: number, steps: Step[], build: Build = {}) {
   const target = build.target ?? 67;
   const scenario = defaultScenario("16.16");
-  Object.assign(scenario.attacker, { championId, level: 1, itemIds: build.items ?? [], runeIds: [], shardIds: [null, null, null], abilityRanks: { Q: 1, W: 1, E: 1, R: 1 }, inputs: build.inputs ?? {}, overrides: build.own ? {} : { attackDamage: 100, abilityPower: 0 } });
-  Object.assign(scenario.defender, { championId: target, level: 1, itemIds: [], runeIds: [], shardIds: [null, null, null], inputs: build.targetInputs ?? {}, currentHealth: build.health, overrides: { maxHealth: 1000, armor: 0, magicResist: 0 } });
+  Object.assign(scenario.attacker, { championId, level: 1, itemIds: build.items ?? [], runeIds: [], shardIds: [null, null, null], abilityRanks: { Q: 1, W: 1, E: 1, R: 1, ...build.ranks }, inputs: build.inputs ?? {}, overrides: build.own ? {} : { attackDamage: 100, abilityPower: 0 } });
+  Object.assign(scenario.defender, { championId: target, level: 1, itemIds: [], runeIds: [], shardIds: [null, null, null], abilityRanks: { Q: 1, W: 1, E: 1, R: 1 }, inputs: build.targetInputs ?? {}, currentHealth: build.health, overrides: { maxHealth: 1000, armor: build.armor ?? 0, magicResist: build.magicResist ?? 0 } });
   scenario.settings.continueAfterLethal = true;
   scenario.combo = steps.map(([key, delay = 0.1, outcome = "normal", parameters = {}], index) => ({ id: `s${index}`, actionId: `unresolved:${key}`, kind: key === "AA" ? "attack" : key === "WAIT" ? "wait" : "ability", key, delay, enabled: true, outcome, parameters }));
   return simulate(scenario, new Map([championId, target].map((id) => [id, champion(id)])), items, new Map());
@@ -220,4 +220,77 @@ test("Mel's Overwhelm kills through shields and health it covers", () => {
   const steps: Step[] = [["Q"], ["E"], ["AA"]];
   assert.ok(run(800, steps, { health: 300 }).lethalStepId);
   assert.ok(!run(800, steps, { health: 1000 }).lethalStepId);
+});
+
+const dealt = (result: ReturnType<typeof run>, count = result.steps.length) => result.steps.slice(0, count).map((step) => step.postMitigation.total);
+
+test("every ability changes the result or says why it cannot", () => {
+  const unsupported = read<Array<{ id: number }>>("../public/data/16.24/champions.json").flatMap(({ id }) =>
+    read<ChampionDefinition>(`../public/data/16.24/champions/${id}.json`).spells.filter((spell) => spell.classification === "unsupported").map((spell) => `${id}:${spell.key}`));
+  // Sylas casts the ultimate of someone else.
+  assert.deepEqual(unsupported, ["517:R"]);
+});
+
+test("an empowered attack can replace the plain attack, and a recast changes what it does", () => {
+  const result = run(102, [["Q"], ["AA"], ["Q", 0.1, "normal", { cast: "dragon" }], ["AA"], ["AA"]]);
+  sameAs(totals(result, "physical"), [0, 120, 0, 0, 100]);
+  sameAs(totals(result, "true"), [0, 0, 0, 180, 0]);
+});
+
+test("the last charge of an empowered attack can deal more, and a recast takes the charges away", () => {
+  // 10 plus 90% of 37 bonus attack damage, and 11% max health on the third attack.
+  sameAs(totals(run(72, [["Q"], ...attacks(4)])).slice(0, 5), [0, 143.3, 143.3, 253.3, 100]);
+  sameAs(totals(run(72, [["Q"], ["AA"], ["Q", 0.1, "normal", { cast: "recast" }], ["AA"]])).slice(0, 4), [0, 143.3, 153.3, 100]);
+  // Each attack restarts the five seconds.
+  sameAs(totals(run(72, [["Q"], ["AA"], ["AA", 4.9], ["AA", 4.9]])).slice(0, 1), [0]);
+  closeTo(run(72, [["Q"], ["AA"], ["AA", 4.9], ["AA", 4.9]]).steps.filter((step) => step.label === "Basic Attack")[2].preMitigation.total, 253.3);
+});
+
+test("a caught axe keeps its charge and a dropped one is gone", () => {
+  const result = totals(run(119, [["Q"], ["AA"], ["AA", 0.1, "normal", { passiveCatchesTheAxe: false }], ["AA"]]));
+  assert.ok(result[1] > 100);
+  closeTo(result[2], result[1]);
+  closeTo(result[3], 100);
+});
+
+test("the target can block the first hit, dodge attacks and weaken the attacker", () => {
+  sameAs(dealt(run(1, [["AA"], ["AA"], ["AA", 9]], { target: 201, targetInputs: { "champion:201:E:Unbreakable": true } })), [0, 65, 100]);
+  sameAs(dealt(run(1, [["AA"], ["Q"], ["AA"]], { target: 895, targetInputs: { "champion:895:W:JubilantVeil": true } })), [0, 60, 0]);
+  sameAs(dealt(run(1, [["AA"]], { target: 23, targetInputs: { "champion:23:W:MockingShout": true } })), [80]);
+});
+
+test("a magic shield lets physical damage through", () => {
+  const result = run(1, [["AA"], ["Q"], ["W"], ["AA"]], { target: 25, targetInputs: { "champion:25:E:BlackShield": true } });
+  sameAs(result.steps.map((step) => step.shieldAbsorbed), [0, 80, 20, 0]);
+  sameAs(result.steps.map((step) => step.healthDamage), [100, 0, 50, 100]);
+});
+
+test("armor penetration can be permanent or last for a single hit", () => {
+  closeTo(dealt(run(122, [["AA"]], { armor: 100 }))[0], 100 / 1.8);
+  // An ability that is not learned yet does nothing.
+  closeTo(dealt(run(122, [["AA"]], { armor: 100, ranks: { E: 0 } }))[0], 50);
+  sameAs(dealt(run(41, [["AA"], ["AA", 0.1, "normal", { passiveKeg: true }], ["AA"]], { armor: 100 }), 3), [50, 175 / 1.6, 50]);
+});
+
+test("magic resist can be lowered by a share, but not by a cast that misses", () => {
+  closeTo(dealt(run(30, [["W"], ["Q"]], { magicResist: 100 }))[1] / dealt(run(30, [["Q"]], { magicResist: 100 }))[0], 2 / 1.75);
+  closeTo(dealt(run(30, [["W", 0.1, "miss"], ["Q"]], { magicResist: 100 }))[1], dealt(run(30, [["Q"]], { magicResist: 100 }))[0]);
+});
+
+test("a cooldown refund makes the other ability ready again", () => {
+  const early = (steps: Step[]) => run(26, steps).steps.at(-1)!.warnings.some((warning) => /before its modeled cooldown/.test(warning));
+  assert.equal(early([["Q"], ["Q"]]), true);
+  assert.equal(early([["Q"], ["W"], ["Q"]]), false);
+});
+
+test("Warwick attacks faster against a low target, and twice as much against a very low one", () => {
+  const speed = (steps: Step[], health: number) => run(19, steps, { own: true, health }).attackerStats.bonusAttackSpeed ?? 0;
+  sameAs([speed([["AA"]], 1000), speed([["AA"]], 400), speed([["AA"]], 200), speed([["W"], ["AA"]], 1000), speed([["W"], ["AA"]], 200)], [0, 0.7, 1.4, 0.7, 1.4]);
+  closeTo(speed([["AA"], ["WAIT", 2]], 200), 0);
+});
+
+test("changing stance takes the empowered attacks of the old stance away", () => {
+  const magic = totals(run(77, [["R"], ["AA"], ["Q"], ["AA"]]), "magic");
+  assert.ok(magic[1] > 0);
+  closeTo(magic[3], 0);
 });

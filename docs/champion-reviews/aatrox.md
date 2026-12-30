@@ -96,7 +96,7 @@ Passive: Aatrox heals for of the damage he deals to Champions. Active: Aatrox da
 
 ## R - World Ender
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: 762e9f8da5181ff7a01747abab35f01fc67559f6b12b401f1765223c9f504230
 
@@ -105,14 +105,14 @@ Description signature: 762e9f8da5181ff7a01747abab35f01fc67559f6b12b401f1765223c9
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the timed-stat-modifier family, but a complete reviewed binding has not been compiled yet.
+All values come from the patch data.
 
-### World Ender Remaining Combat Behavior
+### World Ender Attack damage
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
+- Coverage: modeled
 - Template or handler: timed-stat-modifier
-- Reason: The full patch description is retained and assigned to the timed-stat-modifier family, but a complete reviewed binding has not been compiled yet.
+- Reason: All values come from the patch data.
 
-Aatrox reveals his true demonic form, Fearing nearby minions for seconds and gaining % Move Speed decaying over seconds. He also gains % Attack Damage and increases self-healing by % for the duration. Champion takedowns extend the duration of this effect by seconds and refresh the Move Speed effect.
+20 / 30 / 40 / 50 / 60%

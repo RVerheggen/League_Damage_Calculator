@@ -60,7 +60,7 @@ Miss Fortune fires a bouncing shot, dealing physical damage to an enemy and to a
 
 ## W - Strut
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: ac6e167acce9ba090cc0cbbe17bb5b4c800070989cb2f267db3bb3b7a3e8e495
 
@@ -69,17 +69,27 @@ Description signature: ac6e167acce9ba090cc0cbbe17bb5b4c800070989cb2f267db3bb3b7a
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the timed-stat-modifier family, but a complete reviewed binding has not been compiled yet.
+All values come from the patch data. The passive part only changes move speed.
 
-### Strut Remaining Combat Behavior
+### Strut Attack speed
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
+- Coverage: modeled
 - Template or handler: timed-stat-modifier
-- Reason: The full patch description is retained and assigned to the timed-stat-modifier family, but a complete reviewed binding has not been compiled yet.
+- Reason: All values come from the patch data.
 
-Passive: After seconds of not taking damage, Miss Fortune gains Move Speed. After another seconds, this increases to . Active: Gain the passive effect's full Move Speed bonus and % Attack Speed for seconds. Love Taps reduce the Cooldown of this Ability by seconds.
+40 / 55 / 70 / 85 / 100%
+
+### Strut
+
+- Relevance: neither
+- Disposition: out-of-scope
+- Coverage: out-of-scope
+- Template or handler: none
+- Reason: This does not change the damage of a combo.
+
+The passive part only changes move speed.
 
 ## E - Make It Rain
 

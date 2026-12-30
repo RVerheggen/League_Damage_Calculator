@@ -126,7 +126,7 @@ Also open: the exact moment of the empowered attack.
 
 ## R - Unbreakable Will
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: a51c2c880626c3de9be444d94a49b1668f274a12d87c8beac0f5ccd5b0ee0fb2
 
@@ -135,14 +135,14 @@ Description signature: a51c2c880626c3de9be444d94a49b1668f274a12d87c8beac0f5ccd5b
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
+Set "Unbreakable Will" on the champion. All values come from the patch data.
 
-### Unbreakable Will Remaining Combat Behavior
+### Unbreakable Will
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
+- Coverage: modeled
 - Template or handler: conditional-amplifier
-- Reason: The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
+- Reason: Set "Unbreakable Will" on the champion. All values come from the patch data.
 
-Alistar immediately cleanses all Disabling effects and takes % reduced damage for seconds.
+55 / 65 / 75 / 85 / 95% less damage

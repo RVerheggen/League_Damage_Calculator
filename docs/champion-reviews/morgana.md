@@ -93,7 +93,7 @@ Also open: cooldown changes.
 
 ## E - Black Shield
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: 1fabe84016aa06ca088a59cf37038a6aeb7945be0e85b71e8412598125967a7c
 
@@ -102,17 +102,17 @@ Description signature: 1fabe84016aa06ca088a59cf37038a6aeb7945be0e85b71e841259812
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet.
+Set "Black Shield" on the champion. All values come from the patch data.
 
-### Black Shield Remaining Combat Behavior
+### Black Shield
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
+- Coverage: modeled
 - Template or handler: shield-with-lockout
-- Reason: The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet.
+- Reason: Set "Black Shield" on the champion. All values come from the patch data.
 
-Morgana grants an ally champion Magic Shield for seconds. The shield prevents Disabling and Immobilizing effects until it breaks.
+100 / 155 / 210 / 265 / 320 + 70% AP
 
 ## R - Soul Shackles
 

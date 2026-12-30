@@ -60,7 +60,7 @@ Briar leaps to a target, Stunning it for seconds, dealing physical damage and re
 
 ## W - Blood Frenzy / Snack Attack
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: 3ff20dd1c59690c72ebf62a476e8f5088c07a2b855b3bd83ef1bb65a6ff3c1e4
 
@@ -69,17 +69,37 @@ Description signature: 3ff20dd1c59690c72ebf62a476e8f5088c07a2b855b3bd83ef1bb65a6
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Blood Frenzy grants timed attack speed and repeated surrounding attack damage. The source is assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet.
+All values come from the patch data. The damage around the target only hits other enemies.
 
-### Blood Frenzy / Snack Attack Remaining Combat Behavior
+### Blood Frenzy / Snack Attack Attack speed
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: timed-on-hit
-- Reason: Blood Frenzy grants timed attack speed and repeated surrounding attack damage. The source is assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: All values come from the patch data.
 
-Briar leaps and enters a Blood Frenzy, self-taunting to the nearest enemy for seconds, prioritizing Champions. While in Blood Frenzy she gains % Attack Speed and % Move Speed, and her Attacks deal physical damage to enemies surrounding her target. Briar can Recast this Ability to empower her next Attack. It deals + % missing Health physical damage and heals Briar for + % of the damage dealt.
+55 / 65 / 75 / 85 / 95%
+
+### Blood Frenzy / Snack Attack - Snack Attack
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: limited-attack-state
+- Reason: All values come from the patch data.
+
+5 / 20 / 35 / 50 / 65 + 5% total AD + (9% + 2.5% per 100 bonus AD) target missing health
+
+### Blood Frenzy / Snack Attack
+
+- Relevance: neither
+- Disposition: out-of-scope
+- Coverage: out-of-scope
+- Template or handler: none
+- Reason: This does not change the damage of a combo.
+
+The damage around the target only hits other enemies.
 
 ## E - Chilling Scream
 

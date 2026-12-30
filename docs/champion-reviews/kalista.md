@@ -60,7 +60,7 @@ Kalista hurls a spear, dealing physical damage to the first target hit. If this 
 
 ## W - Sentinel
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: 2c32641407534d7a6e3a2691714c23160a29838855a08a040ffc854f5c286ffe
 
@@ -69,17 +69,17 @@ Description signature: 2c32641407534d7a6e3a2691714c23160a29838855a08a040ffc854f5
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the cooldown-modifier family, but a complete reviewed binding has not been compiled yet.
+Set "Oathsworn attacked it too" on a combo step. All values come from the patch data.
 
-### Sentinel Remaining Combat Behavior
+### Sentinel
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: cooldown-modifier
-- Reason: The full patch description is retained and assigned to the cooldown-modifier family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: limited-attack-state
+- Reason: Set "Oathsworn attacked it too" on a combo step. All values come from the patch data.
 
-Passive: When Kalista and her Oathsworn both Attack the same target, she deals % max Health magic damage. This effect has a second Cooldown per target and a cap of to non-champions. Active: Kalista sends a ghost to patrol an area for three laps. Champions spotted are revealed for 4 seconds. This ability has 2 charges ( second refresh).
+10 / 12 / 14 / 16 / 18% target max health
 
 ## E - Rend
 

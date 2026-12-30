@@ -93,7 +93,7 @@ Rakan dashes, then spirals into the air, Knocking Up for second and dealing magi
 
 ## E - Battle Dance
 
-Coverage: unsupported
+Coverage: out-of-scope
 
 Description signature: e1ac3b4d11d42258b619d1332304c6d4ac96ad5f77cc702458cc7833a1f0beb5
 
@@ -102,17 +102,17 @@ Description signature: e1ac3b4d11d42258b619d1332304c6d4ac96ad5f77cc702458cc7833a
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet.
+It can only shield an ally.
 
-### Battle Dance Remaining Combat Behavior
+### Battle Dance
 
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: shield-with-lockout
-- Reason: The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet.
+- Relevance: neither
+- Disposition: out-of-scope
+- Coverage: out-of-scope
+- Template or handler: none
+- Reason: This does not change the damage of a combo.
 
-Rakan dashes to an allied champion, granting them Shield for seconds. Rakan can Recast this Ability once within seconds.
+It can only shield an ally.
 
 ## R - The Quickness
 

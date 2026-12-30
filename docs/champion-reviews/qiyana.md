@@ -50,7 +50,7 @@ All damage parts come from the patch data.
 
 ## W - Terrashape
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: 94600730a8ac2a6652c078e522fbb83fd2b5167c4b480fa28550b64592e880b9
 
@@ -59,17 +59,17 @@ Description signature: 94600730a8ac2a6652c078e522fbb83fd2b5167c4b480fa28550b6459
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The selected weapon enchantment controls a repeated magic on-hit state. The source is assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet.
+Set "Enchanted weapon" on the champion. All values come from the patch data.
 
-### Terrashape Remaining Combat Behavior
+### Terrashape
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
+- Coverage: modeled
 - Template or handler: timed-on-hit
-- Reason: The selected weapon enchantment controls a repeated magic on-hit state. The source is assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet.
+- Reason: Set "Enchanted weapon" on the champion. All values come from the patch data.
 
-Passive: While Qiyana's weapon is Enchanted, she gains % Attack Speed and her Attacks deal an additional magic damage. She also gains % Move Speed while out of combat near the corresponding terrain type. Active: Qiyana dashes towards a nearby brush, terrain, or river and Enchants her weapon with that particular terrain type. This refreshes Elemental Wrath / Edge of Ixtal's Cooldown.
+8 / 16 / 24 / 32 / 40 + 45% AP + 20% bonus AD magic damage on attacks and basic abilities with an enchanted weapon, and bonus attack speed
 
 ## E - Audacity
 

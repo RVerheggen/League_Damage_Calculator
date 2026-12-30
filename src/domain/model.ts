@@ -44,7 +44,7 @@ export type EffectEvent =
   | "target-death";
 
 export type StateScope = "participant" | "source" | "target" | "source-target";
-export type RuntimeStat = "attackDamage" | "abilityPower" | "armor" | "magicResist" | "attackSpeed" | "adaptiveForce" | "maxHealth" | "mana" | "critChance" | "critDamage" | "lethality";
+export type RuntimeStat = "attackDamage" | "abilityPower" | "armor" | "magicResist" | "attackSpeed" | "adaptiveForce" | "maxHealth" | "mana" | "critChance" | "critDamage" | "lethality" | "percentArmorPen";
 
 export type EffectCondition =
   | { type: "action-kind"; value: ComboAction["kind"] }
@@ -91,9 +91,9 @@ export type EffectOperation =
   | { type: "flat-reduction"; label: string; formula: FormulaNode; maximumShare: number }
   /** A health bar that has to run out first. Damage beyond it is lost. */
   | { type: "second-health"; label: string; formula: FormulaNode }
-  /** Without a duration the shield stays until it is broken. */
-  | { type: "shield"; label: string; formula: FormulaNode; duration?: FormulaNode; lockoutKey?: string; lockoutDuration?: FormulaNode }
-  | { type: "stat-modifier"; key: string; stat: RuntimeStat; mode: "flat" | "percent"; formula: FormulaNode; duration?: FormulaNode; activeWhileState?: string; /** Reads stats from before any other modifier. */ fromBase?: boolean; label: string }
+  /** Without a duration the shield stays until it is broken. With a damage type it only absorbs that damage. */
+  | { type: "shield"; damageType?: DamageType; label: string; formula: FormulaNode; duration?: FormulaNode; lockoutKey?: string; lockoutDuration?: FormulaNode }
+  | { type: "stat-modifier"; key: string; stat: RuntimeStat; mode: "flat" | "percent"; formula: FormulaNode; duration?: FormulaNode; activeWhileState?: string; /** Reads stats from before any other modifier. */ fromBase?: boolean; /** Changes the stat of the other side instead of the owner's. */ opponent?: boolean; label: string }
   /** Changes damage the owner deals, or takes. With `as` the amount is added as a separate damage type. */
   | { type: "damage-amplifier"; key: string; damageType?: DamageType; applies?: "dealt" | "taken"; as?: DamageType; formula: FormulaNode; duration?: FormulaNode; label: string }
   | { type: "resistance-modifier"; key: string; stat: "armor" | "magicResist"; mode: "flat-reduction" | "percent-reduction"; formula: FormulaNode; duration?: FormulaNode; label: string }

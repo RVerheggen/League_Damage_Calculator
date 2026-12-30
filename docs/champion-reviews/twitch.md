@@ -27,7 +27,7 @@ All values come from the patch data.
 
 ## Q - Ambush
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: 06855d72426b4b66c17468e14986adf74dbd106f274107cca8aa5887e66771e1
 
@@ -36,17 +36,17 @@ Description signature: 06855d72426b4b66c17468e14986adf74dbd106f274107cca8aa5887e
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the timed-stat-modifier family, but a complete reviewed binding has not been compiled yet.
+All values come from the patch data.
 
-### Ambush Remaining Combat Behavior
+### Ambush Attack Speed
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
+- Coverage: modeled
 - Template or handler: timed-stat-modifier
-- Reason: The full patch description is retained and assigned to the timed-stat-modifier family, but a complete reviewed binding has not been compiled yet.
+- Reason: All values come from the patch data.
 
-Twitch Camouflages and gains % Move Speed for seconds. The Move Speed increases to % while near an enemy champion that can't see him. After exiting Camouflage, Twitch gains % Attack Speed for seconds. When an enemy champion dies while afflicted with Venom, this Ability's Cooldown is refreshed.
+bonus attack speed from the hit that ends the camouflage
 
 ## W - Venom Cask
 
@@ -96,7 +96,7 @@ All damage parts come from the patch data.
 
 ## R - Spray and Pray
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: b0e2f001a60bb0090e9e61d75ebe47b1997cf8f13bb5c90a33fbaa10231a60ae
 
@@ -105,14 +105,14 @@ Description signature: b0e2f001a60bb0090e9e61d75ebe47b1997cf8f13bb5c90a33fbaa102
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the timed-stat-modifier family, but a complete reviewed binding has not been compiled yet.
+All values come from the patch data.
 
-### Spray and Pray Remaining Combat Behavior
+### Spray and Pray Attack damage
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
+- Coverage: modeled
 - Template or handler: timed-stat-modifier
-- Reason: The full patch description is retained and assigned to the timed-stat-modifier family, but a complete reviewed binding has not been compiled yet.
+- Reason: All values come from the patch data.
 
-Twitch unleashes his crossbow, gaining Attack Range and Attack Damage, and causing his Attacks to become piercing bolts for seconds. These bolts hit all enemies they pass through, but deal % less damage to subsequent targets, down to a minimum of % damage.
+30 / 45 / 60 / 75 / 90

@@ -5,7 +5,7 @@ import path from "node:path";
 import { compileAbilityDamage, remainingBehavior, type AbilitySource } from "./ability-damage.ts";
 import { abilityDamageCatalog } from "./ability-damage-catalog.ts";
 import { aside, compilePassive } from "./passive-effects.ts";
-import { abilityStateCatalog, passiveCatalog, passivesWithoutDamage, petRecords } from "./passive-catalog.ts";
+import { abilitiesNeverCast, abilityStateCatalog, passiveCatalog, passivesWithoutDamage, petRecords } from "./passive-catalog.ts";
 import { applyChampionCatalog, reviewedModules } from "./champion-effect-catalog.ts";
 import { describeFormula } from "../src/domain/describe-formula.ts";
 import { evaluateFormula } from "../src/domain/formula.ts";
@@ -536,7 +536,8 @@ function spellModel(championId: number, spell: any, detail: any, binSpell: any, 
   const fragments = abilityStateCatalog[`${championId}:${spell.key}`];
   if (!fragments) return undefined;
   try {
-    return compilePassive(championId, spell.name, fragments, { description: String(detail?.dynamicDescription ?? ""), ...patchValues(binSpell, binObject) }, spell.key);
+    const model = compilePassive(championId, spell.name, fragments, { description: String(detail?.dynamicDescription ?? ""), ...patchValues(binSpell, binObject) }, spell.key);
+    return { ...model, castable: !abilitiesNeverCast.has(`${championId}:${spell.key}`) };
   } catch (error) {
     bindingErrors.set(`champion:${championId}:${spell.key}`, (error as Error).message);
     return undefined;
@@ -560,13 +561,14 @@ function applyAbilityDamage(key: string, spell: any, detail: any, binSpell: any,
     const plain = { championLevel: 1, effects: {}, named: {}, stats: {}, targetStats: {}, inputs: Object.fromEntries(parameters.map((entry) => [entry.id, entry.defaultValue])), conditions: {} };
     spell.damage = damage;
     spell.actionParameters = parameters;
-    spell.damageType = first.damageType;
-    spell.baseDamage = five().map((_, index) => evaluateFormula(first.formula, { ...plain, spellRank: index + 1 }));
+    // Some abilities only have versions to choose from, and the damage follows with a later attack.
+    spell.damageType = first?.damageType ?? null;
+    spell.baseDamage = five().map((_, index) => first ? evaluateFormula(first.formula, { ...plain, spellRank: index + 1 }) : 0);
     spell.effects = damage.parts.map((part, index) => ({
       id: `${spell.key.toLowerCase()}-part-${index + 1}`, label: part.label ?? "Damage", kind: "direct-damage", coverage: "modeled",
       description: `${part.damageType.charAt(0).toUpperCase()}${part.damageType.slice(1)} damage${part.hits ? " per hit" : ""}.`, damageType: part.damageType, formula: part.formula, formulaLabel: describeFormula(part.formula),
     }));
-    spell.remainingBehavior = remainingBehavior(spell.description, JSON.stringify(damage), gap, (binSpell?.DataValues ?? []).map((entry: any) => String(entry.name)), covered);
+    spell.remainingBehavior = abilityStateCatalog[key] ? gap ? [gap] : [] : remainingBehavior(spell.description, JSON.stringify(damage), gap, (binSpell?.DataValues ?? []).map((entry: any) => String(entry.name)), covered);
   } catch (error) {
     bindingErrors.set(`champion:${key}`, (error as Error).message);
   }
@@ -867,6 +869,14 @@ async function main() {
         ? { ...spell, dynamicDescription: resolveTextPointers(spell.dynamicDescription, localizedStringData) }
         : spell);
       const normalizedSpells = detailSpells.map((spell: any, spellIndex: number) => normalizeSpell(spell, binSpells[spellIndex]));
+      // With a single charge, the time to get it back is the real cooldown.
+      for (const [spellIndex, spell] of normalizedSpells.entries()) {
+        const { mMaxAmmo, mAmmoRechargeTime } = binSpells[spellIndex] ?? {};
+        if (Array.isArray(mMaxAmmo) && Array.isArray(mAmmoRechargeTime) && mMaxAmmo.every((amount: number) => amount === 1)) {
+          const recharge = rankedBinValues(mAmmoRechargeTime);
+          spell.cooldown = spell.cooldown.map((cooldown: number, rank: number) => Math.max(cooldown, recharge[rank] ?? 0));
+        }
+      }
       const critDamage = Number(binRecord?.critDamageMultiplier) * 100;
       if (!Number.isFinite(critDamage)) throw new Error(`Missing critical strike damage for ${summary.name}.`);
       const adaptiveType = Number(binRecord?.mAdaptiveForceToAbilityPowerWeight ?? 0) > 0 ? "magic" as const : "physical" as const;
@@ -908,7 +918,8 @@ async function main() {
         const calculations = Object.fromEntries(Object.keys(spellData?.mSpellCalculations ?? {})
           .map((name) => [name, parseBinCalculation(name, spellData)] as const)
           .filter((entry): entry is readonly [string, ParsedBinCalculation] => Boolean(entry[1])));
-        const bindingError = bindingErrors.get(source.review.sourceId) ?? (spellData ? undefined : "The ability record is missing.");
+        // Modeled abilities may read their values from other records, and report each name that is gone themselves.
+        const bindingError = bindingErrors.get(source.review.sourceId) ?? (spellData || `${summary.id}:${source.key}` in abilityStateCatalog ? undefined : "The ability record is missing.");
         evidence[source.review.sourceId] = {
           name: `${champion.name} ${source.key} - ${source.name}`,
           binding,

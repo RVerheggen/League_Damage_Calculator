@@ -2,545 +2,23 @@
   "schemaVersion": 3,
   "patch": "16.16",
   "gameVersion": "16.16.8049184+branch.releases-16-16.content.release",
-  "generatedAt": "2026-12-29T22:25:38.461Z",
+  "generatedAt": "2026-12-29T23:48:46.539Z",
   "locale": "en_US",
   "championCount": 173,
   "itemCount": 222,
   "runeCount": 69,
   "spellCoverage": {
     "partial": 403,
-    "unsupported": 88,
-    "modeled": 134,
-    "out-of-scope": 67
+    "modeled": 211,
+    "out-of-scope": 77,
+    "unsupported": 1
   },
   "unsupportedSpells": [
-    {
-      "champion": "Olaf",
-      "key": "W",
-      "name": "Tough It Out",
-      "note": "The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet."
-    },
-    {
-      "champion": "Twisted Fate",
-      "key": "E",
-      "name": "Stacked Deck",
-      "note": "Basic attacks advance a fourth-attack bonus-damage cycle. The source is assigned to the attack-cycle family, but a complete reviewed binding has not been compiled yet."
-    },
-    {
-      "champion": "Xin Zhao",
-      "key": "Q",
-      "name": "Three Talon Strike",
-      "note": "Three attacks add damage and cooldown reduction, with a separate third-hit result. The source is assigned to the limited-attack-state family, but a complete reviewed binding has not been compiled yet."
-    },
-    {
-      "champion": "Master Yi",
-      "key": "W",
-      "name": "Meditate",
-      "note": "The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet."
-    },
-    {
-      "champion": "Master Yi",
-      "key": "R",
-      "name": "Highlander",
-      "note": "The full patch description is retained and assigned to the timed-stat-modifier family, but a complete reviewed binding has not been compiled yet."
-    },
-    {
-      "champion": "Alistar",
-      "key": "R",
-      "name": "Unbreakable Will",
-      "note": "The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet."
-    },
-    {
-      "champion": "Sivir",
-      "key": "W",
-      "name": "Ricochet",
-      "note": "The timed state grants attack speed and adds secondary bounce packets to attacks. The source is assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet."
-    },
-    {
-      "champion": "Sivir",
-      "key": "R",
-      "name": "On The Hunt",
-      "note": "The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet."
-    },
-    {
-      "champion": "Warwick",
-      "key": "W",
-      "name": "Blood Hunt",
-      "note": "The full patch description is retained and assigned to the timed-stat-modifier family, but a complete reviewed binding has not been compiled yet."
-    },
-    {
-      "champion": "Warwick",
-      "key": "E",
-      "name": "Primal Howl",
-      "note": "The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet."
-    },
-    {
-      "champion": "Miss Fortune",
-      "key": "W",
-      "name": "Strut",
-      "note": "The full patch description is retained and assigned to the timed-stat-modifier family, but a complete reviewed binding has not been compiled yet."
-    },
-    {
-      "champion": "Ashe",
-      "key": "Q",
-      "name": "Ranger's Focus",
-      "note": "The active duration changes attack speed and each attack's ordered hit structure. The source is assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet."
-    },
-    {
-      "champion": "Tryndamere",
-      "key": "Q",
-      "name": "Bloodlust",
-      "note": "The full patch description is retained and assigned to the timed-stat-modifier family, but a complete reviewed binding has not been compiled yet."
-    },
-    {
-      "champion": "Tryndamere",
-      "key": "W",
-      "name": "Mocking Shout",
-      "note": "The full patch description is retained and assigned to the timed-stat-modifier family, but a complete reviewed binding has not been compiled yet."
-    },
-    {
-      "champion": "Morgana",
-      "key": "E",
-      "name": "Black Shield",
-      "note": "The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet."
-    },
-    {
-      "champion": "Zilean",
-      "key": "W",
-      "name": "Rewind",
-      "note": "The full patch description is retained and assigned to the cooldown-modifier family, but a complete reviewed binding has not been compiled yet."
-    },
-    {
-      "champion": "Singed",
-      "key": "R",
-      "name": "Insanity Potion",
-      "note": "The full patch description is retained and assigned to the resistance-modifier family, but a complete reviewed binding has not been compiled yet."
-    },
-    {
-      "champion": "Twitch",
-      "key": "Q",
-      "name": "Ambush",
-      "note": "The full patch description is retained and assigned to the timed-stat-modifier family, but a complete reviewed binding has not been compiled yet."
-    },
-    {
-      "champion": "Twitch",
-      "key": "R",
-      "name": "Spray and Pray",
-      "note": "The full patch description is retained and assigned to the timed-stat-modifier family, but a complete reviewed binding has not been compiled yet."
-    },
-    {
-      "champion": "Karthus",
-      "key": "W",
-      "name": "Wall of Pain",
-      "note": "The full patch description is retained and assigned to the resistance-modifier family, but a complete reviewed binding has not been compiled yet."
-    },
-    {
-      "champion": "Sona",
-      "key": "W",
-      "name": "Aria of Perseverance",
-      "note": "The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet."
-    },
-    {
-      "champion": "Sona",
-      "key": "E",
-      "name": "Song of Celerity",
-      "note": "The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet."
-    },
-    {
-      "champion": "Janna",
-      "key": "E",
-      "name": "Eye Of The Storm",
-      "note": "The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet."
-    },
-    {
-      "champion": "Gangplank",
-      "key": "E",
-      "name": "Powder Keg",
-      "note": "The full patch description is retained and assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet."
-    },
-    {
-      "champion": "Karma",
-      "key": "E",
-      "name": "Inspire",
-      "note": "The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet."
-    },
-    {
-      "champion": "Taric",
-      "key": "W",
-      "name": "Bastion",
-      "note": "The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet."
-    },
-    {
-      "champion": "Jarvan IV",
-      "key": "W",
-      "name": "Golden Aegis",
-      "note": "The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet."
-    },
-    {
-      "champion": "Lee Sin",
-      "key": "W",
-      "name": "Safeguard / Iron Will",
-      "note": "The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet."
-    },
-    {
-      "champion": "Rumble",
-      "key": "W",
-      "name": "Scrap Shield",
-      "note": "The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet."
-    },
-    {
-      "champion": "Skarner",
-      "key": "Q",
-      "name": "Shattered Earth / Upheaval",
-      "note": "Three attacks are empowered and the final attack has a separate damage result. The source is assigned to the limited-attack-state family, but a complete reviewed binding has not been compiled yet."
-    },
-    {
-      "champion": "Udyr",
-      "key": "Q",
-      "name": "Wilding Claw",
-      "note": "Claw Stance has both a timed repeated on-hit and separate next-two-attacks damage. The source is assigned to the limited-attack-state family, but a complete reviewed binding has not been compiled yet."
-    },
-    {
-      "champion": "Udyr",
-      "key": "W",
-      "name": "Iron Mantle",
-      "note": "The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet."
-    },
-    {
-      "champion": "Udyr",
-      "key": "E",
-      "name": "Blazing Stampede",
-      "note": "The full patch description is retained and assigned to the cooldown-modifier family, but a complete reviewed binding has not been compiled yet."
-    },
-    {
-      "champion": "Udyr",
-      "key": "R",
-      "name": "Wingborne Storm",
-      "note": "Storm Stance grants separate damage to the next two attacks. The source is assigned to the limited-attack-state family, but a complete reviewed binding has not been compiled yet."
-    },
-    {
-      "champion": "Mordekaiser",
-      "key": "W",
-      "name": "Indestructible",
-      "note": "The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet."
-    },
-    {
-      "champion": "Kennen",
-      "key": "W",
-      "name": "Electrical Surge",
-      "note": "Basic attacks advance a fifth-attack bonus-damage cycle. The source is assigned to the attack-cycle family, but a complete reviewed binding has not been compiled yet."
-    },
-    {
-      "champion": "Garen",
-      "key": "W",
-      "name": "Courage",
-      "note": "The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet."
-    },
-    {
-      "champion": "Riven",
-      "key": "E",
-      "name": "Valor",
-      "note": "The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet."
-    },
-    {
-      "champion": "Shen",
-      "key": "R",
-      "name": "Stand United",
-      "note": "The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet."
-    },
-    {
-      "champion": "Lux",
-      "key": "W",
-      "name": "Prismatic Barrier",
-      "note": "The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet."
-    },
-    {
-      "champion": "Shyvana",
-      "key": "Q",
-      "name": "Emberstrike",
-      "note": "Human and Dragon forms expose different attack and recast sequences. The source is assigned to the recurring-attack-state family, but a complete reviewed binding has not been compiled yet."
-    },
-    {
-      "champion": "Graves",
-      "key": "E",
-      "name": "Quickdraw",
-      "note": "The full patch description is retained and assigned to the resistance-modifier family, but a complete reviewed binding has not been compiled yet."
-    },
-    {
-      "champion": "Rengar",
-      "key": "Q",
-      "name": "Savagery",
-      "note": "Two attacks gain attack speed, while only the first receives Savagery damage. The source is assigned to the limited-attack-state family, but a complete reviewed binding has not been compiled yet."
-    },
-    {
-      "champion": "Nautilus",
-      "key": "W",
-      "name": "Titan's Wrath",
-      "note": "Repeated attack damage is active only while the spell's shield persists. The source is assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet."
-    },
-    {
-      "champion": "Fiora",
-      "key": "E",
-      "name": "Bladework",
-      "note": "The next two attacks have distinct first and second outcomes. The source is assigned to the limited-attack-state family, but a complete reviewed binding has not been compiled yet."
-    },
-    {
-      "champion": "Fiora",
-      "key": "R",
-      "name": "Grand Challenge",
-      "note": "The full patch description is retained and assigned to the scheduled-damage family, but a complete reviewed binding has not been compiled yet."
-    },
-    {
-      "champion": "Draven",
-      "key": "Q",
-      "name": "Spinning Axe",
-      "note": "Spinning Axe is mapped to the recurring-attack-state family. A cast can add an axe up to two, each attack consumes one held axe, and a typed catch result must return it after the attack. This recurring weapon state is not compiled yet."
-    },
-    {
-      "champion": "Draven",
-      "key": "W",
-      "name": "Blood Rush",
-      "note": "The full patch description is retained and assigned to the timed-stat-modifier family, but a complete reviewed binding has not been compiled yet."
-    },
-    {
-      "champion": "Kha'Zix",
-      "key": "R",
-      "name": "Void Assault",
-      "note": "The full patch description is retained and assigned to the cooldown-modifier family, but a complete reviewed binding has not been compiled yet."
-    },
-    {
-      "champion": "Darius",
-      "key": "E",
-      "name": "Apprehend",
-      "note": "The full patch description is retained and assigned to the resistance-modifier family, but a complete reviewed binding has not been compiled yet."
-    },
-    {
-      "champion": "Aurelion Sol",
-      "key": "W",
-      "name": "Astral Flight",
-      "note": "The full patch description is retained and assigned to the cooldown-modifier family, but a complete reviewed binding has not been compiled yet."
-    },
-    {
-      "champion": "Kayn",
-      "key": "E",
-      "name": "Shadow Step",
-      "note": "The full patch description is retained and assigned to the cooldown-modifier family, but a complete reviewed binding has not been compiled yet."
-    },
-    {
-      "champion": "Kai'Sa",
-      "key": "E",
-      "name": "Supercharge",
-      "note": "The cast grants timed attack speed and attacks reduce its cooldown. The source is assigned to the timed-stat-modifier family, but a complete reviewed binding has not been compiled yet."
-    },
-    {
-      "champion": "Kai'Sa",
-      "key": "R",
-      "name": "Killer Instinct",
-      "note": "The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet."
-    },
-    {
-      "champion": "Seraphine",
-      "key": "W",
-      "name": "Surround Sound",
-      "note": "The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet."
-    },
-    {
-      "champion": "Gnar",
-      "key": "W",
-      "name": "Hyper / Wallop",
-      "note": "Attacks and abilities share a per-target third-hit threshold. The source is assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet."
-    },
-    {
-      "champion": "Camille",
-      "key": "R",
-      "name": "The Hextech Ultimatum",
-      "note": "The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet."
-    },
-    {
-      "champion": "Braum",
-      "key": "W",
-      "name": "Stand Behind Me",
-      "note": "The full patch description is retained and assigned to the resistance-modifier family, but a complete reviewed binding has not been compiled yet."
-    },
-    {
-      "champion": "Braum",
-      "key": "E",
-      "name": "Unbreakable",
-      "note": "The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet."
-    },
-    {
-      "champion": "Zeri",
-      "key": "E",
-      "name": "Spark Surge",
-      "note": "The post-dash state adds repeated magic damage and attack-driven cooldown reduction. The source is assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet."
-    },
-    {
-      "champion": "Tahm Kench",
-      "key": "E",
-      "name": "Thick Skin",
-      "note": "The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet."
-    },
-    {
-      "champion": "Briar",
-      "key": "W",
-      "name": "Blood Frenzy / Snack Attack",
-      "note": "Blood Frenzy grants timed attack speed and repeated surrounding attack damage. The source is assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet."
-    },
-    {
-      "champion": "Lucian",
-      "key": "E",
-      "name": "Relentless Pursuit",
-      "note": "The full patch description is retained and assigned to the cooldown-modifier family, but a complete reviewed binding has not been compiled yet."
-    },
-    {
-      "champion": "Kled",
-      "key": "W",
-      "name": "Violent Tendencies",
-      "note": "Violent Tendencies is mapped to the automatic-attack-sequence family. It activates on the first qualifying attack when off cooldown, affects four attacks or four seconds, and gives the fourth attack separate damage and cooldown behavior. That automatic activation shape is not compiled yet."
-    },
-    {
-      "champion": "Qiyana",
-      "key": "W",
-      "name": "Terrashape",
-      "note": "The selected weapon enchantment controls a repeated magic on-hit state. The source is assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet."
-    },
-    {
-      "champion": "Aatrox",
-      "key": "R",
-      "name": "World Ender",
-      "note": "The full patch description is retained and assigned to the timed-stat-modifier family, but a complete reviewed binding has not been compiled yet."
-    },
-    {
-      "champion": "Nami",
-      "key": "E",
-      "name": "Tidecaller's Blessing",
-      "note": "A bounded set of charges can be consumed by an allied participant's attacks or abilities. The source is assigned to the limited-attack-state family, but a complete reviewed binding has not been compiled yet."
-    },
-    {
-      "champion": "Yuumi",
-      "key": "W",
-      "name": "You and Me!",
-      "note": "The full patch description is retained and assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet."
-    },
-    {
-      "champion": "Yuumi",
-      "key": "E",
-      "name": "Zoomies",
-      "note": "The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet."
-    },
-    {
-      "champion": "Thresh",
-      "key": "W",
-      "name": "Dark Passage",
-      "note": "The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet."
-    },
-    {
-      "champion": "Rek'Sai",
-      "key": "Q",
-      "name": "Queen's Wrath / Prey Seeker",
-      "note": "The unburrowed form grants three attacks whose duration refreshes on each attack. The source is assigned to the limited-attack-state family, but a complete reviewed binding has not been compiled yet."
-    },
-    {
-      "champion": "Ivern",
-      "key": "W",
-      "name": "Brushmaker",
-      "note": "Brush presence controls a repeated magic on-hit state. The source is assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet."
-    },
-    {
-      "champion": "Kalista",
-      "key": "W",
-      "name": "Sentinel",
-      "note": "The full patch description is retained and assigned to the cooldown-modifier family, but a complete reviewed binding has not been compiled yet."
-    },
-    {
-      "champion": "Rakan",
-      "key": "E",
-      "name": "Battle Dance",
-      "note": "The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet."
-    },
-    {
-      "champion": "Xayah",
-      "key": "W",
-      "name": "Deadly Plumage",
-      "note": "Deadly Plumage is damage-relevant and mapped to timed-on-hit plus multi-hit-action behavior. Each attack during the buff fires a secondary blade and gains attack speed."
-    },
     {
       "champion": "Sylas",
       "key": "R",
       "name": "Hijack",
-      "note": "The full patch description is retained and assigned to the cooldown-modifier family, but a complete reviewed binding has not been compiled yet."
-    },
-    {
-      "champion": "Neeko",
-      "key": "W",
-      "name": "Shapesplitter",
-      "note": "Basic attacks advance a third-attack bonus-damage cycle. The source is assigned to the attack-cycle family, but a complete reviewed binding has not been compiled yet."
-    },
-    {
-      "champion": "Aphelios",
-      "key": "Q",
-      "name": "Weapon Abilites",
-      "note": "The full patch description is retained, but this behavior needs champion-specific review before it can be expressed safely."
-    },
-    {
-      "champion": "Aphelios",
-      "key": "E",
-      "name": "Weapon Queue System",
-      "note": "The full patch description is retained, but this behavior needs champion-specific review before it can be expressed safely."
-    },
-    {
-      "champion": "Yunara",
-      "key": "Q",
-      "name": "Cultivation of Spirit",
-      "note": "Unleash activates timed attack speed and repeated on-hit damage. The source is assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet."
-    },
-    {
-      "champion": "Gwen",
-      "key": "W",
-      "name": "Hallowed Mist",
-      "note": "The full patch description is retained and assigned to the resistance-modifier family, but a complete reviewed binding has not been compiled yet."
-    },
-    {
-      "champion": "Aurora",
-      "key": "W",
-      "name": "Across the Veil",
-      "note": "The full patch description is retained and assigned to the cooldown-modifier family, but a complete reviewed binding has not been compiled yet."
-    },
-    {
-      "champion": "Nilah",
-      "key": "W",
-      "name": "Jubilant Veil",
-      "note": "The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet."
-    },
-    {
-      "champion": "K'Sante",
-      "key": "E",
-      "name": "Footwork",
-      "note": "The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet."
-    },
-    {
-      "champion": "Milio",
-      "key": "E",
-      "name": "Warm Hugs",
-      "note": "The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet."
-    },
-    {
-      "champion": "Zaahen",
-      "key": "Q",
-      "name": "The Darkin Glaive",
-      "note": "The first armed attack unlocks a distinct recast attack. The source is assigned to the recurring-attack-state family, but a complete reviewed binding has not been compiled yet."
-    },
-    {
-      "champion": "Hwei",
-      "key": "W",
-      "name": "Subject: Serenity",
-      "note": "Stirring Lights grants three charges consumed by later attacks or abilities. The source is assigned to the limited-attack-state family, but a complete reviewed binding has not been compiled yet."
-    },
-    {
-      "champion": "Naafiri",
-      "key": "R",
-      "name": "Hounds' Pursuit",
-      "note": "The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet."
+      "note": "Not included yet: The damage of the ultimate that is stolen. Compare it by choosing that champion as the attacker."
     }
   ],
   "itemCoverage": {
@@ -555,35 +33,34 @@
     "modeled": 5
   },
   "championSourceCoverage": {
-    "out-of-scope": 120,
+    "out-of-scope": 130,
     "partial": 403,
-    "modeled": 254,
-    "unsupported": 88
+    "modeled": 331,
+    "unsupported": 1
   },
   "reviewedChampionSourceCount": 865,
   "unreviewedChampionSourceCount": 0,
   "reviewDisposition": {
-    "out-of-scope": 149,
-    "template": 1125,
-    "custom": 108
+    "out-of-scope": 165,
+    "template": 1171,
+    "custom": 109
   },
   "effectFamilies": {
-    "direct-damage": 658,
-    "cooldown-modifier": 33,
-    "shield-with-lockout": 49,
-    "timed-stat-modifier": 97,
-    "resistance-modifier": 24,
-    "attack-cycle": 12,
-    "conditional-amplifier": 34,
-    "stacking-proc": 47,
-    "limited-attack-state": 22,
-    "scheduled-damage": 38,
-    "on-hit": 48,
-    "timed-on-hit": 29,
+    "direct-damage": 662,
+    "cooldown-modifier": 32,
+    "shield-with-lockout": 52,
+    "timed-stat-modifier": 124,
+    "resistance-modifier": 19,
+    "attack-cycle": 10,
+    "conditional-amplifier": 41,
+    "stacking-proc": 50,
+    "limited-attack-state": 36,
+    "scheduled-damage": 37,
+    "on-hit": 57,
+    "timed-on-hit": 21,
     "arm-next-hit": 18,
-    "automatic-attack-sequence": 4,
+    "automatic-attack-sequence": 3,
     "mark-and-consume": 7,
-    "recurring-attack-state": 3,
     "multi-hit-action": 2
   },
   "unknownCalculationParts": {
@@ -591,15 +68,398 @@
   },
   "needsReview": [
     {
+      "id": "champion:1:R",
+      "name": "Annie R - Summon: Tibbers",
+      "reviewedPatch": "16.24",
+      "changes": [
+        "AuraDamage: 10 / 15 / 20 / 25 / 30 -> 8 / 12 / 16 / 20 / 24",
+        "TibbersAttackDamage: 30 / 50 / 70 / 90 / 110 -> 30 / 45 / 60 / 75 / 90",
+        "formula:TibbersTotalHP changed."
+      ]
+    },
+    {
+      "id": "champion:11:Q",
+      "name": "Master Yi Q - Alpha Strike",
+      "reviewedPatch": "16.24",
+      "changes": [
+        "AttackDamageRatio: 0.6 -> 0.7",
+        "BaseBasicAttackCDR was added: 1.",
+        "BasicAttackCDR was removed (was 1).",
+        "formula:BasicAttackCDR was added."
+      ]
+    },
+    {
+      "id": "champion:35:P",
+      "name": "Shaco P - Backstab",
+      "reviewedPatch": "16.24",
+      "changes": [
+        "formula:ShivDamage changed.",
+        "formula:ShivDamageExecute changed."
+      ]
+    },
+    {
+      "id": "champion:78:Q",
+      "name": "Poppy Q - Hammer Shock",
+      "reviewedPatch": "16.24",
+      "changes": [
+        "The ability description changed."
+      ]
+    },
+    {
+      "id": "champion:106:P",
+      "name": "Volibear P - The Relentless Storm",
+      "reviewedPatch": "16.24",
+      "changes": [
+        "formula:AttackSpeedCalc changed.",
+        "formula:ChainLightningDamage changed."
+      ]
+    },
+    {
+      "id": "champion:110:Q",
+      "name": "Varus Q - Piercing Arrow",
+      "reviewedPatch": "16.24",
+      "changes": [
+        "The ability description changed.",
+        "BaseDamageMax was added: 80 / 150 / 220 / 290 / 360.",
+        "BaseDamageMin was removed (was 50 / 100 / 150 / 200 / 250).",
+        "ChargeMultiplierInverse was added: 0.66667.",
+        "MaxChannelAmp was removed (was 0.7).",
+        "MaxChargeAmp was added: 0.5.",
+        "formula:TotalDamageMax changed.",
+        "formula:TotalDamageMinTooltip was added.",
+        "tADRatioMax was added: 1.2.",
+        "tADRatioMin was removed (was 0.8)."
+      ]
+    },
+    {
+      "id": "champion:136:P",
+      "name": "Aurelion Sol P - Cosmic Creator",
+      "reviewedPatch": "16.24",
+      "changes": [
+        "formula:ExecuteHealthThreshold was removed."
+      ]
+    },
+    {
+      "id": "champion:136:E",
+      "name": "Aurelion Sol E - Singularity",
+      "reviewedPatch": "16.24",
+      "changes": [
+        "BaseDamagePerSecond: 10 / 16 / 22 / 28 / 34 -> 10 / 15 / 20 / 25 / 30",
+        "DamageAPRatioTT was removed (was 0.6 / 0.65 / 0.7 / 0.75 / 0.8).",
+        "DamageperSecondAPRatio: 0.12 / 0.13 / 0.14 / 0.15 / 0.16 -> 0.12"
+      ]
+    },
+    {
+      "id": "champion:166:R",
+      "name": "Akshan R - Comeuppance",
+      "reviewedPatch": "16.24",
+      "changes": [
+        "OnHitRatio was removed (was 0.3)."
+      ]
+    },
+    {
+      "id": "champion:518:W",
+      "name": "Neeko W - Shapesplitter",
+      "reviewedPatch": "16.24",
+      "changes": [
+        "formula:PassiveBonusDamageCalc changed."
+      ]
+    },
+    {
       "id": "champion:800:Q",
       "name": "Mel Q - Radiant Volley",
       "reviewedPatch": "16.24",
       "changes": [
         "Values could not be read from the patch data: Count is not in the patch data"
       ]
+    },
+    {
+      "id": "champion:800:E",
+      "name": "Mel E - Solar Snare",
+      "reviewedPatch": "16.24",
+      "changes": [
+        "The ability description changed.",
+        "AreaSlowAmount: 0.2 / 0.25 / 0.3 / 0.35 / 0.4 -> 0.3",
+        "RootDuration was added: 1.5.",
+        "RootDurationMax was removed (was 1.6 / 1.75 / 1.9 / 2.05 / 2.2).",
+        "RootDurationMin was removed (was 0.8 / 0.85 / 0.9 / 0.95 / 1)."
+      ]
     }
   ],
-  "autoUpdated": [],
+  "autoUpdated": [
+    {
+      "id": "champion:3:W",
+      "name": "Galio W - Shield of Durand"
+    },
+    {
+      "id": "champion:5:Q",
+      "name": "Xin Zhao Q - Three Talon Strike"
+    },
+    {
+      "id": "champion:7:Q",
+      "name": "LeBlanc Q - Sigil of Malice"
+    },
+    {
+      "id": "champion:7:R",
+      "name": "LeBlanc R - Mimic"
+    },
+    {
+      "id": "champion:11:R",
+      "name": "Master Yi R - Highlander"
+    },
+    {
+      "id": "champion:14:R",
+      "name": "Sion R - Unstoppable Onslaught"
+    },
+    {
+      "id": "champion:20:R",
+      "name": "Nunu & Willump R - Absolute Zero"
+    },
+    {
+      "id": "champion:21:E",
+      "name": "Miss Fortune E - Make It Rain"
+    },
+    {
+      "id": "champion:21:R",
+      "name": "Miss Fortune R - Bullet Time"
+    },
+    {
+      "id": "champion:31:E",
+      "name": "Cho'Gath E - Vorpal Spikes"
+    },
+    {
+      "id": "champion:35:W",
+      "name": "Shaco W - Jack In The Box"
+    },
+    {
+      "id": "champion:38:R",
+      "name": "Kassadin R - Riftwalk"
+    },
+    {
+      "id": "champion:39:W",
+      "name": "Irelia W - Defiant Dance"
+    },
+    {
+      "id": "champion:39:R",
+      "name": "Irelia R - Vanguard's Edge"
+    },
+    {
+      "id": "champion:42:R",
+      "name": "Corki R - Missile Barrage"
+    },
+    {
+      "id": "champion:51:P",
+      "name": "Caitlyn P - Headshot"
+    },
+    {
+      "id": "champion:62:P",
+      "name": "Wukong P - Stone Skin"
+    },
+    {
+      "id": "champion:62:R",
+      "name": "Wukong R - Cyclone"
+    },
+    {
+      "id": "champion:64:W",
+      "name": "Lee Sin W - Safeguard / Iron Will"
+    },
+    {
+      "id": "champion:67:Q",
+      "name": "Vayne Q - Tumble"
+    },
+    {
+      "id": "champion:67:W",
+      "name": "Vayne W - Silver Bolts"
+    },
+    {
+      "id": "champion:68:P",
+      "name": "Rumble P - Junkyard Titan"
+    },
+    {
+      "id": "champion:68:R",
+      "name": "Rumble R - The Equalizer"
+    },
+    {
+      "id": "champion:69:E",
+      "name": "Cassiopeia E - Twin Fang"
+    },
+    {
+      "id": "champion:82:Q",
+      "name": "Mordekaiser Q - Obliterate"
+    },
+    {
+      "id": "champion:83:P",
+      "name": "Yorick P - Shepherd of Souls"
+    },
+    {
+      "id": "champion:104:Q",
+      "name": "Graves Q - End of the Line"
+    },
+    {
+      "id": "champion:107:W",
+      "name": "Rengar W - Battle Roar"
+    },
+    {
+      "id": "champion:107:E",
+      "name": "Rengar E - Bola Strike"
+    },
+    {
+      "id": "champion:110:P",
+      "name": "Varus P - Living Vengeance"
+    },
+    {
+      "id": "champion:110:W",
+      "name": "Varus W - Blighted Quiver"
+    },
+    {
+      "id": "champion:112:R",
+      "name": "Viktor R - Arcane Storm"
+    },
+    {
+      "id": "champion:114:R",
+      "name": "Fiora R - Grand Challenge"
+    },
+    {
+      "id": "champion:121:P",
+      "name": "Kha'Zix P - Unseen Threat"
+    },
+    {
+      "id": "champion:122:P",
+      "name": "Darius P - Hemorrhage"
+    },
+    {
+      "id": "champion:122:Q",
+      "name": "Darius Q - Decimate"
+    },
+    {
+      "id": "champion:131:W",
+      "name": "Diana W - Pale Cascade"
+    },
+    {
+      "id": "champion:134:P",
+      "name": "Syndra P - Transcendent"
+    },
+    {
+      "id": "champion:136:Q",
+      "name": "Aurelion Sol Q - Breath of Light"
+    },
+    {
+      "id": "champion:136:W",
+      "name": "Aurelion Sol W - Astral Flight"
+    },
+    {
+      "id": "champion:145:Q",
+      "name": "Kai'Sa Q - Icathian Rain"
+    },
+    {
+      "id": "champion:150:Q",
+      "name": "Gnar Q - Boomerang Throw / Boulder Toss"
+    },
+    {
+      "id": "champion:157:P",
+      "name": "Yasuo P - Way of the Wanderer"
+    },
+    {
+      "id": "champion:161:P",
+      "name": "Vel'Koz P - Organic Deconstruction"
+    },
+    {
+      "id": "champion:163:E",
+      "name": "Taliyah E - Unraveled Earth"
+    },
+    {
+      "id": "champion:203:E",
+      "name": "Kindred E - Mounting Dread"
+    },
+    {
+      "id": "champion:221:W",
+      "name": "Zeri W - Ultrashock Laser"
+    },
+    {
+      "id": "champion:233:E",
+      "name": "Briar E - Chilling Scream"
+    },
+    {
+      "id": "champion:236:P",
+      "name": "Lucian P - Lightslinger"
+    },
+    {
+      "id": "champion:245:Q",
+      "name": "Ekko Q - Timewinder"
+    },
+    {
+      "id": "champion:246:Q",
+      "name": "Qiyana Q - Elemental Wrath / Edge of Ixtal"
+    },
+    {
+      "id": "champion:266:W",
+      "name": "Aatrox W - Infernal Chains"
+    },
+    {
+      "id": "champion:412:E",
+      "name": "Thresh E - Flay"
+    },
+    {
+      "id": "champion:427:W",
+      "name": "Ivern W - Brushmaker"
+    },
+    {
+      "id": "champion:777:P",
+      "name": "Yone P - Way of the Hunter"
+    },
+    {
+      "id": "champion:799:P",
+      "name": "Ambessa P - Drakehound's Step"
+    },
+    {
+      "id": "champion:800:P",
+      "name": "Mel P - Searing Brilliance"
+    },
+    {
+      "id": "champion:800:R",
+      "name": "Mel R - Golden Eclipse"
+    },
+    {
+      "id": "champion:804:Q",
+      "name": "Yunara Q - Cultivation of Spirit"
+    },
+    {
+      "id": "champion:805:Q",
+      "name": "Locke Q - Ritual Nails"
+    },
+    {
+      "id": "champion:805:E",
+      "name": "Locke E - Ashen Pursuit"
+    },
+    {
+      "id": "champion:897:W",
+      "name": "K'Sante W - Path Maker"
+    },
+    {
+      "id": "champion:901:P",
+      "name": "Smolder P - Dragon Practice"
+    },
+    {
+      "id": "champion:901:W",
+      "name": "Smolder W - Achooo!"
+    },
+    {
+      "id": "champion:901:R",
+      "name": "Smolder R - MMOOOMMMM!"
+    },
+    {
+      "id": "champion:904:Q",
+      "name": "Zaahen Q - The Darkin Glaive"
+    },
+    {
+      "id": "champion:950:Q",
+      "name": "Naafiri Q - Darkin Daggers"
+    },
+    {
+      "id": "champion:950:W",
+      "name": "Naafiri W - The Call of the Pack"
+    }
+  ],
   "unknownCalculationExamples": {
     "{9e9e2e5c}": {
       "SourceObject": "Characters/Elise/Spells/EliseSpiderEAbility/EliseSpiderEInitial",

@@ -70,7 +70,7 @@ Also open: scaling with stacks collected during the game.
 
 ## W - Astral Flight
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: 9ecdd31605ba0c7e9ba12bdf16a8c8580f8868cfc7bf3681b3a2a060ea2c8d7e
 
@@ -79,17 +79,27 @@ Description signature: 9ecdd31605ba0c7e9ba12bdf16a8c8580f8868cfc7bf3681b3a2a060e
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the cooldown-modifier family, but a complete reviewed binding has not been compiled yet.
+Set "While flying" on a combo step. All values come from the patch data. All values come from the patch data.
 
-### Astral Flight Remaining Combat Behavior
+### Astral Flight Flight
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: cooldown-modifier
-- Reason: The full patch description is retained and assigned to the cooldown-modifier family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: conditional-amplifier
+- Reason: Set "While flying" on a combo step. All values come from the patch data.
 
-Aurelion Sol flies in a direction. While flying, Breath of Light has no Cooldown, no max channel duration, and its flat damage is increased by %. Takedowns on champions within seconds of damaging them refunds % of this Ability's Cooldown. Recast: End flight early.
+Breath of Light deals more flat damage while flying
+
+### Astral Flight Breath
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: conditional-amplifier
+- Reason: All values come from the patch data.
+
+the extra damage while flying
 
 ## E - Singularity
 

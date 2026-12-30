@@ -83,7 +83,7 @@ Riven's sword emits a burst of runic energy, dealing physical damage and Stunnin
 
 ## E - Valor
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: e8e9dabb047931bff432400e28549853fcfa0c1368341b816f05f2923039e78e
 
@@ -92,17 +92,17 @@ Description signature: e8e9dabb047931bff432400e28549853fcfa0c1368341b816f05f2923
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet.
+Set "Valor" on the champion. All values come from the patch data.
 
-### Valor Remaining Combat Behavior
+### Valor Shield
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
+- Coverage: modeled
 - Template or handler: shield-with-lockout
-- Reason: The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet.
+- Reason: Set "Valor" on the champion. All values come from the patch data.
 
-Riven quickly dashes and gains Shield for 1.5 seconds.
+70 / 95 / 120 / 145 / 170 + 110% bonus AD
 
 ## R - Blade of the Exile
 

@@ -132,7 +132,7 @@ Passive: Dealing damage with Twilight Assault or this Ability recovers Energy. A
 
 ## R - Stand United
 
-Coverage: unsupported
+Coverage: out-of-scope
 
 Description signature: ba90fc43ca86740c4a6255c581cf08b497fed3f9c0a7b2437dbcdff5d2721a0c
 
@@ -141,14 +141,14 @@ Description signature: ba90fc43ca86740c4a6255c581cf08b497fed3f9c0a7b2437dbcdff5d
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet.
+It can only shield an ally.
 
-### Stand United Remaining Combat Behavior
+### Stand United
 
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: shield-with-lockout
-- Reason: The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet.
+- Relevance: neither
+- Disposition: out-of-scope
+- Coverage: out-of-scope
+- Template or handler: none
+- Reason: This does not change the damage of a combo.
 
-Shen grants an allied champion anywhere on the map between and Shield based on their missing Health for seconds (max Shield at 60% missing Health). After channeling for seconds, Shen teleports to his ally's location with his Spirit Blade.
+It can only shield an ally.

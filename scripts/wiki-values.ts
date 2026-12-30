@@ -12,6 +12,7 @@ export const wikiDurations = {
   "champion:53:E": { page: "Blitzcrank", seconds: 5 },
   "champion:89:Q": { page: "Leona", seconds: 6 },
   "champion:122:W": { page: "Darius", seconds: 4 },
+  "champion:5:Q": { page: "Xin Zhao", seconds: 5 },
   spellblade: { page: "Sheen", seconds: 10 },
 } as const;
 
@@ -20,6 +21,9 @@ export const wikiDurations = {
  * 1, 4, 9, 16, 25 and 36% bonus attack damage: the square of the trophy count.
  */
 export const trophies = { page: "Rengar", maximum: 6, shareForOne: 0.01 } as const;
+
+/** Titan's Wrath deals half of its damage at once and the rest later. The game text only says "over 2 seconds". */
+export const secondHalfAfter = { "champion:111:W": { page: "Nautilus", seconds: 1.25 } } as const;
 
 /** Packmates attack at Naafiri's own speed, although the files also list a speed of their own. */
 export const petsAtOwnSpeed = { 950: { page: "Naafiri" } } as const;
@@ -74,7 +78,6 @@ export const crowdControlWithoutDamage: Readonly<Record<string, { name: string; 
   "champion:59:W": { name: "Golden Aegis", effect: "applies" },
   "champion:60:E": { name: "Cocoon / Rappel", effect: "applies" },
   "champion:75:W": { name: "Wither", effect: "applies" },
-  "champion:77:R": { name: "Wingborne Storm", effect: "applies" },
   "champion:888:R": { name: "Hostile Takeover", effect: "applies" },
   "champion:11:R": { name: "Highlander", effect: "self" },
   "champion:12:R": { name: "Unbreakable Will", effect: "self" },
@@ -95,10 +98,13 @@ export const crowdControlWithoutDamage: Readonly<Record<string, { name: string; 
   "champion:72:Q": { name: "Shattered Earth / Upheaval", effect: "attack" },
   "champion:77:E": { name: "Blazing Stampede", effect: "attack" },
   "champion:904:Q": { name: "The Darkin Glaive", effect: "attack" },
+  "champion:41:E": { name: "Powder Keg", effect: "attack" },
   "champion:19:E": { name: "Primal Howl", effect: "later" },
   "champion:429:R": { name: "Fate's Call", effect: "later" },
   "champion:23:W": { name: "Mocking Shout", effect: "conditional" },
   "champion:420:E": { name: "Test of Spirit", effect: "conditional" },
+  // Only the enemies around the target are knocked back.
+  "champion:164:R": { name: "The Hextech Ultimatum", effect: "conditional" },
   "champion:98:Q": { name: "Twilight Assault", effect: "conditional" },
 };
 

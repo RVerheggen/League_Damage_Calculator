@@ -60,7 +60,7 @@ The recast does not remove bleed damage that the first cast already counted, and
 
 ## W - The Call of the Pack
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 578e83a927771e8ac11b51559bb016777c689c36874e6d4762dc9182a51c120c
 
@@ -69,27 +69,27 @@ Description signature: 578e83a927771e8ac11b51559bb016777c689c36874e6d4762dc9182a
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the timed-stat-modifier family, but a complete reviewed binding has not been compiled yet.
+All values come from the patch data. Set the number of packmates on the champion.
 
-### The Call of the Pack Primary Damage
+### The Call of the Pack Attack damage
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
 - Coverage: modeled
-- Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
-
-The structured primary CommunityDragon calculation is executable.
-
-### The Call of the Pack Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
 - Template or handler: timed-stat-modifier
-- Reason: The full patch description is retained and assigned to the timed-stat-modifier family, but a complete reviewed binding has not been compiled yet.
+- Reason: All values come from the patch data.
 
-Naafiri becomes Untargetable for second and prepares to hunt, spawning additional Packmates and gaining Attack Damage and % Move Speed for seconds. Packmates become Untargetable and are recalled to Naafiri.
+22% total AD
+
+### The Call of the Pack
+
+- Relevance: neither
+- Disposition: out-of-scope
+- Coverage: out-of-scope
+- Template or handler: none
+- Reason: This does not change the damage of a combo.
+
+Set the number of packmates on the champion.
 
 ## E - Eviscerate
 
@@ -116,7 +116,7 @@ All damage parts come from the patch data.
 
 ## R - Hounds' Pursuit
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: 334b154d188918e52ceb2a6ac01537886d20284c9bb7d02c7a1eea8c3d750dde
 
@@ -125,14 +125,24 @@ Description signature: 334b154d188918e52ceb2a6ac01537886d20284c9bb7d02c7a1eea8c3
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. Set "Hounds' Pursuit" on the champion. All values come from the patch data.
 
-### Hounds' Pursuit Remaining Combat Behavior
+### Hounds' Pursuit Damage
 
 - Relevance: attacker
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: shield-with-lockout
-- Reason: The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: direct-damage
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-Naafiri dashes at an enemy champion, dealing physical damage and briefly Slowing them. Packmates become Untargetable and dash alongside Naafiri, dealing physical damage per Packmate. If Naafiri scores a Takedown within seconds she reveals nearby enemies and can recast this Ability once. The second cast grants Shield for seconds.
+All damage parts come from the patch data.
+
+### Hounds' Pursuit Shield
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: shield-with-lockout
+- Reason: Set "Hounds' Pursuit" on the champion. All values come from the patch data.
+
+100 / 150 / 200 / 250 / 300 + 150% bonus AD

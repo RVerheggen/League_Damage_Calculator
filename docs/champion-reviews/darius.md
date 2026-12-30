@@ -83,7 +83,7 @@ Arms the next qualifying hit for 4 seconds.
 
 ## E - Apprehend
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: 7a2b8e353ab77ad98c82ce67093650beeb47ba037bb95ed66c9f77597f79654b
 
@@ -92,17 +92,27 @@ Description signature: 7a2b8e353ab77ad98c82ce67093650beeb47ba037bb95ed66c9f77597
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the resistance-modifier family, but a complete reviewed binding has not been compiled yet.
+All values come from the patch data. The pull itself deals no damage.
 
-### Apprehend Remaining Combat Behavior
+### Apprehend Armor penetration
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: resistance-modifier
-- Reason: The full patch description is retained and assigned to the resistance-modifier family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: All values come from the patch data.
 
-Passive: Darius gains % Armor Penetration. Active: Darius hooks with his axe, Pulling, and Knocking Up and Slowing by % for second.
+20 / 25 / 30 / 35 / 40%
+
+### Apprehend
+
+- Relevance: neither
+- Disposition: out-of-scope
+- Coverage: out-of-scope
+- Template or handler: none
+- Reason: This does not change the damage of a combo.
+
+The pull itself deals no damage.
 
 ## R - Noxian Guillotine
 

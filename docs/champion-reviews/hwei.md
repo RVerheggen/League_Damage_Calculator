@@ -50,7 +50,7 @@ All damage parts come from the patch data.
 
 ## W - Subject: Serenity
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: ddf7014936d885fd8be518075f0e6b642ddf29aab2286ac805a6ac78227a6212
 
@@ -59,17 +59,27 @@ Description signature: ddf7014936d885fd8be518075f0e6b642ddf29aab2286ac805a6ac782
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Stirring Lights grants three charges consumed by later attacks or abilities. The source is assigned to the limited-attack-state family, but a complete reviewed binding has not been compiled yet.
+All values come from the patch data. Set "Pool of Reflection" on the champion. All values come from the patch data.
 
-### Subject: Serenity Remaining Combat Behavior
+### Subject
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
+- Coverage: modeled
 - Template or handler: limited-attack-state
-- Reason: Stirring Lights grants three charges consumed by later attacks or abilities. The source is assigned to the limited-attack-state family, but a complete reviewed binding has not been compiled yet.
+- Reason: All values come from the patch data.
 
-Hwei paints visions of serenity that provide utility for himself and allied champions. Fleeting Current Hwei launches a current of swift waters in a line that grants allies Move Speed. Pool of Reflection Hwei forms a protective pool that grants Shields over time to allied champions inside reduced by % for allies. Stirring Lights Hwei creates three swirling lights that empower his next three Abilities or Attacks to deal an additional magic damage and restore Mana each.
+Serenity - Stirring Lights: 20 / 30 / 40 / 50 / 60 + 15% AP
+
+### Subject
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: shield-with-lockout
+- Reason: Set "Pool of Reflection" on the champion. All values come from the patch data.
+
+Serenity Shield: 100 / 140 / 180 / 220 / 260 + 60% AP
 
 ## E - Subject: Torment
 

@@ -27,7 +27,7 @@ All values come from the patch data.
 
 ## Q - Shattered Earth / Upheaval
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: 09d47651949904c38ada1c1d988b3bf0ebc834212bf777fe46cd7f35f1e9d1ca
 
@@ -36,17 +36,37 @@ Description signature: 09d47651949904c38ada1c1d988b3bf0ebc834212bf777fe46cd7f35f
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Three attacks are empowered and the final attack has a separate damage result. The source is assigned to the limited-attack-state family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. All values come from the patch data.
 
-### Shattered Earth / Upheaval Remaining Combat Behavior
+### Shattered Earth / Upheaval Damage
 
 - Relevance: attacker
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: limited-attack-state
-- Reason: Three attacks are empowered and the final attack has a separate damage result. The source is assigned to the limited-attack-state family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: direct-damage
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-Skarner rips a boulder from the ground, empowering his next 3 Attacks with % Attack Speed and dealing physical damage to surrounding enemies. His final Attack will deal an additional % max Health physical damage and Slow affected foes by % for s. Recast: Skarner ends this Ability and throws his boulder, dealing + % max Health physical damage, and additionally Slowing the first enemy hit - and any other surrounding enemies - by % for s.
+All damage parts come from the patch data.
+
+### Shattered Earth / Upheaval
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: limited-attack-state
+- Reason: All values come from the patch data.
+
+10 / 20 / 30 / 40 / 50 + 90% bonus AD + 3% bonus health. Shattered Earth / Upheaval attack speed: 20 / 25 / 30 / 35 / 40%
+
+### Shattered Earth / Upheaval - Final Attack
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: limited-attack-state
+- Reason: All values come from the patch data.
+
+11% target max health
 
 ## W - Seismic Bastion
 

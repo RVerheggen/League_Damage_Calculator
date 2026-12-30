@@ -70,7 +70,7 @@ Thresh throws out his scythe, Stunning the first unit hit and Pulling them towar
 
 ## W - Dark Passage
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: 6b49260be59406381423d61db980573bc20d1acef45c65afafabcf8a17ffec6b
 
@@ -79,17 +79,17 @@ Description signature: 6b49260be59406381423d61db980573bc20d1acef45c65afafabcf8a1
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet.
+Set "Dark Passage" on the champion. All values come from the patch data.
 
-### Dark Passage Remaining Combat Behavior
+### Dark Passage Shield
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
+- Coverage: modeled
 - Template or handler: shield-with-lockout
-- Reason: The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet.
+- Reason: Set "Dark Passage" on the champion. All values come from the patch data.
 
-Thresh throws his lantern, allowing an ally to click on it to dash to Thresh. The lantern also grants Shield for seconds to Thresh and the first ally champion to come in contact with it.
+50 / 70 / 90 / 110 / 130 + 2 per stack
 
 ## E - Flay
 

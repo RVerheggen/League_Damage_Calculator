@@ -60,7 +60,7 @@ Tap: Warwick lunges forward and bites, dealing plus % max Health magic damage an
 
 ## W - Blood Hunt
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: 29f12d6abc019cbeb3402d0a13c31e7be6e2137b092401d3e04330830f7fcec1
 
@@ -69,21 +69,21 @@ Description signature: 29f12d6abc019cbeb3402d0a13c31e7be6e2137b092401d3e04330830
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the timed-stat-modifier family, but a complete reviewed binding has not been compiled yet.
+All values come from the patch data.
 
-### Blood Hunt Remaining Combat Behavior
+### Blood Hunt Attack Speed
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
+- Coverage: modeled
 - Template or handler: timed-stat-modifier
-- Reason: The full patch description is retained and assigned to the timed-stat-modifier family, but a complete reviewed binding has not been compiled yet.
+- Reason: All values come from the patch data.
 
-Passive: Warwick can sense champions below 50% Health, gaining % Move Speed towards them. Spells and attacks against enemies below 50% Health grant % Attack Speed. These effects are increased by 200% against enemies below 25% Health. Active: Warwick can briefly sense all enemies, and gains this Ability's passive effect against the closest champion for 8 seconds, regardless of Health. If no champions are found, this Ability's cooldown is reduced by 30%.
+bonus attack speed against a low health target, or any target that was marked
 
 ## E - Primal Howl
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: c96a9c927fa4f747ec1a8ba20289052ffabf98200b8b196025110cde99ee8d57
 
@@ -92,17 +92,17 @@ Description signature: c96a9c927fa4f747ec1a8ba20289052ffabf98200b8b196025110cde9
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
+Set "Primal Howl" on the champion. All values come from the patch data.
 
-### Primal Howl Remaining Combat Behavior
+### Primal Howl
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
+- Coverage: modeled
 - Template or handler: conditional-amplifier
-- Reason: The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
+- Reason: Set "Primal Howl" on the champion. All values come from the patch data.
 
-Warwick gains % damage reduction for seconds. After it ends, Warwick howls, Fearing nearby enemies for second. Warwick can Recast to end the Ability early.
+35 / 40 / 45 / 50 / 55% less damage
 
 ## R - Infinite Duress
 

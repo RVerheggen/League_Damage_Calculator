@@ -1,8 +1,8 @@
 import {
-  afterCast, aside, at, between, bonus, burn, byRank, critMultiplier, critShare, custom, enter, entered, everyHits, finisher, gain, guard, inWords, literal, multiplier, pets, product, replaceAttack, stat, state, sum,
+  afterCast, aside, at, avoid, between, bonus, burn, byRank, critMultiplier, critShare, custom, during, enter, entered, everyHits, finisher, gain, guard, handled, inWords, literal, missing, multiplier, notPicked, pets, picked, product, recharge, replaceAttack, shred, stat, state, sum,
   type PassiveContext, type PassiveFragment,
 } from "./passive-effects.ts";
-import { trophies } from "./wiki-values.ts";
+import { secondHalfAfter, trophies, wikiDurations } from "./wiki-values.ts";
 import type { EffectCondition } from "../src/domain/model.ts";
 import type { FormulaNode } from "../src/domain/formula.ts";
 
@@ -416,7 +416,16 @@ export const passiveCatalog: Record<string, PassiveFragment[]> = {
   })],
 };
 
-/** Abilities that set up later damage and need the same blocks. */
+const once = wikiDurations["champion:5:Q"].seconds;
+/** What an ability adds to an attack when its text gives the attack and the bonus as one number. */
+const beyondAttack = (name: string) => (context: PassiveContext) => sum(context.value(name), product(attackDamage, literal(-1)));
+const negative = (name: string) => (context: PassiveContext) => product(context.value(name), literal(-1));
+/** An ability the target used just before the combo. */
+const used = { label: "{name}", description: "Used just before the combo starts.", defensive: true };
+const ownMaxHealth = stat("totalMaxHealth");
+const switchedStance = (...keys: Array<"Q" | "W" | "E" | "R">) => keys.map((key) => ({ on: `cast:${key}` as const }));
+
+/** Abilities that change later hits, or how much damage their owner takes. */
 export const abilityStateCatalog: Record<string, PassiveFragment[]> = {
   "203:E": [custom((context) => {
     const full = context.number("StacksToProc");
@@ -427,7 +436,245 @@ export const abilityStateCatalog: Record<string, PassiveFragment[]> = {
       ...at(context, "dread-pounce", ["attack"], 20, [context.hit("Wolf's Pounce", "physical", context.value("BaseBiteDamage + PercentBiteDamage%missing")), { type: "consume-state", key: "dread", label: "Mounting Dread Used" }], [reaches("dread", full)]),
     ] };
   })],
+  "2:W": [
+    gain("attackSpeed", "Attackspeed", { on: ["cast:W"], within: "Duration" }),
+    guard((context) => ({ type: "min", nodes: [context.value("MaxShieldCalc"), sum(context.value("BaseShield"), product(context.value("ShieldPercMissingHP"), stat("missingHealthShare"), ownMaxHealth))] }), { setting: used, lasts: "ShieldDuration" }),
+  ],
+  "4:E": [gain("attackSpeed", "AttackSpeedBonus"), everyHits("BonusDamage", { need: /every (\d)th Attack/i })],
+  "5:Q": [
+    afterCast("BonusDamage", { gives: /next (\d) Attacks/, within: once, refreshes: true, critical: true }),
+    recharge(["W", "E", "R"], /by (\d) second/, { when: [active("charges-main")] }),
+  ],
+  "11:W": [custom((context) => {
+    const reduced = (formula: FormulaNode) => ({ type: "damage-amplifier" as const, key: "meditating", applies: "taken" as const, formula: product(formula, literal(-1)), label: `${context.name} Damage Reduction` });
+    const label = `${context.name} First Moment Active`;
+    return {
+      summary: `${context.name} Damage Reduction: less damage taken while channeling, most of all in the first moment`, template: "conditional-amplifier",
+      inputs: [{ id: `${context.key}:meditating`, type: "boolean", label: context.name, description: "Channels it from the start of the combo.", defaultValue: false, side: "defender" }],
+      triggers: [
+        { id: `${context.key}:start`, event: "scenario-start", priority: 10, conditions: [picked(`${context.key}:meditating`)], operations: [reduced(context.value("InitialDR")), { type: "set-state", key: "strong", value: literal(1), duration: context.time("InitialExtraDRDuration"), label }] },
+        { id: `${context.key}:settle`, event: "action-start", priority: 5, conditions: [picked(`${context.key}:meditating`), inactive("strong")], operations: [reduced(context.value("DamageReduction"))] },
+      ],
+    };
+  })],
+  "11:R": [gain("attackSpeed", "RASBonus", { on: ["cast:R"], within: "RDuration" }), aside("The rest needs a champion takedown.")],
+  "12:R": [multiplier("RDamageReduction", { applies: "taken", reduces: true, within: "RDuration", setting: used })],
+  "15:W": [
+    gain("attackSpeed", "RicochetAttackSpeed", { on: ["cast:W"], within: "BuffDuration" }),
+    during("BuffDuration", bonus("BounceDamage", { label: "Returning Bounce", option: "Bounces back to the target", critical: true })),
+  ],
+  "15:R": [during("UltDuration", recharge(["Q", "W", "E"], "AttackCooldownRefund"))],
+  "19:W": [
+    custom((context) => {
+      const speed = (key: string, duration: string) => ({ type: "stat-modifier" as const, key, stat: "attackSpeed" as const, mode: "percent" as const, formula: context.value("PassiveASBonus"), duration: context.time(duration), label: `${context.name} Attack Speed` });
+      const below = (threshold: string) => [{ type: "hit" as const, value: true }, { type: "target-health" as const, operator: "lt" as const, value: context.number(threshold) }];
+      return { summary: `${context.name} Attack Speed: bonus attack speed against a low health target, or any target that was marked`, template: "timed-stat-modifier", triggers: [
+        ...at(context, "hunt", ["cast:W"], 10, [speed("hunt", "Duration"), { type: "set-state", key: "marked", value: literal(1), duration: context.time("Duration"), label: `${context.name} Active` }]),
+        { id: `${context.key}:hunt-low`, event: "after-damage", priority: 10, conditions: [...below("FirstHPThreshold"), inactive("marked")], operations: [speed("hunt", "PassiveASDuration")] },
+        // The bonus is doubled here. The game text says "increased by 200%", but the wiki shows the doubled values.
+        { id: `${context.key}:hunt-lower`, event: "after-damage", priority: 11, conditions: below("SecondHPThreshold"), operations: [speed("hunt-lower", "PassiveASDuration")] },
+      ] };
+    }),
+  ],
+  "19:E": [multiplier("DRAmount", { applies: "taken", reduces: true, within: "DRDuration", setting: used })],
+  "21:W": [gain("attackSpeed", "ActiveAS", { on: ["cast:W"], within: "ActiveDuration" }), aside("The passive part only changes move speed.")],
+  "22:Q": [
+    gain("attackSpeed", "BonusAS", { on: ["cast:Q"], within: "BuffDuration" }),
+    during("BuffDuration", replaceAttack((context) => [{ damageType: "physical", formula: product(context.value("EmpoweredDamage"), context.value("spell.AshePassive:DamageBonus")) }], { label: "Flurry" })),
+  ],
+  "23:Q": [
+    gain("attackDamage", (context) => product(context.value("MaximumBonusAD"), { type: "min", nodes: [literal(1), stat("missingHealthShare", 1 / (1 - context.number("RemainingHealthThreshold")))] })),
+    gain("critChance", (context) => product(context.value("spell.TryndamerePassive:{dc63b617}"), context.collected, literal(-1)), { label: "Fury Used", on: ["cast:Q"] }),
+  ],
+  "23:W": [gain("attackDamage", negative("ADReduction"), { opponent: true, within: "ReductionDuration", setting: { ...used, description: "Has just lowered the attack damage of the attacker." } }), aside("As the attacker it only lowers the target's attack damage, and the target does not hit back.")],
+  "25:E": [guard("TotalShieldStrength", { setting: used, lasts: "ShieldDuration", against: "magic" })],
+  "26:W": [recharge(["Q", "E"], "CooldownReduction", { on: ["cast:W"] })],
+  "27:R": [gain("abilityPower", "StatAmount", { on: ["cast:R"], within: "Duration" }), ...(["armor", "magicResist"] as const).map((key) => gain(key, "StatAmount", { within: "Duration", setting: used }))],
+  "29:Q": [custom((context) => ({ summary: `${context.name} Attack Speed: bonus attack speed from the hit that ends the camouflage`, template: "timed-stat-modifier", triggers: [
+    ...at(context, "hide", ["cast:Q"], 10, [{ type: "set-state", key: "hidden", value: literal(1), duration: context.time("StealthDuration"), label: `${context.name} Active` }]),
+    ...at(context, "reveal", ["attack", "ability"], 12, [
+      { type: "stat-modifier", key: "reveal", stat: "attackSpeed", mode: "percent", formula: context.value("AttackSpeedMod"), duration: context.time("AttackSpeedDuration"), label: `${context.name} Attack Speed` },
+      { type: "consume-state", key: "hidden", label: `${context.name} Ended` },
+    ], [active("hidden")]),
+  ] }))],
+  "29:R": [gain("attackDamage", "BonusAD", { on: ["cast:R"], within: "Duration" })],
+  "30:W": [shred("magicResist", "MagicResistShred", "DebuffDuration")],
+  "37:W": [
+    guard("TotalShield", { setting: used, lasts: "ShieldDuration" }),
+    ...(["physical", "magic"] as const).map((damage) => multiplier("TotalDiminuendoWeakenPercent", { label: `Diminuendo ${damage}`, applies: "taken", reduces: true, damage, within: "DiminuendoDuration", setting: { label: "Diminuendo", description: "Has just weakened the attacker with a Power Chord.", defensive: true } })),
+  ],
+  "37:E": [aside("It only changes move speed. The Power Chord damage belongs to the passive.")],
+  "40:E": [gain("attackDamage", "TotalAD", { on: ["cast:E"], within: "ShieldDuration" }), guard("TotalShield", { setting: used, lasts: "ShieldDuration" })],
+  "41:E": [custom((context) => ({
+    summary: "Exploding Keg: the attack or Parrrley that sets it off deals extra physical damage and ignores part of the target's armor", template: "limited-attack-state",
+    parameters: [{ on: ["AA", "Q"], definition: { id: "passiveKeg", type: "boolean", label: "Hits through a powder keg", defaultValue: false } }],
+    triggers: [
+      { id: `${context.key}:keg-armor`, event: "scenario-start", priority: 10, conditions: [], operations: [{ type: "stat-modifier", key: "keg", stat: "percentArmorPen", mode: "flat", formula: context.value("BarrelArmorPenetration"), activeWhileState: "keg", label: `${context.name} Armor Penetration` }] },
+      ...at(context, "keg", ["attack", "Q"], 20, [context.hit(context.name, "physical", context.value("BonusDamageToChampions")), { type: "set-state", key: "keg", value: literal(1), label: `${context.name} Exploding` }], [picked("passiveKeg")]),
+      { id: `${context.key}:keg-over`, event: "action-complete", priority: 10, conditions: [active("keg")], operations: [{ type: "consume-state", key: "keg", label: `${context.name} Exploded` }] },
+    ],
+  }))],
+  "43:E": [guard("TotalShield", { setting: used, lasts: "ShieldDuration" })],
+  "44:W": [gain("armor", "BonusArmor", { fromBase: true }), guard((context) => product(context.value("ShieldHPRatio"), ownMaxHealth), { setting: used, lasts: "ShieldDuration" })],
+  "59:W": [guard("TotalShield + BonusShield", { setting: used, lasts: "Effect4Amount" })],
+  "64:W": [guard("ShieldAmount", { setting: used, lasts: "ShieldDuration" })],
+  "68:W": [guard("TotalShield", { setting: used, lasts: "ShieldDuration" }), guard("EmpoweredShield", { setting: { ...used, label: "{name} in the Danger Zone", description: "The stronger version. Turn on only one of the two." }, lasts: "ShieldDuration" })],
+  "72:Q": (["AbilityDamage", "MaxHPPercent%max"] as const).map((damage, index) => afterCast(damage, {
+    ...(index ? { label: "Final Attack", onlyLast: true } : { attackSpeed: "AttackSpeed" }), gives: /next (\d) Attacks/, within: "RockHoldDuration", refreshes: true,
+    castWhen: [notPicked("cast", "recast")], endedBy: [{ on: "cast:Q", when: [picked("cast", "recast")] }],
+  })),
+  "77:Q": [
+    gain("attackSpeed", "AttackSpeedBase", { on: ["cast:Q"], within: "AttackSpeedDurationBase", when: [notPicked("stance", "awakened")] }),
+    gain("attackSpeed", "EmpoweredTotalAS", { on: ["cast:Q"], within: "AttackSpeedDurationEmpowered", when: [picked("stance", "awakened")] }),
+    during("AttackSpeedDurationBase", bonus("OnHitDamage", { on: ["onHit"], label: "On-Hit" })),
+    afterCast("MaxHPOnHit1%max", { label: "Next Attacks", gives: /next (two) Attacks/, castWhen: [notPicked("stance", "awakened")], endedBy: [{ on: "cast:Q", when: [picked("stance", "awakened")] }, ...switchedStance("W", "E", "R")] }),
+    afterCast("Q2TotalOnHitHPDamage%max", { label: "Awakened Attacks", gives: /next (two) Attacks/, within: "AttackSpeedDurationEmpowered", castWhen: [picked("stance", "awakened")], endedBy: switchedStance("W", "E", "R") }),
+    afterCast("EmpoweredLightningBonusMax%max", { label: "Lightning", gives: /next (two) Attacks/, within: "AttackSpeedDurationEmpowered", castWhen: [picked("stance", "awakened")] }),
+  ],
+  "77:W": [guard("TotalShield", { setting: used, lasts: "ShieldDuration" }), guard("RecastShield", { setting: { ...used, label: "{name} Awakened", description: "Awakened it as well. This shield is added to the normal one." }, lasts: "ShieldDuration" })],
+  "77:E": [aside("It only stuns, moves and protects against crowd control.")],
+  "77:R": [afterCast("PulseDamage", { label: "Pulse", gives: /next (two) Attacks/, endedBy: switchedStance("Q", "W", "E") })],
+  "82:W": [
+    enter("Stored damage", "Damage stored before the combo. The shield always gets at least the minimum.", { id: "Stored", step: 10, defensive: true }),
+    guard((context) => ({ type: "min", nodes: [context.value("MaxHealthTooltip"), { type: "max", nodes: [context.value("MinHealthTooltip"), entered(context, "Stored")] }] }), { setting: used, lasts: "Duration" }),
+  ],
+  "85:W": [everyHits((context) => between(context.value("TotalDamagePassive"), context.value("TotalDamagePassiveCrit"), critShare, "critical strike"), { type: "magic", need: /Every (\d)th Attack/i })],
+  "86:W": [
+    enter("Courage resists", "Armor and magic resist collected from kills.", { id: "Resists", max: "ResistMax" }),
+    ...(["armor", "magicResist"] as const).map((key) => gain(key, (context) => entered(context, "Resists"))),
+    multiplier("DRPercent", { applies: "taken", reduces: true, within: "DRDuration", setting: used }),
+    guard("TotalShield", { setting: used, lasts: "UpfrontDuration" }),
+  ],
+  "92:E": [guard("TotalShield", { setting: used, lasts: "ShieldDuration" })],
+  "98:R": [aside("It can only shield an ally.")],
+  "99:W": [guard("TotalShieldTT", { setting: used, lasts: "ShieldDuration" }), guard("TotalShieldTT", { setting: { ...used, label: "{name} Returned", description: "The wand has also come back, which gives a second shield." }, lasts: "ShieldDuration" })],
+  "102:Q": [
+    bonus("Calc_Max_Health_Damage%max", { on: ["onHit"], label: "Passive" }),
+    recharge(["Q"], "Cooldown_Reduction", { on: ["onHit"] }),
+    afterCast("Calc_Damage", { replaces: true, critical: true, within: "EnhanceDuration", castWhen: [notPicked("cast", "dragon")] }),
+    afterCast("Calc_Dragon_Form_Damage", { label: "Bite", replaces: true, within: "EnhanceDuration", castWhen: [picked("cast", "dragon")] }),
+  ],
+  "104:E": [
+    enter("True Grit stacks", "Stacks at the start of the combo.", { id: "TrueGrit", max: "MaxStacks", defensive: true }),
+    gain("armor", (context) => product(context.value("ArmorPerStack"), entered(context, "TrueGrit"))), gain("magicResist", (context) => product(context.value("MRGrant"), entered(context, "TrueGrit"))),
+    recharge(["E"], "CooldownPerHit", { times: () => chosen("passiveBulletsThatHit", 1) }),
+  ],
+  "107:Q": [
+    afterCast(null, { label: "Next Attacks", gives: /next (\d) Attacks/, within: "BuffDuration", attackSpeed: "ASBonus" }),
+    afterCast("QBonusDamage", { type: "physical", within: "BuffDuration", castWhen: [notPicked("ferocity")] }),
+    gain("attackSpeed", "EmpoweredQAS", { label: "Max Ferocity", on: ["attack"], within: "ASDuration", when: [active("charges-maxferocity")] }),
+    afterCast(beyondAttack("EmpoweredQTotalDamage"), { label: "Max Ferocity", type: "physical", within: "BuffDuration", castWhen: [picked("ferocity")] }),
+  ],
+  "111:W": [
+    during("ShieldDuration", custom((context) => {
+      const half = product(context.value("DotDamageCalc"), literal(0.5));
+      const hit = context.hit(context.name, "magic", half);
+      return { summary: `${context.name}: ${"formulaLabel" in hit ? hit.formulaLabel : ""} on each attack, and the same again a moment later`, template: "timed-on-hit", triggers: at(context, "wrath", ["attack"], 20, [
+        hit, { type: "schedule-damage", label: `${context.name} Second Half`, damageType: "magic", formula: half, formulaLabel: "formulaLabel" in hit ? hit.formulaLabel : "", delay: literal(secondHalfAfter["champion:111:W"].seconds) },
+      ]) };
+    })),
+    guard("ShieldCalc", { setting: used, lasts: "ShieldDuration" }),
+  ],
+  "114:E": [
+    afterCast(() => attackDamage, { label: "First Attack", replaces: true, type: "physical", within: "BuffDuration" }),
+    afterCast((context) => product(attackDamage, context.value("AttackTwoPercentTAD")), { label: "Second Attack", replaces: true, onlyLast: true, type: "physical", gives: /next (two) Attacks/, within: "BuffDuration", attackSpeed: "ASPercent" }),
+  ],
+  "114:R": [handled("Turn on \"Hits a vital\" for every hit on one of the four Vitals.")],
+  "119:Q": [afterCast("TotalDamage", { max: /hold (two) Spinning/, within: "AxeDuration", returns: { label: "Catches the axe", startsOn: true } })],
+  "119:W": [gain("attackSpeed", "Temp_AS", { on: ["cast:W"], within: "Temp_ASDuration" })],
+  "121:R": [aside("It only turns invisible. Turn on \"Unseen by the target\" on the attack that follows.")],
+  "122:E": [gain("percentArmorPen", "PassivePercentArmorPen"), aside("The pull itself deals no damage.")],
+  "136:W": [
+    custom((context) => ({ summary: `${context.name} Flight: Breath of Light deals more flat damage while flying`, template: "conditional-amplifier",
+      parameters: [{ on: ["Q"], definition: { id: "passiveFlying", type: "boolean", label: "While flying", defaultValue: false } }],
+      triggers: at(context, "flight", ["Q"], 10, [{ type: "set-state", key: "flight", value: context.value("TrueDamageBonus"), label: `${context.name} Active` }], [picked("passiveFlying")]) })),
+    byRank("Q", 5, custom((context) => {
+      const formula = product(context.value("spell.AurelionSolQ:DamagePerSecond"), chosen("hits", 1), state("flight"));
+      return { summary: `${context.name} Breath: the extra damage while flying`, template: "conditional-amplifier", triggers: at(context, "flight-breath", ["Q"], 20, [{ ...context.hit(context.name, "magic", formula), formulaLabel: "a share of the damage per second of Breath of Light" } as never, { type: "consume-state", key: "flight", label: `${context.name} Counted` }], [active("flight")]) };
+    })),
+  ],
+  "141:E": [aside("It only changes move speed and restores health.")],
+  "145:E": [gain("attackSpeed", "Effect5Amount", { on: ["cast:E"], within: "Effect2Amount" }), recharge(["E"], "Effect4Amount")],
+  "145:R": [guard("RCalculatedShieldValue", { setting: used, lasts: "RShieldDuration" })],
+  "147:W": [guard("ShieldValueSeraphine", { setting: used, lasts: "ShieldDuration" })],
+  "150:W": [everyHits("MiniTotalDamage + MiniPercentHPDamage%max", { label: "Hyper", on: ["attack", "Q", "E", "R"], need: /Every (third) Attack/i, within: "MiniMarkDuration", when: (context) => [notPicked(`${context.key.replace(/W$/, "P")}:MegaGnar`)] })],
+  "164:R": [during("RDuration", bonus("RPercentCurrentHPDamage%current"))],
+  "201:W": (["GrantedBraumArmor", "GrantedBraumMR"] as const).map((value, index) => gain(index ? "magicResist" : "armor", value, { within: "Duration", setting: used })),
+  "201:E": [
+    avoid("first hit", "ShieldHoldDuration", { ...used, description: "Faces the attacker with the shield raised. The first hit deals no damage, and later ones deal less." }),
+    multiplier("ShieldFacingDRAmount", { applies: "taken", reduces: true, within: "ShieldHoldDuration", setting: { ...used, description: "Faces the attacker with the shield raised. The first hit deals no damage, and later ones deal less." } }),
+  ],
+  "221:E": [during("BuffDuration", bonus("BonusDamageTotal", { on: ["Q"], label: "Lightning Rounds" })), recharge(["E"], "CDReductionPerHit", { on: ["Q"] })],
+  "223:E": [enter("Thick Skin", "Stored grey health that is turned into a shield at the start of the combo.", { id: "GreyHealth", step: 10, defensive: true }), guard((context) => entered(context, "GreyHealth"), { lasts: "ShieldDuration" })],
+  "233:W": [
+    gain("attackSpeed", "BerserkAS", { on: ["cast:W"], within: "BerserkDuration", when: [notPicked("cast", "recast")] }),
+    afterCast((context) => sum(beyondAttack("TotalAttackBonusDamage")(context), context.value("TotalAttackPercentMissingHealth%missing")), { label: "Snack Attack", type: "physical", within: "BerserkDuration", castWhen: [picked("cast", "recast")] }),
+    aside("The damage around the target only hits other enemies."),
+  ],
+  "236:E": [aside("It only dashes. The empowered attack that follows belongs to the passive.")],
+  "240:W": [
+    gain("attackSpeed", "AttackSpeed", { whileState: "stacks-fourthhit" }),
+    everyHits("BaseFlatDamage + PercentDamage%max", { label: "Fourth Hit", need: /for (four) Attacks/, within: "ActiveDuration", fixed: true, cooldown: "WCooldown" }),
+    custom((context) => ({ summary: `${context.name} Cooldown: attacks bring it back sooner`, template: "cooldown-modifier", triggers: at(context, "refund", ["attack"], 9, [
+      { type: "extend-state", key: "stacks-fourthhit-cooldown", scope: "participant", duration: product(context.value("ChampCooldownRefund"), literal(-1)), label: `${context.name} Cooldown` },
+    ], [{ type: "state-active", key: "stacks-fourthhit-cooldown", scope: "participant" }]) })),
+  ],
+  "246:W": [custom((context) => {
+    const damage = context.hit(context.name, "magic", context.value("OnHitDamage"));
+    const enchant = { type: "set-state" as const, key: "enchanted", value: literal(1), label: `${context.name} Active` };
+    const setting = `${context.key}:enchanted`;
+    return {
+      summary: `${context.name}: ${"formulaLabel" in damage ? damage.formulaLabel : ""} magic damage on attacks and basic abilities with an enchanted weapon, and bonus attack speed`, template: "timed-on-hit",
+      inputs: [{ id: setting, type: "boolean", label: "Enchanted weapon", description: "Holds an element at the start of the combo.", defaultValue: false, side: "attacker" }],
+      triggers: [
+        { id: `${context.key}:enchanted-start`, event: "scenario-start", priority: 10, conditions: [picked(setting)], operations: [enchant] },
+        { id: `${context.key}:enchanted-speed`, event: "scenario-start", priority: 11, conditions: [], operations: [{ type: "stat-modifier", key: "enchanted", stat: "attackSpeed", mode: "percent", formula: context.value("AttackSpeed"), activeWhileState: "enchanted", label: `${context.name} Attack Speed` }] },
+        ...at(context, "enchant", ["cast:W"], 10, [enchant]),
+        ...at(context, "enchanted-hit", ["onHit", "Q", "E"], 20, [damage], [active("enchanted")]),
+        ...at(context, "enchantment-used", ["Q"], 30, [{ type: "consume-state", key: "enchanted", label: `${context.name} Used` }], [active("enchanted")]),
+      ],
+    };
+  })],
+  "266:R": [gain("attackDamage", "RTotalADAmp", { mode: "percent", on: ["cast:R"], within: "RDuration" })],
+  "267:E": [afterCast("TotalDamage", { gives: "HitCount", within: "BuffDuration", usedBy: ["attack", "ability"] })],
+  "350:W": [aside("It only attaches to an ally, who gets the benefits.")],
+  "350:E": [gain("attackSpeed", "TotalAttackSpeed", { on: ["cast:E"], within: "MSDuration" }), guard("TotalShielding", { setting: used })],
+  "412:W": [guard("TotalShield", { setting: used, lasts: "ShieldDuration" })],
+  "421:Q": [afterCast("TotalDamageTooltip", { gives: /next (\d) Attacks/, within: "BuffDuration", refreshes: true, critical: true, attackSpeed: "AttackSpeed", castWhen: [notPicked("form", "burrowed")] })],
+  "427:W": [bonus("TotalDamage", { option: "In brush" })],
+  "429:W": [bonus("MaxHealthDamage%max", { option: "Oathsworn attacked it too", cooldown: "PerTargetCooldown" })],
+  "497:E": [aside("It can only shield an ally.")],
+  "498:W": [
+    gain("attackSpeed", "WAttackSpeedAmount", { on: ["cast:W"], within: "WAttackSpeedDuration" }),
+    during("WAttackSpeedDuration", bonus((context) => product(attackDamage, context.value("BonusDamagePercent")), { label: "Second Blade", type: "physical", critical: true })),
+  ],
+  "517:R": [missing("The damage of the ultimate that is stolen. Compare it by choosing that champion as the attacker.")],
+  "518:W": [everyHits("PassiveBonusDamageCalc", { need: /Every (\d)rd Attack/i }), aside("The clone deals no damage.")],
+  "523:E": [aside("It only shows which weapon comes next.")],
+  "804:Q": [
+    bonus("Calc_Passive_Damage", { on: ["onHit"], label: "Passive" }),
+    ...([["cast:Q", "Buff_Duration"], ["cast:R", "spell.YunaraR:Buff_Duration"]] as const).map(([on, within]) => gain("attackSpeed", "Calc_Attack_Speed", { on: [on], within })),
+    during([{ on: "cast:Q", lasts: "Buff_Duration" }, { on: "cast:R", lasts: "spell.YunaraR:Buff_Duration" }], bonus("Calc_Damage", { on: ["onHit"], label: "Unleashed" })),
+    aside("The spread only hits other enemies."),
+  ],
+  "887:W": (["armor", "magicResist"] as const).map((key) => gain(key, "TotalResists", { within: "ZoneDuration", setting: used })),
+  "893:W": [aside("It only turns invisible and changes move speed.")],
+  "895:W": [avoid("attacks", "BaseDuration", used), multiplier("MagicDamageReduction", { applies: "taken", reduces: true, damage: "magic", within: "BaseDuration", setting: used })],
+  "897:E": [guard("TotalShield", { setting: used, lasts: "ShieldDuration" })],
+  "902:E": [guard("ShieldCalc", { setting: used, lasts: "MoveSpeedDuration" }), guard("ShieldCalc", { setting: { ...used, label: "{name} Second Charge", description: "Used both charges, which gives a second shield." }, lasts: "MoveSpeedDuration" })],
+  "904:Q": [
+    afterCast("InitialDamage", { within: "RecastWindow", onHitAgain: true, castWhen: [notPicked("cast", "recast")] }),
+    afterCast("SecondHitDamage", { label: "Recast", within: "RecastWindow", castWhen: [picked("cast", "recast")] }),
+  ],
+  "910:W": [
+    afterCast("Tooltip_WEOnHitDamage", { label: "Stirring Lights", gives: /next (three) Abilities/i, within: "spell.HweiWE:Duration", usedBy: ["attack", "ability"], castWhen: [notPicked("spell", "WQ"), notPicked("spell", "WW")] }),
+    guard("Tooltip_WWShieldAmount", { setting: { label: "Pool of Reflection", description: "Has stood in the pool for its whole duration.", defensive: true }, lasts: "spell.HweiWW:ShieldDuration" }),
+  ],
+  "950:W": [gain("attackDamage", "BonusAD", { on: ["cast:W"], within: "Duration" }), aside("Set the number of packmates on the champion.")],
+  "950:R": [guard("spell.NaafiriW:ShieldTotal", { setting: { ...used, description: "Cast it a second time, just before the combo starts." }, lasts: "spell.NaafiriW:ShieldDuration" })],
 };
+/** Abilities that only have a passive part, so they cannot be a step in the combo. */
+export const abilitiesNeverCast: ReadonlySet<string> = new Set(["4:E", "240:W", "523:E"]);
 /** Pets with a character record of their own. */
 export const petRecords: Record<number, string[]> = { 83: ["yorickghoulmelee"], 143: ["zyrathornplant"] };
 

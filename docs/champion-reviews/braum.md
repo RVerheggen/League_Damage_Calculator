@@ -70,7 +70,7 @@ Braum propels freezing ice from his shield, dealing magic damage to the first en
 
 ## W - Stand Behind Me
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: ee41362d22a81b21fa1395012a88004c9bcdab6bc03f5789925c65856b8e3e20
 
@@ -79,21 +79,31 @@ Description signature: ee41362d22a81b21fa1395012a88004c9bcdab6bc03f5789925c65856
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the resistance-modifier family, but a complete reviewed binding has not been compiled yet.
+Set "Stand Behind Me" on the champion. All values come from the patch data.
 
-### Stand Behind Me Remaining Combat Behavior
+### Stand Behind Me Armor
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: resistance-modifier
-- Reason: The full patch description is retained and assigned to the resistance-modifier family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: Set "Stand Behind Me" on the champion. All values come from the patch data.
 
-Braum leaps to an allied champion or minion. On arrival, Braum grants the target Armor and Magic Resist for seconds. Braum grants himself Armor and Magic Resist for the same duration.
+20 / 25 / 30 / 35 / 40 + 36% bonus armor
+
+### Stand Behind Me Magic resist
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: Set "Stand Behind Me" on the champion. All values come from the patch data.
+
+20 / 25 / 30 / 35 / 40 + 36% bonus magic resist
 
 ## E - Unbreakable
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: b10bc98ec082c649172a13b4b124f54a78fb8fa438912ae06cbafb0985353490
 
@@ -102,17 +112,27 @@ Description signature: b10bc98ec082c649172a13b4b124f54a78fb8fa438912ae06cbafb098
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet.
+Set "Unbreakable" on the champion. All values come from the patch data.
 
-### Unbreakable Remaining Combat Behavior
+### Unbreakable Block
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: shield-with-lockout
-- Reason: The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: conditional-amplifier
+- Reason: Set "Unbreakable" on the champion. All values come from the patch data.
 
-Braum raises his shield for seconds, intercepting enemy missiles from the chosen direction, causing them to hit Braum and then be destroyed. The first missile Braum blocks deals no damage, and subsequent projectiles deal % reduced damage. Braum gains % Move Speed while his shield is raised.
+the first hit deals no damage
+
+### Unbreakable
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: conditional-amplifier
+- Reason: Set "Unbreakable" on the champion. All values come from the patch data.
+
+35 / 40 / 45 / 50 / 55% less damage
 
 ## R - Glacial Fissure
 

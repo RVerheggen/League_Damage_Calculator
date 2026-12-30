@@ -50,7 +50,7 @@ All damage parts come from the patch data.
 
 ## W - Safeguard / Iron Will
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: 1d1f6f64f3933945b0118bb7fda102009897a29c59ffb259e869ab7221a49074
 
@@ -59,17 +59,17 @@ Description signature: 1d1f6f64f3933945b0118bb7fda102009897a29c59ffb259e869ab722
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet.
+Set "Safeguard / Iron Will" on the champion. All values come from the patch data.
 
-### Safeguard / Iron Will Remaining Combat Behavior
+### Safeguard / Iron Will Shield
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
+- Coverage: modeled
 - Template or handler: shield-with-lockout
-- Reason: The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet.
+- Reason: Set "Safeguard / Iron Will" on the champion. All values come from the patch data.
 
-Lee Sin dashes to an ally or ward. If the target is a champion, Lee Sin grants them and himself Shield for seconds. Lee Sin may Recast for the next seconds. Recast: Lee Sin gains % Omnivamp for seconds.
+60 / 105 / 150 / 195 / 240 + 80% AP
 
 ## E - Tempest / Cripple
 

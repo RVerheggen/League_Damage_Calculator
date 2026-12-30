@@ -70,7 +70,7 @@ All damage parts come from the patch data.
 
 ## W - Surround Sound
 
-Coverage: unsupported
+Coverage: modeled
 
 Description signature: b33de4683d29012ca6ad49ee52c512e7f173d1090a70e1271a4ec3e18a4d5c76
 
@@ -79,17 +79,17 @@ Description signature: b33de4683d29012ca6ad49ee52c512e7f173d1090a70e1271a4ec3e18
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet.
+Set "Surround Sound" on the champion. All values come from the patch data.
 
-### Surround Sound Remaining Combat Behavior
+### Surround Sound Shield
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
+- Coverage: modeled
 - Template or handler: shield-with-lockout
-- Reason: The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet.
+- Reason: Set "Surround Sound" on the champion. All values come from the patch data.
 
-Seraphine spurs her nearby allied champions in song, granting them Move Speed, herself decaying Move Speed and both Shield for seconds. If Seraphine is already Shielded, she calls out to her allies to join her, restoring % missing Health to them after a second delay.
+60 / 80 / 100 / 120 / 140 + 20% AP
 
 ## E - Beat Drop
 

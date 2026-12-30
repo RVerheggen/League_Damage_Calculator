@@ -68,6 +68,16 @@ All damage parts come from the patch data.
 
 Q has a shorter cooldown during All Out
 
+### Ntofo Strikes Cooldown
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: cooldown-modifier
+- Reason: All values come from the patch data.
+
+ready at once when All Out starts with 2 stacks
+
 ## W - Path Maker
 
 Coverage: modeled

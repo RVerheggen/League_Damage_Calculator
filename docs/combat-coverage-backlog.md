@@ -96,6 +96,9 @@ The runtime supports counters, refresh, consumption, expiry, buffs, debuffs, shi
 - Xin Zhao E gains attack speed from ability power, and from attack speed he had before the combo.
 - Later minigun stacks of Jinx Q are worth half of the first, and feathers of Xayah E stop losing damage at 10%.
 - The wiki gives 2 seconds for the tether of Zac Q, the game files 2.5. The files are used.
+- Briar E without charge deals 2.5% of its full damage, and that grows evenly while she charges.
+- The shorter cooldown of Mel Q grows evenly with level, from 0.5 seconds at level 1 to 1 second at level 18.
+- Bonus attack speed shortens the cooldown of Yasuo Q from 4 seconds to 1.33 at 111.1%, the way it does for Yone Q.
 
 ## Cooldowns with their own rule
 
@@ -109,7 +112,7 @@ No ability is Partially Modeled anymore. The last five needed a cooldown that fo
 
 The files mark abilities that ability haste does not shorten: K'Sante Q, Amumu Q, Samira R, Yone Q and W, and a few with a very short cooldown. That mark is used for every champion.
 
-Not included: K'Sante's Q is ready at once when he had 2 stacks before All Out.
+All Out makes K'Sante's Q ready at once when he has 2 stacks, and takes the stacks away. He keeps the shorter cooldown of his bonus resistances during it.
 
 ## Summoner spells
 
@@ -122,11 +125,11 @@ Not included: K'Sante's Q is ready at once when he had 2 stacks before All Out.
 - A second Heal within 30 seconds heals half. The wiki says 35 seconds. The files are used.
 - Executioner's Calling, Mortal Reminder, Chempunk Chainsword, Oblivion Orb and Morellonomicon lower healing too. So do Varus E, Katarina R, and Singed Q during his ultimate. Varus's target is assumed to stay on the covered ground.
 - Zoe throws her three bolts after every summoner spell. Her W can also copy a summoner spell or the active of an item.
+- Summoner spell haste of Ionian Boots of Lucidity, Crimson Lucidity and Cosmic Insight shortens these cooldowns. It shortens the recharge of Smite, but not the 15 seconds between two uses.
 
 Not included:
 
 - Zoe copying Titanic Hydra. The wiki does not say what the copy adds.
-- Summoner spell haste. It would only change the cooldown warnings.
 
 Rules behind the last damage that was added, checked against the wiki. The game files win where the two differ:
 
@@ -136,12 +139,6 @@ Rules behind the last damage that was added, checked against the wiki. The game 
 - Zeri's Q counts as an attack for items and runes and does not ready Spellblade. Attack speed above her cap of 1.5 becomes attack damage.
 - Onslaught of Aphelios starts with his off-hand weapon and takes turns. Marks of Calibrum are counted by themselves.
 - Every Sand Soldier after the first deals 25% of the damage. Their on-hit share comes from the files: 50% in patch 16.16 and 67% in 16.24.
-
-To check once the wiki can be read again:
-
-- The damage of Briar E without charge. It comes from an older list of champion data (patch 15.15).
-- How the shorter cooldown of Mel Q grows by level. The wiki gives 0.5 to 1 second.
-- Whether attack speed shortens the cooldown of Yasuo Q the way it does for Yone Q. The game files give no numbers for Yasuo.
 
 ## Champion passives delivered
 
@@ -258,7 +255,7 @@ These are component assignments, not counts of fully modeled sources.
 
 ## Items and runes delivered
 
-`scripts/gear-catalog.ts` describes every item and rune that changes more than its listed stats, with the shared blocks from `scripts/passive-effects.ts` and `scripts/gear-effects.ts`. In patch 16.24, 126 items are Modeled and 100 Stat-Only. For runes that is 38 Modeled, 5 Stat-Only and 26 Out Of Scope. None is partly covered.
+`scripts/gear-catalog.ts` describes every item and rune that changes more than its listed stats, with the shared blocks from `scripts/passive-effects.ts` and `scripts/gear-effects.ts`. In patch 16.24, 133 items are Modeled and 93 Stat-Only. For runes that is 38 Modeled, 5 Stat-Only and 26 Out Of Scope. None is partly covered.
 
 - Effects with the same name, such as Spellblade or Lifeline, work once.
 - Something the player uses, or that needs a position, is an option on the combo step. Stacks collected during the game are a setting. Both start off or at zero.

@@ -13,6 +13,7 @@ import { wikiGear } from "./wiki-values.ts";
 
 const healing = aside("Healing is left out of the result.");
 const movement = aside("Move speed does not change the damage of a combo.");
+const insight = fixed("summoner spells recharge faster", (source) => ({ stat: "summonerHaste", mode: "flat", value: source.value("SummonerHaste") }));
 const vision = aside("Wards only give vision.");
 const minions = aside("Bonus damage to minions does not count against a champion.");
 const allies = aside("This only helps allies.");
@@ -292,7 +293,7 @@ export const itemParts: ReadonlyMap<number, GearPart[]> = new Map<number, GearPa
   [3026, [aside("The target comes back after the kill. The result ends at the kill itself.")]],
   [6609, [wounds("physical")]], [3123, [wounds("physical")]], [3165, [wounds("magic")]], [3033, [wounds("physical")]], [3916, [wounds("magic")]],
   [3504, [allies]], [6616, [allies]], [6620, [allies]], [6617, [allies]], [3222, [allies]], [3870, [allies, vision]], [3109, [allies]],
-  [4629, [movement]], [663172, [movement]], [3171, [movement]], [1102, [movement]],
+  [4629, [movement]], [663172, [movement]], [3171, [insight, movement]], [3158, [insight]], [1102, [movement]],
   [1083, [healing, gold]], [1120, [minions]], [1056, [minions]], [1054, [healing, minions]],
 ]);
 
@@ -412,7 +413,7 @@ export const runeParts: ReadonlyMap<number, GearPart[]> = new Map<number, GearPa
   [8210, [gain("abilityHaste", (context) => ({ type: "level-breakpoints", base: 0, initialPerLevel: 0, breakpoints: ([["LevelToTurnOn", "HasteBonus1"], ["LevelToTurnOn2", "HasteBonus2"]] as const).map(([level, bonusName]) => ({ level: context.number(level), perLevel: 0, bonus: Math.round(context.number(bonusName) * 100) })) })), aside("The shorter cooldowns at level 11 need a takedown.")]],
   [8106, [enter("Bounty Hunter Stacks", "Enemy champions taken down at least once.", { id: "BountyHunterStack", max: 5 }), gain("ultimateHaste", (context) => sum(context.value("StartingUltAH"), product(context.value("AdditionalUltAH"), entered(context, "BountyHunterStack"))))]],
   [8313, [gain("adaptiveForce", () => literal(wikiGear.elixirOfForce.adaptiveForce), { setting: { label: "Elixir of Force", description: "The elixir from level 6 is active." }, when: (context) => [{ type: "level", operator: "gte", value: context.number("SecondElixirLevel") }] }), aside("The skill point of the last elixir is part of the ability ranks you enter.")]],
-  [8347, [fixed("item effects recharge faster", (source) => ({ stat: "itemHaste", mode: "flat", values: [source.value("ItemHaste")] })), aside("Summoner spells are left out.")]],
+  [8347, [fixed("item effects recharge faster", (source) => ({ stat: "itemHaste", mode: "flat", values: [source.value("ItemHaste")] })), fixed("summoner spells recharge faster", (source) => ({ stat: "summonerHaste", mode: "flat", values: [source.value("SummonerHaste")] }))]],
 
   // The side that takes the damage
   [8473, [custom((context) => {

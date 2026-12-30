@@ -9,6 +9,7 @@ import type { ChampionDefinition, ItemDefinition } from "../src/domain/model";
 import { simulate } from "../src/domain/simulate";
 
 const read = <T,>(path: string) => JSON.parse(readFileSync(new URL(path, import.meta.url), "utf8")) as T;
+const currentPatch = read<{ patch: string }>("../public/data/current.json").patch;
 const champion = (id: number) => read<ChampionDefinition>(`./fixtures/16.16/champions/${id}.json`);
 const items = new Map(read<ItemDefinition[]>("./fixtures/16.16/items.json").map((item) => [item.id, item]));
 const closeTo = (actual: number, expected: number) => assert.ok(Math.abs(actual - expected) < 0.01, `${actual} is not close to ${expected}`);
@@ -30,9 +31,9 @@ const sameAs = (actual: number[], expected: number[]) => { assert.equal(actual.l
 const attacks = (count: number): Step[] => Array.from({ length: count }, () => ["AA"]);
 
 test("every champion passive is either modeled from patch data or has a reason why it cannot matter", () => {
-  const folder = new URL("../public/data/16.24/", import.meta.url);
+  const folder = new URL(`../public/data/${currentPatch}/`, import.meta.url);
   assert.ok(existsSync(folder));
-  const listed = read<Array<{ id: number }>>("../public/data/16.24/champions.json").map((entry) => entry.id);
+  const listed = read<Array<{ id: number }>>(`../public/data/${currentPatch}/champions.json`).map((entry) => entry.id);
   // Diana and Akshan have their own older modules.
   for (const id of listed) assert.equal([id in passiveCatalog, id in passivesWithoutDamage, id === 131 || id === 166].filter(Boolean).length, 1, `champion ${id}`);
 });
@@ -203,7 +204,7 @@ test("Aphelios's weapons change his attacks", () => {
 });
 
 test("Crescendum adds the damage the wiki lists for every number of chakrams", () => {
-  const aphelios = read<ChampionDefinition>("../public/data/16.24/champions/523.json");
+  const aphelios = read<ChampionDefinition>(`../public/data/${currentPatch}/champions/523.json`);
   const damage = aphelios.effectPrograms!.flatMap((program) => program.triggers).flatMap((trigger) => trigger.operations)
     .find((operation) => operation.type === "damage" && JSON.stringify(operation.formula).includes("passiveChakrams"));
   assert.ok(damage?.type === "damage");
@@ -225,8 +226,8 @@ test("Mel's Overwhelm kills through shields and health it covers", () => {
 const dealt = (result: ReturnType<typeof run>, count = result.steps.length) => result.steps.slice(0, count).map((step) => step.postMitigation.total);
 
 test("every ability changes the result or says why it cannot", () => {
-  const unsupported = read<Array<{ id: number }>>("../public/data/16.24/champions.json").flatMap(({ id }) =>
-    read<ChampionDefinition>(`../public/data/16.24/champions/${id}.json`).spells.filter((spell) => spell.classification === "unsupported").map((spell) => `${id}:${spell.key}`));
+  const unsupported = read<Array<{ id: number }>>(`../public/data/${currentPatch}/champions.json`).flatMap(({ id }) =>
+    read<ChampionDefinition>(`../public/data/${currentPatch}/champions/${id}.json`).spells.filter((spell) => spell.classification === "unsupported").map((spell) => `${id}:${spell.key}`));
   assert.deepEqual(unsupported, []);
 });
 

@@ -13246,6 +13246,15 @@
         "ImmobilizingAbilityAH": "20"
       }
     },
+    "item:3158": {
+      "name": "Ionian Boots of Lucidity",
+      "binding": "bound",
+      "description": "Ionian Insight Gain 10 Summoner Spell Haste.",
+      "values": {
+        "SummonerHaste": "10",
+        "FeatsHaste": "5"
+      }
+    },
     "item:6665": {
       "name": "Jak'Sho, The Protean",
       "binding": "bound",

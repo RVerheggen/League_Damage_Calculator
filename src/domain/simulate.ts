@@ -431,10 +431,10 @@ function singleDamageType(damage: DamageVector): DamageType | undefined {
   return types.length === 1 ? types[0] : undefined;
 }
 
-/** Seconds too early for a summoner spell that was already used at these moments. */
-function summonerSpellWait({ cooldown, charges }: SummonerSpellDefinition, used: number[], at: number) {
+/** Seconds too early for a summoner spell that was already used at these moments. Haste does not shorten the time between two charges. */
+function summonerSpellWait({ cooldown, charges }: SummonerSpellDefinition, used: number[], at: number, haste = 0) {
   if (!used.length) return 0;
-  const recharge = charges?.recharge ?? cooldown;
+  const recharge = (charges?.recharge ?? cooldown) * 100 / (100 + haste);
   const allBack = used.reduce((full, time) => Math.max(full, time) + recharge, 0);
   return Math.max(0, allBack - recharge * ((charges?.most ?? 1) - 1) - at, charges ? used.at(-1)! + cooldown - at : 0);
 }
@@ -768,7 +768,7 @@ export function simulate(
       } else {
         const key = `${side}:${spell.id}`;
         const used = usedSummonerSpells.get(key) ?? [];
-        const wait = summonerSpellWait(spell, used, timestamp);
+        const wait = summonerSpellWait(spell, used, timestamp, (side === "attacker" ? attacker : defender).summonerHaste);
         if (wait > 0) stepWarnings.push(`${spell.name} was used ${wait.toFixed(2)} seconds before it was ready again. Sandbox execution continued.`);
         usedSummonerSpells.set(key, [...used, timestamp]);
         const shield = side === "attacker" && spell.stoppedBySpellShield ? runtime.spellShields.defender : undefined;

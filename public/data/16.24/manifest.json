@@ -2,7 +2,7 @@
   "schemaVersion": 3,
   "patch": "16.24",
   "gameVersion": "16.24.8469498+branch.releases-16-24.content.release",
-  "generatedAt": "2026-12-30T20:50:05.330Z",
+  "generatedAt": "2026-12-30T20:58:18.596Z",
   "locale": "en_US",
   "championCount": 173,
   "itemCount": 226,
@@ -13,8 +13,8 @@
   },
   "unsupportedSpells": [],
   "itemCoverage": {
-    "modeled": 131,
-    "stat-only": 95
+    "modeled": 133,
+    "stat-only": 93
   },
   "runeCoverage": {
     "stat-only": 5,
@@ -29,7 +29,7 @@
   "unreviewedChampionSourceCount": 0,
   "reviewDisposition": {
     "out-of-scope": 197,
-    "template": 1136,
+    "template": 1137,
     "custom": 17
   },
   "effectFamilies": {
@@ -37,7 +37,7 @@
     "shield-with-lockout": 64,
     "timed-stat-modifier": 191,
     "resistance-modifier": 27,
-    "cooldown-modifier": 53,
+    "cooldown-modifier": 54,
     "attack-cycle": 11,
     "conditional-amplifier": 41,
     "limited-attack-state": 87,

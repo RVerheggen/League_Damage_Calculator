@@ -14,7 +14,7 @@ const [KINDLEGEM, CHAIN_VEST, NEGATRON, RECURVE_BOW] = [3067, 1031, 1057, 1043];
 const HASTE = 10;
 
 type Step = [key: "Q" | "W" | "R" | "WAIT", delay?: number, parameters?: ComboAction["parameters"], outcome?: "miss"];
-function run(championId: number, steps: Step[], build: { items?: number[]; inputs?: Record<string, number>; rank?: number } = {}) {
+function run(championId: number, steps: Step[], build: { items?: number[]; inputs?: Record<string, number | boolean>; rank?: number } = {}) {
   const scenario = defaultScenario("16.16");
   const rank = build.rank ?? 1;
   Object.assign(scenario.attacker, { championId, level: 1, itemIds: build.items ?? [], runeIds: [], shardIds: [null, null, null], abilityRanks: { Q: rank, W: rank, E: 1, R: 1 }, inputs: build.inputs ?? {}, overrides: {} });
@@ -61,6 +61,25 @@ test("resistances shorten Ntofo Strikes down to 2 seconds, and haste does not", 
   closeTo(strikes([CHAIN_VEST]), 3);
   closeTo(strikes([CHAIN_VEST, CHAIN_VEST, NEGATRON, NEGATRON]), 2);
   closeTo(wait(KSANTE, [["Q", 0, { passiveAllOut: true }], ["Q"]]), 3.5 * 2 / 3);
+});
+
+test("All Out makes Ntofo Strikes ready at once after two hits", () => {
+  const after = (...steps: Step[]) => wait(KSANTE, [...steps, ["R", 0.1], ["Q"]]);
+  closeTo(after(["Q"], ["Q", 3.5]), 0);
+  closeTo(after(["Q"]), 3.4);
+  closeTo(after(["Q"], ["Q", 3.5, {}, "miss"]), 3.4);
+  // The third strike uses the stacks up, and they fade after 6 seconds.
+  closeTo(after(["Q"], ["Q", 3.5], ["Q", 3.5]), 3.4);
+  closeTo(after(["Q"], ["Q", 6.5]), 3.4);
+  // A fourth strike starts over, and All Out takes the stacks away.
+  closeTo(after(["Q"], ["Q", 3.5], ["Q", 3.5], ["Q", 3.5]), 3.4);
+  closeTo(after(["Q"], ["Q", 3.5], ["R"], ["Q", 3.5]), 3.4);
+});
+
+test("K'Sante keeps the shorter cooldown of his bonus resistances while All Out", () => {
+  const settings = Object.fromEntries((champions.get(KSANTE)!.inputs ?? []).filter((input) => input.id.startsWith("champion:897:R")).map((input) => [input.id, true]));
+  assert.ok(Object.keys(settings).length > 0);
+  closeTo(wait(KSANTE, [["Q"], ["Q"]], { items: [CHAIN_VEST], inputs: settings }), 3);
 });
 
 test("each direction of Void Surge has its own cooldown", () => {

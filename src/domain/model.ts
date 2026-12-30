@@ -499,7 +499,7 @@ export type ItemDefinition = {
   /** Multiplies a finished total, such as 0.3 for 30% more ability power. */
   /** Stats from its own effect that count as stats of the item. */
   innateStatKinds?: string[];
-  staticModifiers?: Array<{ stat: "abilityPower" | "shieldsReceived"; mode: "total-percent"; value: number }>;
+  staticModifiers?: Array<{ stat: "abilityPower" | "shieldsReceived"; mode: "total-percent"; value: number } | { stat: "summonerHaste"; mode: "flat"; value: number }>;
   effectPrograms?: EffectProgramDefinition[];
   reviewStatus?: ReviewStatus;
 };
@@ -519,7 +519,7 @@ export type RuneDefinition = {
   actionParameters?: Array<{ on: string[]; definition: ActionParameterDefinition }>;
   effectPrograms?: EffectProgramDefinition[];
   reviewStatus?: ReviewStatus;
-  staticModifiers?: Array<{ stat: "health" | "attackDamage" | "abilityPower" | "attackSpeed" | "abilityHaste" | "itemHaste" | "healShieldPower"; mode: "flat" | "level-linear" | "adaptive"; values: number[] }>;
+  staticModifiers?: Array<{ stat: "health" | "attackDamage" | "abilityPower" | "attackSpeed" | "abilityHaste" | "itemHaste" | "summonerHaste" | "healShieldPower"; mode: "flat" | "level-linear" | "adaptive"; values: number[] }>;
 };
 
 export type SummonerSpellDefinition = {
@@ -643,6 +643,8 @@ export type ResolvedStats = {
   basicHaste?: number;
   ultimateHaste?: number;
   itemHaste?: number;
+  /** Shortens the cooldowns of summoner spells. */
+  summonerHaste?: number;
   itemHealth?: number;
   /** Heal and shield power as a fraction. */
   healShieldPower?: number;

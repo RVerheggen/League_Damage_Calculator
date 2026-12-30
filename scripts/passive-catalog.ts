@@ -1001,7 +1001,23 @@ export const abilityStateCatalog: Record<string, PassiveFragment[]> = {
   "893:W": [aside("It only turns invisible and changes move speed.")],
   "895:Q": [gain("percentArmorPen", "CritArmorPen"), gain("attackSpeed", "BonusAttackSpeedCalc", { on: ["Q"], within: "BuffDuration" })],
   "895:W": [avoid("attacks", "BaseDuration", used), multiplier("MagicDamageReduction", { applies: "taken", reduces: true, damage: "magic", within: "BaseDuration", setting: used })],
-  "897:Q": [recharge(["Q"], cooldownShare("Q", "RCooldownReduction"), { on: ["cast:Q"], when: [picked("passiveAllOut")], says: "Q has a shorter cooldown during All Out" })],
+  "897:Q": [recharge(["Q"], cooldownShare("Q", "RCooldownReduction"), { on: ["cast:Q"], when: [picked("passiveAllOut")], says: "Q has a shorter cooldown during All Out" }),
+    // Two hits ready the shockwave. All Out takes those stacks away and makes Q ready at once in return.
+    custom((context) => {
+      const ready: EffectCondition = { type: "state-value", key: "strikes", operator: "gte", value: 2 };
+      const clear = (key: string): EffectOperation => ({ type: "consume-state", key, label: `${context.name} Stacks Used` });
+      return {
+        summary: `${context.name} Cooldown: ready at once when All Out starts with 2 stacks`, template: "cooldown-modifier",
+        triggers: [
+          ...at(context, "shockwave-over", ["cast:Q"], 9, [clear("shockwave")], [{ type: "state-active", key: "shockwave" }]),
+          ...at(context, "shockwave", ["cast:Q"], 10, [clear("strikes"), { type: "set-state", key: "shockwave", value: literal(1), label: `${context.name} Shockwave` }], [ready]),
+          ...at(context, "strike", ["Q"], 10, [{ type: "increment-state", key: "strikes", amount: literal(1), maximum: literal(2), duration: context.time("RecastWindow"), label: `${context.name} Stacks` }], [{ type: "state-inactive", key: "shockwave" }]),
+          ...at(context, "all-out", ["cast:R"], 10, [{ type: "cooldown-modifier", sourceId: context.key, mode: "at-most", formula: literal(0), label: `${context.name} Ready` }], [ready]),
+          ...at(context, "all-out-stacks", ["cast:R"], 11, [clear("strikes")], [{ type: "state-active", key: "strikes" }]),
+        ],
+      };
+    }),
+  ],
   "897:E": [guard("TotalShield", { setting: used, lasts: "ShieldDuration" })],
   "902:E": [guard("ShieldCalc", { setting: used, lasts: "MoveSpeedDuration" }), guard("ShieldCalc", { setting: { ...used, label: "{name} Second Charge", description: "Used both charges, which gives a second shield." }, lasts: "MoveSpeedDuration" })],
   "904:Q": [

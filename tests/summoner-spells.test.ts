@@ -63,6 +63,21 @@ test("Smite deals 40 to a champion, has two charges and a spell shield stops it"
   closeTo(total(run(VAYNE, [[IGNITE]], {}, shielded)), 70);
 });
 
+test("summoner spell haste shortens cooldowns, but not the time between two Smites", () => {
+  const [IONIAN_BOOTS, COSMIC_INSIGHT] = [3158, 8347];
+  const wait = (steps: Step[], build: Build = {}, target: Build = {}) => Number(/used ([\d.]+) seconds/.exec(run(VAYNE, steps, build, target).steps.at(-1)!.warnings.join())?.[1] ?? 0);
+  const again: Step[] = [[FLASH], [FLASH]];
+  closeTo(wait(again), 300);
+  closeTo(wait(again, { items: [IONIAN_BOOTS] }), 272.73);
+  closeTo(wait(again, { items: [IONIAN_BOOTS], runes: [COSMIC_INSIGHT] }), 234.38);
+  closeTo(wait([[SMITE], [SMITE]], { items: [IONIAN_BOOTS] }), 15);
+  closeTo(wait([[SMITE], [SMITE, 15], [SMITE, 15]], { items: [IONIAN_BOOTS] }), 90 / 1.1 - 30);
+  // Only the boots of the one who casts it count.
+  const barrier: Step[] = [[BARRIER, 0, "defender"], [BARRIER, 0, "defender"]];
+  closeTo(wait(barrier, { items: [IONIAN_BOOTS] }), 180);
+  closeTo(wait(barrier, {}, { items: [IONIAN_BOOTS] }), 163.64);
+});
+
 test("damage bonuses leave summoner spells alone, except First Strike", () => {
   // Coup de Grace: 8% more below 40% health.
   const low = { health: 700 };

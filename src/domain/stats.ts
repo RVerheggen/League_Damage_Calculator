@@ -41,6 +41,7 @@ export function resolveStats(
   let shieldsReceived = 1;
   let abilityHaste = 0;
   let itemHaste = 0;
+  let summonerHaste = 0;
   let healShieldPower = 0;
   let manaRegenPercent = 0;
   let itemAdaptiveForce = 0;
@@ -54,6 +55,7 @@ export function resolveStats(
     // The stats of a second copy count, its unique passive does not.
     for (const modifier of applied.has(itemId) ? [] : item.staticModifiers ?? []) {
       if (modifier.stat === "abilityPower") abilityPowerMultiplier *= 1 + modifier.value;
+      else if (modifier.stat === "summonerHaste") summonerHaste += modifier.value;
       else shieldsReceived *= 1 + modifier.value;
     }
     applied.add(itemId);
@@ -99,6 +101,8 @@ export function resolveStats(
         abilityHaste += modifier.values[0] ?? 0;
       } else if (modifier.stat === "itemHaste") {
         itemHaste += modifier.values[0] ?? 0;
+      } else if (modifier.stat === "summonerHaste") {
+        summonerHaste += modifier.values[0] ?? 0;
       } else if (modifier.stat === "healShieldPower") {
         healShieldPower += modifier.values[0] ?? 0;
       } else if (modifier.mode === "adaptive") {
@@ -154,6 +158,7 @@ export function resolveStats(
     basicHaste: 0,
     ultimateHaste: 0,
     itemHaste,
+    summonerHaste,
     itemHealth,
     healShieldPower,
     manaRegenPercent,

@@ -27,7 +27,7 @@ export function Verdict({ result, combo, attackerName, attackerLevel, targetName
   const start = left + taken;
   const full = Math.max(start, result.openingStats.defender.maxHealth);
   const lethal = result.steps.find((step) => step.id === result.lethalStepId);
-  const spare = result.steps.slice(lethal ? result.steps.indexOf(lethal) : 0).reduce((total, step) => total + step.overkill, 0);
+  const spare = lethal?.overkill ?? 0;
   const seconds = (lethal ?? result.steps.at(-1))?.timestamp ?? 0;
   const time = `${Number(seconds.toFixed(1)).toLocaleString()} seconds`;
 

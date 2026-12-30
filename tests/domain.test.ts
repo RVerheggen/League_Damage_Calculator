@@ -217,6 +217,8 @@ test("simulation separates mitigation, shields, health loss, and lethal stopping
   assert.equal(result.steps[0].healthDamage, 150);
   assert.equal(result.lethalStepId, "two");
   assert.equal(result.steps.length, 2);
+  scenario.settings.continueAfterLethal = true;
+  assert.equal(simulate(scenario, new Map([[1, attacker], [2, target]]), new Map<number, ItemDefinition>(), new Map<number, RuneDefinition>()).steps.length, 3);
 });
 
 test("deterministic misses do not advance attack triggers or deal damage", () => {

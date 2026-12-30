@@ -373,6 +373,7 @@ export function simulate(
   let health = baseDefender.currentHealth;
   let timestamp = 0;
   let lethalStepId: string | null = null;
+  const finished = () => lethalStepId !== null && !scenario.settings.continueAfterLethal;
   const steps: SimulationResult["steps"] = [];
   const warnings = [
     ...validateScenario(scenario),
@@ -462,7 +463,7 @@ export function simulate(
   };
 
   const resolveScheduledPackets = (until: number) => {
-    for (;;) {
+    while (!finished()) {
       const scheduled = runtime.scheduledPackets.filter((entry) => entry.executeAt <= until).sort((left, right) => left.executeAt - right.executeAt)[0];
       if (!scheduled) break;
       runtime.scheduledPackets = runtime.scheduledPackets.filter((entry) => entry !== scheduled);
@@ -495,10 +496,10 @@ export function simulate(
 
   for (const action of scenario.combo) {
     if (!action.enabled) continue;
-    if (lethalStepId && !scenario.settings.continueAfterLethal) break;
+    if (finished()) break;
     timestamp += Math.max(0, action.delay);
     resolveScheduledPackets(timestamp);
-    if (lethalStepId && !scenario.settings.continueAfterLethal) break;
+    if (finished()) break;
     const expired = expireRuntimeState(runtime, timestamp);
     const triggers: StepTrigger[] = [...expired];
     const stepWarnings: string[] = [];
@@ -707,7 +708,7 @@ export function simulate(
     });
   }
 
-  while (scenario.settings.resolvePendingDamage && runtime.scheduledPackets.length) resolveScheduledPackets(Math.max(...runtime.scheduledPackets.map((scheduled) => scheduled.executeAt)));
+  while (scenario.settings.resolvePendingDamage && !finished() && runtime.scheduledPackets.length) resolveScheduledPackets(Math.max(...runtime.scheduledPackets.map((scheduled) => scheduled.executeAt)));
 
   const totals = steps.reduce((total, step) => ({
     preMitigation: addDamage(total.preMitigation, step.preMitigation),

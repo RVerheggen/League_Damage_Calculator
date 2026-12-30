@@ -23,14 +23,14 @@ type Build = { items?: number[]; runes?: number[]; shards?: number[]; ad?: numbe
 type Target = Omit<Build, "ownHealth"> & { health?: number; maxHealth?: number; armor?: number; magicResist?: number; championId?: number };
 
 /** 100 attack damage at level 1 against 2000 health without resistances, so every number can be checked by hand. */
-function run(championId: number, steps: Step[], build: Build = {}, target: Target = {}, data = pinned) {
+function run(championId: number, steps: Step[], build: Build = {}, target: Target = {}, data = pinned, continueAfterLethal = true) {
   const scenario = defaultScenario("16.16");
   const gear = [...(build.items ?? []).map((id) => data.items.get(id)!), ...[...(build.runes ?? []), ...(build.shards ?? [])].map((id) => data.runes.get(id)!)];
   const champions = new Map(data.champions).set(championId, withGearOptions(data.champions.get(championId)!, gear));
   const side = (entry: Build) => ({ level: entry.level ?? 1, itemIds: entry.items ?? [], runeIds: entry.runes ?? [], shardIds: entry.shards ?? [], inputs: entry.inputs ?? {} });
   Object.assign(scenario.attacker, side(build), { championId, currentHealth: build.ownHealth ?? null, abilityRanks: { Q: 1, W: 0, E: 1, R: 1 }, overrides: build.derived ? {} : { attackDamage: build.ad ?? 100, abilityPower: build.ap ?? 0 } });
   Object.assign(scenario.defender, side(target), { championId: target.championId ?? VAYNE, currentHealth: target.health ?? null, overrides: target.derived ? {} : { maxHealth: target.maxHealth ?? 2000, armor: target.armor ?? 0, magicResist: target.magicResist ?? 0 } });
-  scenario.settings.continueAfterLethal = true;
+  scenario.settings.continueAfterLethal = continueAfterLethal;
   scenario.combo = steps.map(([key, delay = 0, parameters = {}, outcome = "normal"], index) => ({ id: `s${index}`, actionId: `unresolved:${key}`, kind: key === "AA" ? "attack" : key === "WAIT" ? "wait" : "ability", key, delay, enabled: true, outcome, parameters }));
   return simulate(scenario, champions, data.items, data.runes);
 }
@@ -240,4 +240,20 @@ test("current data runs every modeled item and rune on both sides, with every op
       }
     }
   }
+});
+
+test("damage that is still ticking stops at the kill, unless the combo goes on", () => {
+  const full = run(AHRI, [oneOrb], { items: [2503] });
+  const kill = (health: number, goesOn: boolean) => run(AHRI, [oneOrb, ["AA", 10]], { items: [2503] }, { health }, pinned, goesOn);
+  assert.ok(full.steps.length > 3);
+  // The orb kills, so nothing burns and the attack never comes.
+  assert.deepEqual(kill(10, false).steps.map((step) => step.id), ["s0"]);
+  // The first tick kills, so the ones after it are gone too.
+  const byBurn = kill(dealt(full)[0] + 1, false);
+  assert.equal(byBurn.steps.length, 2);
+  assert.equal(byBurn.lethalStepId, byBurn.steps[1].id);
+  assert.equal(kill(10, true).steps.length, full.steps.length + 1);
+  // Arcane Comet is still in the air when the orb kills.
+  const comet = (goesOn: boolean) => run(AHRI, [oneOrb], { runes: [8229] }, { health: 10 }, pinned, goesOn).steps.length;
+  assert.deepEqual([comet(false), comet(true)], [1, 2]);
 });

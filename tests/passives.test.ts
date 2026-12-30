@@ -294,3 +294,28 @@ test("changing stance takes the empowered attacks of the old stance away", () =>
   assert.ok(magic[1] > 0);
   closeTo(magic[3], 0);
 });
+
+test("a bleed, burn or poison that is still running stops at the kill", () => {
+  const folder = `../public/data/${currentPatch}`;
+  const target = read<ChampionDefinition>(`${folder}/champions/67.json`);
+  const ticking = new Set<string>();
+  for (const { id } of read<Array<{ id: number }>>(`${folder}/champions.json`)) {
+    const attacker = read<ChampionDefinition>(`${folder}/champions/${id}.json`);
+    for (const action of attacker.actions) {
+      const simulated = (goesOn: boolean) => {
+        const scenario = defaultScenario(currentPatch);
+        Object.assign(scenario.attacker, { championId: id, level: 18, itemIds: [], runeIds: [], shardIds: [null, null, null], abilityRanks: { Q: 1, W: 1, E: 1, R: 1 }, overrides: { attackDamage: 300, abilityPower: 300 } });
+        Object.assign(scenario.defender, { championId: 67, level: 1, itemIds: [], runeIds: [], shardIds: [null, null, null], currentHealth: 1 });
+        scenario.settings.continueAfterLethal = goesOn;
+        scenario.combo = [{ id: "s0", actionId: action.id, kind: action.kind, key: action.key, delay: 0, enabled: true, outcome: "normal", parameters: {} }];
+        return simulate(scenario, new Map([[67, target], [id, attacker]]), new Map(), new Map());
+      };
+      const stopped = simulated(false);
+      if (!stopped.lethalStepId) continue;
+      assert.equal(stopped.steps.at(-1)?.id, stopped.lethalStepId, `${attacker.name} ${action.key}`);
+      if (simulated(true).steps.length > stopped.steps.length) ticking.add(`${attacker.name} ${action.key}`);
+    }
+  }
+  // Without these the test would prove nothing.
+  for (const name of ["Darius AA", "Naafiri Q", "Brand Q", "Teemo AA", "Twitch AA"]) assert.ok(ticking.has(name), name);
+});

@@ -184,6 +184,7 @@ export function ComboBuilder({
               </div>
               <div className="min-w-16 text-right">
                 {step && entry.kind !== "wait" && <><strong className="block text-lg leading-tight font-semibold">{Math.round(step.healthDamage).toLocaleString()}</strong><span className="text-sm text-muted-foreground">{Math.round(step.targetHealth).toLocaleString()} left</span></>}
+                {!step && result?.lethalStepId && entry.enabled && entry.kind !== "wait" && <span className="text-sm text-muted-foreground">After the kill</span>}
               </div>
               <div className="col-span-2 flex items-center justify-end gap-1 sm:col-span-1">
               <Switch className="mr-2" checked={entry.enabled} onCheckedChange={(checked) => update(entry.id, { enabled: checked })} aria-label={`Enable action ${index + 1}`} />

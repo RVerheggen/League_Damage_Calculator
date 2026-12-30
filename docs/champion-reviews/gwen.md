@@ -148,7 +148,7 @@ Value bindings: GwenE.CDRefund
 - Disposition: out-of-scope
 - Coverage: out-of-scope
 - Template or handler: none
-- Reason: Movement, range, and attack-timer automation do not change a manually timed successful hit.
+- Reason: The next attack is ready at once. The dash and the range do not change damage.
 
 E dashes, resets the basic-attack timer, and grants attack range.
 

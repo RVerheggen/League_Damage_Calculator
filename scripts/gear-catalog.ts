@@ -3,10 +3,10 @@ import type { FormulaNode } from "../src/domain/formula.ts";
 import type { EffectTriggerDefinition } from "../src/domain/model.ts";
 import {
   afterCast, aside, bonus, burn, custom, enter, entered, everyHits, finisher, gain, guard, inWords, literal, lowHealthShields, missingHealth, multiplier, product, pulse, ramp, shared, spellShield, stat, state, sum, wear,
-  at, between, critShare, dealing, notPicked, opening, picked, taking, optionId, type PassiveContext, type PassiveFragment,
+  at, between, critShare, dealing, notPicked, opening, taking, optionId, type PassiveContext, type PassiveFragment,
 } from "./passive-effects.ts";
 import {
-  abilities, afterAbility, afterCombat, alternate, burst, byRange, distance, ENERGIZED, firstHits, fixed, growingAbilities, IMMOBILIZES, immobilizingHaste, lifeline, lowest, manaflow, mark, percent, phantomHit, quicken, reached, RESETS, softerCrits, stepNumber,
+  abilities, afterAbility, afterCombat, alternate, burst, byRange, distance, ENERGIZED, firstHits, fixed, growingAbilities, IMMOBILIZES, immobilizingHaste, lifeline, lowest, manaflow, mark, percent, phantomHit, quicken, reached, softerCrits, stepNumber,
   spellblade, strike, sureCrit, targetBelow, activate, withParameter, wounds, type GearPart,
 } from "./gear-effects.ts";
 import { wikiGear } from "./wiki-values.ts";
@@ -372,10 +372,8 @@ export const runeParts: ReadonlyMap<number, GearPart[]> = new Map<number, GearPa
         { type: "set-state", key: "hail-cooldown", value: literal(1), duration: context.cooldown("Cooldown"), label: "Hail of Blades Cooldown" },
       ], [{ type: "state-inactive", key: "hail-cooldown" }]),
       ...at(context, "hail-hit", ["attack"], 20, [context.hit("Hail of Blades", "true", context.value("BonusDamage")), { type: "decrement-state", key: "hail", amount: literal(1), refreshDuration: context.time("Duration"), label: "Hail of Blades Attack Used" }], [{ type: "state-active", key: "hail" }]),
-      ...at(context, "hail-reset", ["cast"], 15, [{ type: "increment-state", key: "hail", amount: literal(context.number(/limit by (\d+)/)), keepDuration: true, label: "Hail of Blades Extra Attack" }], [{ type: "state-active", key: "hail" }, picked(optionId(RESETS))]),
+      ...at(context, "hail-reset", ["cast", "attack"], 15, [{ type: "increment-state", key: "hail", amount: literal(context.number(/limit by (\d+)/)), keepDuration: true, label: "Hail of Blades Extra Attack" }], [{ type: "state-active", key: "hail" }, { type: "event-value", key: "resetsAttack", operator: "eq", value: true }]),
     ],
-    // Every reset while the effect runs gives one more attack.
-    parameters: [{ on: ["Q", "W", "E", "R"], definition: { id: optionId(RESETS), type: "boolean", label: RESETS, defaultValue: false } }],
   }))]],
   [8439, [bonus("DamageCalc", {
     on: ["ability", "disable"], option: IMMOBILIZES, cooldown: "Cooldown", after: "DelayBeforeBurst", type: "magic",

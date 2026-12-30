@@ -115,11 +115,11 @@ If the armed attack kills, W refunds mana, sets its cooldown to one second, and 
 
 ### Basic Attack Reset
 
-- Relevance: neither
-- Disposition: out-of-scope
-- Coverage: out-of-scope
+- Relevance: attacker
+- Disposition: custom
+- Coverage: modeled
 - Template or handler: none
-- Reason: Combo delays are selected manually.
+- Reason: The next attack is ready at once.
 
 Casting W resets Fizz's basic-attack timer.
 

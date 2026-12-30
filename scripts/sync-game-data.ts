@@ -9,11 +9,11 @@ import { abilitiesNeverCast, abilityStateCatalog, passiveCatalog, passivesWithou
 import { applyChampionCatalog, isModeled, reviewedModules } from "./champion-effect-catalog.ts";
 import { describeFormula } from "../src/domain/describe-formula.ts";
 import { evaluateFormula } from "../src/domain/formula.ts";
-import type { DamageType, ItemDefinition, RuneDefinition, SummonerSpellDefinition } from "../src/domain/model.ts";
+import type { EffectProgramDefinition, DamageType, ItemDefinition, RuneDefinition, SummonerSpellDefinition } from "../src/domain/model.ts";
 import { itemModules, runeModules, type PatchSource } from "./global-effect-catalog.ts";
 import { compileSummonerSpell, summonerCatalog } from "./summoner-catalog.ts";
 import { applyCooldownRule } from "./cooldown-catalog.ts";
-import { abilitiesApplyingOnHit, basicDamage, cooldownsByAttackSpeed, copiedActives, copiedUltimates, crowdControlWithoutDamage, innateStatKinds } from "./wiki-values.ts";
+import { abilitiesApplyingOnHit, attackResetItems, attackResets, attackSpeedLimits, basicDamage, cooldownsByAttackSpeed, copiedActives, copiedUltimates, crowdControlWithoutDamage, gravesAmmo, innateStatKinds } from "./wiki-values.ts";
 import { validateReviewCatalog } from "./catalog-validation.ts";
 import { compareEvidence, spellValues, type EvidenceFile, type Ledger, type SourceEvidence } from "./review-ledger.ts";
 import { buildPatchReport, type ReviewedSource, type Snapshot } from "./patch-report.ts";
@@ -528,6 +528,14 @@ function patchValues(ownRecord: any, binObject: Record<string, any>) {
 }
 
 /** Builds a passive from the reviewed catalog. When a name is gone from the patch data it falls back to its description. */
+/** Marks the attack speed of effects that change its limit. */
+function raiseAttackSpeedCap(programs: EffectProgramDefinition[]) {
+  for (const program of programs) for (const operation of program.triggers.flatMap((trigger) => trigger.operations)) {
+    const cap = attackSpeedLimits.whileActive[program.sourceId];
+    if (cap && operation.type === "stat-modifier" && operation.stat === "attackSpeed") operation.attackSpeedCap = cap;
+  }
+}
+
 function passiveModel(championId: number, name: string, passiveSpell: any, binObject: Record<string, any>, strings: any, bindingErrors: Map<string, string>) {
   const fragments = passiveCatalog[championId];
   const reason = passivesWithoutDamage[championId];
@@ -637,7 +645,7 @@ function normalizeBinStats(record: any) {
     attackDamagePerLevel: numeric(record.damagePerLevel ?? record.damagePerLevelModifiable, 3),
     attackSpeed: numeric(record.attackSpeed ?? record.attackSpeedModifiable ?? record.baseAttackSpeed, 0.65),
     attackSpeedRatio: numeric(record.attackSpeedRatio ?? record.attackSpeedRatioModifiable, numeric(record.attackSpeed ?? record.attackSpeedModifiable ?? record.baseAttackSpeed, 0.65)),
-    attackSpeedPerLevel: numeric(record.attackSpeedPerLevel ?? record.attackSpeedPerLevelModifiable, 2),
+    attackSpeedPerLevel: numeric(record.attackSpeedPerLevel ?? record.attackSpeedPerLevelModifiable, 0),
     moveSpeed: numeric(record.mMoveSpeed ?? record.baseMoveSpeedModifiable, 335),
     attackRange: numeric(record.attackRange ?? record.attackRangeModifiable, 125),
   };
@@ -926,6 +934,11 @@ async function main() {
       for (const spell of normalizedSpells) if (/treated as an attack/i.test(spell.description)) spell.countsAsAttack = true;
       for (const [spellIndex, spell] of normalizedSpells.entries()) applyAbilityDamage(`${summary.id}:${spell.key}`, spell, detailSpells[spellIndex], binSpells[spellIndex], binObject, bindingErrors);
       const passiveSpell = binObject[binRecord?.mCharacterPassiveSpell ?? ""]?.mSpell;
+      const ownValue = (name: string) => passiveSpell?.DataValues?.find((entry: any) => entry.name === name)?.values?.[1];
+      // Without a ratio, the passive holds what levels give.
+      if ((resolvedStats as { attackSpeedRatio?: number }).attackSpeedRatio === 0 && ownValue("PercentAttackSpeedPerLevel") > 0) resolvedStats.attackSpeedPerLevel = Math.round(ownValue("PercentAttackSpeedPerLevel") * 1e6) / 1e4;
+      const ammo = summary.id === 104 ? gravesAmmo : ownValue("MaxAmmo") > 0 && ownValue("ReloadTime") > 0 ? { shots: ownValue("MaxAmmo"), reload: ownValue("ReloadTime") } : undefined;
+      const speedLimits = { least: attackSpeedLimits.least, most: attackSpeedLimits.raised[summary.id] ?? attackSpeedLimits.most };
       const champion = applyChampionCatalog({
         id: summary.id,
         alias: summary.alias,
@@ -933,7 +946,7 @@ async function main() {
         title: detail.title ?? summary.description,
         roles: summary.roles ?? detail.roles ?? [],
         icon: assetUrl(summary.squarePortraitPath),
-        stats: { ...resolvedStats, critDamage, adaptiveType },
+        stats: { ...resolvedStats, critDamage, adaptiveType, attackSpeedLimits: speedLimits, ...(ammo ? { ammo } : {}) },
         passive: detail.passive
           ? { name: detail.passive.name, description: cleanHtml(detail.passive.description), icon: assetUrl(detail.passive.abilityIconPath) }
           : null,
@@ -966,6 +979,12 @@ async function main() {
         if (!operations.length) console.warn(`${id}: no damage found for the basic attack damage of ${known.name}`);
         for (const operation of operations) Object.assign(operation, { basic: true });
       }
+      for (const spell of champion.spells) {
+        const { name, ...reset } = attackResets[`champion:${summary.id}:${spell.key}`] ?? {};
+        if (name === spell.name) spell.resetsAttack = reset;
+        else if (name) console.warn(`champion:${summary.id}:${spell.key}: ${name} is now ${spell.name}, so check if it resets the attack`);
+      }
+      raiseAttackSpeedCap(champion.effectPrograms);
       // Runs after the catalog, which moves the damage of some abilities to a later attack.
       for (const [spellIndex, spell] of champion.spells.entries()) {
         const copied = copiedUltimates[`champion:${summary.id}:${spell.key}`];
@@ -1165,6 +1184,8 @@ async function main() {
   const missingSummoners = summonerSpells.filter((spell) => !summonerCatalog[spell.id]);
   if (missingSummoners.length) console.log(`Summoner spells to add in scripts/summoner-catalog.ts: ${missingSummoners.map((spell) => spell.name).join(", ")}`);
 
+  for (const entry of [...items, ...runes]) raiseAttackSpeedCap(entry.effectPrograms ?? []);
+  for (const item of items) for (const { definition } of item.actionParameters ?? []) if (attackResetItems[item.id] && definition.id.startsWith("passiveUse")) definition.resetsAttack = attackResetItems[item.id];
   // Some champions copy the summoner spells and items of others, or respond to their own.
   for (const spell of champions.flatMap((champion) => champion.spells as any[])) {
     if (!/casts this Ability or any Summoner Spell/i.test(spell.description)) continue;

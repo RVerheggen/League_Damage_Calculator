@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
+import { withoutAttackTimer } from "./champion-fixture";
 import { evaluateFormula } from "../src/domain/formula";
 import { damageVector, type ChampionDefinition, type EffectProgramDefinition, type ItemDefinition, type ResolvedStats, type RuneDefinition, type StepTrigger } from "../src/domain/model";
 import { createEffectRuntimeState, executeEffectEvent } from "../src/domain/effect-runtime";
@@ -46,9 +47,9 @@ const champion = (id: number, alias: string): ChampionDefinition => ({
   effectPrograms: [],
 });
 
-const snapshotChampion = (id: number) => JSON.parse(
+const snapshotChampion = (id: number) => withoutAttackTimer(JSON.parse(
   readFileSync(new URL(`./fixtures/16.16/champions/${id}.json`, import.meta.url), "utf8"),
-) as ChampionDefinition;
+) as ChampionDefinition);
 
 const snapshotItems = () => JSON.parse(readFileSync(new URL("./fixtures/16.16/items.json", import.meta.url), "utf8")) as ItemDefinition[];
 const snapshotRunes = () => JSON.parse(readFileSync(new URL("./fixtures/16.16/runes.json", import.meta.url), "utf8")) as RuneDefinition[];

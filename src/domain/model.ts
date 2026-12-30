@@ -143,7 +143,7 @@ export type EffectOperation =
   | { type: "second-health"; label: string; formula: FormulaNode }
   /** Without a duration the shield stays until it is broken. With a damage type it only absorbs that damage. */
   | { type: "shield"; damageType?: DamageType; label: string; formula: FormulaNode; duration?: FormulaNode; /** The shield fades to nothing over its duration, after this many seconds at full strength. */ fadesAfter?: number; lockoutKey?: string; lockoutDuration?: FormulaNode }
-  | { type: "stat-modifier"; key: string; stat: RuntimeStat; mode: "flat" | "percent"; formula: FormulaNode; duration?: FormulaNode; activeWhileState?: string; /** Only while a shield from this source holds, such as "champion:54:P". */ activeWhileShield?: string; /** Reads stats from before any other modifier. */ fromBase?: boolean; /** Extra base health, which does not count as bonus health. */ asBase?: boolean; /** Changes the stat of the other side instead of the owner's. */ opponent?: boolean; /** Worked out after all other stat changes, because it follows from them. */ last?: boolean; label: string }
+  | { type: "stat-modifier"; key: string; stat: RuntimeStat; mode: "flat" | "percent"; formula: FormulaNode; duration?: FormulaNode; activeWhileState?: string; /** Only while a shield from this source holds, such as "champion:54:P". */ activeWhileShield?: string; /** Reads stats from before any other modifier. */ fromBase?: boolean; /** Extra base health, which does not count as bonus health. */ asBase?: boolean; /** Changes the stat of the other side instead of the owner's. */ opponent?: boolean; /** Worked out after all other stat changes, because it follows from them. */ last?: boolean; /** The most attacks per second while this holds, or the usual limit plus what this gives. */ attackSpeedCap?: number | "gain"; label: string }
   /** Changes damage the owner deals, or takes. With `as` the amount is added as a separate damage type. */
   | { type: "damage-amplifier"; key: string; damageType?: DamageType; applies?: "dealt" | "taken"; as?: DamageType; /** Only damage from these sources. "basic" is all basic attack damage. */ from?: Array<DamageSource | "basic">; /** Counts as a critical strike. */ critical?: boolean; /** Worked out again for every hit, for amounts that follow health or time. */ live?: boolean; /** Also adds to damage that other amplifiers leave alone, such as that of summoner spells. */ everything?: boolean; formula: FormulaNode; duration?: FormulaNode; label: string }
   | { type: "resistance-modifier"; key: string; stat: "armor" | "magicResist"; mode: "flat-reduction" | "percent-reduction"; formula: FormulaNode; /** Seconds before it starts. The duration counts from there. */ delay?: FormulaNode; duration?: FormulaNode; label: string }
@@ -265,6 +265,8 @@ export type ActionParameterDefinition = {
   max?: number;
   step?: number;
   options?: Array<{ value: string; label: string }>;
+  /** Makes the basic attack ready at once. */
+  resetsAttack?: AttackReset;
   /** The control only matters while these other options are chosen. */
   when?: DamageCondition[];
 };
@@ -327,10 +329,37 @@ export type ChampionStats = {
   /** Critical strike damage as a percentage of the normal hit. */
   critDamage?: number;
   attackSpeedPerLevel: number;
+  /** Fewest and most attacks per second. Without them attacks never wait for each other. */
+  attackSpeedLimits?: { least: number; most: number };
+  /** Shots before the champion has to reload. */
+  ammo?: AmmoDefinition;
   moveSpeed: number;
   attackRange: number;
   /** Used for adaptive effects while bonus AD and AP are equal. */
   adaptiveType?: "physical" | "magic";
+};
+
+export type AmmoDefinition = {
+  shots: number;
+  /** Seconds to reload everything. */
+  reload: number;
+  /** Reloads per second at this much bonus attack speed that is not from levels, at level 1 and with this much from levels. */
+  faster?: { bonus: number; first: number; last: number; growth: number };
+  /** Seconds without an attack until everything is loaded again. */
+  idle?: number;
+  /** The time between two shots is not known, so only the reload counts. */
+  freeShots?: boolean;
+  /** Abilities that load one shot. No other ability resets the attack. */
+  loadedBy?: string[];
+};
+
+export type AttackReset = {
+  /** Only with this option. */
+  when?: DamageCondition;
+  /** The attack that follows does not make the next one wait either. */
+  twice?: true;
+  /** Hail of Blades gets no extra attack from it. */
+  withoutHail?: true;
 };
 
 export type DamageCondition = { parameter: string; values: Array<boolean | number | string> };
@@ -400,6 +429,8 @@ export type SpellDefinition = {
   cooldown: number[];
   /** Bonus attack speed shortens this cooldown instead of ability haste: the share per 100% bonus attack speed, and the largest share. */
   cooldownByAttackSpeed?: { share: number; most: number };
+  /** The cast makes the next basic attack ready at once. */
+  resetsAttack?: AttackReset;
   /** Ability haste does not shorten this cooldown. */
   cooldownIgnoresHaste?: boolean;
   /** Bonus armor and magic resist shorten this cooldown, down to the least at this much of both together. */
@@ -634,6 +665,8 @@ export type ResolvedStats = {
   critDamage: number;
   baseCritDamage?: number;
   attackSpeed?: number;
+  /** The limit while an effect changes it. */
+  attackSpeedCap?: number;
   attackSpeedRatio?: number;
   /** Bonus attack speed from levels and items as a fraction. */
   bonusAttackSpeed?: number;
@@ -686,8 +719,10 @@ export type SimulationStep = {
   overkill: number;
   triggers: StepTrigger[];
   warnings: string[];
-  /** Seconds this step waited for its cooldown, on top of its own delay. */
+  /** Seconds this step waited until it was ready, on top of its own delay. */
   waited?: number;
+  /** What it waited for. */
+  waitedFor?: "cooldown" | "attack" | "reload";
   /** The ability has no skill points, so the step does nothing. */
   unlearned?: true;
   formula: string;

@@ -152,8 +152,10 @@ export function resolveStats(
     critChance: overrides.critChance ?? critChance,
     critDamage: overrides.critDamage ?? critDamage,
     baseCritDamage: champion.stats.critDamage ?? DEFAULT_CRIT_DAMAGE,
-    attackSpeed: champion.stats.attackSpeed + attackSpeedRatio * bonusAttackSpeed,
+    // With a ratio of 0, only levels make attacks faster.
+    attackSpeed: champion.stats.attackSpeed + (attackSpeedRatio > 0 ? attackSpeedRatio * bonusAttackSpeed : champion.stats.attackSpeed * champion.stats.attackSpeedPerLevel * growth / 100),
     attackSpeedRatio,
+    attackSpeedCap: champion.stats.attackSpeedLimits?.most,
     bonusAttackSpeed,
     ranged: champion.stats.attackRange > 300,
     abilityHaste,

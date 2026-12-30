@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import test from "node:test";
+import { withoutAttackTimer } from "./champion-fixture";
 import { passiveCatalog, passivesWithoutDamage } from "../scripts/passive-catalog";
 import { isModeled } from "../scripts/champion-effect-catalog";
 import { bonus, compilePassive } from "../scripts/passive-effects";
@@ -12,7 +13,7 @@ import { simulate } from "../src/domain/simulate";
 
 const read = <T,>(path: string) => JSON.parse(readFileSync(new URL(path, import.meta.url), "utf8")) as T;
 const currentPatch = read<{ patch: string }>("../public/data/current.json").patch;
-const champion = (id: number) => read<ChampionDefinition>(`./fixtures/16.16/champions/${id}.json`);
+const champion = (id: number) => withoutAttackTimer(read<ChampionDefinition>(`./fixtures/16.16/champions/${id}.json`));
 const items = new Map(read<ItemDefinition[]>("./fixtures/16.16/items.json").map((item) => [item.id, item]));
 const closeTo = (actual: number, expected: number) => assert.ok(Math.abs(actual - expected) < 0.01, `${actual} is not close to ${expected}`);
 

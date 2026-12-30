@@ -5,7 +5,10 @@ import {
   type AbilityDamageDefinition,
   type ActionDefinition,
   type ActionParameterDefinition,
+  type AmmoDefinition,
+  type AttackReset,
   type ChampionDefinition,
+  type ChampionStats,
   type DamageCondition,
   type DamageOverTime,
   type DamageOrigin,
@@ -35,6 +38,7 @@ import {
   expireRuntimeState,
   fadeRuntimeShields,
   healingShare,
+  optionIsReady,
   readySummonAttack,
   applyRuntimeDamageModifiers,
   applyRuntimeDamageTaken,
@@ -46,7 +50,7 @@ import { describeFormula } from "./describe-formula";
 import { formulaStats } from "./formula-stats";
 import { mitigateDamage } from "./mitigation";
 import { validateScenario } from "./scenario";
-import { resolveStats } from "./stats";
+import { growthMultiplier, resolveStats } from "./stats";
 
 function packet(type: DamageType | null, amount: number): DamageVector {
   if (type === "physical") return damageVector(amount, 0, 0);
@@ -461,6 +465,14 @@ function copiedItem(item: ItemDefinition, sourceId: string) {
   };
 }
 
+/** Seconds to reload. Attack speed from levels and from everything else count differently. */
+function reloadTime({ reload, faster }: AmmoDefinition, stats: ChampionStats, level: number, bonusAttackSpeed: number) {
+  if (!faster) return reload;
+  const fromLevels = stats.attackSpeedPerLevel * growthMultiplier(level) / 100;
+  const other = Math.max(0, bonusAttackSpeed - fromLevels);
+  return 1 / (1 / reload + (faster.first - 1 / reload) * Math.min(1, other / faster.bonus) + (faster.last - faster.first) * fromLevels / faster.growth);
+}
+
 /** A step that another step sets off by itself. */
 type QueuedAction = ScenarioV2["combo"][number] & { causedBy?: string };
 
@@ -716,12 +728,47 @@ export function simulate(
       const side = action.caster ?? "attacker";
       return spell ? timestamp + summonerSpellWait(spell, usedSummonerSpells.get(`${side}:${spell.id}`) ?? [], timestamp, statsAt(timestamp)[side].summonerHaste) : timestamp;
     }
+    if (action.kind === "attack") return Math.max(timestamp, timer.reloadedAt, attackReset(action) ? 0 : timer.readyAt);
     if (action.kind !== "ability") return timestamp;
     const definition = actionDefinition(attackerChampion, action.actionId, action.key, "ability");
     const spell = definition && attackerChampion.spells.find((candidate) => candidate.key === sourceKey(definition.sourceId));
     if (!definition || !spell || spell.castable === false || isUnlearned(spell, scenario.attacker.abilityRanks[spell.key]) || continuesCast(action, definition, spell)) return timestamp;
     const direction = spell.directions ? directionOf(definition.sourceId, action.parameters.direction, runtime.cooldownReadyAt, "first") : undefined;
     return Math.max(timestamp, runtime.cooldownReadyAt[definition.sourceId] ?? 0, direction ? runtime.cooldownReadyAt[direction] ?? 0 : 0);
+  };
+
+  const { attackSpeedLimits, ammo } = attackerChampion.stats;
+  const timer = { readyAt: 0, reloadedAt: 0, lastAt: 0, shots: ammo?.shots ?? 0, twice: false };
+  /** What makes the attack ready at once in this step: its ability, or an item it uses. */
+  const attackReset = (action: QueuedAction, spell?: SpellDefinition) => {
+    if (action.causedBy || action.kind === "summoner" || action.kind === "wait") return undefined;
+    const reset = spell?.resetsAttack;
+    if (reset && (!reset.when || matchesCondition(reset.when, action.parameters, spell!.actionParameters ?? []))) return reset;
+    if (ammo?.loadedBy) return undefined;
+    return attackerItems.flatMap((item) => item.actionParameters ?? []).map(({ definition }) => definition).find((option) => option.resetsAttack && action.parameters[option.id] === true
+      && optionIsReady(attackerPrograms, runtime, eventContext("action-start", timestamp, action, undefined, true, baseAttacker, baseDefender, health, scenario), option.id))?.resetsAttack;
+  };
+  const resetAttack = (reset: AttackReset, key?: string) => {
+    timer.readyAt = timestamp;
+    timer.twice = reset.twice ?? false;
+    if (!ammo || !key || !ammo.loadedBy?.includes(key)) return;
+    timer.shots = timer.reloadedAt > timestamp ? 1 : Math.min(ammo.shots, timer.shots + 1);
+    timer.reloadedAt = 0;
+  };
+  /** The attack of this step starts the wait for the next one, at the attack speed it leaves behind. */
+  const startAttackTimer = () => {
+    if (!attackSpeedLimits) return;
+    const stats = statsAt(timestamp).attacker;
+    const interval = 1 / Math.min(stats.attackSpeedCap ?? attackSpeedLimits.most, Math.max(attackSpeedLimits.least, stats.attackSpeed ?? 0));
+    timer.readyAt = timer.twice || ammo?.freeShots ? timestamp : timestamp + interval;
+    timer.twice = false;
+    if (!ammo) return;
+    if (ammo.idle && timestamp - timer.lastAt >= ammo.idle) timer.shots = ammo.shots;
+    timer.lastAt = timestamp;
+    timer.shots -= 1;
+    if (timer.shots > 0) return;
+    timer.shots = ammo.shots;
+    timer.reloadedAt = timestamp + reloadTime(ammo, attackerChampion.stats, scenario.attacker.level, stats.bonusAttackSpeed ?? 0);
   };
 
   const queue: QueuedAction[] = [...scenario.combo];
@@ -735,6 +782,7 @@ export function simulate(
     settleHealth(timestamp);
     // Damage that lands during the wait can shorten it, so it goes from one hit to the next.
     const planned = timestamp;
+    const waitedFor = action.kind !== "attack" ? "cooldown" : timer.reloadedAt > timestamp ? "reload" : "attack";
     for (let ready = readyTime(action); ready > timestamp && !finished(); ready = readyTime(action)) {
       timestamp = Math.min(ready, ...runtime.scheduledPackets.map((entry) => entry.executeAt).filter((at) => at > timestamp));
       resolveScheduledPackets(timestamp);
@@ -746,6 +794,8 @@ export function simulate(
     const triggers: StepTrigger[] = [...expired];
     const stepWarnings: string[] = [];
     let unlearned = false;
+    const pickedReset = action.kind === "attack" ? attackReset(action) : undefined;
+    if (pickedReset) resetAttack(pickedReset);
     let attacker = applyRuntimeStatModifiers(baseAttacker, runtime, "attacker", timestamp);
     let defender = applyRuntimeResistanceModifiers(applyRuntimeStatModifiers(baseDefender, runtime, "defender", timestamp), runtime, "defender", timestamp);
     let pre = emptyDamage();
@@ -768,6 +818,7 @@ export function simulate(
       ranged: attackerChampion.stats.attackRange > 300,
       conquerorStacks: attackerChampion.stats.attackRange > 300 && action.kind === "attack" ? 1 : 2,
       elapsed: Math.max(0, action.delay) + waited,
+      resetsAttack: Boolean(pickedReset && !pickedReset.withoutHail),
     };
 
     if (action.delay > 0 || waited > 0) {
@@ -899,6 +950,9 @@ export function simulate(
         const cooldown = hastened(rankValue(spell.cooldown, rank), spell, attacker, scenario.attacker.inputs);
         const direction = spell.directions ? directionOf(source, action.parameters.direction, runtime.cooldownReadyAt, "first") : undefined;
         const continues = continuesCast(action, definition, spell);
+        const reset = attackReset(action, spell);
+        if (reset) resetAttack(reset, spell.key);
+        sharedEventValues.resetsAttack = Boolean(reset && !reset.withoutHail);
         if (!continues && definition.cooldownPolicy !== "consume-or-expire") runtime.cooldownReadyAt[source] = timestamp + cooldown;
         if (spell.directions && direction) runtime.cooldownReadyAt[direction] = timestamp + rankValue(spell.directions.cooldown, rank) / (1 + spell.directions.hastePerAttackSpeed * (attacker.bonusAttackSpeed ?? 0));
         const critChance = scenario.randomnessMode === "expected" ? Math.max(0, Math.min(100, attacker.critChance)) / 100 : null;
@@ -1058,6 +1112,7 @@ export function simulate(
       resolvedTriggers.push(...death.nodes);
     }
 
+    if (action.kind === "attack") startAttackTimer();
     steps.push({
       id: action.id,
       ...(action.causedBy ? { causedBy: action.causedBy } : {}),
@@ -1071,7 +1126,7 @@ export function simulate(
       overkill,
       triggers: resolvedTriggers,
       warnings: stepWarnings,
-      ...(waited > 0 ? { waited } : {}),
+      ...(waited > 0 ? { waited, waitedFor } : {}),
       ...(unlearned ? { unlearned } : {}),
       formula,
     });

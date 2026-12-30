@@ -52,6 +52,7 @@ type RuntimeStatModifier = {
   /** Started during the combo. Health entered for the start already holds everything from before it. */
   during?: boolean;
   last?: boolean;
+  attackSpeedCap?: number | "gain";
   inputs: Record<string, boolean | number | string>;
   label: string;
 };
@@ -723,6 +724,7 @@ function executeOperation(
       asBase: operation.asBase,
       during: context.event !== "scenario-start",
       last: operation.last,
+      attackSpeedCap: operation.attackSpeedCap,
       inputs: context.inputs,
       label: operation.label,
     });
@@ -897,6 +899,12 @@ export function readySummonAttack(state: EffectRuntimeState, until: number, stat
   }
 }
 
+/** Whether a step option that uses an item does something now, so whether the item is ready. */
+export function optionIsReady(programs: EffectProgramDefinition[], state: EffectRuntimeState, context: EffectEventContext, option: string) {
+  return programs.every((program) => program.triggers.every((trigger) => !trigger.conditions.some((condition) => condition.type === "parameter" && condition.key === option)
+    || trigger.conditions.every((condition) => condition.type !== "state-inactive" || matchesCondition(condition, state, program, context))));
+}
+
 export function executeEffectEvent(
   programs: EffectProgramDefinition[],
   state: EffectRuntimeState,
@@ -1013,7 +1021,10 @@ export function applyRuntimeStatModifiers(base: ResolvedStats, state: EffectRunt
       next = { ...next, magicResist: next.magicResist + delta, bonusMagicResist: (next.bonusMagicResist ?? 0) + Math.max(0, delta) };
     } else if (modifier.stat === "attackSpeed") {
       const attackSpeed = next.attackSpeed ?? 0;
-      next = { ...next, attackSpeed: attackSpeed + (modifier.mode === "percent" ? (base.attackSpeedRatio ?? base.attackSpeed ?? 0) * amount : amount), bonusAttackSpeed: (next.bonusAttackSpeed ?? 0) + (modifier.mode === "percent" ? amount : 0) };
+      const gained = modifier.mode === "percent" ? (base.attackSpeedRatio ?? base.attackSpeed ?? 0) * amount : amount;
+      const limit = next.attackSpeedCap ?? 0;
+      if (modifier.attackSpeedCap) next = { ...next, attackSpeedCap: modifier.attackSpeedCap === "gain" ? limit + gained : Math.max(limit, modifier.attackSpeedCap) };
+      next = { ...next, attackSpeed: attackSpeed + gained, bonusAttackSpeed: (next.bonusAttackSpeed ?? 0) + (modifier.mode === "percent" ? amount : 0) };
     } else if (modifier.stat === "maxHealth") {
       const delta = modifier.mode === "percent" ? base.maxHealth * amount : amount;
       const full = next.currentHealth >= next.maxHealth;

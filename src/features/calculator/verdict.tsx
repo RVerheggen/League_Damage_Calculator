@@ -45,7 +45,7 @@ export function Verdict({ result, combo, attackerName, attackerLevel, targetName
   const kill = result.steps.findIndex((step) => step.id === result.lethalStepId);
   const counted = kill < 0 ? result.steps : result.steps.slice(0, kill + 1);
   const waited = counted.reduce((total, step) => total + (step.waited ?? 0), 0);
-  const waiting = waited >= 0.05 ? ` ${Number(waited.toFixed(1)).toLocaleString()} seconds of that is waiting for cooldowns.` : "";
+  const waiting = waited >= 0.05 ? ` ${Number(waited.toFixed(1)).toLocaleString()} seconds of that is waiting.` : "";
   const unlearned = [...new Set(result.steps.filter((step) => step.unlearned).map((step) => step.label))];
   const headline = !result.steps.length ? `${targetName} has ${rounded(start)} health` : result.lethalStepId ? `${targetName} dies` : `${targetName} survives with ${rounded(left)} health`;
   const line = !result.steps.length

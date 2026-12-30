@@ -109,7 +109,6 @@ export const strike = (text: string, options: { type: DamageType; cooldown: stri
 /** Options that several items and runes share, so one switch covers all of them. */
 export const IMMOBILIZES = "Immobilizes";
 export const ENERGIZED = "Energized";
-export const RESETS = "Resets the Attack";
 
 /** Mana collected during the game. */
 export const manaflow: PassiveFragment[] = [

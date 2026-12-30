@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import test from "node:test";
+import { withoutAttackTimer } from "./champion-fixture";
 import { defaultScenario } from "../src/features/calculator/defaults";
 import { withGearOptions } from "../src/domain/gear-options";
 import type { ChampionDefinition, ItemDefinition, RuneDefinition } from "../src/domain/model";
@@ -11,7 +12,7 @@ const { patch } = read<{ patch: string }>("../public/data/current.json");
 const load = (folder: string) => ({
   items: new Map(read<ItemDefinition[]>(`${folder}/items.json`).map((item) => [item.id, item])),
   runes: new Map(read<RuneDefinition[]>(`${folder}/runes.json`).map((rune) => [rune.id, rune])),
-  champions: new Map([67, 81, 86, 103, 157, 427].filter((id) => existsSync(new URL(`${folder}/champions/${id}.json`, import.meta.url))).map((id) => [id, read<ChampionDefinition>(`${folder}/champions/${id}.json`)])),
+  champions: new Map([67, 81, 86, 103, 157, 427].filter((id) => existsSync(new URL(`${folder}/champions/${id}.json`, import.meta.url))).map((id) => [id, withoutAttackTimer(read<ChampionDefinition>(`${folder}/champions/${id}.json`))])),
 });
 const pinned = load("./fixtures/16.16");
 const current = load(`../public/data/${patch}`);
@@ -325,8 +326,9 @@ test("Imperial Mandate shortens only the cooldown of a cast that immobilizes", (
 });
 
 test("an attack reset gives Hail of Blades one more attack", () => {
-  const strong = (parameters: Record<string, boolean>) => dealt(run(VAYNE, [["AA"], ["Q", 0.1, parameters], ...attacks(4)], { runes: [9923] })).filter((amount, index) => index !== 1 && amount % 100 > 0.01).length;
-  assert.deepEqual([strong({}), strong({ passiveResetsTheAttack: true })], [3, 4]);
+  // Tumble resets the attack, and Condemn does not.
+  const strong = (key: string) => run(VAYNE, [["AA"], [key, 0.1], ...attacks(4)], { runes: [9923] }).steps.filter((step) => step.preMitigation.true > 0).length;
+  assert.deepEqual([strong("E"), strong("Q")], [3, 4]);
 });
 
 test("Plated Steelcaps lower basic attack damage of abilities, but no other ability, on-hit or true damage", () => {

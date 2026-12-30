@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
+import { withoutAttackTimer } from "./champion-fixture";
 import { stackThenProc } from "../scripts/effect-templates";
 import { abilitiesApplyingOnHit, crowdControlWithoutDamage } from "../scripts/wiki-values";
 import { defaultScenario } from "../src/features/calculator/defaults";
@@ -11,7 +12,7 @@ import { prefersAbilityPower } from "../src/domain/stats";
 const read = <T,>(path: string) => JSON.parse(readFileSync(new URL(path, import.meta.url), "utf8")) as T;
 const items = new Map(read<ItemDefinition[]>("./fixtures/16.16/items.json").map((item) => [item.id, item]));
 const runes = new Map(read<RuneDefinition[]>("./fixtures/16.16/runes.json").map((rune) => [rune.id, rune]));
-const champions = new Map([67, 81, 103, 2, 41, 45, 22].map((id) => [id, read<ChampionDefinition>(`./fixtures/16.16/champions/${id}.json`)]));
+const champions = new Map([67, 81, 103, 2, 41, 45, 22].map((id) => [id, withoutAttackTimer(read<ChampionDefinition>(`./fixtures/16.16/champions/${id}.json`))]));
 const closeTo = (actual: number, expected: number) => assert.ok(Math.abs(actual - expected) < 0.01, `${actual} is not close to ${expected}`);
 
 type Step = [key: string, delay?: number, outcome?: "normal" | "miss" | "crit", parameters?: Record<string, boolean | number | string>];

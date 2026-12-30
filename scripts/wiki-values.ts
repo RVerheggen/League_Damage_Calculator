@@ -4,7 +4,96 @@
  * because the wiki asks automated clients not to use its API. Recheck a page when its ability is
  * flagged for review.
  */
+import type { AmmoDefinition, AttackReset } from "../src/domain/model.ts";
+
 export const WIKI_CHECKED_PATCH = "16.24";
+
+/**
+ * Abilities that make the next basic attack ready at once, from the list on the page "Basic attack". `twice`
+ * is for special attacks that do not start the wait for the next one either. The name guards against an
+ * ability being replaced. Left out are resets that are not a cast here: Sap Magic, Power Chord, Daredevil
+ * Impulse, the empowered Shield Vault and the recast of Primal Howl.
+ */
+export const attackResets: Readonly<Record<string, { name: string } & AttackReset>> = {
+  "champion:266:E": { name: "Umbral Dash" },
+  "champion:22:Q": { name: "Ranger's Focus" },
+  "champion:200:Q": { name: "Void Surge" },
+  "champion:53:E": { name: "Power Fist" },
+  "champion:233:Q": { name: "Head Rush" },
+  "champion:233:W": { name: "Blood Frenzy / Snack Attack" },
+  "champion:164:Q": { name: "Precision Protocol" },
+  "champion:31:E": { name: "Vorpal Spikes" },
+  "champion:122:W": { name: "Crippling Strike" },
+  "champion:36:E": { name: "Blunt Force Trauma" },
+  "champion:245:E": { name: "Phase Dive" },
+  "champion:60:W": { name: "Volatile Spiderling / Skittering Frenzy", when: { parameter: "form", values: ["spider"] } },
+  "champion:114:E": { name: "Bladework" },
+  "champion:105:W": { name: "Seastone Trident" },
+  "champion:86:Q": { name: "Decisive Strike" },
+  "champion:104:E": { name: "Quickdraw" },
+  "champion:887:E": { name: "Skip 'n Slash" },
+  "champion:120:E": { name: "Devastating Charge" },
+  "champion:420:W": { name: "Harsh Lesson" },
+  "champion:24:W": { name: "Empower" },
+  "champion:126:W": { name: "Lightning Field / Hyper Charge", when: { parameter: "form", values: ["cannon"] } },
+  "champion:145:R": { name: "Killer Instinct" },
+  "champion:38:W": { name: "Nether Blade" },
+  "champion:55:E": { name: "Shunpo" },
+  "champion:10:E": { name: "Starfire Spellblade" },
+  "champion:203:Q": { name: "Dance of Arrows" },
+  "champion:897:Q": { name: "Ntofo Strikes", withoutHail: true },
+  "champion:89:Q": { name: "Shield of Daybreak", twice: true },
+  "champion:236:E": { name: "Relentless Pursuit" },
+  "champion:54:W": { name: "Thunderclap" },
+  "champion:11:W": { name: "Meditate" },
+  "champion:75:Q": { name: "Siphoning Strike" },
+  "champion:111:W": { name: "Titan's Wrath" },
+  "champion:76:Q": { name: "Javelin Toss / Takedown", when: { parameter: "form", values: ["cougar"] } },
+  "champion:895:E": { name: "Slipstream" },
+  "champion:2:W": { name: "Tough It Out" },
+  "champion:133:E": { name: "Vault" },
+  "champion:421:Q": { name: "Queen's Wrath / Prey Seeker", when: { parameter: "form", values: ["surface"] } },
+  "champion:526:W": { name: "Ferromancy: Crash Down", when: { parameter: "form", values: ["mount"] }, withoutHail: true },
+  "champion:58:W": { name: "Ruthless Predator" },
+  "champion:107:Q": { name: "Savagery" },
+  "champion:92:Q": { name: "Broken Wings" },
+  "champion:113:E": { name: "Permafrost" },
+  "champion:875:Q": { name: "Knuckle Down" },
+  "champion:102:Q": { name: "Emberstrike", twice: true },
+  "champion:15:W": { name: "Ricochet" },
+  "champion:72:Q": { name: "Shattered Earth / Upheaval", when: { parameter: "cast", values: ["first"] } },
+  "champion:91:Q": { name: "Noxian Diplomacy" },
+  "champion:48:Q": { name: "Chomp" },
+  "champion:4:W": { name: "Pick a Card", withoutHail: true },
+  "champion:67:Q": { name: "Tumble" },
+  "champion:254:E": { name: "Relentless Force" },
+  "champion:234:W": { name: "Spectral Maw" },
+  "champion:106:Q": { name: "Thundering Smash", twice: true },
+  "champion:62:Q": { name: "Crushing Blow" },
+  "champion:5:Q": { name: "Three Talon Strike" },
+  "champion:83:Q": { name: "Last Rites" },
+  "champion:804:Q": { name: "Cultivation of Spirit" },
+  "champion:904:Q": { name: "The Darkin Glaive" },
+  "champion:154:Q": { name: "Stretching Strikes" },
+  "champion:221:E": { name: "Spark Surge" },
+  "champion:142:R": { name: "Portal Jump" },
+};
+
+/** Items that do the same when they are used, from the same page. */
+export const attackResetItems: Readonly<Record<number, AttackReset>> = { 3748: {}, 3152: { withoutHail: true } };
+
+/** Attacks per second, from the page "Attack speed". `raised` holds the champions with another limit, and `whileActive` the effects that change it while they last. */
+export const attackSpeedLimits = {
+  page: "Attack speed", least: 0.2, most: 3.003,
+  raised: { 200: 9999 } as Readonly<Record<number, number>>,
+  whileActive: { "champion:222:P": 90, "champion:85:E": "gain", "champion:110:P": 3.33, "rune:9923": 90 } as Readonly<Record<string, number | "gain">>,
+} as const;
+
+/** Graves reloads two shells. The page "Graves" gives measured times and says the exact formula is unknown, so it is a straight line between them. It does not give the time between two shells. */
+export const gravesAmmo: AmmoDefinition = {
+  shots: 2, reload: 2.08, idle: 2.08 + 1.3, freeShots: true, loadedBy: ["E"],
+  faster: { bonus: 1.5, first: 0.651, last: 0.891, growth: 0.58995 },
+};
 
 /** Seconds an empowered attack or charge stays ready. */
 export const wikiDurations = {

@@ -149,10 +149,10 @@ The Last Sliver: a health bar with one piece cut off, orange for the piece and c
 ## Components
 
 ### Verdict and health bar (signature)
-The headline says who survives with how much health, or who dies. One line below gives the damage, time and share of health, or the damage to spare. When steps wait for a cooldown, the line also says how much of the time that is. A yellow line names abilities without skill points. Each hit is its own segment with a 3px gap, sized by the health it took and split by damage type. Remaining health is on the left. A caption above says whose bar it is and how to read it, and the remaining piece shows the health left. Segments too narrow for a label show none; the combo list has the name and amount. The bar is a chart, not a control: no hover effect and no pointer. Sizes change over 420ms with `cubic-bezier(0.16, 1, 0.3, 1)`, and instantly when reduced motion is on.
+The headline says who survives with how much health, or who dies. One line below gives the damage, time and share of health, or the damage to spare. When steps have to wait until they are ready, the line also says how much of the time that is. A yellow line names abilities without skill points. Each hit is its own segment with a 3px gap, sized by the health it took and split by damage type. Remaining health is on the left. A caption above says whose bar it is and how to read it, and the remaining piece shows the health left. Segments too narrow for a label show none; the combo list has the name and amount. The bar is a chart, not a control: no hover effect and no pointer. Sizes change over 420ms with `cubic-bezier(0.16, 1, 0.3, 1)`, and instantly when reduced motion is on.
 
 ### Combo steps
-Slanted key (the game icon for a summoner spell), name and options, then the damage and the health left, then the controls. A switched-off step fades but stays readable. A step that waits for its cooldown says how long under its options. An ability without skill points does nothing and says so in yellow.
+Slanted key (the game icon for a summoner spell), name and options, then the damage and the health left, then the controls. A switched-off step fades but stays readable. A step that waits says how long and for what under its options: its cooldown, attack speed or a reload. An ability without skill points does nothing and says so in yellow.
 
 ### Panels
 Charcoal surface, 1px border, soft corners. Never a panel inside a panel.

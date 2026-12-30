@@ -5,7 +5,7 @@ import type { AbilitySource } from "./ability-damage.ts";
 import { stackThenProc } from "./effect-templates.ts";
 import { wikiDurations } from "./wiki-values.ts";
 import {
-  at, bonus, compilePassive, critShare, custom, enter, entered, event, dealing, gain, guard, inWords, literal, multiplier, opening, optionId, picked, product, state, stat, sum,
+  at, bonus, compilePassive, critShare, custom, enter, entered, event, dealing, gain, guard, inWords, literal, multiplier, opening, optionId, picked, product, state, stat, sum, wounding,
   type Moment, type PassiveContext, type PassiveFragment,
 } from "./passive-effects.ts";
 
@@ -214,6 +214,9 @@ export const softerCrits = (share: string): PassiveFragment => custom((context) 
     ] }))],
   };
 });
+
+/** The other side gets less healing after damage of this type. */
+export const wounds = (after: "physical" | "magic"): PassiveFragment => wounding({ after: () => [{ type: "event-value", key: after, operator: "eq", value: true }], says: `after ${after} damage` });
 
 /** An effect after the damage of one ability slot. */
 export const afterAbility = (slot: "R", operations: (context: PassiveContext) => EffectOperation[], summary: Amount): PassiveFragment => custom((context) => ({

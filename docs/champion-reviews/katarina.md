@@ -115,7 +115,7 @@ Description signature: 0750df0ae0fb632b98c84818e121e59b876a91f4811cc0172ee5c80f5
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Every hit of this ability can be chosen, and nothing else in its text changes the damage.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. All values come from the patch data.
 
 ### Death Lotus Damage
 
@@ -126,3 +126,13 @@ Every hit of this ability can be chosen, and nothing else in its text changes th
 - Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
 All damage parts come from the patch data.
+
+### Wounds
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: limited-attack-state
+- Reason: All values come from the patch data.
+
+40% less healing for 3 seconds after every dagger

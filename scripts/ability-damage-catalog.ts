@@ -36,7 +36,6 @@ export const singleHits: Record<string, string> = {
   "103:E": "TotalDamage",
   "104:W": "ImpactDamage", "104:R": "Damage",
 
-  "110:E": "TotalDamage",
   "111:Q": "QDamageCalc", "111:R": "PrimaryTargetDamage",
   "113:Q": "TotalDamageTooltip", "113:E": "TotalDamage",
   "115:Q": "TotalDamage",
@@ -138,6 +137,8 @@ export const singleHits: Record<string, string> = {
 
 export const abilityDamageCatalog: Record<string, Fragment[]> = {
   ...Object.fromEntries(Object.entries(singleHits).map(([key, damage]) => [key, [hit(damage), reviewed()]])),
+  // One hit that also lowers healing, see the passive catalog
+  "110:E": [hit("TotalDamage"), reviewed()],
   // Damage over time and hits that land later, without anything else that counts
   "9:R": [hit("TotalDamage", { over: { after: "ChannelTime", lasts: "Duration" } }), reviewed()],
   "56:E": [hit("TotalDamage", { over: { lasts: "LeashDuration" } }), reviewed()],
@@ -242,7 +243,7 @@ export const abilityDamageCatalog: Record<string, Fragment[]> = {
   "141:Q": [either("darkin", "Rhaast form", [repeat("TotalDamage", "Hits", 2)], [repeat("DarkinFlatDamage + DarkinPercentDamage%max", "Hits", 2)])],
   "141:R": [either("darkin", "Rhaast form", [hit("Damage", { over: { afterInput: "seconds" } })], [hit("SlayerDamage%max", { over: { afterInput: "seconds" } })]), seconds("InfestDuration", "MinimumInfestTime")],
   "142:Q": [charge("TotalDamageTooltip", "MaxDamageTooltip", "Distance")],
-  "142:W": [repeat("MissileDamageTooltip", "Missiles", /tosses (\d) missiles/), reviewed("The copied summoner spell or item is not included.")],
+  "142:W": [repeat("MissileDamageTooltip", "Missiles", /tosses (\d) missiles/), reviewed()],
   "142:E": [hit("TotalDamageTooltip"), reviewed()],
   "143:R": [hit("TotalDamage"), reviewed()],
   "145:Q": [repeat("TotalIndividualMissileDamage*ExtraHitReduction", "Missiles", "Effect7Amount", { first: "TotalIndividualMissileDamage", start: 6 })],

@@ -75,6 +75,8 @@ function operationFormulas(operation: EffectOperation) {
   else if (operation.type === "execute") formulas.push(["formula", operation.formula], ["duration", operation.duration]);
   else if (operation.type === "flat-reduction") formulas.push(["formula", operation.formula], ["duration", operation.duration]);
   else if (operation.type === "gain-health") formulas.push(["formula", operation.formula], ["heals", operation.heals], ["duration", operation.duration]);
+  else if (operation.type === "heal") formulas.push(["formula", operation.formula]);
+  else if (operation.type === "wounds") formulas.push(["formula", operation.formula], ["duration", operation.duration]);
   else if (operation.type === "soften-critical") formulas.push(["formula", operation.formula]);
   else if (operation.type === "shield-boost") formulas.push(["formula", operation.formula]);
   else if (operation.type === "second-health") formulas.push(["formula", operation.formula]);

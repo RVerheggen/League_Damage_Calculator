@@ -96,6 +96,7 @@ export function DamageLab() {
   const loadedOwner = ultimateOwner?.id === ultimateOwnerId ? ultimateOwner : null;
   const itemIndex = useMemo(() => new Map(data.items.map((item) => [item.id, item])), [data.items]);
   const runeIndex = useMemo(() => new Map(data.runes.map((rune) => [rune.id, rune])), [data.runes]);
+  const summonerIndex = useMemo(() => new Map(data.summonerSpells.map((spell) => [spell.id, spell])), [data.summonerSpells]);
   const { itemIds, runeIds, shardIds } = scenario.attacker;
   // Until that ultimate is loaded nothing is calculated, so a step keeps the options that were chosen for it.
   const comboChampion = useMemo(() => {
@@ -127,11 +128,11 @@ export function DamageLab() {
   const calculation = useMemo<{ result: SimulationResult | null; error: string | null }>(() => {
     if (!comboChampion || !defenderChampion) return { result: null, error: null };
     try {
-      return { result: simulate(activeScenario, championIndex, itemIndex, runeIndex), error: null };
+      return { result: simulate(activeScenario, championIndex, itemIndex, runeIndex, summonerIndex), error: null };
     } catch (reason) {
       return { result: null, error: reason instanceof Error ? reason.message : "The scenario could not be calculated." };
     }
-  }, [comboChampion, defenderChampion, activeScenario, championIndex, itemIndex, runeIndex]);
+  }, [comboChampion, defenderChampion, activeScenario, championIndex, itemIndex, runeIndex, summonerIndex]);
 
   const attackerStats = attackerChampion ? calculation.result?.openingStats.attacker ?? resolveStats(scenario.attacker, attackerChampion, itemIndex, runeIndex) : null;
   const defenderStats = defenderChampion ? calculation.result?.openingStats.defender ?? resolveStats(scenario.defender, defenderChampion, itemIndex, runeIndex) : null;
@@ -174,7 +175,7 @@ export function DamageLab() {
       onSelect={chooseUltimate}
     />
   );
-  const comboPanel = <ComboBuilder combo={activeScenario.combo} champion={comboChampion} result={calculation.result} settings={settings} ultimatePicker={ultimatePicker} onChange={(combo) => setScenario((current) => ({ ...current, combo }))} />;
+  const comboPanel = <ComboBuilder combo={activeScenario.combo} champion={comboChampion} summonerSpells={data.summonerSpells} result={calculation.result} settings={settings} ultimatePicker={ultimatePicker} onChange={(combo) => setScenario((current) => ({ ...current, combo }))} />;
   const resultsPanel = <ResultsPanel result={calculation.result} error={calculation.error ?? championError ?? data.error} />;
 
   return (

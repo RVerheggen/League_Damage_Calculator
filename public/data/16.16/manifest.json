@@ -2,20 +2,20 @@
   "schemaVersion": 3,
   "patch": "16.16",
   "gameVersion": "16.16.8049184+branch.releases-16-16.content.release",
-  "generatedAt": "2026-12-30T18:19:48.617Z",
+  "generatedAt": "2026-12-30T19:42:36.117Z",
   "locale": "en_US",
   "championCount": 173,
   "itemCount": 226,
   "runeCount": 69,
   "spellCoverage": {
-    "modeled": 605,
-    "partial": 10,
+    "modeled": 606,
+    "partial": 9,
     "out-of-scope": 77
   },
   "unsupportedSpells": [],
   "itemCoverage": {
-    "modeled": 124,
-    "stat-only": 100,
+    "modeled": 129,
+    "stat-only": 95,
     "unsupported": 2
   },
   "runeCoverage": {
@@ -25,15 +25,15 @@
   },
   "championSourceCoverage": {
     "out-of-scope": 130,
-    "modeled": 725,
-    "partial": 10
+    "modeled": 726,
+    "partial": 9
   },
   "reviewedChampionSourceCount": 865,
   "unreviewedChampionSourceCount": 0,
   "reviewDisposition": {
     "out-of-scope": 197,
-    "template": 1133,
-    "custom": 22
+    "template": 1137,
+    "custom": 21
   },
   "effectFamilies": {
     "direct-damage": 490,
@@ -43,7 +43,7 @@
     "cooldown-modifier": 52,
     "attack-cycle": 11,
     "conditional-amplifier": 41,
-    "limited-attack-state": 83,
+    "limited-attack-state": 87,
     "stacking-proc": 31,
     "on-hit": 71,
     "scheduled-damage": 18,
@@ -842,6 +842,14 @@
     {
       "url": "https://raw.communitydragon.org/16.16/game/en_us/data/menu/en_us/lol.stringtable.json",
       "sha256": "8debedfc50ad9fbcce51670547509e45189cfaf724742d0babe94bcfc02ece3b"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.16/plugins/rcp-be-lol-game-data/global/default/v1/summoner-spells.json",
+      "sha256": "27bb68ab83f6713d5210016734d914fc95b0419c704541bcd1109c63bc59247a"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.16/game/shared.cdtb.bin.json",
+      "sha256": "dddd0d71a3265f877d1ebc17e0efab791bad8633a38240da715f788b3a31b730"
     },
     {
       "url": "https://raw.communitydragon.org/16.16/plugins/rcp-be-lol-game-data/global/default/v1/champions/1.json",

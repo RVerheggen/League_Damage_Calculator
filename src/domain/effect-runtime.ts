@@ -61,6 +61,7 @@ type RuntimeAmplifier = {
   as?: DamageType;
   from?: Array<DamageSource | "basic">;
   critical?: boolean;
+  everything?: boolean;
   amount: number;
   /** Replaces the fixed amount when it follows health or time. */
   amountAt?: (timestamp: number) => number;
@@ -82,6 +83,8 @@ type RuntimeResistanceModifier = {
 export type ScheduledRuntimePacket = {
   id: string;
   replaceKey?: string;
+  /** The combo step that started it. */
+  causedBy?: string;
   executeAt: number;
   label: string;
   raw: DamageVector;
@@ -132,6 +135,8 @@ export type EffectRuntimeState = {
   shieldReductions: Partial<Record<RuntimeSide, { share: number; expiresAt: number }>>;
   /** Health a side gained for a while, and healing that is still coming in. */
   healthGains: Array<{ side: RuntimeSide; amount: number; heals: number; given: number; from: number; seconds: number }>;
+  /** How much less healing a side gets. */
+  wounds: Partial<Record<RuntimeSide, { share: number; expiresAt: number }>>;
   /** How much weaker effects that count as critical strikes are against a side. */
   softenedCriticals: Partial<Record<RuntimeSide, number>>;
   /** Ready to stop the next ability. */
@@ -197,6 +202,7 @@ export function createEffectRuntimeState(startingAttackerShield = 0, startingDef
     deferrals: new Map(),
     shieldReductions: {},
     healthGains: [],
+    wounds: {},
     softenedCriticals: {},
     spellShields: {},
     shieldBoosts: new Map(),
@@ -258,7 +264,7 @@ function packet(type: DamageType, amount: number) {
 
 function triggerSource(program: EffectProgramDefinition): StepTrigger["source"] {
   if (program.owner === "item") return "item";
-  if (program.owner === "rune") return "rune";
+  if (program.owner === "rune" || program.owner === "summoner") return program.owner;
   return program.sourceId.endsWith(":P") ? "passive" : "champion";
 }
 
@@ -392,6 +398,22 @@ function matchesCondition(condition: EffectCondition, state: EffectRuntimeState,
 function durationExpiry(duration: FormulaNode | undefined, state: EffectRuntimeState, program: EffectProgramDefinition, context: EffectEventContext) {
   if (!duration) return null;
   return context.timestamp + Math.max(0, evaluate(duration, state, program, context));
+}
+
+const otherSide = (side: RuntimeSide): RuntimeSide => side === "attacker" ? "defender" : "attacker";
+
+/** How much stronger shields and heals are on the side that owns the effect. */
+function receivedStrength(state: EffectRuntimeState, context: EffectEventContext) {
+  const healthShare = context.ownHealthShare ?? context.attacker.currentHealth / Math.max(1, context.attacker.maxHealth);
+  return [...state.shieldBoosts.values()].reduce((total, entry) => entry.side === context.side && healthShare < entry.below ? total * (1 + entry.share) : total, context.attacker.shieldStrength ?? 1);
+}
+
+/** What wounds leave of the healing a side gets between two moments. */
+export function healingShare(state: EffectRuntimeState, side: RuntimeSide, from: number, to: number) {
+  const wounds = state.wounds[side];
+  if (!wounds) return 1;
+  const wounded = to > from ? Math.max(0, Math.min(to, wounds.expiresAt) - from) / (to - from) : Number(to < wounds.expiresAt);
+  return 1 - wounds.share * wounded;
 }
 
 function stateNode(source: StepTrigger["source"], label: string, note: string): StepTrigger {
@@ -555,6 +577,28 @@ function executeOperation(
     nodes.push(stateNode(source, operation.label, `Gained ${amount.toFixed(0)} health and heals ${heals.toFixed(0)} over ${Number(seconds.toFixed(2))} seconds.`));
     return emptyDamage();
   }
+  if (operation.type === "heal") {
+    const amount = Math.max(0, evaluate(operation.formula, state, program, context)) * receivedStrength(state, context);
+    state.healthGains.push({ side: context.side, amount: 0, heals: amount, given: 0, from: context.timestamp, seconds: 0 });
+    nodes.push(stateNode(source, operation.label, `Heals ${(amount * healingShare(state, context.side, context.timestamp, context.timestamp)).toFixed(0)} health.`));
+    return emptyDamage();
+  }
+  if (operation.type === "wounds") {
+    const side = otherSide(context.side);
+    const held = state.wounds[side];
+    const active = held && context.timestamp < held.expiresAt ? held : undefined;
+    const share = Math.max(active?.share ?? 0, Math.min(1, evaluate(operation.formula, state, program, context)));
+    state.wounds[side] = { share, expiresAt: Math.max(active?.expiresAt ?? 0, durationExpiry(operation.duration, state, program, context)!) };
+    if (!active) nodes.push(stateNode(source, operation.label, `Healing is ${Number((share * 100).toFixed(1))}% weaker.`));
+    return emptyDamage();
+  }
+  if (operation.type === "cleanse") {
+    // Only the attacker's side has damage that is still on its way.
+    if (context.side === "defender") state.scheduledPackets = state.scheduledPackets.filter((entry) => entry.source !== "summoner");
+    for (const key of state.amplifiers.keys()) if (key.startsWith(`${otherSide(context.side)}:summoner:`)) state.amplifiers.delete(key);
+    nodes.push(stateNode(source, operation.label, "Removed what is left of summoner spells."));
+    return emptyDamage();
+  }
   if (operation.type === "soften-critical") {
     state.softenedCriticals[context.side] = Math.max(0, Math.min(1, evaluate(operation.formula, state, program, context)));
     return emptyDamage();
@@ -605,9 +649,7 @@ function executeOperation(
     const lockout = operation.lockoutKey ? getStateValue(state, program, context, operation.lockoutKey, "participant") : undefined;
     if (lockout) return emptyDamage();
     const weakened = operation.damageType === "magic" ? undefined : state.shieldReductions[context.side];
-    const healthShare = context.ownHealthShare ?? context.attacker.currentHealth / Math.max(1, context.attacker.maxHealth);
-    const boost = [...state.shieldBoosts.values()].reduce((total, entry) => entry.side === context.side && healthShare < entry.below ? total * (1 + entry.share) : total, 1);
-    const amount = Math.max(0, evaluate(operation.formula, state, program, context)) * (context.attacker.shieldStrength ?? 1) * boost * (weakened && context.timestamp < weakened.expiresAt ? 1 - weakened.share : 1);
+    const amount = Math.max(0, evaluate(operation.formula, state, program, context)) * receivedStrength(state, context) * (weakened && context.timestamp < weakened.expiresAt ? 1 - weakened.share : 1);
     if (!operation.damageType) state.shields[context.side] += amount;
     const shieldKey = `${context.side}:${program.id}:${operation.label}`;
     const previousShield = state.shieldEntries.get(shieldKey);
@@ -669,6 +711,7 @@ function executeOperation(
       as: operation.as,
       from: operation.from,
       critical: operation.critical,
+      everything: operation.everything,
       amount,
       ...(operation.live ? { amountAt: (timestamp: number) => evaluate(operation.formula, state, program, {
         ...context, timestamp, ...(context.side === "attacker" ? { targetCurrentHealth: state.targetHealth.current, defender: { ...context.defender, maxHealth: state.targetHealth.max, bonusHealth: state.targetHealth.bonus } } : {}),
@@ -747,6 +790,7 @@ function executeOperation(
       state.scheduledPackets.push({
         id: `${context.action?.id ?? program.id}:${operation.label}:${context.timestamp}:${tick}`,
         replaceKey: replacementKey,
+        causedBy: context.action?.id,
         executeAt,
         label: ticks === 1 ? operation.label : `${operation.label} ${tick}/${ticks}`,
         raw: packet(resolveDamageType(operation, context.attacker), amountPerTick * (operation.grows && executeAt - began > operation.grows.after + 1e-6 ? 1 + operation.grows.share : 1)),
@@ -870,7 +914,7 @@ export function expireRuntimeState(state: EffectRuntimeState, timestamp: number)
     if (entry.expiresAt === null || timestamp < entry.expiresAt) continue;
     state.values.delete(key);
     const label = entry.label.replace(/ (?:Armed|Attacks?|Stacks?|Cooldown|Active)$/, "");
-    const source = entry.sourceId.startsWith("item:") ? "item" : entry.sourceId.startsWith("rune:") ? "rune" : entry.sourceId.endsWith(":P") ? "passive" : "champion";
+    const source = entry.sourceId.startsWith("item:") ? "item" : entry.sourceId.startsWith("rune:") ? "rune" : entry.sourceId.startsWith("summoner:") ? "summoner" : entry.sourceId.endsWith(":P") ? "passive" : "champion";
     nodes.push(stateNode(source, `${label} Expired`, `${entry.key} expired.`));
   }
   for (const [key, entry] of state.statModifiers) {
@@ -982,7 +1026,10 @@ function runtimeDamageMultiplier(state: EffectRuntimeState, applies: "dealt" | "
   for (const entry of state.amplifiers.values()) {
     if (entry.applies !== applies || entry.side !== side || entry.as || (entry.expiresAt !== null && timestamp >= entry.expiresAt)) continue;
     if (!comesFrom(entry.from, from)) continue;
-    if (!entry.damageType || entry.damageType === type) multiplier *= 1 + (entry.amountAt?.(timestamp) ?? entry.amount) * (entry.critical ? 1 - softened : 1);
+    if (entry.damageType && entry.damageType !== type) continue;
+    const amount = (entry.amountAt?.(timestamp) ?? entry.amount) * (entry.critical ? 1 - softened : 1);
+    // Nothing makes summoner spells stronger, but a target can still take less damage from them.
+    if (from !== "summoner" || entry.everything || amount < 0) multiplier *= 1 + amount;
   }
   return multiplier;
 }
@@ -1000,7 +1047,7 @@ export const applyRuntimeDamageTaken = (damage: DamageVector, state: EffectRunti
 export function applyRuntimeDamageModifiers(damage: DamageVector, state: EffectRuntimeState, side: RuntimeSide, timestamp: number, from?: DamageOrigin) {
   let total = multiplied(damage, state, "dealt", side, timestamp, from);
   for (const entry of state.amplifiers.values()) {
-    if (!entry.as || entry.side !== side || (entry.expiresAt !== null && timestamp >= entry.expiresAt)) continue;
+    if (!entry.as || from === "summoner" || entry.side !== side || (entry.expiresAt !== null && timestamp >= entry.expiresAt)) continue;
     total = addDamage(total, packet(entry.as, (entry.damageType ? damage[entry.damageType] : damage.total) * entry.amount));
   }
   return total;

@@ -1,18 +1,20 @@
 "use client";
 
 import { useMemo, useState, type ReactNode } from "react";
-import { ArrowDownIcon, ArrowUpIcon, ClockIcon, PlusIcon, Square2StackIcon, TrashIcon } from "@heroicons/react/16/solid";
+import { ArrowDownIcon, ArrowUpIcon, ChevronDownIcon, ClockIcon, PlusIcon, Square2StackIcon, TrashIcon } from "@heroicons/react/16/solid";
 import { Badge } from "@/components/ui/badge";
 import { DragHandleIcon } from "./drag-handle-icon";
 import { Button } from "@/components/ui/button";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuLabel, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Switch } from "@/components/ui/switch";
-import type { ActionDefinition, ActionParameterDefinition, ChampionDefinition, ComboAction, SimulationResult } from "@/src/domain/model";
+import type { ActionDefinition, ActionParameterDefinition, ChampionDefinition, ComboAction, SimulationResult, SummonerSpellDefinition } from "@/src/domain/model";
 import { getActionControls, getActionDefinition, isParameterRelevant } from "./action-controls";
 import { action as createAction } from "./defaults";
 
 function actionName(action: ComboAction, champion: ChampionDefinition | null) {
+  if (action.kind === "summoner") return action.caster === "defender" ? `Target's ${action.key}` : action.key;
   if (action.label) return action.label;
   if (action.kind === "attack") return "Basic Attack";
   if (action.kind === "wait") return "Wait";
@@ -25,9 +27,35 @@ const fallbackParameterDefinitions: Record<string, ActionParameterDefinition> = 
   chargePercent: { id: "chargePercent", type: "number", label: "Charge", defaultValue: 0, min: 0, max: 100, step: 5 },
 };
 
+/** Adds a summoner spell of either side. Only spells that change the damage are listed. */
+function SummonerSpellMenu({ spells, champion, onAdd }: { spells: SummonerSpellDefinition[]; champion: ChampionDefinition | null; onAdd: (spell: SummonerSpellDefinition, caster?: "defender") => void }) {
+  // Every summoner spell deals damage for a champion with an ability that responds to them.
+  const anySpell = champion?.spells.some((spell) => spell.followsSummonerSpells);
+  const sides = [
+    { title: "Attacker", caster: undefined, spells: spells.filter((spell) => anySpell || spell.casters.includes("attacker")) },
+    { title: "Target", caster: "defender" as const, spells: spells.filter((spell) => spell.casters.includes("defender")) },
+  ];
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger render={<Button size="sm" variant="outline" disabled={!spells.length} />}><PlusIcon /> Summoner spell <ChevronDownIcon /></DropdownMenuTrigger>
+      <DropdownMenuContent className="w-44">
+        {sides.map((side) => (
+          <DropdownMenuGroup key={side.title}>
+            <DropdownMenuLabel>{side.title}</DropdownMenuLabel>
+            {side.spells.map((spell) => (
+              <DropdownMenuItem key={spell.id} onClick={() => onAdd(spell, side.caster)}><img src={spell.icon} alt="" className="size-6" /> {spell.name}</DropdownMenuItem>
+            ))}
+          </DropdownMenuGroup>
+        ))}
+      </DropdownMenuContent>
+    </DropdownMenu>
+  );
+}
+
 export function ComboBuilder({
   combo,
   champion,
+  summonerSpells,
   result,
   settings,
   ultimatePicker,
@@ -35,6 +63,7 @@ export function ComboBuilder({
 }: {
   combo: ComboAction[];
   champion: ChampionDefinition | null;
+  summonerSpells: SummonerSpellDefinition[];
   result: SimulationResult | null;
   settings: ReactNode;
   /** Shown on every step with the ultimate, for a champion that copies one. */
@@ -59,6 +88,8 @@ export function ComboBuilder({
     label: definition?.label,
     parameters: Object.fromEntries(definition?.parameters.map((parameter) => [parameter.id, parameter.defaultValue]) ?? []),
   }]);
+  const addSummonerSpell = (spell: SummonerSpellDefinition, caster?: "defender") => onChange([...combo, { ...createAction("summoner", spell.name, 0), actionId: `summoner:${spell.id}`, ...(caster ? { caster } : {}) }]);
+  const summonerIcon = (entry: ComboAction) => entry.kind === "summoner" ? summonerSpells.find((spell) => entry.actionId === `summoner:${spell.id}`)?.icon : undefined;
   const duplicate = (entry: ComboAction, index: number) => {
     const next = [...combo];
     next.splice(index + 1, 0, { ...entry, id: crypto.randomUUID(), parameters: { ...entry.parameters } });
@@ -81,6 +112,7 @@ export function ComboBuilder({
               <Button key={definition.id} size="sm" variant="outline" onClick={() => add(definition.kind, definition.key, definition)}><PlusIcon /> {definition.key}</Button>
             )) ?? <Button size="sm" variant="outline" onClick={() => add("attack", "AA")}><PlusIcon /> AA</Button>}
             <Button size="sm" variant="outline" onClick={() => add("wait", "WAIT")}><ClockIcon /> Wait</Button>
+            <SummonerSpellMenu spells={summonerSpells} champion={champion} onAdd={addSummonerSpell} />
           </div>
       </div>
         <div className="divide-y divide-border">
@@ -123,7 +155,7 @@ export function ComboBuilder({
                 aria-label={`Drag Action ${index + 1}`}
                 title="Drag To Reorder"
               ><DragHandleIcon className="size-4" /></button>
-              <span className="action-glyph row-span-2 sm:row-span-1">{entry.kind === "wait" ? <ClockIcon className="size-4" aria-hidden="true" /> : entry.key}</span>
+              <span className="action-glyph row-span-2 sm:row-span-1" data-icon={summonerIcon(entry) ? true : undefined}>{entry.kind === "wait" ? <ClockIcon className="size-4" aria-hidden="true" /> : entry.kind === "summoner" ? <img src={summonerIcon(entry)} alt="" /> : entry.key}</span>
               <div className={entry.enabled ? "min-w-0" : "min-w-0 opacity-60"}>
                 <div className="flex items-center gap-2">
                   <p className="truncate text-base font-medium">{actionName(entry, champion)}</p>
@@ -186,7 +218,7 @@ export function ComboBuilder({
                 </div>
               </div>
               <div className="min-w-16 text-right">
-                {step && entry.kind !== "wait" && <><strong className="block text-lg leading-tight font-semibold">{Math.round(step.healthDamage).toLocaleString()}</strong>{later >= 0.5 && <span className="block text-sm">+{Math.round(later).toLocaleString()} later</span>}<span className="text-sm text-muted-foreground">{Math.round(step.targetHealth).toLocaleString()} left</span></>}
+                {step && entry.kind !== "wait" && <>{entry.caster !== "defender" && <strong className="block text-lg leading-tight font-semibold">{Math.round(step.healthDamage).toLocaleString()}</strong>}{later >= 0.5 && <span className="block text-sm">+{Math.round(later).toLocaleString()} later</span>}<span className="text-sm text-muted-foreground">{Math.round(step.targetHealth).toLocaleString()} left</span></>}
                 {!step && result?.lethalStepId && entry.enabled && entry.kind !== "wait" && <span className="text-sm text-muted-foreground">After the kill</span>}
               </div>
               <div className="col-span-2 flex items-center justify-end gap-1 sm:col-span-1">

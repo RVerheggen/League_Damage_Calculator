@@ -136,3 +136,23 @@ All values come from the patch data. Set "Insanity Potion" on the champion. All 
 - Reason: Set "Insanity Potion" on the champion. All values come from the patch data.
 
 25 / 55 / 85 / 115 / 145
+
+### Wounds
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: limited-attack-state
+- Reason: All values come from the patch data.
+
+Poison Trail also lowers healing while the potion lasts
+
+### Wounds
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: limited-attack-state
+- Reason: All values come from the patch data.
+
+40% less healing for 1 seconds after Poison Trail damage

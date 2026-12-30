@@ -17,6 +17,7 @@ export const wikiDurations = {
   "champion:12:E": { page: "Alistar", seconds: 6 },
   "champion:38:W": { page: "Kassadin", seconds: 5 },
   "champion:110:W": { page: "Varus", seconds: 5.5 },
+  "champion:142:P": { page: "Zoe", seconds: 5 },
   spellblade: { page: "Sheen", seconds: 10 },
 } as const;
 
@@ -234,3 +235,11 @@ export const wikiGear = {
   /** 25 ability power, or 15 attack damage. */
   elixirOfForce: { page: "Triple Tonic", adaptiveForce: 25 },
 } as const;
+
+/** Seconds between two ticks. The game files only give the full duration. */
+export const summonerTicks = { 14: { page: "Ignite", seconds: 1.056 } } as const;
+
+/** Item actives that Zoe can pick up and that change damage, from the table on the page. She can also copy Titanic Hydra, but the page does not say what it adds to her attack. */
+export const copiedActives = { page: "Zoe", items: {
+  2522: "Actualizer", 3146: "Hextech Gunblade", 3152: "Hextech Rocketbelt", 6698: "Profane Hydra", 3074: "Ravenous Hydra", 3107: "Redemption", 6631: "Stridebreaker", 3077: "Tiamat",
+} } as const;

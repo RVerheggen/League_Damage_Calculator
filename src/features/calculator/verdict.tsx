@@ -18,7 +18,7 @@ export function Verdict({ result, combo, attackerName, attackerLevel, targetName
     return <section className="verdict" aria-busy="true"><h1>Loading champions</h1><p className="verdict-line">The result shows up here.</p><div className="health-bar" aria-hidden="true"><span className="health-left" style={{ flexGrow: 1 }} /></div></section>;
   }
 
-  const keys = new Map(combo.map((entry) => [entry.id, entry.key]));
+  const keys = new Map(combo.flatMap((entry) => entry.kind === "summoner" ? [] : [[entry.id, entry.key]]));
   const hits = result.steps
     .map((step) => ({ step, taken: Math.max(0, step.healthDamage - step.overkill) }))
     .filter((hit) => hit.taken > 0);

@@ -9,9 +9,10 @@ import { abilitiesNeverCast, abilityStateCatalog, passiveCatalog, passivesWithou
 import { applyChampionCatalog, isModeled, reviewedModules } from "./champion-effect-catalog.ts";
 import { describeFormula } from "../src/domain/describe-formula.ts";
 import { evaluateFormula } from "../src/domain/formula.ts";
-import type { DamageType, ItemDefinition, RuneDefinition } from "../src/domain/model.ts";
+import type { DamageType, ItemDefinition, RuneDefinition, SummonerSpellDefinition } from "../src/domain/model.ts";
 import { itemModules, runeModules, type PatchSource } from "./global-effect-catalog.ts";
-import { abilitiesApplyingOnHit, basicDamage, cooldownsByAttackSpeed, copiedUltimates, crowdControlWithoutDamage, innateStatKinds } from "./wiki-values.ts";
+import { compileSummonerSpell, summonerCatalog } from "./summoner-catalog.ts";
+import { abilitiesApplyingOnHit, basicDamage, cooldownsByAttackSpeed, copiedActives, copiedUltimates, crowdControlWithoutDamage, innateStatKinds } from "./wiki-values.ts";
 import { validateReviewCatalog } from "./catalog-validation.ts";
 import { compareEvidence, spellValues, type EvidenceFile, type Ledger, type SourceEvidence } from "./review-ledger.ts";
 import { buildPatchReport, type ReviewedSource, type Snapshot } from "./patch-report.ts";
@@ -736,7 +737,7 @@ function assertFiniteNumbers(value: unknown, location = "snapshot") {
   }
 }
 
-function validateSnapshot(champions: any[], items: any[], runes: any[], patch: string) {
+function validateSnapshot(champions: any[], items: any[], runes: any[], summonerSpells: SummonerSpellDefinition[], patch: string) {
   const spells = champions.flatMap((champion) => champion.spells.map((spell: any) => ({ champion: champion.name, ...spell })));
   const missingSpellReasons = spells.filter((spell) => !spell.coverageNote);
   if (missingSpellReasons.length) throw new Error(`Ability coverage reasons are missing for ${missingSpellReasons.length} spells.`);
@@ -753,11 +754,13 @@ function validateSnapshot(champions: any[], items: any[], runes: any[], patch: s
     ...champions.flatMap((champion) => [`champion:${champion.id}:AA`, ...[champion.passive, ...champion.spells].filter(Boolean).map((source: any) => source.review.sourceId)]),
     ...items.map((item) => `item:${item.id}`),
     ...runes.map((rune) => `rune:${rune.id}`),
+    ...summonerSpells.map((spell) => `summoner:${spell.id}`),
   ]);
   const programErrors = validateEffectPrograms([
     ...champions.flatMap((champion) => champion.effectPrograms ?? []),
     ...items.flatMap((item) => item.effectPrograms ?? []),
     ...runes.flatMap((rune) => rune.effectPrograms ?? []),
+    ...summonerSpells.flatMap((spell) => spell.effectPrograms),
   ], sourceIds);
   if (programErrors.length) throw new Error(`Effect program validation failed:\n${programErrors.join("\n")}`);
   const actionErrors = champions.flatMap((champion) => validateActionDefinitions(champion.actions ?? []));
@@ -777,7 +780,7 @@ function validateSnapshot(champions: any[], items: any[], runes: any[], patch: s
   if (malformedEmpoweredAttacks.length) throw new Error(`Empowered attacks must be modeled as structured next-attack state: ${malformedEmpoweredAttacks.join(", ")}`);
   if (items.find((item) => item.id === 8020)?.classification !== "modeled") throw new Error("Abyssal Mask must remain modeled.");
   if (runes.find((rune) => rune.id === 8010)?.classification !== "modeled") throw new Error("Conqueror must remain modeled.");
-  assertFiniteNumbers({ champions, items, runes });
+  assertFiniteNumbers({ champions, items, runes, summonerSpells });
 }
 
 const dataRoot = path.join(process.cwd(), "public", "data");
@@ -839,7 +842,7 @@ async function main() {
   const outputDir = path.join(dataRoot, patch);
   const championDir = path.join(outputDir, "champions");
 
-  const [summaryResult, itemsResult, perksResult, stylesResult, ddragonChampions, ddragonItems, itemBinResult, perkBinResult, stringsResult] = await Promise.all([
+  const [summaryResult, itemsResult, perksResult, stylesResult, ddragonChampions, ddragonItems, itemBinResult, perkBinResult, stringsResult, summonersResult, sharedBinResult] = await Promise.all([
     getJson<any[]>(`${cdragonGameData}/champion-summary.json`),
     getJson<any[]>(`${cdragonGameData}/items.json`),
     getJson<any[]>(`${cdragonGameData}/perks.json`),
@@ -849,6 +852,8 @@ async function main() {
     getJson<any>(`${CDRAGON}/${patch}/game/items.cdtb.bin.json`),
     getJson<any>(`${CDRAGON}/${patch}/game/perks.cdtb.bin.json`),
     getJson<any>(`${CDRAGON}/${patch}/game/en_us/data/menu/en_us/lol.stringtable.json`),
+    getJson<any[]>(`${cdragonGameData}/summoner-spells.json`),
+    getJson<any>(`${CDRAGON}/${patch}/game/shared.cdtb.bin.json`),
   ]);
 
   const localizedStringData = (stringsResult.data as any).entries ?? (stringsResult.data as any).strings ?? stringsResult.data;
@@ -1108,7 +1113,7 @@ async function main() {
     return { source, evidence: () => spellValues({ ...spellData, DataValues: [...numbers].map(([name, value]) => ({ name, values: five(value) })) }, used) };
   };
   /** Runs a module and derives its coverage from what it built, so a label can never outrun the code. */
-  const applyModule = <T extends ItemDefinition | RuneDefinition>(kind: "item" | "rune", entry: T, module: ((entry: T, source: PatchSource) => T["classification"] | void) | undefined, values: Array<[string, unknown]>, calculations?: Record<string, unknown>) => {
+  const applyModule = <T extends ItemDefinition | RuneDefinition | SummonerSpellDefinition>(kind: "item" | "rune" | "summoner", entry: T, module: ((entry: T, source: PatchSource) => T["classification"] | void) | undefined, values: Array<[string, unknown]>, calculations?: Record<string, unknown>) => {
     if (!module) return;
     if (kind === "item" && innateStatKinds[entry.id]) (entry as { innateStatKinds?: string[] }).innateStatKinds = innateStatKinds[entry.id];
     const patchData = patchSource(values, calculations, ("effectText" in entry && entry.effectText) || entry.description);
@@ -1116,11 +1121,11 @@ async function main() {
     try {
       const classification = module(entry, patchData.source);
       if (classification) entry.classification = classification;
-      else if (entry.effectPrograms?.length || (kind === "item" && entry.staticModifiers?.length)) entry.classification = "modeled";
+      else if (entry.effectPrograms?.length || (kind === "item" && (entry as ItemDefinition).staticModifiers?.length)) entry.classification = "modeled";
     } catch (error) {
       bindingError = error instanceof Error ? error.message : String(error);
       console.warn(`${kind}:${entry.id} ${entry.name}: ${bindingError}`);
-      Object.assign(entry, { effectPrograms: [], staticModifiers: [], inputs: [], actionParameters: [] });
+      Object.assign(entry, { effectPrograms: [], ...(kind === "summoner" ? {} : { staticModifiers: [], inputs: [], actionParameters: [] }) });
       entry.classification = "unsupported";
       entry.coverageNote = "The reviewed module could not read this patch's values, so its effect is not applied.";
     }
@@ -1137,6 +1142,39 @@ async function main() {
     const script = perkRecords.find((entry) => entry?.mPerkId === rune.id)?.mScript?.mSpellScriptData;
     applyModule("rune", rune, runeModules.get(rune.id), Object.entries(script?.mEffectAmount ?? {}), script?.mCalculations);
   }
+  const summonerSpells = summonersResult.data.filter((spell) => spell.gameModes?.includes("CLASSIC") && spell.iconPath).map((spell): SummonerSpellDefinition => ({
+    id: spell.id, name: spell.name, description: cleanHtml(spell.description), icon: assetUrl(spell.iconPath), cooldown: spell.cooldown,
+    classification: "unsupported", coverageNote: "The reviewed catalog does not have this summoner spell yet.", casters: [], effectPrograms: [],
+  })).sort((left, right) => left.name.localeCompare(right.name));
+  for (const spell of summonerSpells) {
+    const entry = summonerCatalog[spell.id];
+    if (!entry) continue;
+    const record = sharedBinResult.data[`Shared/Spells/${entry.record}`]?.mSpell;
+    spell.casters = entry.casters;
+    if (entry.stoppedBySpellShield) spell.stoppedBySpellShield = true;
+    if (record?.cooldownTime?.[1] !== undefined) spell.cooldown = record.cooldownTime[1];
+    if (record?.mMaxAmmo?.[1] > 1) spell.charges = { most: record.mMaxAmmo[1], recharge: record.mAmmoRechargeTime[1] };
+    // Values have one entry per rank, and summoner spells have a single rank.
+    applyModule("summoner", spell, (target, source) => compileSummonerSpell(target, entry, source), (record?.DataValues ?? []).map((value: any) => [String(value.name), value.values?.[1] ?? value.values?.[0]]), record?.mSpellCalculations);
+  }
+  const missingSummoners = summonerSpells.filter((spell) => !summonerCatalog[spell.id]);
+  if (missingSummoners.length) console.log(`Summoner spells to add in scripts/summoner-catalog.ts: ${missingSummoners.map((spell) => spell.name).join(", ")}`);
+
+  // Some champions copy the summoner spells and items of others, or respond to their own.
+  for (const spell of champions.flatMap((champion) => champion.spells as any[])) {
+    if (!/casts this Ability or any Summoner Spell/i.test(spell.description)) continue;
+    spell.followsSummonerSpells = true;
+    const copied = {
+      id: "copied", type: "select", label: "Copied Spell", defaultValue: "none",
+      options: [
+        { value: "none", label: "None" },
+        ...summonerSpells.filter((entry) => entry.casters.includes("attacker")).map((entry) => ({ value: `summoner:${entry.id}`, label: entry.name })),
+        ...items.filter((item) => item.id in copiedActives.items && item.actionParameters?.length).map((item) => ({ value: `item:${item.id}`, label: item.name })),
+      ],
+    };
+    spell.actionParameters = [...(spell.actionParameters ?? []), copied];
+    for (const action of champions.flatMap((champion) => champion.actions as any[])) if (action.sourceId === spell.review.sourceId) action.parameters = [...action.parameters, copied];
+  }
 
   const reviewed: ReviewedSource[] = Object.entries(evidence).map(([id, entry]) => ({ id, name: entry.name, status: compareEvidence(id, entry, ledger) }));
   const statusById = new Map(reviewed.map((entry) => [entry.id, entry.status]));
@@ -1152,7 +1190,7 @@ async function main() {
     source.review.status = status;
     source.coverageNote += reviewNote(source.review.sourceId);
   }
-  for (const [kind, entries] of [["item", items], ["rune", runes]] as const) {
+  for (const [kind, entries] of [["item", items], ["rune", runes], ["summoner", summonerSpells]] as const) {
     for (const entry of entries) {
       const status = statusById.get(`${kind}:${entry.id}`);
       if (!status) continue;
@@ -1161,7 +1199,7 @@ async function main() {
     }
   }
 
-  validateSnapshot(champions, items, runes, patch);
+  validateSnapshot(champions, items, runes, summonerSpells, patch);
   if (uncheckedCrowdControl.length) console.log(`Crowd control to check in scripts/wiki-values.ts: ${uncheckedCrowdControl.join(", ")}`);
 
   const sources = [
@@ -1176,6 +1214,8 @@ async function main() {
     itemBinResult.source,
     perkBinResult.source,
     stringsResult.source,
+    summonersResult.source,
+    sharedBinResult.source,
     ...detailSources,
     ...binSources,
   ];
@@ -1279,6 +1319,7 @@ async function main() {
     writeFile(path.join(outputDir, "champions.json"), JSON.stringify(champions.map(({ id, alias, name, title, roles, icon }) => ({ id, alias, name, title, roles, icon })))),
     writeFile(path.join(outputDir, "items.json"), JSON.stringify(items)),
     writeFile(path.join(outputDir, "runes.json"), JSON.stringify(runes)),
+    writeFile(path.join(outputDir, "summoner-spells.json"), JSON.stringify(summonerSpells)),
     writeFile(path.join(outputDir, "rune-styles.json"), JSON.stringify(runeStyles)),
     writeFile(path.join(outputDir, "perk-styles.json"), JSON.stringify(stylesResult.data)),
     writeFile(path.join(process.cwd(), "public", "data", "current.json"), JSON.stringify({ schemaVersion: SCHEMA_VERSION, patch })),

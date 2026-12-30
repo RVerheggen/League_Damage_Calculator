@@ -4,6 +4,7 @@ import type { DamageType, EffectOperation, EffectProgramDefinition, EffectTempla
 import { stackThenProc } from "./effect-templates.ts";
 import { itemParts, runeParts } from "./gear-catalog.ts";
 import { compileGear, type PatchSource } from "./gear-effects.ts";
+import { burns } from "./passive-effects.ts";
 
 export type { PatchSource };
 
@@ -111,6 +112,13 @@ export const runeModules: ReadonlyMap<number, RuneModule> = new Map<number, Rune
           maximum: literal(source.value("MaxStacks")), duration: literal(source.value("BuffDuration")), label: "Conqueror Stacks",
         }],
       },
+      {
+        id: "rune:8010:ignite", event: "summoner-cast", priority: 20, conditions: [burns],
+        operations: [{
+          type: "increment-state", key: "conqueror", scope: "participant", amount: { type: "event", key: "conquerorStacks", fallback: 2 },
+          maximum: literal(source.value("MaxStacks")), duration: literal(source.value("BuffDuration")), label: "Conqueror Stacks",
+        }],
+      },
     ])];
     rune.coverageNote = "Melee and ranged stacks, their expiry and cap, and adaptive AD or AP are modeled. Full-stack healing is outside the current healing scope.";
   }],
@@ -134,13 +142,13 @@ export const runeModules: ReadonlyMap<number, RuneModule> = new Map<number, Rune
       id: "rune:8112", key: "electrocute", label: "Electrocute",
       // The game data has no named value for the three hits, so the description is the reviewed source.
       required: 3, duration: source.value("WindowDuration"), timer: "fixed",
-      buildOn: [{ event: "basic-attack-hit", order: 30 }, { event: "ability-hit", order: 30 }, { event: "crowd-control-hit", order: 30 }],
+      buildOn: [{ event: "basic-attack-hit", order: 30 }, { event: "ability-hit", order: 30 }, { event: "crowd-control-hit", order: 30 }, { event: "summoner-cast", order: 30, conditions: [burns] }],
       operations: [damage("Electrocute", "adaptive", source.formula("TotalDamage"), {
         adaptive: { attackDamage: source.value("BonusADRatio"), abilityPower: source.value("APRatio"), tie: "magic" },
       })],
       cooldown: { key: "electrocute-cooldown", seconds: source.value("Cooldown") },
     }))];
-    rune.coverageNote = "Three separate attacks or abilities that damage the target or put crowd control on it deal adaptive damage within the window, with its cooldown.";
+    rune.coverageNote = "Three separate attacks or abilities that damage the target or put crowd control on it deal adaptive damage within the window, with its cooldown. Ignite counts too.";
   }],
   [8237, (rune, source) => {
     const formula = byLevel(source.value("Damage"), source.value("DamageMax"));

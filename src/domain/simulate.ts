@@ -22,6 +22,7 @@ import {
   type SimulationResult,
   type SpellDefinition,
   type StepTrigger,
+  type SummonerSpellDefinition,
 } from "./model";
 import { evaluateFormula, type FormulaContext } from "./formula";
 import {
@@ -33,6 +34,7 @@ import {
   executeEffectEvent,
   expireRuntimeState,
   fadeRuntimeShields,
+  healingShare,
   readySummonAttack,
   applyRuntimeDamageModifiers,
   applyRuntimeDamageTaken,
@@ -398,12 +400,15 @@ function defenderEventContext(
   };
 }
 
+/** Damage of the champion itself, not of its items, runes or summoner spells. */
+const ownDamage = (part: DamagePart) => part.from !== "item" && part.from !== "rune" && part.from !== "summoner";
+
 /** What a hit dealt, for effects that wait for one type of damage or for damage of the champion itself, or that repeat it. `raw` is the damage before any bonus or reduction. */
 function dealtValues(parts: DamagePart[], raw: DamagePart[], hits: DamageVector[], healthAfter: number): Record<string, boolean | number> {
-  const has = (type: DamageType, own = false) => parts.some((part) => part.damage[type] > 0 && (!own || (part.from !== "item" && part.from !== "rune")));
+  const has = (type: DamageType, own = false) => parts.some((part) => part.damage[type] > 0 && (!own || ownDamage(part)));
   const count = (type: DamageType) => Math.max(has(type) ? 1 : 0, hits.filter((hit) => hit[type] > 0).length);
   return { dealt: parts.some((part) => part.damage.total > 0), physical: has("physical"), magic: has("magic"), true: has("true"), championMagic: has("magic", true), physicalHits: count("physical"), healthAfter,
-    rawPhysical: total(raw).physical, rawMagic: total(raw).magic, championDamage: total(parts.filter((part) => part.from !== "item" && part.from !== "rune")).total };
+    rawPhysical: total(raw).physical, rawMagic: total(raw).magic, championDamage: total(parts.filter(ownDamage)).total };
 }
 
 function singleDamageType(damage: DamageVector): DamageType | undefined {
@@ -411,11 +416,41 @@ function singleDamageType(damage: DamageVector): DamageType | undefined {
   return types.length === 1 ? types[0] : undefined;
 }
 
+/** Seconds too early for a summoner spell that was already used at these moments. */
+function summonerSpellWait({ cooldown, charges }: SummonerSpellDefinition, used: number[], at: number) {
+  if (!used.length) return 0;
+  const recharge = charges?.recharge ?? cooldown;
+  const allBack = used.reduce((full, time) => Math.max(full, time) + recharge, 0);
+  return Math.max(0, allBack - recharge * ((charges?.most ?? 1) - 1) - at, charges ? used.at(-1)! + cooldown - at : 0);
+}
+
+/** The option that uses an item, and only the effects that belong to that use. Nothing else about the item is copied. */
+function copiedItem(item: ItemDefinition, sourceId: string) {
+  const option = item.actionParameters?.find(({ definition }) => definition.id.startsWith("passiveUse"))?.definition.id;
+  const starts = (trigger: EffectTriggerDefinition) => trigger.conditions.some((condition) => condition.type === "parameter" && condition.key === option);
+  const programs = (item.effectPrograms ?? []).map((program): EffectProgramDefinition => ({
+    ...program, id: `${program.id}:copied`, sourceId: `${sourceId}:${program.sourceId}`,
+    triggers: program.triggers.filter((trigger) => starts(trigger) || JSON.stringify(trigger).includes('"key":"used"')),
+  }));
+  const only = (keep: (trigger: EffectTriggerDefinition) => boolean) => programs.map((program) => ({ ...program, triggers: program.triggers.filter(keep) })).filter((program) => program.triggers.length);
+  return {
+    option,
+    first: only((trigger) => trigger.event === "scenario-start"),
+    // A copy has no cooldown of its own.
+    use: only(starts).map((program) => ({ ...program, triggers: program.triggers.map((trigger) => ({ ...trigger, conditions: trigger.conditions.filter((condition) => condition.type !== "state-inactive") })) })),
+    later: only((trigger) => !starts(trigger) && trigger.event !== "scenario-start"),
+  };
+}
+
+/** A step that another step sets off by itself. */
+type QueuedAction = ScenarioV2["combo"][number] & { causedBy?: string };
+
 export function simulate(
   scenario: ScenarioV2,
   championIndex: Map<number, ChampionDefinition>,
   itemIndex: Map<number, ItemDefinition>,
   runeIndex: Map<number, RuneDefinition>,
+  summonerIndex: Map<number, SummonerSpellDefinition> = new Map(),
 ): SimulationResult {
   const attackerChampion = championIndex.get(scenario.attacker.championId);
   const defenderChampion = championIndex.get(scenario.defender.championId);
@@ -463,14 +498,16 @@ export function simulate(
   health = openingStats.defender.currentHealth;
   runtime.targetHealth = { current: health, max: openingStats.defender.maxHealth, bonus: openingStats.defender.bonusHealth ?? 0 };
 
+  let settledAt = 0;
   /** Brings the target's health up to date: healing since the last hit, and bonus health that ran out. */
   const settleHealth = (at: number) => {
     if (!runtime.healthGains.length || health <= 0) return;
     for (const gain of runtime.healthGains) if (gain.side === "defender") {
-      const due = gain.heals * Math.min(1, (at - gain.from) / gain.seconds) - gain.given;
+      const due = gain.heals * (gain.seconds > 0 ? Math.min(1, (at - gain.from) / gain.seconds) : 1) - gain.given;
       gain.given += due;
-      health += due;
+      health += due * healingShare(runtime, "defender", Math.max(settledAt, gain.from), at);
     }
+    settledAt = at;
     const { maxHealth } = applyRuntimeStatModifiers(baseDefender, runtime, "defender", at);
     health = Math.min(health, maxHealth);
     runtime.targetHealth = { ...runtime.targetHealth, current: health, max: maxHealth };
@@ -620,7 +657,7 @@ export function simulate(
       }
       steps.push({
         id: scheduled.id,
-        ...(tick ? { causedBy: tick.action.id } : strike?.action ? { causedBy: strike.action.id } : {}),
+        ...(tick ? { causedBy: tick.action.id } : scheduled.source === "summoner" && scheduled.causedBy ? { causedBy: scheduled.causedBy } : strike?.action ? { causedBy: strike.action.id } : {}),
         timestamp: scheduled.executeAt,
         label: scheduled.label,
         preMitigation: pre,
@@ -636,7 +673,21 @@ export function simulate(
     }
   };
 
-  for (const action of scenario.combo) {
+  const usedSummonerSpells = new Map<string, number[]>();
+  /** Effects of a summoner spell, and what the champion, items and runes of that side do in response. */
+  const castSummonerSpell = (spell: SummonerSpellDefinition, side: "attacker" | "defender", action: QueuedAction, values: Record<string, boolean | number | string>) => {
+    const { attacker, defender } = statsAt(timestamp);
+    const burns = spell.effectPrograms.some((program) => program.triggers.some((trigger) => trigger.operations.some((operation) => operation.type === "schedule-damage" && operation.tickCount)));
+    const context = side === "attacker"
+      ? eventContext("summoner-cast", timestamp, action, undefined, true, attacker, defender, health, scenario, { ...values, burns })
+      : defenderEventContext("summoner-cast", timestamp, action, undefined, true, defender, attacker, scenario, { ...values, burns }, undefined, health);
+    const effects = [spell.effectPrograms, side === "attacker" ? attackerPrograms : defenderPrograms].map((programs) => executeEffectEvent(programs, runtime, context));
+    settleHealth(timestamp);
+    return { damage: addDamage(effects[0].damage, effects[1].damage), nodes: effects.flatMap((effect) => effect.nodes) };
+  };
+
+  const queue: QueuedAction[] = [...scenario.combo];
+  for (const [position, action] of queue.entries()) {
     if (!action.enabled) continue;
     if (finished()) break;
     runtime.critical = undefined;
@@ -667,7 +718,7 @@ export function simulate(
       ...cooldownValues(attackerChampion, scenario.attacker.abilityRanks, attacker),
       hitCount: Math.max(1, Number(action.parameters.hitCount ?? 1)),
       ranged: attackerChampion.stats.attackRange > 300,
-      conquerorStacks: attackerChampion.stats.attackRange > 300 ? 1 : 2,
+      conquerorStacks: attackerChampion.stats.attackRange > 300 && action.kind === "attack" ? 1 : 2,
       elapsed: Math.max(0, action.delay),
     };
 
@@ -683,8 +734,9 @@ export function simulate(
       pre = addDamage(pre, expiry.damage);
       triggers.push(...expiry.nodes, ...defenderExpiry.nodes);
     }
-    const actionStart = executeEffectEvent(attackerPrograms, runtime, eventContext("action-start", timestamp, action, undefined, action.outcome !== "miss", attacker, defender, health, scenario, sharedEventValues));
-    const defenderActionStart = executeEffectEvent(defenderPrograms, runtime, defenderEventContext("action-start", timestamp, action, undefined, action.outcome !== "miss", defender, attacker, scenario, sharedEventValues));
+    const attacks = action.outcome !== "miss" && action.caster !== "defender";
+    const actionStart = executeEffectEvent(action.causedBy ? [] : attackerPrograms, runtime, eventContext("action-start", timestamp, action, undefined, attacks, attacker, defender, health, scenario, sharedEventValues));
+    const defenderActionStart = executeEffectEvent(action.causedBy ? [] : defenderPrograms, runtime, defenderEventContext("action-start", timestamp, action, undefined, attacks, defender, attacker, scenario, sharedEventValues));
     pre = addDamage(pre, actionStart.damage);
     triggers.push(...actionStart.nodes, ...defenderActionStart.nodes);
     attacker = applyRuntimeStatModifiers(baseAttacker, runtime, "attacker", timestamp);
@@ -692,6 +744,38 @@ export function simulate(
 
     if (action.kind === "wait") {
       formula = `Advanced combat state by ${action.delay.toFixed(2)} seconds.`;
+    } else if (action.kind === "summoner") {
+      const spell = summonerIndex.get(Number(action.actionId.split(":").at(-1)));
+      const side = action.caster ?? "attacker";
+      if (!spell) {
+        formula = "Summoner spell unavailable.";
+        stepWarnings.push(`${action.key} is not present in this patch.`);
+      } else {
+        const key = `${side}:${spell.id}`;
+        const used = usedSummonerSpells.get(key) ?? [];
+        const wait = summonerSpellWait(spell, used, timestamp);
+        if (wait > 0) stepWarnings.push(`${spell.name} was used ${wait.toFixed(2)} seconds before it was ready again. Sandbox execution continued.`);
+        usedSummonerSpells.set(key, [...used, timestamp]);
+        const shield = side === "attacker" && spell.stoppedBySpellShield ? runtime.spellShields.defender : undefined;
+        if (shield) {
+          delete runtime.spellShields.defender;
+          formula = `${spell.name} was stopped by ${shield.label}.`;
+          triggers.push({ source: shield.source, label: shield.label, kind: "state", preMitigation: emptyDamage(), postMitigation: emptyDamage(), note: `Stopped ${spell.name}.` });
+        } else {
+          formula = spell.coverageNote;
+          const cast = castSummonerSpell(spell, side, action, sharedEventValues);
+          pre = addDamage(pre, cast.damage);
+          triggers.push(...cast.nodes);
+        }
+        for (const follower of side === "attacker" ? attackerChampion.spells : []) {
+          if (!follower.followsSummonerSpells || !(scenario.attacker.abilityRanks[follower.key] > 0)) continue;
+          const definition = actionDefinition(attackerChampion, "", follower.key, "ability");
+          queue.splice(position + 1, 0, {
+            id: `${action.id}:${follower.key}`, causedBy: action.id, kind: "ability", actionId: definition?.id ?? "", key: follower.key, delay: 0, enabled: true, outcome: "normal",
+            parameters: Object.fromEntries((definition?.parameters ?? []).map((parameter) => [parameter.id, parameter.defaultValue])),
+          });
+        }
+      }
     } else if (action.kind === "attack") {
       definition = actionDefinition(attackerChampion, action.actionId, action.key, "attack");
       source = definition?.sourceId;
@@ -765,7 +849,8 @@ export function simulate(
         source = definition.sourceId;
         const cooldown = hastened(rankValue(spell.cooldown, rank), spell, attacker);
         const readyAt = runtime.cooldownReadyAt[source] ?? 0;
-        const continuesCast = spell.damage?.recasts?.some((condition) => matchesCondition(condition, action.parameters, spell.actionParameters ?? [])) ?? false;
+        // Damage that something else sets off is not a cast.
+        const continuesCast = action.causedBy !== undefined || (spell.damage?.recasts?.some((condition) => matchesCondition(condition, action.parameters, spell.actionParameters ?? [])) ?? false);
         if (!continuesCast && timestamp < readyAt) stepWarnings.push(`${spell.name} was used ${(readyAt - timestamp).toFixed(2)} seconds before its modeled cooldown ended. Sandbox execution continued.`);
         if (!continuesCast && definition.cooldownPolicy !== "consume-or-expire") runtime.cooldownReadyAt[source] = timestamp + cooldown;
         const critChance = scenario.randomnessMode === "expected" ? Math.max(0, Math.min(100, attacker.critChance)) / 100 : null;
@@ -791,7 +876,7 @@ export function simulate(
         }
         // Items and runes respond to such a cast as they do to an attack.
         const asAttack = spell.countsAsAttack ?? false;
-        const casting = asAttack ? attackerPrograms.filter((program) => program.owner === "champion") : attackerPrograms;
+        const casting = action.causedBy ? [] : asAttack ? attackerPrograms.filter((program) => program.owner === "champion") : attackerPrograms;
         const cast = executeEffectEvent(shield ? casting.map((entry) => entry.sourceId === source ? { ...entry, triggers: entry.triggers.filter((trigger) => !touches(trigger)) } : entry) : casting, runtime, eventContext("cast", timestamp, action, source, !missed, attacker, defender, health, scenario, { ...sharedEventValues, startsCooldown: !continuesCast }));
         pre = addDamage(pre, cast.damage);
         triggers.push(...cast.nodes);
@@ -855,6 +940,25 @@ export function simulate(
           triggers.push(...hit.nodes);
         }
         pre = addDamage(pre, extra);
+        const [copiedKind, copiedId] = String(action.parameters.copied ?? "none").split(":");
+        const copiedSpell = copiedKind === "summoner" ? summonerIndex.get(Number(copiedId)) : undefined;
+        const item = copiedKind === "item" ? itemIndex.get(Number(copiedId)) : undefined;
+        if (copiedSpell) {
+          const copy = castSummonerSpell(copiedSpell, "attacker", action, sharedEventValues);
+          pre = addDamage(pre, copy.damage);
+          triggers.push(...copy.nodes);
+          formula += `; ${copiedSpell.name}: ${copiedSpell.coverageNote}`;
+        } else if (item) {
+          const { option, first, use, later } = copiedItem(item, source);
+          const using = { ...action, parameters: { ...action.parameters, ...(option ? { [option]: true } : {}) } };
+          for (const [event, programs] of [["scenario-start", first], ["action-start", use]] as const) {
+            const copy = executeEffectEvent(programs, runtime, eventContext(event, timestamp, using, undefined, true, attacker, defender, health, scenario, sharedEventValues));
+            pre = addDamage(pre, copy.damage);
+            triggers.push(...copy.nodes);
+          }
+          for (const program of later) if (!attackerPrograms.some(({ id }) => id === program.id)) attackerPrograms.push(program);
+          formula += `; ${item.name} is used`;
+        }
       }
     }
 
@@ -907,8 +1011,9 @@ export function simulate(
 
     steps.push({
       id: action.id,
+      ...(action.causedBy ? { causedBy: action.causedBy } : {}),
       timestamp,
-      label: action.label ?? definition?.label ?? (action.kind === "wait" ? "Wait" : action.key),
+      label: action.caster === "defender" ? `Target's ${action.label ?? action.key}` : action.label ?? definition?.label ?? (action.kind === "wait" ? "Wait" : action.key),
       preMitigation: pre,
       postMitigation: post,
       shieldAbsorbed: absorbed,

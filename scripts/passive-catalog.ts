@@ -1,6 +1,6 @@
 import {
   afterCast, afterwards, aside, at, avoid, belowOwnHealth, between, bonus, burn, byRank, cooldown, cooldownOf, cooldownShare, critMultiplier, critShare, custom, during, enter, entered, event, everyHits, finisher, gain, guard, handled, inWords, lateHit, remember, literal, markRefresh, summon, opening, missingHealth, multiplier, notPicked, onTicks, pets, picked, product, recharge, repeatDealt, replaceAttack, settingId, shred, sleep, soften, stat, state, sum, sureCritical, untouchable,
-  type PassiveContext, type PassiveFragment,
+  slotIs, wounding, type PassiveContext, type PassiveFragment,
 } from "./passive-effects.ts";
 import { laterPlants, laterStackShare, melRefund, secondHalfAfter, trophies, wikiDurations } from "./wiki-values.ts";
 import type { EffectCondition, EffectOperation } from "../src/domain/model.ts";
@@ -230,7 +230,7 @@ export const passiveCatalog: Record<string, PassiveFragment[]> = {
       triggers: at(context, "renew", ["R"], 30, [{ type: "consume-state", key: "multiplier-held", scope: "participant", label: `${context.name} Ready Again` }], [picked(settingId(context, "Shadow Assassin"))]) })),
     multiplier("KaynAssBonusDamage", { label: "Shadow Assassin", within: "PAmpDurationAss", as: "magic", oncePerCombo: true, setting: { label: "Shadow Assassin", description: "Has taken the assassin form." } }),
   ],
-  142: [afterCast("PassiveDamage")],
+  142: [afterCast("PassiveDamage", { within: wikiDurations["champion:142:P"].seconds, usedBy: ["attack", "W"] })],
   143: [pets("PlantDamage", { label: "Plants", description: "Plants in range of the target.", max: 8, type: "magic", speed: (context) => context.value("pet.zyrathornplant:AttackSpeed"),
     count: (_, picked) => sum({ type: "clamp", node: picked, min: 0, max: 1 }, product(literal(laterPlants.share), { type: "max", nodes: [literal(0), sum(picked, literal(-1))] })),
     boost: { on: ["R"], lasts: "PlantDuration", by: (context) => product(context.value("!spell.ZyraR:EnragePlantsBonusDamage"), literal(0.01)) } })],
@@ -570,7 +570,12 @@ export const abilityStateCatalog: Record<string, PassiveFragment[]> = {
   "23:E": [recharge(["E"], "ChampCDRefund", { times: () => critShare })],
   "25:E": [guard("TotalShieldStrength", { setting: used, lasts: "ShieldDuration", against: "magic" })],
   "26:W": [recharge(["Q", "E"], "CooldownReduction", { on: ["cast:W"] })],
-  "27:R": [gain("abilityPower", "StatAmount", { on: ["cast:R"], within: "Duration" }), ...(["armor", "magicResist"] as const).map((key) => gain(key, "StatAmount", { within: "Duration", setting: used }))],
+  "27:R": [gain("abilityPower", "StatAmount", { on: ["cast:R"], within: "Duration" }), ...(["armor", "magicResist"] as const).map((key) => gain(key, "StatAmount", { within: "Duration", setting: used })),
+    custom((context) => ({ summary: "Wounds: Poison Trail also lowers healing while the potion lasts", template: "limited-attack-state", triggers: at(context, "potion", ["cast:R"], 10, [{ type: "set-state", key: "potion", scope: "participant", value: literal(1), duration: context.time("Duration"), label: "Insanity Potion Active" }]) })),
+    wounding({ after: (context) => [slotIs(context, "Q"), { type: "state-active", key: "potion", scope: "participant" }], says: "after Poison Trail damage" })],
+  "55:R": [wounding({ after: (context) => [slotIs(context, "R")], says: "after every dagger" })],
+  // The target is assumed to stay on the ground that the arrows cover.
+  "110:E": [wounding({ after: (context) => [slotIs(context, "E")], lasts: "GroundDuration", says: "while the target stays on the covered ground" })],
   "28:W": [
     custom((context) => ({ summary: `${context.name}: marks the target`, template: "mark-and-consume", triggers: at(context, "allure", ["cast:W"], 10, [{ type: "set-state", key: "allure", value: literal(1), duration: context.time("BuffDuration"), label: `${context.name} Active` }]) })),
     // The hit that breaks the mark already meets the lower magic resist.

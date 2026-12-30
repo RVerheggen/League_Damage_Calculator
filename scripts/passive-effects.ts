@@ -14,7 +14,7 @@ import { stackThenProc } from "./effect-templates.ts";
 type Count = string | RegExp | number;
 type Time = Count;
 /** "attack" is the hit itself, "onHit" also follows abilities that apply on-hit effects, a letter is one ability. */
-export type Moment = "attack" | "onHit" | "ability" | "disable" | "step" | "cast" | "Q" | "W" | "E" | "R" | "cast:Q" | "cast:W" | "cast:E" | "cast:R";
+export type Moment = "attack" | "onHit" | "ability" | "summon" | "disable" | "step" | "cast" | "Q" | "W" | "E" | "R" | "cast:Q" | "cast:W" | "cast:E" | "cast:R";
 type When = {
   on?: Moment[];
   /** A switch per combo step for something the calculator cannot know, such as attacking from behind. */
@@ -69,12 +69,13 @@ const moments = (on: Moment[]): Array<{ event: EffectEvent; key?: string }> => o
   if (entry === "attack") return { event: "basic-attack-hit" };
   if (entry === "onHit") return { event: "on-hit" };
   if (entry === "ability") return { event: "ability-hit" };
+  if (entry === "summon") return { event: "summon-hit" };
   if (entry === "disable") return { event: "crowd-control-hit" };
   if (entry === "step") return { event: "action-start" };
   if (entry.startsWith("cast")) return { event: "cast", key: entry.split(":")[1] };
   return { event: "ability-hit", key: entry };
 });
-const actionKeys = (on: Moment[]) => [...new Set(on.flatMap((entry) => entry === "attack" || entry === "onHit" ? ["AA"] : entry === "step" ? ["AA", "Q", "W", "E", "R"] : entry === "ability" || entry === "cast" || entry === "disable" ? ["Q", "W", "E", "R"] : [entry.split(":").at(-1)!]))];
+const actionKeys = (on: Moment[]) => [...new Set(on.filter((entry) => entry !== "summon").flatMap((entry) => entry === "attack" || entry === "onHit" ? ["AA"] : entry === "step" ? ["AA", "Q", "W", "E", "R"] : entry === "ability" || entry === "cast" || entry === "disable" ? ["Q", "W", "E", "R"] : [entry.split(":").at(-1)!]))];
 const named = (context: Pick<PassiveContext, "name">, label: string) => label.replace("{name}", context.name);
 export const settingId = (context: Pick<PassiveContext, "key" | "name">, label: string) => `${context.key}:${pascal(named(context, label))}`;
 const isAbility = (key: string) => key.startsWith("champion:");
@@ -508,12 +509,12 @@ export const finisher = (amount: (context: PassiveContext) => FormulaNode, optio
  * Pets that attack on their own once the champion has hit the target. Their hits between two steps
  * are counted at the start of the next step. The first comes one attack after the fight starts.
  */
-export const pets = (damage: string, options: { label: string; description: string; max: Count; start?: number; type: DamageType; speed: (context: PassiveContext) => FormulaNode; count?: (context: PassiveContext, chosen: FormulaNode) => FormulaNode; boost?: { on: Moment[]; lasts: Time; by: string } }): PassiveFragment => ({ build: (context) => {
+export const pets = (damage: string, options: { label: string; description: string; max: Count; start?: number; type: DamageType; speed: (context: PassiveContext) => FormulaNode; count?: (context: PassiveContext, chosen: FormulaNode) => FormulaNode; startOn?: Moment[]; boost?: { on: Moment[]; lasts: Time; by: string | ((context: PassiveContext) => FormulaNode) } }): PassiveFragment => ({ build: (context) => {
   const id = settingId(context, options.label);
   const chosen: FormulaNode = { type: "input", key: id, fallback: options.start ?? 0 };
   const count = options.count ? options.count(context, chosen) : chosen;
   const whole: FormulaNode = { type: "floor", node: state("pet-clock") };
-  const boosted = options.boost ? sum(literal(1), product(sum(context.value(options.boost.by), literal(-1)), { type: "clamp", node: state("pet-boost"), min: 0, max: 1 })) : null;
+  const boosted = options.boost ? sum(literal(1), product(sum(typeof options.boost.by === "string" ? context.value(options.boost.by) : options.boost.by(context), literal(-1)), { type: "clamp", node: state("pet-boost"), min: 0, max: 1 })) : null;
   const single = context.value(damage);
   const active: EffectCondition = { type: "state-active", key: "pets-active" };
   const raw = (name: string, priority: number, conditions: EffectCondition[], operations: EffectOperation[]): EffectTriggerDefinition => ({ id: `${context.key}:${name}`, event: "time-advanced", priority, conditions, operations });
@@ -526,9 +527,35 @@ export const pets = (damage: string, options: { label: string; description: stri
         context.hit(options.label, options.type, product(whole, count, single, ...(boosted ? [boosted] : []))),
         { type: "set-state", key: "pet-clock", value: sum(state("pet-clock"), product(whole, literal(-1))), label: `${options.label} Attack Timer` },
       ]),
-      ...at(context, "pets-start", ["attack", "ability"], 40, [{ type: "set-state", key: "pets-active", value: literal(1), label: `${options.label} Active` }], [{ type: "state-inactive", key: "pets-active" }]),
+      ...at(context, "pets-start", ["attack", "ability", ...(options.startOn ?? [])], 40, [{ type: "set-state", key: "pets-active", value: literal(1), label: `${options.label} Active` }], [{ type: "state-inactive", key: "pets-active" }]),
       ...(options.boost ? at(context, "pets-boost", options.boost.on, 10, [{ type: "set-state", key: "pet-boost", value: literal(1), duration: context.time(options.boost.lasts), label: `${options.label} Boost` }]) : []),
     ],
+  };
+} });
+
+/** A pet or clone that an ability calls. It attacks on its own until the last step, unless the switch on that step is off. */
+export const summon = (options: {
+  key: string; label: string; type: DamageType; damage: (context: PassiveContext) => FormulaNode;
+  /** Attacks per second. */
+  rate: (context: PassiveContext) => FormulaNode;
+  after?: (context: PassiveContext) => FormulaNode; lasts?: Time | ((context: PassiveContext) => FormulaNode); onHit?: (context: PassiveContext) => FormulaNode; copies?: boolean; basic?: boolean; pausedBy?: string;
+  /** How many of them hit the target, instead of a plain switch. */
+  count?: { label: string; max: Count };
+  also?: (context: PassiveContext) => EffectOperation[];
+}): PassiveFragment => ({ build: (context) => {
+  const single = options.damage(context);
+  const id = optionId(options.count?.label ?? `${options.label} Attacks`);
+  const max = options.count ? context.number(options.count.max) : 0;
+  const formula = options.count ? product(single, { type: "input", key: id, fallback: max }) : single;
+  const definition: ActionParameterDefinition = options.count ? { id, type: "number", label: options.count.label, min: 0, max, step: 1, defaultValue: max } : { id, type: "boolean", label: `${options.label} Attacks`, defaultValue: true };
+  return {
+    summary: `${options.label}: ${describeFormula(single)} per hit, attacking on its own until the last step`, template: "automatic-attack-sequence",
+    parameters: [{ on: [context.key.split(":").at(-1)!], definition }],
+    triggers: at(context, `summon-${options.key}`, ownCast(context), 30, [{
+      type: "summon", key: options.key, label: options.label, damageType: options.type, formula, formulaLabel: describeFormula(single), rate: options.rate(context),
+      ...(options.after ? { delay: options.after(context) } : {}), ...(options.lasts === undefined ? {} : { duration: typeof options.lasts === "function" ? options.lasts(context) : context.time(options.lasts) }), ...(options.onHit ? { onHit: options.onHit(context) } : {}),
+      ...(options.copies ? { copies: true } : {}), ...(options.basic ? { basic: true } : {}), ...(options.pausedBy ? { pausedBy: options.pausedBy } : {}),
+    }, ...(options.also?.(context) ?? [])], [notPicked(id, options.count ? 0 : false)]),
   };
 } });
 
@@ -600,7 +627,7 @@ export const markRefresh = (key: "Q" | "W" | "E" | "R", marks: Array<{ on: Momen
 export const afterwards = (fragment: PassiveFragment): PassiveFragment => "build" in fragment ? { ...fragment, build: (context) => {
   const part = fragment.build(context);
   return { ...part, triggers: part.triggers.flatMap((trigger): EffectTriggerDefinition[] => {
-    if (!["basic-attack-hit", "on-hit", "ability-hit"].includes(trigger.event)) return [trigger];
+    if (!["basic-attack-hit", "on-hit", "ability-hit", "summon-hit"].includes(trigger.event)) return [trigger];
     const key = `landed-${trigger.id.split(":").slice(3).join("-")}`;
     return [
       { ...trigger, operations: [{ type: "set-state", key, value: literal(1), label: `${context.name} Landed` }] },

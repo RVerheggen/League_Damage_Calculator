@@ -33,6 +33,7 @@ import {
   executeEffectEvent,
   expireRuntimeState,
   fadeRuntimeShields,
+  readySummonAttack,
   applyRuntimeDamageModifiers,
   applyRuntimeDamageTaken,
   applyRuntimeFlatReduction,
@@ -530,8 +531,16 @@ export function simulate(
     return left;
   };
 
-  const resolveScheduledPackets = (until: number) => {
+  const statsAt = (at: number) => ({
+    attacker: applyRuntimeStatModifiers(baseAttacker, runtime, "attacker", at),
+    defender: applyRuntimeResistanceModifiers(applyRuntimeStatModifiers(baseDefender, runtime, "defender", at), runtime, "defender", at),
+  });
+  const withoutRunes = attackerPrograms.filter((program) => program.owner !== "rune");
+
+  /** Pets and clones only attack while the combo goes on. Damage that is already on its way still lands after it. */
+  const resolveScheduledPackets = (until: number, fighting = true) => {
     while (!finished()) {
+      if (fighting) readySummonAttack(runtime, until, statsAt, scenario.randomnessMode === "expected");
       const scheduled = runtime.scheduledPackets.filter((entry) => entry.executeAt <= until).sort((left, right) => left.executeAt - right.executeAt)[0];
       if (!scheduled) break;
       runtime.scheduledPackets = runtime.scheduledPackets.filter((entry) => entry !== scheduled);
@@ -541,7 +550,8 @@ export function simulate(
       const at = scheduled.executeAt;
       const { tick } = scheduled;
       const from = scheduled.from ?? "item";
-      const raw = tick ? tick.amount(health) : scheduled.raw;
+      const { strike } = scheduled;
+      let raw = tick ? tick.amount(health) : scheduled.raw;
       const reduced = (damage: DamageVector, source?: DamageOrigin) => mitigate(applyRuntimeFlatReduction(applyMultipliers(damage, runtime, at, source), runtime, "defender", scheduled.overTime), attacker, defender, runtime, at, source);
       const landed: StepTrigger[] = [];
       const run = (event: EffectEvent) => {
@@ -549,6 +559,16 @@ export function simulate(
         landed.push(...effects.nodes);
         return effects.onHitRepeats;
       };
+      if (strike) {
+        const land = (event: EffectEvent, programs: EffectProgramDefinition[], values: Record<string, number> = {}) => {
+          const effects = executeEffectEvent(programs, runtime, eventContext(event, at, strike.action, undefined, true, attacker, defender, health, scenario, { ranged: Boolean(attacker.ranged), ...values }));
+          landed.push(...effects.nodes);
+          return effects;
+        };
+        const hit = land("summon-hit", attackerPrograms);
+        if (hit.replacedAttack) raw = emptyDamage();
+        if (strike.onHit > 0 && !hit.withoutOnHit) land("on-hit", withoutRunes, { onHitStrength: strike.onHit });
+      }
       const shield = tick?.lands ? runtime.spellShields.defender : undefined;
       if (tick && shield) {
         delete runtime.spellShields.defender;
@@ -577,7 +597,7 @@ export function simulate(
       const pre = scheduled.settled ? raw : total([{ damage: raw, from: scheduled.from }, ...extra].map((part) => ({ from, damage: applyMultipliers(part.damage, runtime, at, part.from) })));
       let parts: DamagePart[] = scheduled.settled ? [{ damage: pre, from }] : [{ damage: reduced(raw, scheduled.from), from }, ...extra.map((part) => ({ ...part, damage: reduced(part.damage, part.from) }))];
       const effectNodes = landed.map((node) => resolveNodeMitigation(node, attacker, defender, runtime, at));
-      if (tick?.first) {
+      if (tick?.first || strike) {
         const blocked = afterBlocks(parts, runtime, at);
         parts = blocked.parts;
         effectNodes.push(...blocked.nodes);
@@ -593,7 +613,7 @@ export function simulate(
       }
       steps.push({
         id: scheduled.id,
-        ...(tick ? { causedBy: tick.action.id } : {}),
+        ...(tick ? { causedBy: tick.action.id } : strike?.action ? { causedBy: strike.action.id } : {}),
         timestamp: scheduled.executeAt,
         label: scheduled.label,
         preMitigation: pre,
@@ -602,7 +622,7 @@ export function simulate(
         healthDamage,
         targetHealth: health,
         overkill,
-        triggers: [{ source: scheduled.source, label: scheduled.label, kind: "damage", preMitigation: tick ? applyMultipliers(raw, runtime, at, scheduled.from) : pre, postMitigation: tick ? parts[0].damage : post, note: scheduled.note }, ...nodes],
+        triggers: [{ source: scheduled.source, label: scheduled.label, kind: "damage", preMitigation: tick || strike ? applyMultipliers(raw, runtime, at, scheduled.from) : pre, postMitigation: tick || strike ? parts[0].damage : post, note: scheduled.note }, ...nodes],
         warnings: [],
         formula: scheduled.note,
       });
@@ -874,7 +894,7 @@ export function simulate(
     resolveScheduledPackets(timestamp);
   }
 
-  while (scenario.settings.resolvePendingDamage && !finished() && runtime.scheduledPackets.length) resolveScheduledPackets(Math.max(...runtime.scheduledPackets.map((scheduled) => scheduled.executeAt)));
+  while (scenario.settings.resolvePendingDamage && !finished() && runtime.scheduledPackets.length) resolveScheduledPackets(Math.max(...runtime.scheduledPackets.map((scheduled) => scheduled.executeAt)), false);
 
   const totals = steps.reduce((total, step) => ({
     preMitigation: addDamage(total.preMitigation, step.preMitigation),

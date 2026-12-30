@@ -1,9 +1,10 @@
 import {
-  afterCast, afterwards, aside, at, avoid, belowOwnHealth, between, bonus, burn, byRank, cooldown, cooldownOf, cooldownShare, critMultiplier, critShare, custom, during, enter, entered, event, everyHits, finisher, gain, guard, handled, inWords, lateHit, remember, literal, markRefresh, missing, opening, missingHealth, multiplier, notPicked, onTicks, pets, picked, product, recharge, repeatDealt, replaceAttack, settingId, shred, sleep, soften, stat, state, sum, sureCritical, untouchable,
+  afterCast, afterwards, aside, at, avoid, belowOwnHealth, between, bonus, burn, byRank, cooldown, cooldownOf, cooldownShare, critMultiplier, critShare, custom, during, enter, entered, event, everyHits, finisher, gain, guard, handled, inWords, lateHit, remember, literal, markRefresh, summon, missing, opening, missingHealth, multiplier, notPicked, onTicks, pets, picked, product, recharge, repeatDealt, replaceAttack, settingId, shred, sleep, soften, stat, state, sum, sureCritical, untouchable,
   type PassiveContext, type PassiveFragment,
 } from "./passive-effects.ts";
-import { laterStackShare, melRefund, secondHalfAfter, trophies, wikiDurations } from "./wiki-values.ts";
+import { laterPlants, laterStackShare, melRefund, secondHalfAfter, trophies, wikiDurations } from "./wiki-values.ts";
 import type { EffectCondition } from "../src/domain/model.ts";
+import { describeFormula } from "../src/domain/describe-formula.ts";
 import type { FormulaNode } from "../src/domain/formula.ts";
 
 const attackDamage = stat("totalAttackDamage");
@@ -152,7 +153,8 @@ export const passiveCatalog: Record<string, PassiveFragment[]> = {
   ],
   81: [gain("attackSpeed", "AttackSpeedPerStack", { on: ["ability"], stacks: "MaxStacks", within: "StackDuration" })],
   82: [bonus("BonusAPAuto"), burn("AuraDamagePerStack + PercentHealthForAura%max", { label: "Darkness Rise", on: ["attack", "Q", "E"], over: "CombatTrackingDuration", perSecond: true, from: "MaximumStacks", type: "magic" })],
-  83: [pets("YorickPassiveGhoulDamage", { label: "Mist Walkers", description: "Mist Walkers next to the target.", max: "YorickPassiveGhoulMax", type: "physical", speed: (context) => product(context.value("pet.yorickghoulmelee:AttackSpeed"), sum(literal(1), context.value("BonusAttackSpeed"))) })],
+  83: [pets("YorickPassiveGhoulDamage", { label: "Mist Walkers", description: "Mist Walkers next to the target.", max: "YorickPassiveGhoulMax", type: "physical", speed: (context) => product(context.value("pet.yorickghoulmelee:AttackSpeed"), sum(literal(1), context.value("BonusAttackSpeed"))),
+    startOn: ["cast:R"], count: (context, picked) => ({ type: "min", nodes: [sum(picked, state("maiden-walkers")), literal(context.number("YorickPassiveGhoulMax"))] }) })],
   84: [bonus("Damage", { option: "Crossed the ring" })],
   90: [multiplier("DRPercent", { applies: "taken", reduces: true, fades: "LingerDuration", setting: { label: "Void Shift ready", description: "Has not taken damage recently.", startsOn: true, defensive: true } })],
   91: [everyHits("BleedDamage", { on: ["ability"], releaseOn: ["attack"], need: /max (\d) stacks/, within: "StackDuration", over: "BleedDuration" })],
@@ -229,7 +231,9 @@ export const passiveCatalog: Record<string, PassiveFragment[]> = {
     multiplier("KaynAssBonusDamage", { label: "Shadow Assassin", within: "PAmpDurationAss", as: "magic", oncePerCombo: true, setting: { label: "Shadow Assassin", description: "Has taken the assassin form." } }),
   ],
   142: [afterCast("PassiveDamage")],
-  143: [pets("PlantDamage", { label: "Plants", description: "Plants in range of the target.", max: 8, type: "magic", speed: (context) => context.value("pet.zyrathornplant:AttackSpeed") })],
+  143: [pets("PlantDamage", { label: "Plants", description: "Plants in range of the target.", max: 8, type: "magic", speed: (context) => context.value("pet.zyrathornplant:AttackSpeed"),
+    count: (_, picked) => sum({ type: "clamp", node: picked, min: 0, max: 1 }, product(literal(laterPlants.share), { type: "max", nodes: [literal(0), sum(picked, literal(-1))] })),
+    boost: { on: ["R"], lasts: "PlantDuration", by: (context) => product(context.value("!spell.ZyraR:EnragePlantsBonusDamage"), literal(0.01)) } })],
   145: [custom((context) => {
     const full = context.number("PMaxStacks");
     const bonusDamage = sum(context.value("PBaseDamage"), product(context.value("PCurrentPerStackDamage"), state("plasma")));
@@ -614,9 +618,21 @@ export const abilityStateCatalog: Record<string, PassiveFragment[]> = {
   "62:Q": [
     afterwards(shred("armor", "ArmorShredPercent", "ShredDuration", { on: ["attack"], when: [active("charges-main")] })),
     afterCast("BonusDamageTT", { within: "BuffDuration" }),
-    recharge(["Q"], "CooldownDecrease", { on: ["attack", "ability"] }),
-    missing("The hits of the clone are not included."),
+    recharge(["Q"], "CooldownDecrease", { on: ["attack", "ability", "summon"] }),
+    // The clone gets the same empowered attack, and its attack is ready at once.
+    afterwards(shred("armor", "ArmorShredPercent", "ShredDuration", { on: ["summon"], when: [active("clone-empowered")] })),
+    custom((context) => {
+      const damage = product(state("clone-share"), context.value("BonusDamageTT"));
+      return { summary: `Clone: ${describeFormula(damage)}`, template: "limited-attack-state", triggers: [
+        ...at(context, "clone-ready", ["cast:Q"], 12, [{ type: "set-state", key: "clone-empowered", value: literal(1), duration: context.time("BuffDuration"), label: "Clone Armed" }, { type: "hurry-summon", key: "clone", label: "Clone Attack" }], [{ ...active("clone-share"), scope: "participant" }]),
+        ...at(context, "clone-hit", ["summon"], 20, [context.hit(`${context.name} - Clone`, "physical", damage), { type: "consume-state", key: "clone-empowered", label: "Clone Attack Used" }], [active("clone-empowered")]),
+      ] };
+    }),
   ],
+  "62:W": [summon({
+    key: "clone", label: "Clone", type: "physical", damage: (context) => product(context.value("CloneDamageMod"), attackDamage), rate: () => stat("attackSpeed"), lasts: "CloneDuration", copies: true, pausedBy: "clone-spins",
+    also: (context) => [{ type: "set-state", key: "clone-share", scope: "participant", value: context.value("CloneDamageMod"), duration: context.time("CloneDuration"), label: "Clone Active" }],
+  })],
   "62:E": [gain("attackSpeed", "AttackSpeed", { on: ["cast:E"], within: "AttackSpeedDuration" })],
   "64:W": [guard("ShieldAmount", { setting: used, lasts: "ShieldDuration" })],
   "68:W": [guard("TotalShield", { setting: used, lasts: "ShieldDuration" }), guard("EmpoweredShield", { setting: { ...used, label: "{name} in the Danger Zone", description: "The stronger version. Turn on only one of the two." }, lasts: "ShieldDuration" })],
@@ -654,7 +670,17 @@ export const abilityStateCatalog: Record<string, PassiveFragment[]> = {
   ],
   "82:E": [gain("percentMagicPen", "MagicPen")],
   "83:Q": [afterCast("BonusDamage", { within: "BuffDuration" }), handled("Set the number of Mist Walkers on the champion.")],
-  "83:R": [bonus("RMarkDamagePercent%max", { on: ["attack", "ability"], option: "Marked by the Maiden" }), missing("The own attacks of the Maiden are not included.")],
+  "83:R": [
+    summon({
+      key: "maiden", label: "Maiden of the Mist", type: "magic", damage: (context) => context.value("YorickBigGhoulDamage"), rate: (context) => context.value("pet.yorickbigghoul:AttackSpeed"), after: (context) => context.value("RSummonDelay"),
+    }),
+    // They join the Mist Walkers that are already there, up to the maximum.
+    custom((context) => ({
+      summary: `Mist Walkers: ${describeFormula(context.value("RGhoulNumbers"))} more`, template: "automatic-attack-sequence",
+      triggers: at(context, "walkers", ["cast:R"], 12, [{ type: "set-state", key: "maiden-walkers", scope: "participant", value: context.value("RGhoulNumbers"), label: "Mist Walkers" }]),
+    })),
+    everyHits("RMarkDamagePercent%max", { label: "Touch of the Maiden", need: 1, on: ["summon"], releaseOn: ["attack", "E"] }),
+  ],
   "85:W": [everyHits((context) => between(context.value("TotalDamagePassive"), context.value("TotalDamagePassiveCrit"), critShare, "critical strike"), { type: "magic", need: /Every (\d)th Attack/i })],
   "85:E": [gain("attackSpeed", "TotalAS", { on: ["cast:E"], within: "DurationAfterBall" })],
   "85:R": [...(["armor", "magicResist"] as const).map((key) => gain(key, "KennenRDefenses", { within: "KennenRDuration", setting: used }))],
@@ -855,6 +881,23 @@ export const abilityStateCatalog: Record<string, PassiveFragment[]> = {
   "421:Q": [afterCast("TotalDamageTooltip", { gives: /next (\d) Attacks/, within: "BuffDuration", refreshes: true, critical: true, attackSpeed: "AttackSpeed", castWhen: [notPicked("form", "burrowed")] })],
   "420:R": [during("Duration", recharge(["W"], (context) => sum(cooldownOf("W"), negative("spell.IllaoiW:CooldownDuringR")(context)), { on: ["cast:W"], says: "W has a short fixed cooldown after Leap of Faith" }))],
   "421:R": [recharge(["E"], cooldownShare("E"), { on: ["R"], says: "E is ready again" })],
+  "427:R": [
+    summon({
+      key: "daisy", label: "Daisy", type: "physical", damage: (context) => context.value("TotalDaisyAD"), lasts: "DaisyDuration", basic: true, onHit: () => literal(1),
+      rate: (context) => product(context.value("pet.ivernminion:AttackSpeed"), sum(literal(1), product(context.value("!DaisyAS"), literal(0.01)))),
+    }),
+    // Every third attack is a shockwave instead, but not again within its cooldown.
+    custom((context) => {
+      const damage = context.value("TotalShockwaveDamage");
+      return { summary: `Daisy Smash: ${describeFormula(damage)} on every third attack`, template: "stacking-proc", triggers: [
+        ...at(context, "slam-count", ["summon"], 10, [{ type: "increment-state", key: "slam", amount: literal(1), maximum: literal(3), label: "Daisy Smash Stacks" }]),
+        ...at(context, "slam", ["summon"], 20, [
+          { type: "replace-attack", label: "Daisy Smash", formulaLabel: "The shockwave takes the place of the attack", parts: [], withoutOnHit: true }, context.hit("Daisy Smash", "magic", damage),
+          { type: "consume-state", key: "slam", label: "Daisy Smash Used" }, { type: "set-state", key: "slam-wait", value: literal(1), duration: context.time("ShockwaveCD"), label: "Daisy Smash Cooldown" },
+        ], [{ type: "state-value", key: "slam", operator: "gte", value: 3 }, { type: "state-inactive", key: "slam-wait" }]),
+      ] };
+    }),
+  ],
   "427:W": [bonus("TotalDamage", { option: "In brush" })],
   "427:E": [guard("TotalShield", { setting: used, lasts: "ShieldDuration" })],
   "429:W": [bonus("MaxHealthDamage%max", { option: "Oathsworn attacked it too", cooldown: "PerTargetCooldown" })],
@@ -1029,6 +1072,12 @@ export const abilityStateCatalog: Record<string, PassiveFragment[]> = {
     reduction("MagicDamageReduction", "MaxChargeDuration", { damage: "magic" }), reduction("PhysicalDamageReduction", "MaxChargeDuration", { damage: "physical" }),
   ],
   "30:E": [aside("The passive part only restores mana.")],
+  "35:R": [
+    summon({
+      key: "clone", label: "Clone", type: "physical", damage: (context) => product(context.value("CloneAADamagePercent"), attackDamage), rate: () => stat("attackSpeed"), lasts: () => chosen("seconds", 0), copies: true, onHit: (context) => context.value("CloneAADamagePercent"),
+    }),
+    summon({ key: "boxes", label: "Mini Boxes", type: "magic", damage: (context) => context.value("STDamage"), rate: (context) => context.value("pet.shacobox:AttackSpeed"), after: () => chosen("seconds", 0), lasts: "BoxLifetime", count: { label: "Boxes that hit", max: 3 } }),
+  ],
   "35:W": [aside("Besides the damage it only scares enemies. The extra damage is for monsters.")],
   "35:E": [aside("The passive part only slows.")],
   "350:Q": [aside("The bonus damage on attacks is for an ally.")],
@@ -1107,7 +1156,14 @@ export const abilityStateCatalog: Record<string, PassiveFragment[]> = {
   })),
   "58:E": [shred("armor", "EnragedArmorShred", "ShredTimer", { after: true, when: [picked("cast", "recast"), picked("fury")] })],
   "6:W": [aside("The passive part only decides which enemy is shot first.")],
-  "62:R": [aside("Besides the damage it only knocks up and changes move speed.")],
+  "62:R": [custom((context) => {
+    const damage = product(state("clone-share"), context.value("TotalDamageTT + =PercentHPDamageTT%max"));
+    const [lasts, every] = [context.number("SpinDuration"), context.number("SecondsPerTick")];
+    return { summary: `Clone: ${describeFormula(damage)}`, template: "limited-attack-state", triggers: at(context, "clone-spin", ["R"], 20, [
+      { type: "schedule-damage", label: `${context.name} - Clone`, damageType: "physical", formula: damage, formulaLabel: describeFormula(damage), delay: literal(every), tickCount: literal(Math.round(lasts / every)), tickInterval: literal(every) },
+      { type: "set-state", key: "clone-spins", scope: "participant", value: literal(1), duration: literal(lasts), label: "Clone Cyclone Active" },
+    ], [{ ...active("clone-share"), scope: "participant" }]) };
+  }), aside("Besides the damage it only knocks up and changes move speed.")],
   "68:E": [
     custom((context) => ({ summary: `${context.name} Hits: a second hit lowers more magic resist`, template: "resistance-modifier", triggers: [{ id: `${context.key}:harpoon`, event: "after-damage", priority: 11, conditions: [{ type: "hit", value: true }, { type: "source-id", value: context.key }],
       operations: [{ type: "increment-state", key: "harpoons", amount: literal(1), maximum: literal(2), duration: context.time("ShredDuration"), label: `${context.name} Hits` }] }] })),
@@ -1195,7 +1251,7 @@ export const abilityStateCatalog: Record<string, PassiveFragment[]> = {
 /** Abilities that only have a passive part, so they cannot be a step in the combo. */
 export const abilitiesNeverCast: ReadonlySet<string> = new Set(["4:E", "17:E", "240:W", "254:W", "523:E"]);
 /** Pets with a character record of their own. */
-export const petRecords: Record<number, string[]> = { 83: ["yorickghoulmelee"], 143: ["zyrathornplant"] };
+export const petRecords: Record<number, string[]> = { 35: ["shacobox"], 83: ["yorickghoulmelee", "yorickbigghoul"], 143: ["zyrathornplant"], 427: ["ivernminion"] };
 
 const control = "It only stuns, slows or moves.";
 const heals = "It only restores health or mana.";

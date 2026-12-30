@@ -2,15 +2,15 @@
   "schemaVersion": 3,
   "patch": "16.24",
   "gameVersion": "16.24.8469498+branch.releases-16-24.content.release",
-  "generatedAt": "2026-12-30T16:53:38.096Z",
+  "generatedAt": "2026-12-30T17:54:03.732Z",
   "locale": "en_US",
   "championCount": 173,
   "itemCount": 226,
   "runeCount": 69,
   "spellCoverage": {
-    "modeled": 592,
-    "partial": 22,
-    "out-of-scope": 78
+    "modeled": 598,
+    "partial": 17,
+    "out-of-scope": 77
   },
   "unsupportedSpells": [],
   "itemCoverage": {
@@ -23,33 +23,33 @@
     "out-of-scope": 26
   },
   "championSourceCoverage": {
-    "out-of-scope": 131,
-    "modeled": 712,
-    "partial": 22
+    "out-of-scope": 130,
+    "modeled": 718,
+    "partial": 17
   },
   "reviewedChampionSourceCount": 865,
   "unreviewedChampionSourceCount": 0,
   "reviewDisposition": {
-    "out-of-scope": 198,
-    "template": 1116,
-    "custom": 37
+    "out-of-scope": 197,
+    "template": 1125,
+    "custom": 32
   },
   "effectFamilies": {
-    "direct-damage": 488,
+    "direct-damage": 487,
     "shield-with-lockout": 64,
     "timed-stat-modifier": 187,
-    "resistance-modifier": 26,
+    "resistance-modifier": 27,
     "cooldown-modifier": 52,
     "attack-cycle": 11,
     "conditional-amplifier": 41,
-    "limited-attack-state": 81,
-    "stacking-proc": 30,
-    "on-hit": 73,
+    "limited-attack-state": 83,
+    "stacking-proc": 31,
+    "on-hit": 72,
     "scheduled-damage": 17,
     "timed-on-hit": 9,
     "arm-next-hit": 18,
-    "mark-and-consume": 14,
-    "automatic-attack-sequence": 3,
+    "mark-and-consume": 15,
+    "automatic-attack-sequence": 9,
     "multi-hit-action": 2
   },
   "unknownCalculationParts": {
@@ -969,6 +969,10 @@
       "sha256": "4e695ef7321b280d55bdcbb78d16b3c43e8a0ebaa8a13c6672a103e54cfb2663"
     },
     {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/shacobox/shacobox.bin.json",
+      "sha256": "e907dc02f2e5f73ae6ebf9e4fc2e0925344bc21569107e8e449a29b4dfe286cc"
+    },
+    {
       "url": "https://raw.communitydragon.org/16.24/game/data/characters/drmundo/drmundo.bin.json",
       "sha256": "257a8f0362f0be38547c3d15d964caae1d3a2f40264140749f49c53e22d5b677"
     },
@@ -1127,6 +1131,10 @@
     {
       "url": "https://raw.communitydragon.org/16.24/game/data/characters/yorickghoulmelee/yorickghoulmelee.bin.json",
       "sha256": "f7b1e33a04fb161df26b2c7f4315d834ab4a013ae04b75c322f635363aaab781"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/yorickbigghoul/yorickbigghoul.bin.json",
+      "sha256": "ece17b37885ce41896f1cac2812c70975a47d5af26608f9849d20bdab906e7bc"
     },
     {
       "url": "https://raw.communitydragon.org/16.24/game/data/characters/akali/akali.bin.json",
@@ -1415,6 +1423,10 @@
     {
       "url": "https://raw.communitydragon.org/16.24/game/data/characters/ivern/ivern.bin.json",
       "sha256": "6806a0bb20cc581fd7314e4de0dda0450b77f251f274bd4fe6801ae0cad136aa"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.24/game/data/characters/ivernminion/ivernminion.bin.json",
+      "sha256": "2acf482f3bd60e21944cb0d4e96a2f1807862e0ff28eb3ad9a5fdfad1e4eaf0c"
     },
     {
       "url": "https://raw.communitydragon.org/16.24/game/data/characters/kalista/kalista.bin.json",

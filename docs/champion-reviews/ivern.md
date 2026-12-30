@@ -106,7 +106,7 @@ All damage parts come from the patch data.
 
 ## R - Daisy!
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: bb00d9f8dd55a404631788434a9663feb762e7e682d19de3ebb46c34c48a92d7
 
@@ -115,24 +115,24 @@ Description signature: bb00d9f8dd55a404631788434a9663feb762e7e682d19de3ebb46c34c
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Every hit of this ability can be chosen. Not included yet: The own attacks of Daisy are not included.
+Set "Daisy Attacks" on a combo step. All values come from the patch data. All values come from the patch data.
 
-### Daisy! Damage
+### Daisy
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
 - Coverage: modeled
-- Template or handler: direct-damage
-- Reason: Every hit of this ability can be chosen.
+- Template or handler: automatic-attack-sequence
+- Reason: Set "Daisy Attacks" on a combo step. All values come from the patch data.
 
-All damage parts come from the patch data.
+70 / 100 / 130 / 160 / 190 + 15% AP per hit, attacking on its own until the last step
 
-### Daisy! Other Effects
+### Daisy Smash
 
-- Relevance: attacker
-- Disposition: custom
-- Coverage: unsupported
-- Template or handler: champion:427:R:review-required
-- Reason: Not included yet: The own attacks of Daisy are not included.
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: stacking-proc
+- Reason: All values come from the patch data.
 
-The own attacks of Daisy are not included.
+90 / 140 / 190 / 240 / 290 + 50% AP on every third attack

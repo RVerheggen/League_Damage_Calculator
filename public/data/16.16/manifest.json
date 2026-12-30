@@ -2,15 +2,15 @@
   "schemaVersion": 3,
   "patch": "16.16",
   "gameVersion": "16.16.8049184+branch.releases-16-16.content.release",
-  "generatedAt": "2026-12-30T16:53:31.245Z",
+  "generatedAt": "2026-12-30T17:53:58.297Z",
   "locale": "en_US",
   "championCount": 173,
   "itemCount": 226,
   "runeCount": 69,
   "spellCoverage": {
-    "modeled": 589,
-    "partial": 25,
-    "out-of-scope": 78
+    "modeled": 595,
+    "partial": 20,
+    "out-of-scope": 77
   },
   "unsupportedSpells": [],
   "itemCoverage": {
@@ -24,33 +24,33 @@
     "out-of-scope": 26
   },
   "championSourceCoverage": {
-    "out-of-scope": 131,
-    "modeled": 709,
-    "partial": 25
+    "out-of-scope": 130,
+    "modeled": 715,
+    "partial": 20
   },
   "reviewedChampionSourceCount": 865,
   "unreviewedChampionSourceCount": 0,
   "reviewDisposition": {
-    "out-of-scope": 198,
-    "template": 1118,
-    "custom": 36
+    "out-of-scope": 197,
+    "template": 1127,
+    "custom": 31
   },
   "effectFamilies": {
-    "direct-damage": 490,
+    "direct-damage": 489,
     "shield-with-lockout": 64,
     "timed-stat-modifier": 187,
-    "resistance-modifier": 26,
+    "resistance-modifier": 27,
     "cooldown-modifier": 52,
     "attack-cycle": 11,
     "conditional-amplifier": 41,
-    "limited-attack-state": 81,
-    "stacking-proc": 30,
-    "on-hit": 73,
+    "limited-attack-state": 83,
+    "stacking-proc": 31,
+    "on-hit": 72,
     "scheduled-damage": 17,
     "timed-on-hit": 9,
     "arm-next-hit": 18,
-    "mark-and-consume": 14,
-    "automatic-attack-sequence": 3,
+    "mark-and-consume": 15,
+    "automatic-attack-sequence": 9,
     "multi-hit-action": 2
   },
   "unknownCalculationParts": {
@@ -404,6 +404,10 @@
     {
       "id": "champion:62:P",
       "name": "Wukong P - Stone Skin"
+    },
+    {
+      "id": "champion:62:W",
+      "name": "Wukong W - Warrior Trickster"
     },
     {
       "id": "champion:62:R",
@@ -1672,6 +1676,10 @@
       "sha256": "492194f377cc45fe49bb16dd1a5563b89864bd7cee31bc5360692862e73990bb"
     },
     {
+      "url": "https://raw.communitydragon.org/16.16/game/data/characters/shacobox/shacobox.bin.json",
+      "sha256": "e907dc02f2e5f73ae6ebf9e4fc2e0925344bc21569107e8e449a29b4dfe286cc"
+    },
+    {
       "url": "https://raw.communitydragon.org/16.16/game/data/characters/drmundo/drmundo.bin.json",
       "sha256": "df9fcf4f0128d5858381f91a15aa2eca6c9b15184ebbfe6a1082bf56c68cc572"
     },
@@ -1830,6 +1838,10 @@
     {
       "url": "https://raw.communitydragon.org/16.16/game/data/characters/yorickghoulmelee/yorickghoulmelee.bin.json",
       "sha256": "f7b1e33a04fb161df26b2c7f4315d834ab4a013ae04b75c322f635363aaab781"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.16/game/data/characters/yorickbigghoul/yorickbigghoul.bin.json",
+      "sha256": "ece17b37885ce41896f1cac2812c70975a47d5af26608f9849d20bdab906e7bc"
     },
     {
       "url": "https://raw.communitydragon.org/16.16/game/data/characters/akali/akali.bin.json",
@@ -2118,6 +2130,10 @@
     {
       "url": "https://raw.communitydragon.org/16.16/game/data/characters/ivern/ivern.bin.json",
       "sha256": "372dc98948951ffd93e262fc7b030719d4d19e5a3fbdf5eebd08070c64d1e57e"
+    },
+    {
+      "url": "https://raw.communitydragon.org/16.16/game/data/characters/ivernminion/ivernminion.bin.json",
+      "sha256": "2acf482f3bd60e21944cb0d4e96a2f1807862e0ff28eb3ad9a5fdfad1e4eaf0c"
     },
     {
       "url": "https://raw.communitydragon.org/16.16/game/data/characters/kalista/kalista.bin.json",

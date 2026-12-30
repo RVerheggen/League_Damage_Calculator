@@ -19,12 +19,12 @@ Schema 3 contains review records for all 865 primary champion sources:
 - 692 Q, W, E, and R sources
 - 865 reviewed sources
 - 0 unreviewed sources
-- 692 Modeled sources
-- 42 Partially Modeled sources
+- 718 Modeled sources
+- 17 Partially Modeled sources
 - 0 Unsupported sources
-- 131 Out Of Scope sources
+- 130 Out Of Scope sources
 
-Ability-only coverage is 572 Modeled, 42 Partially Modeled, 0 Unsupported, and 78 Out Of Scope. Passive coverage is 120 Modeled, 0 Partially Modeled, 0 Unsupported, and 53 Out Of Scope.
+Ability-only coverage is 598 Modeled, 17 Partially Modeled, 0 Unsupported, and 77 Out Of Scope. Passive coverage is 120 Modeled, 0 Partially Modeled, 0 Unsupported, and 53 Out Of Scope.
 
 Each generated record includes stable source IDs, attacker and defender relevance, template, custom, or out-of-scope disposition, exact retained behavior text, exclusions, a specific coverage reason, patch and source signatures, validation notes, and formula or value bindings where reviewed. A conservative record retains the full remaining behavior as Unsupported when it has not yet been split into executable components. Complete review coverage does not imply complete modeling coverage.
 
@@ -99,10 +99,9 @@ The runtime supports counters, refresh, consumption, expiry, buffs, debuffs, shi
 
 ## Abilities that stay Partially Modeled
 
-24 abilities are left. Each shows its own note in the app and on its review page. The main groups are:
+17 abilities are left. Each shows its own note in the app and on its review page. The main groups are:
 
-- Pets and clones that attack on their own: Shaco R, Ivern R, Yorick R, Zyra R, and the clone of Wukong Q.
-- Cooldowns that depend on another stat: Yasuo Q, Olaf Q, Veigar W, K'Sante Q, and Bel'Veth Q and W.
+- Cooldowns that depend on another stat: Olaf Q, Veigar W, K'Sante Q, and Bel'Veth Q and W.
 
 To check once the wiki can be read again:
 
@@ -127,6 +126,11 @@ To check once the wiki can be read again:
   - The cast that uses up Pantheon's stacks does not give a new one.
   - Each returning chakram of Aphelios adds less than the one before, from 16% down to 5%.
   - Pets start with the first hit of the combo and land their first attack one attack time later. Zyra's plants use the attack speed from their own record.
+  - Daisy, the Maiden of the Mist, the clones of Shaco and Wukong and Shaco's mini boxes start with their cast. They attack until the last step of the combo, so a wait at the end gives them more hits. A switch on the step turns their attacks off.
+  - Daisy and Shaco's clone apply on-hit effects of items and abilities, but no runes. Wukong's clone applies none, because the wiki does not say that it does.
+  - Every third attack of Daisy is her shockwave instead of a normal hit.
+  - Every plant of Zyra after the first deals half damage to the same target. That share comes from the wiki.
+  - The files give Shaco's boxes 1.359 attacks per second, the wiki 2. The files are used. The files also give the Maiden 1 second to appear, the wiki 1.5.
 
 ## Migrated reference behavior
 
@@ -234,7 +238,7 @@ These are component assignments, not counts of fully modeled sources.
 Rules taken from the wiki, in `scripts/wiki-values.ts`:
 
 - Plated Steelcaps, Armored Advance and Warden's Mail work on all basic attack damage. That includes abilities the game treats as attacks, such as Mystic Shot, but not on-hit effects or true damage. Warden's Mail blocks once per cast.
-- Left out of that list, because only a part of their damage counts: the follow-up attacks of Moonlight Vigil, the empowered Shield Vault, the attacks of Tibbers and Daisy, and the flurry of Daredevil Impulse.
+- Left out of that list, because only a part of their damage counts: the follow-up attacks of Moonlight Vigil, the empowered Shield Vault, the attacks of Tibbers, and the flurry of Daredevil Impulse.
 - The way back of Summon Aery has no fixed time, so the player enters it.
 - Shield of Molten Stone: the files give 5% + 2% block chance per 100 armor, the page 5% per 200 armor. The files are used.
 - Protoplasm Harness: the page gives no healing interval, so the healing comes in evenly.

@@ -104,7 +104,11 @@ export type ScheduledRuntimePacket = {
     lands?: EffectEvent[];
   };
   note: string;
+  /** One attack of a pet or clone. */
+  strike?: { action?: ComboAction; onHit: number };
 };
+
+type Summon = { operation: Extract<EffectOperation, { type: "summon" }>; program: EffectProgramDefinition; context: EffectEventContext; nextAt: number; endsAt: number; count: number };
 
 type RuntimeShield = { side: RuntimeSide; amount: number; damageType?: DamageType; expiresAt: number; fadesFrom?: number; label: string; source: StepTrigger["source"] };
 
@@ -115,6 +119,7 @@ export type EffectRuntimeState = {
   resistanceModifiers: Map<string, RuntimeResistanceModifier>;
   cooldownReadyAt: Record<string, number>;
   scheduledPackets: ScheduledRuntimePacket[];
+  summons: Map<string, Summon>;
   executes: Map<string, { side: RuntimeSide; label: string; amount: number; damageType?: DamageType; countShields: boolean; expiresAt: number; source: StepTrigger["source"] }>;
   /** The target's health right now, for amounts that are worked out at every hit. */
   targetHealth: { current: number; max: number; bonus: number };
@@ -179,6 +184,7 @@ export function createEffectRuntimeState(startingAttackerShield = 0, startingDef
     resistanceModifiers: new Map(),
     cooldownReadyAt: {},
     scheduledPackets: [],
+    summons: new Map(),
     executes: new Map(),
     targetHealth: { current: 0, max: 0, bonus: 0 },
     damageLog: [],
@@ -747,8 +753,55 @@ function executeOperation(
     nodes.push(stateNode(source, `${operation.label} Scheduled`, `${ticks} packet${ticks === 1 ? "" : "s"} will resolve over ${duration.toFixed(2)} seconds.`));
     return emptyDamage();
   }
+  if (operation.type === "summon") {
+    const from = context.timestamp + Math.max(0, operation.delay ? evaluate(operation.delay, state, program, context) : 0);
+    const rate = evaluate(operation.rate, state, program, context);
+    const seconds = operation.duration ? evaluate(operation.duration, state, program, context) : Number.POSITIVE_INFINITY;
+    if (rate <= 0) return emptyDamage();
+    state.summons.set(operation.key, { operation, program, context, nextAt: from + 1 / rate, endsAt: from + seconds, count: 0 });
+    nodes.push(stateNode(source, operation.label, `Attacks ${Number(rate.toFixed(3))} times per second${Number.isFinite(seconds) ? ` for ${Number(seconds.toFixed(2))} seconds` : ""}.`));
+    return emptyDamage();
+  }
+  if (operation.type === "hurry-summon") {
+    const summon = state.summons.get(operation.key);
+    if (!summon || context.timestamp > summon.endsAt) return emptyDamage();
+    summon.nextAt = Math.min(summon.nextAt, context.timestamp);
+    nodes.push(stateNode(source, operation.label, "It attacks right away."));
+    return emptyDamage();
+  }
   nodes.push(stateNode(source, operation.label, operation.description));
   return emptyDamage();
+}
+
+/** Turns the next attack of a pet or clone into damage, when it comes no later than `until` and before anything else that is waiting. */
+export function readySummonAttack(state: EffectRuntimeState, until: number, statsAt: (timestamp: number) => { attacker: ResolvedStats; defender: ResolvedStats }, averaged: boolean) {
+  for (;;) {
+    const [key, summon] = [...state.summons].sort((left, right) => left[1].nextAt - right[1].nextAt)[0] ?? [];
+    if (!key || !summon) return;
+    const at = summon.nextAt;
+    if (at > summon.endsAt + 1e-6) {
+      state.summons.delete(key);
+      continue;
+    }
+    if (at > until || state.scheduledPackets.some((entry) => entry.executeAt <= at)) return;
+    const { operation, program } = summon;
+    const stats = statsAt(at);
+    const context: EffectEventContext = { ...summon.context, ...stats, timestamp: at, targetCurrentHealth: state.targetHealth.current };
+    const pause = operation.pausedBy ? getStateValue(state, program, context, operation.pausedBy, "participant") : undefined;
+    if (pause) {
+      summon.nextAt = pause.expiresAt ?? Number.POSITIVE_INFINITY;
+      continue;
+    }
+    const critical = operation.copies && averaged ? 1 + Math.max(0, Math.min(100, stats.attacker.critChance)) / 100 * (stats.attacker.critDamage / 100 - 1) : 1;
+    summon.count += 1;
+    summon.nextAt = at + 1 / Math.max(0.01, evaluate(operation.rate, state, program, context));
+    state.scheduledPackets.push({
+      id: `${context.action?.id ?? program.id}:${key}:${summon.count}`, executeAt: at, label: operation.label, raw: packet(operation.damageType, Math.max(0, evaluate(operation.formula, state, program, context)) * critical),
+      source: triggerSource(program), from: operation.copies ? "attack" : operation.basic ? `basic ${damageSource(program)}` : damageSource(program), note: operation.formulaLabel,
+      strike: { action: context.action, onHit: operation.onHit ? evaluate(operation.onHit, state, program, context) : 0 },
+    });
+    return;
+  }
 }
 
 export function executeEffectEvent(

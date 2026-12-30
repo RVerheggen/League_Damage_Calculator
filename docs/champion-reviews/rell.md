@@ -47,7 +47,7 @@ Rell keeps what the steal takes
 
 ## Q - Shattering Strike
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: e69222cb198647ee45f2deea8d1da5493fc2a0167f7043e45e7ebe2eebda3250
 
@@ -56,7 +56,7 @@ Description signature: e69222cb198647ee45f2deea8d1da5493fc2a0167f7043e45e7ebe2ee
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Every hit of this ability can be chosen. Not included yet: It destroys shields before it deals damage. That is not included.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. All values come from the patch data.
 
 ### Shattering Strike Damage
 
@@ -64,19 +64,19 @@ Every hit of this ability can be chosen. Not included yet: It destroys shields b
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: Every hit of this ability can be chosen.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
 All damage parts come from the patch data.
 
-### Shattering Strike Other Effects
+### Shattering Strike
 
-- Relevance: attacker
-- Disposition: custom
-- Coverage: unsupported
-- Template or handler: champion:526:Q:review-required
-- Reason: Not included yet: It destroys shields before it deals damage. That is not included.
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: direct-damage
+- Reason: All values come from the patch data.
 
-It destroys shields before it deals damage. That is not included.
+destroys shields before it deals damage
 
 ## W - Ferromancy: Crash Down
 

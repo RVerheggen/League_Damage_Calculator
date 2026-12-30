@@ -56,7 +56,7 @@ type PartSource = PartOptions & HealthBand & {
   value: string;
   to?: string;
   by?: "charge" | { missingHealthFrom?: string | RegExp | number };
-  hits?: { option?: string; minus?: number; constant?: Count };
+  hits?: { option?: string; minus?: number; constant?: Count; /** Every other hit only, starting with the first or with the second. */ half?: "first" | "second" };
   /** Every further hit deals this share of the first hit more or less than the one before it. */
   grows?: string;
   fades?: string;
@@ -271,7 +271,7 @@ export function compileAbilityDamage(fragments: Fragment[], source: AbilitySourc
     const versions = new Map<string, number>();
     for (const { hits, when } of crits) {
       const version = (when ?? []).filter((condition) => typeof condition.values[0] === "string").map((condition) => `${condition.parameter}:${condition.values[0]}`).join();
-      versions.set(version, (versions.get(version) ?? 0) + (hits?.option ? parameters.find((entry) => entry.id === hits.option)?.max ?? OPEN_CRITS : 1) - (hits?.minus ?? 0));
+      versions.set(version, (versions.get(version) ?? 0) + (hits?.option ? parameters.find((entry) => entry.id === hits.option)?.max ?? OPEN_CRITS : 1) * (hits?.half ? 0.5 : 1) - (hits?.minus ?? 0));
     }
     const always = versions.get("") ?? 0;
     versions.delete("");
@@ -321,6 +321,7 @@ export function compileAbilityDamage(fragments: Fragment[], source: AbilitySourc
     const limit = part.hits?.option ? limits.get(part.hits.option) : undefined;
     const chosen: FormulaNode | undefined = part.hits?.option ? { type: "input", key: part.hits.option, ...(limit ? { fallback: Number.MAX_SAFE_INTEGER } : {}) } : undefined;
     const counted: FormulaNode | undefined = chosen && limit ? { type: "min", nodes: [chosen, limit] } : chosen;
+    const half = part.hits?.half;
     const change = part.grows ?? part.fades;
     // Hits that change by a fixed step are worth the average of the first and the last one.
     if (change && counted) formula = product(formula, sum(literal(1), product(literal(part.grows ? 0.5 : -0.5), value(change), sum(counted, literal(-1)))));
@@ -336,7 +337,7 @@ export function compileAbilityDamage(fragments: Fragment[], source: AbilitySourc
       ...(part.crit ? { crit: value(part.crit) } : {}),
       ...(onHit ? { onHit: part.onHitTo && position ? { type: "between", from: onHit, to: value(part.onHitTo), position, scale: "target missing health" } as FormulaNode : onHit } : {}),
       ...(part.rank ? { rankOf: part.rank.key, ...(part.rank.free ? { freeRanks: part.rank.free } : {}) } : {}),
-      ...(counted ? { hits: part.hits?.minus ? sum(counted, literal(-part.hits.minus)) : counted } : {}),
+      ...(counted ? { hits: half ? product(sum({ type: "floor", node: counted }, literal(half === "first" ? 1 : 0)), literal(0.5)) : part.hits?.minus ? sum(counted, literal(-part.hits.minus)) : counted } : {}),
       ...(over ? { over } : {}),
       ...(part.when?.length ? { when: part.when } : {}),
       ...(part.above ? { aboveHealth: health(part.above) } : {}),

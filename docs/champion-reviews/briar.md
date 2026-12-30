@@ -91,6 +91,16 @@ All values come from the patch data. The damage around the target only hits othe
 
 55 / 65 / 75 / 85 / 95%
 
+### Blood Frenzy / Snack Attack
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: All values come from the patch data.
+
+starts with W, and with R for the rest of the fight
+
 ### Blood Frenzy / Snack Attack - Snack Attack
 
 - Relevance: both
@@ -146,7 +156,7 @@ All damage parts come from the patch data.
 
 ## R - Certain Death
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 81aff8d25ae8698e882b861590030a600d429350e45f701f6386147075aab94c
 
@@ -155,7 +165,7 @@ Description signature: 81aff8d25ae8698e882b861590030a600d429350e45f701f638614707
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Every hit of this ability can be chosen. Not included yet: The Blood Frenzy it starts is not included, such as its attack speed. Set "Certain Death" on the champion. All values come from the patch data.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. Set "Certain Death" on the champion. All values come from the patch data.
 
 ### Certain Death Damage
 
@@ -163,19 +173,9 @@ Every hit of this ability can be chosen. Not included yet: The Blood Frenzy it s
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: Every hit of this ability can be chosen.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
 All damage parts come from the patch data.
-
-### Certain Death Other Effects
-
-- Relevance: attacker
-- Disposition: custom
-- Coverage: unsupported
-- Template or handler: champion:233:R:review-required
-- Reason: Not included yet: The Blood Frenzy it starts is not included, such as its attack speed.
-
-The Blood Frenzy it starts is not included, such as its attack speed.
 
 ### Certain Death Armor
 

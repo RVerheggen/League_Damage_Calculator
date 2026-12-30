@@ -13,7 +13,7 @@ Description signature: 4a9d59e9fce912e86b81dc6d0ff4710fb868606e161139f1f2a6c1b76
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-All values come from the patch data. All values come from the patch data. All values come from the patch data. Set "Infernum" on a combo step. All values come from the patch data. Set "Calibrum mark" on a combo step. All values come from the patch data. All values come from the patch data. This does not change the damage of a combo.
+All values come from the patch data. All values come from the patch data. All values come from the patch data. Set "Infernum" on a combo step. All values come from the patch data. All values come from the patch data. All values come from the patch data. This does not change the damage of a combo.
 
 ### The Hitman and the Seer Attack damage
 
@@ -55,15 +55,15 @@ All values come from the patch data. All values come from the patch data. All va
 
 10% total AD
 
-### The Hitman and the Seer - Calibrum Mark
+### Calibrum Mark
 
 - Relevance: both
 - Disposition: template
 - Coverage: modeled
-- Template or handler: on-hit
-- Reason: Set "Calibrum mark" on a combo step. All values come from the patch data.
+- Template or handler: mark-and-consume
+- Reason: All values come from the patch data.
 
-15 + 15% bonus AD
+15 + 15% bonus AD physical damage per mark on the next attack. Every ability hit with Calibrum leaves one
 
 ### The Hitman and the Seer - Crescendum
 
@@ -87,7 +87,7 @@ Severum heals and Gravitum slows, and their attacks deal normal damage.
 
 ## Q - Weapon Abilites
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
 
@@ -96,7 +96,7 @@ Description signature: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Every hit of this ability can be chosen. Not included yet: What Infernum, Calibrum or Crescendum adds as the off-hand weapon is not included.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
 ### Weapon Abilites Damage
 
@@ -104,19 +104,9 @@ Every hit of this ability can be chosen. Not included yet: What Infernum, Calibr
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: Every hit of this ability can be chosen.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
 All damage parts come from the patch data.
-
-### Weapon Abilites Other Effects
-
-- Relevance: attacker
-- Disposition: custom
-- Coverage: unsupported
-- Template or handler: champion:523:Q:review-required
-- Reason: Not included yet: What Infernum, Calibrum or Crescendum adds as the off-hand weapon is not included.
-
-What Infernum, Calibrum or Crescendum adds as the off-hand weapon is not included.
 
 ## W - Phase
 

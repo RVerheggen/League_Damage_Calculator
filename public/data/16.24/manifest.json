@@ -2,14 +2,14 @@
   "schemaVersion": 3,
   "patch": "16.24",
   "gameVersion": "16.24.8469498+branch.releases-16-24.content.release",
-  "generatedAt": "2026-12-30T17:54:03.732Z",
+  "generatedAt": "2026-12-30T18:20:02.840Z",
   "locale": "en_US",
   "championCount": 173,
   "itemCount": 226,
   "runeCount": 69,
   "spellCoverage": {
-    "modeled": 598,
-    "partial": 17,
+    "modeled": 609,
+    "partial": 6,
     "out-of-scope": 77
   },
   "unsupportedSpells": [],
@@ -24,31 +24,31 @@
   },
   "championSourceCoverage": {
     "out-of-scope": 130,
-    "modeled": 718,
-    "partial": 17
+    "modeled": 729,
+    "partial": 6
   },
   "reviewedChampionSourceCount": 865,
   "unreviewedChampionSourceCount": 0,
   "reviewDisposition": {
     "out-of-scope": 197,
-    "template": 1125,
-    "custom": 32
+    "template": 1131,
+    "custom": 23
   },
   "effectFamilies": {
-    "direct-damage": 487,
+    "direct-damage": 488,
     "shield-with-lockout": 64,
-    "timed-stat-modifier": 187,
+    "timed-stat-modifier": 191,
     "resistance-modifier": 27,
     "cooldown-modifier": 52,
     "attack-cycle": 11,
     "conditional-amplifier": 41,
     "limited-attack-state": 83,
     "stacking-proc": 31,
-    "on-hit": 72,
-    "scheduled-damage": 17,
+    "on-hit": 71,
+    "scheduled-damage": 18,
     "timed-on-hit": 9,
     "arm-next-hit": 18,
-    "mark-and-consume": 15,
+    "mark-and-consume": 16,
     "automatic-attack-sequence": 9,
     "multi-hit-action": 2
   },

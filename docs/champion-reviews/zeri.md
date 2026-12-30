@@ -47,7 +47,7 @@ kills below 70 to 160 by level + 20% AP
 
 ## Q - Burst Fire
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 673875e606a5f6f8e049abc6119f6e8fe879aaafe1f5c4f3b2b3f10e1876831a
 
@@ -56,7 +56,7 @@ Description signature: 673875e606a5f6f8e049abc6119f6e8fe879aaafe1f5c4f3b2b3f10e1
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Every hit of this ability can be chosen. Not included yet: It counts as an attack in the game, but here it only starts on-hit effects. The attack damage from attack speed above the cap is not included.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. All values come from the patch data.
 
 ### Burst Fire Damage
 
@@ -64,19 +64,19 @@ Every hit of this ability can be chosen. Not included yet: It counts as an attac
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: Every hit of this ability can be chosen.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
 All damage parts come from the patch data.
 
-### Burst Fire Other Effects
+### Burst Fire - Excess Attack Speed Attack damage
 
-- Relevance: attacker
-- Disposition: custom
-- Coverage: unsupported
-- Template or handler: champion:221:Q:review-required
-- Reason: Not included yet: It counts as an attack in the game, but here it only starts on-hit effects. The attack damage from attack speed above the cap is not included.
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: All values come from the patch data.
 
-It counts as an attack in the game, but here it only starts on-hit effects. The attack damage from attack speed above the cap is not included.
+max(0, 60 per 100% bonus attack speed + number of stacks - 80.832)
 
 ## W - Ultrashock Laser
 
@@ -136,7 +136,7 @@ E is ready 0.5 seconds sooner
 
 ## R - Lightning Crash
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 90e0ac984c609315625cb4557558b2f5bfdb69c3a98db943c2be8380dc246051
 
@@ -145,7 +145,7 @@ Description signature: 90e0ac984c609315625cb4557558b2f5bfdb69c3a98db943c2be8380d
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Every hit of this ability can be chosen. Not included yet: Hits that make the attack speed last longer are not included. All values come from the patch data.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. All values come from the patch data.
 
 ### Lightning Crash Damage
 
@@ -153,19 +153,9 @@ Every hit of this ability can be chosen. Not included yet: Hits that make the at
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: Every hit of this ability can be chosen.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
 All damage parts come from the patch data.
-
-### Lightning Crash Other Effects
-
-- Relevance: attacker
-- Disposition: custom
-- Coverage: unsupported
-- Template or handler: champion:221:R:review-required
-- Reason: Not included yet: Hits that make the attack speed last longer are not included.
-
-Hits that make the attack speed last longer are not included.
 
 ### Lightning Crash Attack speed
 
@@ -176,3 +166,13 @@ Hits that make the attack speed last longer are not included.
 - Reason: All values come from the patch data.
 
 30%
+
+### Lightning Crash Duration
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: All values come from the patch data.
+
+abilities and fully charged attacks make it last longer

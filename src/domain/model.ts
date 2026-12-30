@@ -51,6 +51,8 @@ export type StateScope = "participant" | "source" | "target" | "source-target";
 export type RuntimeStat = "attackDamage" | "abilityPower" | "armor" | "magicResist" | "attackSpeed" | "adaptiveForce" | "maxHealth" | "mana" | "critChance" | "critDamage" | "lethality" | "percentArmorPen" | "percentMagicPen" | "abilityHaste" | "basicHaste" | "ultimateHaste" | "healShieldPower"
   /** Ignores a share of the armor beyond the base value only. */
   | "percentBonusArmorPen"
+  /** The same, but only for damage that critical strikes deal. */
+  | "criticalBonusArmorPen"
   /** The share of max health a champion can have at most, while max health itself stays the same. */
   | "healthLimit";
 
@@ -88,7 +90,7 @@ export type EffectOperation =
   | { type: "increment-state"; key: string; scope?: StateScope; amount: FormulaNode; maximum?: FormulaNode; duration?: FormulaNode; keepDuration?: boolean; label: string }
   | { type: "decrement-state"; key: string; scope?: StateScope; amount: FormulaNode; refreshDuration?: FormulaNode; label: string }
   | { type: "consume-state"; key: string; scope?: StateScope; label: string }
-  | { type: "extend-state"; key: string; scope?: StateScope; duration: FormulaNode; label: string }
+  | { type: "extend-state"; key: string; scope?: StateScope; duration: FormulaNode; /** Never leaves more than this many seconds, unless there already were. */ atMost?: FormulaNode; label: string }
   | {
       type: "damage";
       label: string;
@@ -102,7 +104,7 @@ export type EffectOperation =
       adaptive?: { attackDamage: number; abilityPower: number; tie: "physical" | "magic" };
     }
   /** Swaps the plain damage of the current attack for other packets. */
-  | { type: "replace-attack"; label: string; formulaLabel: string; parts: Array<{ damageType: DamageType; formula: FormulaNode; critical?: "never" | "attack" }>; /** The strike that replaces the attack does not apply on-hit effects. */ withoutOnHit?: boolean }
+  | { type: "replace-attack"; label: string; formulaLabel: string; parts: Array<{ damageType: DamageType; formula: FormulaNode; critical?: "never" | "attack" }>; /** The strike that replaces the attack does not apply on-hit effects. */ withoutOnHit?: boolean; /** It deals this share of the damage of on-hit effects and of items that work with attacks. */ onHitShare?: number }
   /** An extra strike of the same attack that applies on-hit effects once more. */
   | { type: "repeat-on-hit"; label: string }
   /** Takes away every shield of the other side. */
@@ -133,7 +135,7 @@ export type EffectOperation =
   | { type: "second-health"; label: string; formula: FormulaNode }
   /** Without a duration the shield stays until it is broken. With a damage type it only absorbs that damage. */
   | { type: "shield"; damageType?: DamageType; label: string; formula: FormulaNode; duration?: FormulaNode; /** The shield fades to nothing over its duration, after this many seconds at full strength. */ fadesAfter?: number; lockoutKey?: string; lockoutDuration?: FormulaNode }
-  | { type: "stat-modifier"; key: string; stat: RuntimeStat; mode: "flat" | "percent"; formula: FormulaNode; duration?: FormulaNode; activeWhileState?: string; /** Only while a shield from this source holds, such as "champion:54:P". */ activeWhileShield?: string; /** Reads stats from before any other modifier. */ fromBase?: boolean; /** Changes the stat of the other side instead of the owner's. */ opponent?: boolean; label: string }
+  | { type: "stat-modifier"; key: string; stat: RuntimeStat; mode: "flat" | "percent"; formula: FormulaNode; duration?: FormulaNode; activeWhileState?: string; /** Only while a shield from this source holds, such as "champion:54:P". */ activeWhileShield?: string; /** Reads stats from before any other modifier. */ fromBase?: boolean; /** Changes the stat of the other side instead of the owner's. */ opponent?: boolean; /** Worked out after all other stat changes, because it follows from them. */ last?: boolean; label: string }
   /** Changes damage the owner deals, or takes. With `as` the amount is added as a separate damage type. */
   | { type: "damage-amplifier"; key: string; damageType?: DamageType; applies?: "dealt" | "taken"; as?: DamageType; /** Only damage from these sources. "basic" is all basic attack damage. */ from?: Array<DamageSource | "basic">; /** Counts as a critical strike. */ critical?: boolean; /** Worked out again for every hit, for amounts that follow health or time. */ live?: boolean; formula: FormulaNode; duration?: FormulaNode; label: string }
   | { type: "resistance-modifier"; key: string; stat: "armor" | "magicResist"; mode: "flat-reduction" | "percent-reduction"; formula: FormulaNode; /** Seconds before it starts. The duration counts from there. */ delay?: FormulaNode; duration?: FormulaNode; label: string }
@@ -175,6 +177,8 @@ export type EffectOperation =
       /** It waits while this state of the owner lasts. */
       pausedBy?: string;
     }
+  /** Damage over time of an ability that is still running lasts this long again, at the same pace. */
+  | { type: "refresh-ticks"; sourceId: string; seconds: FormulaNode; every: FormulaNode; label: string }
   /** That summon attacks right away instead of waiting for its next attack. */
   | { type: "hurry-summon"; key: string; label: string }
   | { type: "trace"; label: string; description: string };
@@ -392,6 +396,8 @@ export type SpellDefinition = {
   coverageNote: string;
   castable?: boolean;
   appliesOnHit?: boolean;
+  /** The game treats the cast as a basic attack: items and runes respond to it as they do to attacks. */
+  countsAsAttack?: boolean;
   /** Set only on abilities without direct damage, because a damaging hit already counts by itself. */
   appliesCrowdControl?: boolean;
   /** Casts the ultimate of another champion. An ultimate without ability power scaling gets this much per attack damage instead. */
@@ -580,6 +586,7 @@ export type ResolvedStats = {
   lethality: number;
   percentArmorPen: number;
   percentBonusArmorPen?: number;
+  criticalBonusArmorPen?: number;
   flatMagicPen: number;
   percentMagicPen: number;
   critChance: number;

@@ -106,7 +106,7 @@ All damage parts come from the patch data.
 
 ## R - Lilting Lullaby
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 548e56351d2d5296612e1a79482f2de8106b5de5a79e0009e31dd3044856d34e
 
@@ -115,7 +115,7 @@ Description signature: 548e56351d2d5296612e1a79482f2de8106b5de5a79e0009e31dd3044
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-All values come from the patch data. Not included yet: The extra damage counts for the next hit, even when that hit comes before the target sleeps.
+All values come from the patch data. The target only sleeps after being drowsy, so the hit that wakes it has to come that much later.
 
 ### Lilting Lullaby
 
@@ -127,12 +127,12 @@ All values come from the patch data. Not included yet: The extra damage counts f
 
 100 / 150 / 200 / 250 / 300 + 40% AP
 
-### Lilting Lullaby Other Effects
+### Lilting Lullaby
 
 - Relevance: both
 - Disposition: custom
-- Coverage: unsupported
-- Template or handler: champion:876:R:review-required
-- Reason: Not included yet: The extra damage counts for the next hit, even when that hit comes before the target sleeps.
+- Coverage: modeled
+- Template or handler: none
+- Reason: The target only sleeps after being drowsy, so the hit that wakes it has to come that much later.
 
-The extra damage counts for the next hit, even when that hit comes before the target sleeps.
+The target only sleeps after being drowsy, so the hit that wakes it has to come that much later.

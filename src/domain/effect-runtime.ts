@@ -48,6 +48,7 @@ type RuntimeStatModifier = {
   activeWhileState?: string;
   activeWhileShield?: string;
   fromBase?: boolean;
+  last?: boolean;
   inputs: Record<string, boolean | number | string>;
   label: string;
 };
@@ -124,6 +125,8 @@ export type EffectRuntimeState = {
   /** The target's health right now, for amounts that are worked out at every hit. */
   targetHealth: { current: number; max: number; bonus: number };
   damageLog: Array<{ at: number; amount: number }>;
+  /** The share of the current step's own damage that critical strikes deal. */
+  critical?: { from: DamageOrigin; share: number };
   blocks: Map<string, { side: RuntimeSide; label: string; source: StepTrigger["source"]; amount: number; maximumShare: number; from?: Array<DamageSource | "basic">; firstHit?: boolean; charges: number; expiresAt: number }>;
   deferrals: Map<string, { side: RuntimeSide; label: string; source: StepTrigger["source"]; share: number; seconds: number }>;
   shieldReductions: Partial<Record<RuntimeSide, { share: number; expiresAt: number }>>;
@@ -167,6 +170,8 @@ export type EffectExecution = {
   replacedAttack?: DamageVector;
   /** The strike that replaces the attack does not apply on-hit effects. */
   withoutOnHit?: boolean;
+  /** The strike deals this share of the damage of on-hit effects. */
+  onHitShare?: number;
   /** Extra strikes that apply on-hit effects again. */
   onHitRepeats: number;
   /** Extra times the current ability lands. */
@@ -411,7 +416,7 @@ function executeOperation(
   program: EffectProgramDefinition,
   context: EffectEventContext,
   nodes: StepTrigger[],
-  execution: Pick<EffectExecution, "replacedAttack" | "withoutOnHit" | "onHitRepeats" | "castRepeats" | "criticalStrike"> & { replacement?: StepTrigger },
+  execution: Pick<EffectExecution, "replacedAttack" | "withoutOnHit" | "onHitShare" | "onHitRepeats" | "castRepeats" | "criticalStrike"> & { replacement?: StepTrigger },
 ) {
   const source = triggerSource(program);
   const scope = "scope" in operation ? operation.scope ?? "source-target" : "source-target";
@@ -469,7 +474,8 @@ function executeOperation(
     const entry = getStateValue(state, program, context, operation.key, scope);
     if (!entry || entry.expiresAt === null) return emptyDamage();
     const change = evaluate(operation.duration, state, program, context);
-    entry.expiresAt = Math.max(context.timestamp, entry.expiresAt + change);
+    const most = operation.atMost ? Math.max(entry.expiresAt, context.timestamp + evaluate(operation.atMost, state, program, context)) : Number.POSITIVE_INFINITY;
+    entry.expiresAt = Math.min(most, Math.max(context.timestamp, entry.expiresAt + change));
     nodes.push(stateNode(source, operation.label, `${operation.key} duration was ${change < 0 ? "shortened" : "extended"}.`));
     return emptyDamage();
   }
@@ -490,6 +496,7 @@ function executeOperation(
     if (execution.replacement) Object.assign(execution.replacement, { kind: "state", preMitigation: emptyDamage(), note: `Replaced by ${operation.label}.` });
     execution.replacedAttack = raw;
     execution.withoutOnHit = operation.withoutOnHit;
+    execution.onHitShare = operation.onHitShare;
     execution.replacement = { source, label: operation.label, kind: "damage", ...(context.side === "attacker" ? { from: "attack" as const } : {}), preMitigation: raw, postMitigation: emptyDamage(), note: `Replaces the plain attack: ${operation.formulaLabel}` };
     nodes.push(execution.replacement);
     return emptyDamage();
@@ -645,6 +652,7 @@ function executeOperation(
       activeWhileState: operation.activeWhileState,
       activeWhileShield: operation.activeWhileShield,
       fromBase: operation.fromBase,
+      last: operation.last,
       inputs: context.inputs,
       label: operation.label,
     });
@@ -762,6 +770,19 @@ function executeOperation(
     nodes.push(stateNode(source, operation.label, `Attacks ${Number(rate.toFixed(3))} times per second${Number.isFinite(seconds) ? ` for ${Number(seconds.toFixed(2))} seconds` : ""}.`));
     return emptyDamage();
   }
+  if (operation.type === "refresh-ticks") {
+    const last = state.scheduledPackets.filter((entry) => entry.tick?.sourceId === operation.sourceId).sort((left, right) => right.executeAt - left.executeAt)[0];
+    const every = evaluate(operation.every, state, program, context);
+    const end = context.timestamp + evaluate(operation.seconds, state, program, context);
+    if (!last?.tick || every <= 0) return emptyDamage();
+    let { number } = last.tick;
+    for (let at = last.executeAt + every; at <= end + 1e-6; at += every) {
+      number += 1;
+      state.scheduledPackets.push({ ...last, id: last.id.replace(/\d+$/, String(number)), executeAt: Number(at.toFixed(4)), label: last.label.replace(/\d+\/\d+$/, `${number}, refreshed`), tick: { ...last.tick, number, first: false, lands: undefined } });
+    }
+    nodes.push(stateNode(source, operation.label, `Lasts until ${Number(end.toFixed(2))} seconds.`));
+    return emptyDamage();
+  }
   if (operation.type === "hurry-summon") {
     const summon = state.summons.get(operation.key);
     if (!summon || context.timestamp > summon.endsAt) return emptyDamage();
@@ -811,7 +832,7 @@ export function executeEffectEvent(
 ): EffectExecution {
   let damage = emptyDamage();
   const nodes: StepTrigger[] = [];
-  const execution: Pick<EffectExecution, "replacedAttack" | "withoutOnHit" | "onHitRepeats" | "castRepeats" | "criticalStrike"> & { replacement?: StepTrigger } = { onHitRepeats: 0, castRepeats: 0 };
+  const execution: Pick<EffectExecution, "replacedAttack" | "withoutOnHit" | "onHitShare" | "onHitRepeats" | "castRepeats" | "criticalStrike"> & { replacement?: StepTrigger } = { onHitRepeats: 0, castRepeats: 0 };
   const triggers = programs
     .flatMap((program, declarationIndex) => program.triggers
       .filter((trigger) => trigger.event === context.event)
@@ -839,8 +860,8 @@ export function executeEffectEvent(
       });
     }
   }
-  const { replacedAttack, withoutOnHit, onHitRepeats, castRepeats, criticalStrike } = execution;
-  return { damage, nodes, replacedAttack, withoutOnHit, onHitRepeats, castRepeats, criticalStrike };
+  const { replacedAttack, withoutOnHit, onHitShare, onHitRepeats, castRepeats, criticalStrike } = execution;
+  return { damage, nodes, replacedAttack, withoutOnHit, onHitShare, onHitRepeats, castRepeats, criticalStrike };
 }
 
 export function expireRuntimeState(state: EffectRuntimeState, timestamp: number): StepTrigger[] {
@@ -888,7 +909,7 @@ function modifierFormulaContext(base: ResolvedStats, modifier: RuntimeStatModifi
 }
 
 /** Health and mana come first, because other bonuses are often a share of them. */
-const appliesFirst = (modifier: RuntimeStatModifier) => modifier.stat === "maxHealth" || modifier.stat === "mana" ? 0 : 1;
+const appliesFirst = (modifier: RuntimeStatModifier) => modifier.last ? 2 : modifier.stat === "maxHealth" || modifier.stat === "mana" ? 0 : 1;
 const plainStats = ["abilityHaste", "basicHaste", "ultimateHaste"] as const;
 
 export function applyRuntimeStatModifiers(base: ResolvedStats, state: EffectRuntimeState, side: RuntimeSide, timestamp: number) {
@@ -941,6 +962,8 @@ export function applyRuntimeStatModifiers(base: ResolvedStats, state: EffectRunt
       next = { ...next, percentMagicPen: 100 - (100 - next.percentMagicPen) * (1 - amount) };
     } else if (modifier.stat === "percentBonusArmorPen") {
       next = { ...next, percentBonusArmorPen: (next.percentBonusArmorPen ?? 0) + amount * 100 };
+    } else if (modifier.stat === "criticalBonusArmorPen") {
+      next = { ...next, criticalBonusArmorPen: (next.criticalBonusArmorPen ?? 0) + amount * 100 };
     } else if (modifier.stat === "healthLimit") {
       next = { ...next, currentHealth: Math.min(next.currentHealth, next.maxHealth * amount) };
     } else if (prefersAbilityPower(next.bonusAttackDamage, next.abilityPower, next.adaptiveType)) {

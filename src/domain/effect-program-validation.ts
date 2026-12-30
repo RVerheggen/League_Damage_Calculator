@@ -62,7 +62,8 @@ function operationFormulas(operation: EffectOperation) {
   if (operation.type === "set-state") formulas.push(["value", operation.value], ["duration", operation.duration]);
   else if (operation.type === "increment-state") formulas.push(["amount", operation.amount], ["maximum", operation.maximum], ["duration", operation.duration]);
   else if (operation.type === "decrement-state") formulas.push(["amount", operation.amount], ["refreshDuration", operation.refreshDuration]);
-  else if (operation.type === "extend-state") formulas.push(["duration", operation.duration]);
+  else if (operation.type === "extend-state") formulas.push(["duration", operation.duration], ["atMost", operation.atMost]);
+  else if (operation.type === "refresh-ticks") formulas.push(["seconds", operation.seconds], ["every", operation.every]);
   else if (operation.type === "damage") formulas.push(["formula", operation.formula]);
   else if (operation.type === "replace-attack") formulas.push(...operation.parts.map((part, index): [string, FormulaNode] => [`parts[${index}].formula`, part.formula]));
   else if (operation.type === "shield") formulas.push(["formula", operation.formula], ["duration", operation.duration], ["lockoutDuration", operation.lockoutDuration]);

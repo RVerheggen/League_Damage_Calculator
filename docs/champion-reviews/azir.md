@@ -50,7 +50,7 @@ All damage parts come from the patch data.
 
 ## W - Arise!
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 4165041f85d6d6b8ef07603c1ac55c91a476776fb487cd27f5b0a08195909853
 
@@ -59,7 +59,7 @@ Description signature: 4165041f85d6d6b8ef07603c1ac55c91a476776fb487cd27f5b0a0819
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Set "Sand Soldier attacks" on a combo step. All values come from the patch data. Not included yet: On-hit effects count at full strength here, and more soldiers that hit the same target are not included.
+Set "Sand Soldier attacks" on a combo step. Set "Sand Soldiers that hit" on a combo step. All values come from the patch data.
 
 ### Arise! replaces the attack
 
@@ -67,19 +67,9 @@ Set "Sand Soldier attacks" on a combo step. All values come from the patch data.
 - Disposition: template
 - Coverage: modeled
 - Template or handler: attack-cycle
-- Reason: Set "Sand Soldier attacks" on a combo step. All values come from the patch data.
+- Reason: Set "Sand Soldier attacks" on a combo step. Set "Sand Soldiers that hit" on a combo step. All values come from the patch data.
 
-50 / 65 / 80 / 95 / 110 + 0 to 72 by level + 35 / 42.5 / 50 / 57.5 / 65% AP magic
-
-### Arise! Other Effects
-
-- Relevance: both
-- Disposition: custom
-- Coverage: unsupported
-- Template or handler: champion:268:W:review-required
-- Reason: Not included yet: On-hit effects count at full strength here, and more soldiers that hit the same target are not included.
-
-On-hit effects count at full strength here, and more soldiers that hit the same target are not included.
+(50 / 65 / 80 / 95 / 110 + 0 to 72 by level + 35 / 42.5 / 50 / 57.5 / 65% AP) x (1 + 0.25 per sand soldiers - 0.25) magic
 
 ## E - Shifting Sands
 

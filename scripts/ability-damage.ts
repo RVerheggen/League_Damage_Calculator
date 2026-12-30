@@ -120,7 +120,7 @@ export type AbilitySource = {
 /** The limit of a control for critical hits when the number of hits depends on stats. */
 const OPEN_CRITS = 50;
 const healthKeys = { max: "maxHealth", bonus: "bonusHealth", current: "currentHealth", missing: "missingHealth" } as const;
-const words: Record<string, number> = { two: 2, twice: 2, second: 2, three: 3, third: 3, four: 4, five: 5, six: 6, ten: 10 };
+const words: Record<string, number> = { two: 2, twice: 2, second: 2, three: 3, third: 3, four: 4, five: 5, fifth: 5, six: 6, ten: 10 };
 const literal = (value: number): FormulaNode => ({ type: "literal", value });
 const product = (...nodes: FormulaNode[]): FormulaNode => nodes.length === 1 ? nodes[0] : { type: "product", nodes };
 const sum = (...nodes: FormulaNode[]): FormulaNode => nodes.length === 1 ? nodes[0] : { type: "sum", nodes };

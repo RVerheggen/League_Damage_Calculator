@@ -11,8 +11,8 @@
     "preview": "vite preview",
     "data:sync": "node --experimental-strip-types scripts/sync-game-data.ts",
     "data:review": "node --experimental-strip-types scripts/review-source.ts",
-    "test": "node --import tsx --test tests/domain.test.ts tests/patch-update.test.ts tests/procs.test.ts tests/ability-damage.test.ts tests/passives.test.ts tests/stolen-ultimate.test.ts tests/patch-job.test.ts tests/ability-gaps.test.ts tests/ability-review.test.ts && vite build && node --test tests/rendered-html.test.mjs",
-    "test:domain": "node --import tsx --test tests/domain.test.ts tests/patch-update.test.ts tests/procs.test.ts tests/ability-damage.test.ts tests/passives.test.ts tests/stolen-ultimate.test.ts tests/patch-job.test.ts tests/ability-gaps.test.ts tests/ability-review.test.ts",
+    "test": "node --import tsx --test tests/domain.test.ts tests/patch-update.test.ts tests/procs.test.ts tests/ability-damage.test.ts tests/passives.test.ts tests/stolen-ultimate.test.ts tests/patch-job.test.ts tests/ability-gaps.test.ts tests/ability-review.test.ts tests/items-runes.test.ts && vite build && node --test tests/rendered-html.test.mjs",
+    "test:domain": "node --import tsx --test tests/domain.test.ts tests/patch-update.test.ts tests/procs.test.ts tests/ability-damage.test.ts tests/passives.test.ts tests/stolen-ultimate.test.ts tests/patch-job.test.ts tests/ability-gaps.test.ts tests/ability-review.test.ts tests/items-runes.test.ts",
     "lint": "eslint . --ignore-pattern dist --ignore-pattern .next --ignore-pattern public/data --ignore-pattern .claude"
   },
   "dependencies": {

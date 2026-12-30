@@ -38,6 +38,10 @@ const structuredStatLabels: Array<[keyof ItemDefinition["stats"], string, string
   ["percentMagicPen", "Magic Penetration", "%"],
   ["percentArmorPen", "Armor Penetration", "%"],
   ["critDamagePercent", "Critical Strike Damage", "%"],
+  ["abilityHaste", "Ability Haste", ""],
+  ["adaptiveForce", "Adaptive Force", ""],
+  ["healShieldPowerPercent", "Heal and Shield Power", "%"],
+  ["manaRegenPercent", "Base Mana Regen", "%"],
 ];
 
 function fallbackStats(item: ItemDefinition) {

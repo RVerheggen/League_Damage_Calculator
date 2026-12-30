@@ -2,10 +2,10 @@
   "schemaVersion": 3,
   "patch": "16.16",
   "gameVersion": "16.16.8049184+branch.releases-16-16.content.release",
-  "generatedAt": "2026-12-30T00:48:39.257Z",
+  "generatedAt": "2026-12-30T00:52:58.376Z",
   "locale": "en_US",
   "championCount": 173,
-  "itemCount": 222,
+  "itemCount": 226,
   "runeCount": 69,
   "spellCoverage": {
     "modeled": 570,
@@ -14,15 +14,16 @@
   },
   "unsupportedSpells": [],
   "itemCoverage": {
-    "modeled": 8,
-    "unsupported": 132,
-    "stat-only": 82
+    "modeled": 109,
+    "stat-only": 100,
+    "partial": 13,
+    "unsupported": 4
   },
   "runeCoverage": {
-    "unsupported": 35,
+    "stat-only": 5,
+    "modeled": 33,
     "out-of-scope": 26,
-    "stat-only": 3,
-    "modeled": 5
+    "partial": 5
   },
   "championSourceCoverage": {
     "out-of-scope": 131,
@@ -226,6 +227,61 @@
         "RootDuration was added: 1.5.",
         "RootDurationMax was removed (was 1.6 / 1.75 / 1.9 / 2.05 / 2.2).",
         "RootDurationMin was removed (was 0.8 / 0.85 / 0.9 / 0.95 / 1)."
+      ]
+    },
+    {
+      "id": "item:2520",
+      "name": "Bastionbreaker",
+      "reviewedPatch": "16.24",
+      "changes": [
+        "The ability description changed.",
+        "BuffDuration: 25000 -> 90",
+        "LethalityAmount: 18 -> 22",
+        "formula:AbilityDamageCalc changed."
+      ]
+    },
+    {
+      "id": "item:6621",
+      "name": "Dawncore",
+      "reviewedPatch": "16.24",
+      "changes": [
+        "The ability description changed.",
+        "APPerManaRegen: 15 -> 10"
+      ]
+    },
+    {
+      "id": "item:3124",
+      "name": "Guinsoo's Rageblade",
+      "reviewedPatch": "16.24",
+      "changes": [
+        "The ability description changed.",
+        "BuffDuration: 4 -> 3"
+      ]
+    },
+    {
+      "id": "item:6697",
+      "name": "Hubris",
+      "reviewedPatch": "16.24",
+      "changes": [
+        "Values could not be read from the patch data: {619bce2f} is not in the patch data"
+      ]
+    },
+    {
+      "id": "item:2501",
+      "name": "Overlord's Bloodmail",
+      "reviewedPatch": "16.24",
+      "changes": [
+        "The ability description changed.",
+        "MissingHealthAD: 0.1 -> 0.12"
+      ]
+    },
+    {
+      "id": "item:3170",
+      "name": "Swiftmarch",
+      "reviewedPatch": "16.24",
+      "changes": [
+        "The ability description changed.",
+        "SlowResistTooltip: 0.25 -> 0.4"
       ]
     }
   ],
@@ -689,6 +745,30 @@
     {
       "id": "champion:950:W",
       "name": "Naafiri W - The Call of the Pack"
+    },
+    {
+      "id": "item:6660",
+      "name": "Bami's Cinder"
+    },
+    {
+      "id": "item:3073",
+      "name": "Experimental Hexplate"
+    },
+    {
+      "id": "item:3152",
+      "name": "Hextech Rocketbelt"
+    },
+    {
+      "id": "item:6664",
+      "name": "Hollow Radiance"
+    },
+    {
+      "id": "item:3068",
+      "name": "Sunfire Aegis"
+    },
+    {
+      "id": "item:6699",
+      "name": "Voltaic Cyclosword"
     }
   ],
   "unknownCalculationExamples": {

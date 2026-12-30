@@ -33,7 +33,7 @@ All values come from the patch data. All values come from the patch data. All va
 - Template or handler: timed-stat-modifier
 - Reason: All values come from the patch data.
 
-max(0, 10000% total critical chance - 50)
+max(0, 100 per 100% total critical chance - 50)
 
 ### Way of the Hunter Critical strike chance
 

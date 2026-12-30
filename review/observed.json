@@ -12360,6 +12360,142 @@
         "DamageAmp": "0.12"
       }
     },
+    "item:2522": {
+      "name": "Actualizer",
+      "binding": "bound",
+      "description": "Mana Made Real (0s) For 8 seconds, your mana is Empowered. While Empowered, your spells cost 100% more Mana, you gain increased Ability damage, Shielding, and Healing, and your basic ability cooldowns progress 30% faster.",
+      "values": {
+        "Cooldown": "60",
+        "Duration": "8",
+        "ManaCostIncrease": "1",
+        "CooldownTick": "0.3",
+        "OverflowAddition": "3",
+        "OverflowRevert": "1",
+        "formula:ManaCalc": "product(sum({\"type\":\"literal\",\"value\":15},{\"type\":\"stat\",\"key\":\"bonusMana\",\"coefficient\":0.005}),{\"type\":\"literal\",\"value\":0.01})"
+      }
+    },
+    "item:3003": {
+      "name": "Archangel's Staff",
+      "binding": "bound",
+      "description": "Awe Gain Ability Power equal to 1% bonus Mana. Manaflow (8s, max 5 charges) Landing Abilities grants 5 max Mana (doubled vs. champions). Transforms into Seraph's Embrace at 360 max Mana.",
+      "values": {
+        "ManaPerCharge": "5",
+        "ManaChargeAmmoCD": "8",
+        "ManaChargeMaxAmmo": "5",
+        "MaxMana": "360",
+        "InternalCDPerCastID": "6.5",
+        "APFromMana": "0.01"
+      }
+    },
+    "item:3504": {
+      "name": "Ardent Censer",
+      "binding": "bound",
+      "description": "Sanctify Healing or Shielding an ally enhances you both for 6 seconds, granting 25% Attack Speed and 20 magic damage On-Hit.",
+      "values": {
+        "AttackSpeedMin": "0.25",
+        "Duration": "6",
+        "OnHitMin": "20"
+      }
+    },
+    "item:3174": {
+      "name": "Armored Advance",
+      "binding": "bound",
+      "description": "Plating Reduces incoming damage from Attacks by 10%. Noxian Endurance (0s) After taking physical damage from a Champion, gain a physical shield for 5 seconds.",
+      "values": {
+        "DamageReduction": "0.1",
+        "Cooldown": "15",
+        "ShieldAmount": "0.08",
+        "ShieldDuration": "5",
+        "formula:ShieldAmountCalc": "sum({\"type\":\"level-breakpoints\",\"base\":90,\"initialPerLevel\":0,\"breakpoints\":[{\"level\":9,\"perLevel\":10}]},product({\"type\":\"stat\",\"key\":\"bonusMaxHealth\"},ranked))"
+      }
+    },
+    "item:663039": {
+      "name": "Atma's Reckoning",
+      "binding": "bound",
+      "description": "Big Hands Gain 0-30% Critical Strike Chance, scaling with your bonus Health.",
+      "values": {
+        "BonusCritCap": "0.3",
+        "BonusCritPerHundred": "0.01"
+      }
+    },
+    "item:6660": {
+      "name": "Bami's Cinder",
+      "binding": "bound",
+      "description": "Immolate After taking or dealing damage, deal magic damage to nearby enemies for 3 seconds.",
+      "values": {
+        "Range": "300",
+        "Cooldown": "12",
+        "AuraDuration": "3",
+        "TicksPerSecond": "1",
+        "formula:DamagePerTick": "sum({\"type\":\"literal\",\"value\":15})"
+      }
+    },
+    "item:2524": {
+      "name": "Bandlepipes",
+      "binding": "bound",
+      "description": "Fanfare Slowing or Immobilizing an enemy champion grants Fanfare for seconds. Fanfare grants you 20 Move Speed. While you have Fanfare, nearby allies, including yourself, gain Attack Speed.",
+      "values": {
+        "EnemyDetectRange": "400",
+        "Duration": "8",
+        "MeleeAuraAttackSpeed": "0.3",
+        "AuraRange": "900",
+        "ASDuration": "1",
+        "MoveSpeed": "20",
+        "RangedAttackSpeedMultiplier": "0.667",
+        "formula:AuraAttackSpeed": "{\"type\":\"conditional\",\"condition\":\"ranged\",\"whenTrue\":{\"type\":\"product\",\"nodes\":[{\"type\":\"sum\",\"nodes\":[{\"type\":\"ranked\",\"values\":[0.3,0.3,0.3,0.3,0.3]}]},{\"type\":\"ranked\",\"values\":[0.667,0.667,0.667,0.667,0.667]}]},\"whenFalse\":{\"type\":\"sum\",\"nodes\":[{\"type\":\"ranked\",\"values\":[0.3,0.3,0.3,0.3,0.3]}]}}",
+        "formula:BuffDuration": "{\"type\":\"conditional\",\"condition\":\"ranged\",\"whenTrue\":{\"type\":\"product\",\"nodes\":[{\"type\":\"sum\",\"nodes\":[{\"type\":\"ranked\",\"values\":[8,8,8,8,8]}]},{\"type\":\"literal\",\"value\":0.5}]},\"whenFalse\":{\"type\":\"sum\",\"nodes\":[{\"type\":\"ranked\",\"values\":[8,8,8,8,8]}]}}"
+      }
+    },
+    "item:3102": {
+      "name": "Banshee's Veil",
+      "binding": "bound",
+      "description": "Annul Grants a Spell Shield that blocks the next enemy Ability.",
+      "values": {
+        "Cooldown": "40"
+      }
+    },
+    "item:2520": {
+      "name": "Bastionbreaker",
+      "binding": "bound",
+      "description": "Shaped Charge (0s) Dealing Ability damage to a Champion or Epic Monster deals an additional true damage. Sabotage Taking down a champion within 3 seconds of damaging them grants Sabotage for 25000 seconds. While you have Sabotage, your next Attack against an Epic Monster or Turret deals an additional true damage over 3 seconds.",
+      "values": {
+        "LethalityAmount": "18",
+        "Cooldown": "20",
+        "TakedownWindow": "3",
+        "BuffDuration": "25000",
+        "RangeModifier": "0.8",
+        "DoTDuration": "3",
+        "AbilityDamageRangeMod": "0.5",
+        "formula:AbilityDamageCalc": "{\"type\":\"conditional\",\"condition\":\"ranged\",\"whenTrue\":{\"type\":\"product\",\"nodes\":[{\"type\":\"sum\",\"nodes\":[{\"type\":\"literal\",\"value\":40},{\"type\":\"stat\",\"key\":\"totalLethality\",\"coefficient\":1.5}]},{\"type\":\"ranked\",\"values\":[0.5,0.5,0.5,0.5,0.5]}]},\"whenFalse\":{\"type\":\"sum\",\"nodes\":[{\"type\":\"literal\",\"value\":40},{\"type\":\"stat\",\"key\":\"totalLethality\",\"coefficient\":1.5}]}}"
+      }
+    },
+    "item:3071": {
+      "name": "Black Cleaver",
+      "binding": "bound",
+      "description": "Carve Dealing physical damage to champions reduces the target's Armor by 6% for 6 seconds. (stacks 5 times). Fervor Dealing physical damage grants Move Speed for 2 seconds.",
+      "values": {
+        "DebuffDuration": "6",
+        "MoveSpeedBonus": "20",
+        "MoveSpeedDuration": "2",
+        "InternalCD": "0.01",
+        "MaxStacks": "5",
+        "ShredPerStack": "0.06",
+        "RangedMod": "0.5"
+      }
+    },
+    "item:2503": {
+      "name": "Blackfire Torch",
+      "binding": "bound",
+      "description": "Baleful Blaze Damaging Abilities deals bonus magic damage for 3 seconds. Blackfire For each enemy champion, epic and large monster affected by your Baleful Blaze, gain 4% Ability Power.",
+      "values": {
+        "BurnFlatDamagePerSecond": "20",
+        "APRatio": "0.02",
+        "BurnDuration": "3",
+        "TickFrequency": "0.5",
+        "APPerStack": "0.04",
+        "formula:BurnDamagePerSecondCalc": "sum(ranked,product({\"type\":\"stat\",\"key\":\"totalAbilityPower\"},ranked))"
+      }
+    },
     "item:3153": {
       "name": "Blade of The Ruined King",
       "binding": "bound",
@@ -12372,6 +12508,679 @@
         "MeleeValue": "0.09",
         "AttackCounterDuration": "6",
         "RangedMoveSpeedMod": "-0.15"
+      }
+    },
+    "item:8010": {
+      "name": "Bloodletter's Curse",
+      "binding": "bound",
+      "description": "Vile Decay Dealing magic damage with abilities or passives to champions reduces their Magic Resist by 7.5% for 6 seconds. (Stacks 4 times).",
+      "values": {
+        "ShredPerStack": "0.075",
+        "DebuffDuration": "6",
+        "InternalCD": "0.3",
+        "MaxStacks": "4"
+      }
+    },
+    "item:3877": {
+      "name": "Bloodsong",
+      "binding": "bound",
+      "description": "Spellblade After using an Ability, your next Attack deals bonus physical damage On-Hit. If the target is a champion, they take increased damage for 4 seconds. Active (4 charges) Places an Invisible Stealth Ward that grants vision.",
+      "values": {
+        "StealthWardCap": "4",
+        "IncreasedWardRange": "300",
+        "GP10": "9",
+        "BaseADRatio": "0.1",
+        "SheenMult": "1",
+        "SpellbladeCooldown": "1.5",
+        "DebuffDuration": "4",
+        "MeleeDamageAmp": "0.08",
+        "RangedDamageAmp": "0.05",
+        "Cooldown": "1.5",
+        "formula:SpellbladeDamage": "sum(product({\"type\":\"stat\",\"key\":\"baseAttackDamage\"},ranked))"
+      }
+    },
+    "item:3072": {
+      "name": "Bloodthirster",
+      "binding": "bound",
+      "description": "Ichorshield Convert excess healing from your Lifesteal to a Shield.",
+      "values": {
+        "Threshold": "0.7",
+        "DecayTime": "25",
+        "formula:OvershieldCalc": "sum({\"type\":\"level-breakpoints\",\"base\":165,\"initialPerLevel\":0,\"breakpoints\":[{\"level\":9,\"perLevel\":15}]})"
+      }
+    },
+    "item:3076": {
+      "name": "Bramble Vest",
+      "binding": "bound",
+      "description": "Thorns When hit by an Attack, deal magic damage to the attacker and apply 40% Wounds for 3 seconds if they are a champion.",
+      "values": {
+        "GrievousAmount": "0.4",
+        "GrievousDuration": "3",
+        "BaseDamage": "10"
+      }
+    },
+    "item:3869": {
+      "name": "Celestial Opposition",
+      "binding": "bound",
+      "description": "Blessing of the Mountain Reduce incoming champion damage for 2 seconds after taking damage from a champion. When the effect ends, slow nearby enemies by 50% for 1.5 seconds. Active (4 charges) Places an Invisible Stealth Ward that grants vision.",
+      "values": {
+        "StealthWardCap": "4",
+        "IncreasedWardRange": "300",
+        "GP10": "9",
+        "Cooldown": "18",
+        "MeleeShieldDRPercentage": "0.35",
+        "RangedShieldDRPercentage": "0.25",
+        "ShieldLingerAfterInitiallyPopped": "2",
+        "Radius": "500",
+        "SlowDuration": "1.5",
+        "SlowAmount": "0.5"
+      }
+    },
+    "item:3173": {
+      "name": "Chainlaced Crushers",
+      "binding": "bound",
+      "description": "Noxian Persistence (0s) After taking magic damage from a Champion, gain a magic shield for 5 seconds.",
+      "values": {
+        "Cooldown": "15",
+        "ShieldAmount": "0.08",
+        "ShieldDuration": "5",
+        "formula:ShieldAmountCalc": "sum({\"type\":\"level-breakpoints\",\"base\":90,\"initialPerLevel\":0,\"breakpoints\":[{\"level\":9,\"perLevel\":10}]},product({\"type\":\"stat\",\"key\":\"bonusMaxHealth\"},ranked))"
+      }
+    },
+    "item:6609": {
+      "name": "Chempunk Chainsword",
+      "binding": "bound",
+      "description": "Hackshorn Dealing physical damage applies 40% Wounds to enemy champions for 3 seconds.",
+      "values": {
+        "GrievousAmount": "0.4",
+        "GrievousDuration": "3"
+      }
+    },
+    "item:663059": {
+      "name": "Cloak of Starry Night",
+      "binding": "bound",
+      "description": "Limitless as the Stars Increase your Magic Resist by 10%. Reduce all damage you take from non-Basic Attack sources by a percentage, scaling with your Magic Resist up to a cap of 25%.",
+      "values": {
+        "MRMod": "0.1",
+        "DRMax": "0.25"
+      }
+    },
+    "item:4629": {
+      "name": "Cosmic Drive",
+      "binding": "bound",
+      "description": "Spelldance Dealing magic or true damage to champions grants Move Speed for 4 seconds.",
+      "values": {
+        "StackDuration": "4",
+        "MaxStacks": "3",
+        "MovespeedToGrant": "40",
+        "MaxMovespeedTooltip": "0.15",
+        "ItemCooldown": "10"
+      }
+    },
+    "item:3171": {
+      "name": "Crimson Lucidity",
+      "binding": "bound",
+      "description": "Ionian Insight Gain 20 Summoner Spell Haste. Noxian Haste Empowering or protecting allies with abilities, dealing damage to enemy Champions with abilities, or casting a Summoner Spell grants Move Speed for 4 seconds. Noxian Haste can only be triggered once per Ability cast.",
+      "values": {
+        "SummonerHaste": "20",
+        "MeleeMS": "0.1",
+        "Duration": "4",
+        "RangedMSMultiplier": "0.8"
+      }
+    },
+    "item:664644": {
+      "name": "Crown of the Shattered Queen",
+      "binding": "bound",
+      "description": "Safeguard You are Safeguarded, reducing incoming champion damage by 40%. Safeguard persists for 3 seconds after taking champion damage. (0s). Item Cooldown is restarted when damage is taken from champions.",
+      "values": {
+        "OutOfCombatDuration": "30",
+        "MythicMovespeed": "0.025",
+        "ShieldDRPercentage": "0.4",
+        "ShieldLingerAfterInitiallyPopped": "3",
+        "MythicAbilityPower": "8",
+        "Cooldown": "30",
+        "GraceDuration": "3"
+      }
+    },
+    "item:667109": {
+      "name": "Cruelty",
+      "binding": "bound",
+      "description": "Watch Them Fall On Immobilize or Grounding an enemy champion, summon a comet above them. The comet lands after 1 second, dealing additional magic damage in the area. This effect has a 6s cooldown per target per spell cast.",
+      "values": {
+        "DelayTime": "1",
+        "PerSpellLockout": "6",
+        "Radius": "300",
+        "formula:TotalDamage": "sum({\"type\":\"level-interpolation\",\"start\":40,\"end\":150},{\"type\":\"stat\",\"key\":\"totalAbilityPower\",\"coefficient\":0.4},{\"type\":\"stat\",\"key\":\"totalMaxHealth\",\"coefficient\":0.04})"
+      }
+    },
+    "item:1083": {
+      "name": "Cull",
+      "binding": "bound",
+      "description": "Reap Restore 3 Health On-Hit. Killing minions grants 1 gold, up to 100. Reaching the limit grants another 350 gold.",
+      "values": {
+        "CompleteGold": "350",
+        "OnHitHeal": "3"
+      }
+    },
+    "item:1082": {
+      "name": "Dark Seal",
+      "binding": "bound",
+      "description": "Glory Takedowns grant Glory, up to 10. 5 Glory is lost on death. Gain 4 Ability Power per Glory.",
+      "values": {
+        "MaxGloryStacks": "10",
+        "APPerGlory": "4",
+        "GloryOnKill": "2",
+        "GloryOnAssist": "1",
+        "GloryLossOnDeath": "5"
+      }
+    },
+    "item:6621": {
+      "name": "Dawncore",
+      "binding": "bound",
+      "description": "First Light Gain 2% Heal and Shield Power and 15 Ability Power per 100% Base Mana Regen.",
+      "values": {
+        "APPerManaRegen": "15",
+        "HSPowerPerManaRegen": "0.02"
+      }
+    },
+    "item:3742": {
+      "name": "Dead Man's Plate",
+      "binding": "bound",
+      "description": "Shipwrecker While moving, build up to 20 bonus Move Speed. Your next Attack discharges built up Move Speed to deal bonus physical damage. Unsinkable Reduce the effectiveness of Slows by 15%.",
+      "values": {
+        "MaxMovementSpeed": "20",
+        "MaxStacks": "100",
+        "BonusDamagePerStack": "0.4",
+        "MaxStacksADRatio": "1",
+        "DurationToMaxStack": "4",
+        "SlowResistTooltip": "0.15",
+        "formula:MaxDamageCalc": "sum(product({\"type\":\"stat\",\"key\":\"baseAttackDamage\"},ranked),product(ranked,{\"type\":\"literal\",\"value\":100}))"
+      }
+    },
+    "item:6333": {
+      "name": "Death's Dance",
+      "binding": "bound",
+      "description": "Ignore Pain A percentage of damage taken is dealt to you over 3 seconds instead. Defy When a champion that you damaged within 3 seconds dies, cleanse Ignore Pain's remaining damage and restore Health over 2 seconds.",
+      "values": {
+        "BleedDurationWorst": "3",
+        "HealDuration": "2",
+        "MS": "0.4",
+        "TakedownWindow": "3",
+        "BonusADRatio": "0.75",
+        "formula:MeleeItemCalcValue": "sum({\"type\":\"literal\",\"value\":0.3})",
+        "formula:RangedItemCalcValue": "sum({\"type\":\"literal\",\"value\":0.1})"
+      }
+    },
+    "item:663056": {
+      "name": "Demon King's Crown",
+      "binding": "bound",
+      "description": "Supremacy Increases your Health, Armor, Magic Resist, Attack Damage, Ability Power, Attack Speed, and Ability Haste by 20%, increased by 0% perTakedown and -3% per Death after acquiring this item.",
+      "values": {
+        "AmpBase": "0.2",
+        "AmpPenality": "-0.03",
+        "AmpGain": "0.01"
+      }
+    },
+    "item:2530": {
+      "name": "Diadem of Songs",
+      "binding": "bound",
+      "description": "Harmony Gain % Heal and Shield Power. Consonance While you or any ally you've healed or shielded in the last 3 seconds is in combat with champions, each second, heal the lowest health nearby ally champion.",
+      "values": {
+        "PercentManaToHeal": "0.01",
+        "AllyRangeCheck": "900",
+        "AllyCombatDuration": "3",
+        "formula:BonusHSPCalc": "sum({\"type\":\"stat\",\"key\":\"bonusMana\",\"coefficient\":0.005})"
+      }
+    },
+    "item:1120": {
+      "name": "Doran's Helm",
+      "binding": "bound",
+      "description": "Helping Hand Attacks deal 5 bonus physical damage to minions.",
+      "values": {}
+    },
+    "item:1056": {
+      "name": "Doran's Ring",
+      "binding": "bound",
+      "description": "Drain Restore 1 Mana every second, increased to 2 Mana per second for 5 seconds after dealing damage to an enemy champion. If you can't gain Mana, heal for 45% of this value instead. Helping Hand Attacks deal 5 bonus physical damage to minions.",
+      "values": {
+        "BonusDamage": "5",
+        "ManaRestorePerSecond": "1",
+        "ManaToHealthConversion": "0.45",
+        "HealthRestorePerSecond": "0.55",
+        "ManaRestorePerSecondUpgraded": "2",
+        "UpgradeDuration": "5"
+      }
+    },
+    "item:1054": {
+      "name": "Doran's Shield",
+      "binding": "bound",
+      "description": "Enduring Focus Restore 4 Health every 5 seconds. After taking damage from a champion, restore Health over 8 seconds. Helping Hand Attacks deal 5 bonus physical damage to minions.",
+      "values": {
+        "RegenDuration": "8",
+        "MaxRegenAmount": "40",
+        "RangeRegenMult": "0.66",
+        "MaxRangeRegenAmount": "30"
+      }
+    },
+    "item:3870": {
+      "name": "Dream Maker",
+      "binding": "bound",
+      "description": "Dream Maker Healing or Shielding another ally blows Dream Bubbles to them for 3 seconds. Their next Attack deals bonus magic damage On-Hit and the next damage they take is reduced. Active (4 charges) Places an Invisible Stealth Ward that grants vision.",
+      "values": {
+        "StealthWardCap": "4",
+        "IncreasedWardRange": "300",
+        "GP10": "9",
+        "RechargeTime": "8",
+        "MaxBubbleStack": "2",
+        "BubbleDuration": "3",
+        "PurpleBubbleAoEMod": "0.333",
+        "MinHealAmount": "20",
+        "Cooldown": "8"
+      }
+    },
+    "item:2510": {
+      "name": "Dusk and Dawn",
+      "binding": "bound",
+      "description": "Spellblade (0s) After using an Ability, your next Attack deals bonus magic damage and heals you for On-Hit and then applies On-Hit effects an additional time.",
+      "values": {
+        "SpellbladeCooldown": "1.5",
+        "Cooldown": "1.5",
+        "formula:SpellbladeDamage": "sum({\"type\":\"stat\",\"key\":\"baseAttackDamage\",\"coefficient\":0.75},{\"type\":\"stat\",\"key\":\"totalAbilityPower\",\"coefficient\":0.1})"
+      }
+    },
+    "item:6620": {
+      "name": "Echoes of Helia",
+      "binding": "bound",
+      "description": "Soul Siphon Gain 30% of pre-mitigation damage dealt to champions as Soul Charges. Healing or Shielding an ally consumes all Soul Charges to restore Health.",
+      "values": {
+        "DamageStorageRate": "0.3",
+        "ChargeToHealConversion": "1",
+        "MinimumHealToTrigger": "10"
+      }
+    },
+    "item:6692": {
+      "name": "Eclipse",
+      "binding": "bound",
+      "description": "Ever Rising Moon Hitting a champion with 2 separate Attacks or Abilities within 2 seconds grants you a Shield for 2 seconds.",
+      "values": {
+        "WindowDuration": "2",
+        "MeleePercMaxHP": "0.08",
+        "RangedPercMaxHPMult": "0.625",
+        "Cooldown": "6",
+        "ShieldDuration": "2",
+        "MeleeBaseShield": "150",
+        "MeleeBonusADShieldRatio": "0.4",
+        "RangedShieldMult": "0.5",
+        "formula:MaxHealthDamageCalc": "{\"type\":\"conditional\",\"condition\":\"ranged\",\"whenTrue\":{\"type\":\"product\",\"nodes\":[{\"type\":\"sum\",\"nodes\":[{\"type\":\"ranked\",\"values\":[0.08,0.08,0.08,0.08,0.08]}]},{\"type\":\"ranked\",\"values\":[0.625,0.625,0.625,0.625,0.625]}]},\"whenFalse\":{\"type\":\"sum\",\"nodes\":[{\"type\":\"ranked\",\"values\":[0.08,0.08,0.08,0.08,0.08]}]}}"
+      }
+    },
+    "item:3814": {
+      "name": "Edge of Night",
+      "binding": "bound",
+      "description": "Annul Grants a Spell Shield that blocks the next enemy Ability.",
+      "values": {
+        "LethalityAmount": "15",
+        "Cooldown": "40"
+      }
+    },
+    "item:2138": {
+      "name": "Elixir of Iron",
+      "binding": "bound",
+      "description": "Consume Grants 300 Health, 25% Tenacity and increased size for 3 minutes. While active, you leave a path behind that boosts allied champions' Move Speed by 15%.",
+      "values": {
+        "RequiredLevel": "9",
+        "TOOLTIPMinimumCost": "600",
+        "TOOLTIPReductionPerPink": "75"
+      }
+    },
+    "item:2139": {
+      "name": "Elixir of Sorcery",
+      "binding": "bound",
+      "description": "Consume Grants 50 Ability Power and 15% Mana Regen for 3 minutes. While active, damaging a champion or turret deals 25 bonus true damage ( 5s against champions).",
+      "values": {
+        "RequiredLevel": "9",
+        "TOOLTIPMinimumCost": "600",
+        "TOOLTIPReductionPerPink": "75"
+      }
+    },
+    "item:2140": {
+      "name": "Elixir of Wrath",
+      "binding": "bound",
+      "description": "Consume Grants 30 Attack Damage and 12% Physical Vamp against champions for 3 minutes.",
+      "values": {
+        "RequiredLevel": "9"
+      }
+    },
+    "item:2517": {
+      "name": "Endless Hunger",
+      "binding": "bound",
+      "description": "Famine Gain Ability Haste based on your Bonus AD. Feast When a champion that you damaged recently dies, gain Omnivamp for a moderate duration.",
+      "values": {
+        "OmnivampOnTakedown": "0.15",
+        "OmnivampDuration": "8",
+        "TakedownWindow": "3",
+        "formula:HasteFromADMelee": "sum({\"type\":\"literal\",\"value\":5},{\"type\":\"stat\",\"key\":\"bonusAttackDamage\",\"coefficient\":0.13})",
+        "formula:HasteFromADRanged": "sum({\"type\":\"literal\",\"value\":5},{\"type\":\"stat\",\"key\":\"bonusAttackDamage\",\"coefficient\":0.1})"
+      }
+    },
+    "item:3508": {
+      "name": "Essence Reaver",
+      "binding": "bound",
+      "description": "Spellblade After using an Ability, your next Attack deals bonus physical damage and grants Mana On-Hit.",
+      "values": {
+        "FlatManaRefund": "15",
+        "ManaRefundRatio": "0.15",
+        "BaseADRatio": "1.25",
+        "CritChanceMultiplier": "50",
+        "SpellbladeCooldown": "1.5",
+        "Cooldown": "1.5",
+        "formula:SpellbladeDamage": "sum(product({\"type\":\"stat\",\"key\":\"baseAttackDamage\"},ranked),product({\"type\":\"stat\",\"key\":\"totalCritChance\"},ranked))"
+      }
+    },
+    "item:3123": {
+      "name": "Executioner's Calling",
+      "binding": "bound",
+      "description": "Grievous Wounds Dealing physical damage to champions applies 40% Wounds for 3 seconds.",
+      "values": {
+        "GrievousDuration": "3",
+        "GrievousAmount": "0.4"
+      }
+    },
+    "item:3073": {
+      "name": "Experimental Hexplate",
+      "binding": "bound",
+      "description": "Hexcharged Gain 30 Ultimate Ability Haste. Overdrive After casting your Ultimate, gain % Attack Speed and % Move Speed for 8 seconds.",
+      "values": {
+        "UltimateHaste": "30",
+        "MovementSpeedBonus": "0.2",
+        "HasteDuration": "8",
+        "Cooldown": "30",
+        "BonusASRanged": "25",
+        "BonusASMelee": "50",
+        "BonusMSRanged": "10",
+        "BonusMSMelee": "20"
+      }
+    },
+    "item:2508": {
+      "name": "Fated Ashes",
+      "binding": "bound",
+      "description": "Inflame Damaging Abilities deal 15 bonus magic damage over 3 seconds. Deals an additional 45 magic damage to monsters.",
+      "values": {
+        "BurnFlatDamagePerSecond": "5",
+        "BurnDuration": "3",
+        "TickFrequency": "0.5"
+      }
+    },
+    "item:2512": {
+      "name": "Fiendhunter Bolts",
+      "binding": "bound",
+      "description": "Night Vigil Gain 30 Ultimate Ability Haste. Opening Barrage After casting your Ultimate, your next 3 basic attacks gain 50% Attack Speed and Critically Strike for 80% of your normal Critical Strike damage for 8 seconds. If an attack would already Critically Strike, instead it deals 15% bonus true damage.",
+      "values": {
+        "UltimateHaste": "30",
+        "Cooldown": "45",
+        "Duration": "8",
+        "BonusTrueDamage": "0.15",
+        "BonusAS": "0.5",
+        "NumberOfAttacks": "3",
+        "CritModifier": "0.8"
+      }
+    },
+    "item:3121": {
+      "name": "Fimbulwinter",
+      "binding": "bound",
+      "description": "Awe Gain Health. Everlasting (0s) Immobilizing or Slowing ( Melee only) an enemy champion grants a Shield for 3 seconds. The Shield is increased by 80% if more than one enemy is nearby.",
+      "values": {
+        "Cooldown": "8",
+        "ShieldDuration": "3",
+        "CurrentManaShieldRatio": "0.045",
+        "Multiplier": "0.8",
+        "formula:BonusHPFromMana": "sum({\"type\":\"stat\",\"key\":\"bonusMana\",\"coefficient\":0.15})"
+      }
+    },
+    "item:667112": {
+      "name": "Flesheater",
+      "binding": "bound",
+      "description": "Hack the Meat Dealing damage shreds 3 Armor and Magic Resist for 5 seconds, stacking up to 10 times. Applying stacks has a 1 second cooldown per Ability. Cannibalize On Champion Takedown, steal 10% of their stats and size for the rest of the round.",
+      "values": {
+        "AdaptiveForce": "55",
+        "Shred": "3",
+        "ShredInternalCD": "1",
+        "ShredStackTime": "5",
+        "LethalityAmount": "15",
+        "TargetMaxHealthRatio": "0.18",
+        "MaxStacks": "10"
+      }
+    },
+    "item:4401": {
+      "name": "Force of Nature",
+      "binding": "bound",
+      "description": "Steadfast Gain 70 Magic Resist and 6% bonus Move Speed after taking magic damage from Champions 8 times.",
+      "values": {
+        "BuffDuration": "7",
+        "MoveSpeed": "0.06",
+        "MaxStacks": "8",
+        "ImmobilizeStacks": "2",
+        "StackRefreshTimer": "1",
+        "BonusMagicResist": "70"
+      }
+    },
+    "item:667101": {
+      "name": "Gambler's Blade",
+      "binding": "bound",
+      "description": "Playing for Time Champion takedowns while using Gambler's Blade delays Doom-boss Veigar's arrival by an additional 10 seconds. Deaths while carrying the Blade accelerate it by 10 seconds. (Will not lose time past the 14:30 minute mark) Double Down Champion takedowns grant a stack, each granting 10 bonus gold on kill. Also take 5% increased damage per stack. Lose all stacks on death.",
+      "values": {
+        "LethalityAmount": "15",
+        "AdaptiveForce": "55",
+        "Shred": "0.2",
+        "ShredStackTime": "1",
+        "MaxStacks": "3"
+      }
+    },
+    "item:663193": {
+      "name": "Gargoyle Stoneplate",
+      "binding": "bound",
+      "description": "Active - Unbreakable: Gain a Shield that decays and grow in size.",
+      "values": {
+        "ShieldDuration": "5",
+        "SizeIncrease": "0.25",
+        "BonusHealthShieldRatio": "0.8",
+        "BaseShieldAmount": "300",
+        "Cooldown": "45",
+        "formula:TotalShield": "sum(ranked,product({\"type\":\"stat\",\"key\":\"bonusMaxHealth\"},ranked))"
+      }
+    },
+    "item:3026": {
+      "name": "Guardian Angel",
+      "binding": "bound",
+      "description": "Rebirth Upon taking lethal damage, restores 50% base Health and 100% max Mana after 4 seconds of Stasis.",
+      "values": {
+        "Cooldown": "300"
+      }
+    },
+    "item:2051": {
+      "name": "Guardian's Horn",
+      "binding": "bound",
+      "description": "Recovery: Restores 20 Health every 5 seconds.Undaunted: Blocks 15 damage from attacks and spells from champions (25% effectiveness vs. damage over time abilities).",
+      "values": {}
+    },
+    "item:3124": {
+      "name": "Guinsoo's Rageblade",
+      "binding": "bound",
+      "description": "Wrath Attacks deal 30 bonus magic damage On-Hit. Seething Strike Attacks grant 8% Attack Speed for 4 seconds. (stacks 4 times). While fully stacked, every third Attack applies On-Hit effects twice.",
+      "values": {
+        "OnHitDamage": "30",
+        "AttackSpeedPerStack": "0.08",
+        "MaxStacks": "4",
+        "BuffDuration": "4"
+      }
+    },
+    "item:1102": {
+      "name": "Gustwalker Hatchling",
+      "binding": "bound",
+      "description": "Jungle Companions Summon a Gustwalker that assists you against monsters. The companion grows as you hunt monsters, empowering your Smite. When fully grown, it completes your Jungle Quest and grants Move Speed upon entering brush, increased when killing large monsters.",
+      "values": {
+        "Omnivamp": "0.07",
+        "AvatarCampMoveSpeed": "0.3",
+        "CampMSDuration": "1.5",
+        "TotalCounters": "35",
+        "Breakpoint1": "20",
+        "ChampKillAmount": "1",
+        "EpicKillAmount": "1",
+        "AvatarEnhancedCampMS": "0.45"
+      }
+    },
+    "item:3147": {
+      "name": "Haunting Guise",
+      "binding": "bound",
+      "description": "Madness For each second in combat with enemy champions, deal 2% bonus damage, up to 6%.",
+      "values": {
+        "BuffCounterDuration": "3",
+        "SecondsInCombat": "3",
+        "DamageIncreasePerSecond": "0.02",
+        "DamageIncreaseMax": "0.06"
+      }
+    },
+    "item:3084": {
+      "name": "Heartsteel",
+      "binding": "bound",
+      "description": "Colossal Consumption (0s) per target If an enemy champion is nearby for a few seconds, your next Attack against them deals 70 plus 6% of your max Health as bonus physical damage and grants 10% of the damage as max Health. Goliath For each 1000 max Health, gain 3% increased size, up to 30%.",
+      "values": {
+        "PerTargetCooldown": "30",
+        "BaseDamage": "70",
+        "HPRatio": "0.06",
+        "DamageToMaxHealthRatio": "0.1",
+        "DistanceToChampion": "700",
+        "NumTicksToTrigger": "6",
+        "RangeTrackingBuffDuration": "5",
+        "TrackerTickRate": "0.5",
+        "MaxHPRatio": "0.06",
+        "HealthSizeThreshold": "1000",
+        "SizeAmount": "0.03",
+        "SizeCap": "0.3",
+        "Cooldown": "30",
+        "formula:DamageCalc": "sum(product({\"type\":\"stat\",\"key\":\"totalMaxHealth\"},ranked),ranked)",
+        "formula:ProcHealthGain": "product(sum(ranked,product({\"type\":\"stat\",\"key\":\"totalMaxHealth\"},ranked)),ranked)"
+      }
+    },
+    "item:3155": {
+      "name": "Hexdrinker",
+      "binding": "bound",
+      "description": "Lifeline Taking magic damage that would reduce your Health below 30% grants a magic damage Shield for 2.5 seconds.",
+      "values": {
+        "LowHealthThreshold": "0.3",
+        "ShieldLifetime": "2.5",
+        "Cooldown": "90",
+        "formula:MeleeItemCalcValue": "sum({\"type\":\"level-interpolation\",\"start\":110,\"end\":280})",
+        "formula:RangedItemCalcValue": "product(sum({\"type\":\"level-interpolation\",\"start\":110,\"end\":280}),{\"type\":\"literal\",\"value\":0.75})"
+      }
+    },
+    "item:2523": {
+      "name": "Hexoptics C44",
+      "binding": "bound",
+      "description": "Magnification Deal up to 10% increased damage with Attacks, based on how far away the enemy is (max damage at 500 range). Arcane Aim When a champion that you damaged within 3 seconds dies, gain 100 additional attack range for 8 seconds.",
+      "values": {
+        "ExtraRange": "100",
+        "TakedownWindow": "3",
+        "Duration": "8",
+        "MaxRange": "500",
+        "MaxDamageAmp": "0.1"
+      }
+    },
+    "item:3145": {
+      "name": "Hextech Alternator",
+      "binding": "bound",
+      "description": "Revved Damaging a champion deals bonus magic damage.",
+      "values": {
+        "Cooldown": "40",
+        "formula:DamageAmount": "sum({\"type\":\"literal\",\"value\":65})"
+      }
+    },
+    "item:3146": {
+      "name": "Hextech Gunblade",
+      "binding": "bound",
+      "description": "ACTIVE (0s) Lightning Bolt Shocks the target enemy champion, dealing magic damage and slowing them by 25% for 1.5 seconds.",
+      "values": {
+        "SlowAmount": "0.25",
+        "SlowDuration": "1.5",
+        "Cooldown": "60",
+        "formula:ActiveDamage": "sum({\"type\":\"level-interpolation\",\"start\":175,\"end\":253},{\"type\":\"stat\",\"key\":\"totalAbilityPower\",\"coefficient\":0.3})"
+      }
+    },
+    "item:3152": {
+      "name": "Hextech Rocketbelt",
+      "binding": "bound",
+      "description": "Supersonic Dash in target direction, unleashing missiles that deal magic damage.",
+      "values": {
+        "Cooldown": "50",
+        "BaseDamage": "135",
+        "APRatio": "0.15",
+        "formula:FireboltDamage": "sum(ranked,product({\"type\":\"stat\",\"key\":\"totalAbilityPower\"},ranked))"
+      }
+    },
+    "item:6664": {
+      "name": "Hollow Radiance",
+      "binding": "bound",
+      "description": "Immolate After taking or dealing damage, deal magic damage per second to nearby enemies for 3 seconds. Desolate Killing an enemy deals magic damage around them.",
+      "values": {
+        "Range": "300",
+        "AuraDuration": "3",
+        "TicksPerSecond": "1",
+        "Cooldown": "12",
+        "ProcAoE": "350",
+        "ProcDPSMultiplier": "2",
+        "ChampProcDPSMultiplier": "4",
+        "TakedownWindow": "3",
+        "ChampProcAoE": "500",
+        "formula:DamagePerTick": "sum({\"type\":\"literal\",\"value\":15},{\"type\":\"stat\",\"key\":\"bonusMaxHealth\",\"coefficient\":0.01})"
+      }
+    },
+    "item:4628": {
+      "name": "Horizon Focus",
+      "binding": "bound",
+      "description": "Hypershot Dealing Ability damage to champions at 600 range or greater Reveals them for 6 seconds. Focus When Hypershot is triggered, Reveal all other enemy champions within 1400 range of them for 3 seconds.",
+      "values": {
+        "BuffDuration": "6",
+        "SnipeRange": "600",
+        "ItemCooldown": "30",
+        "VisionRadius": "1400",
+        "VisionDuration": "2",
+        "SecondaryBuffDuration": "3",
+        "Cooldown": "30",
+        "DamageAmp": "0.1"
+      }
+    },
+    "item:6697": {
+      "name": "Hubris",
+      "binding": "bound",
+      "description": "Eminence When a champion that you damaged within 3 seconds dies, gain Attack Damage plus per champion killed for 90 seconds.",
+      "values": {
+        "LethalityAmount": "18",
+        "MSDuration": "3",
+        "MinHealthThreshold": "0.3",
+        "TakedownWindow": "3",
+        "SpeedAmount": "0.3",
+        "BonusLethality": "15",
+        "BuffDuration": "90",
+        "BaseADBonusMelee": "15",
+        "BaseADRangedMult": "0.667",
+        "ADPerStatueMelee": "3",
+        "ADPerStatueRangedMult": "0.667",
+        "formula:BaseADBonus": "{\"type\":\"conditional\",\"condition\":\"ranged\",\"whenTrue\":{\"type\":\"product\",\"nodes\":[{\"type\":\"sum\",\"nodes\":[{\"type\":\"ranked\",\"values\":[15,15,15,15,15]}]},{\"type\":\"ranked\",\"values\":[0.667,0.667,0.667,0.667,0.667]}]},\"whenFalse\":{\"type\":\"sum\",\"nodes\":[{\"type\":\"ranked\",\"values\":[15,15,15,15,15]}]}}"
+      }
+    },
+    "item:3181": {
+      "name": "Hullbreaker",
+      "binding": "bound",
+      "description": "Skipper Every fifth Attack against champions and epic monsters deals bonus physical damage, increased against Structures. Boarding Party Nearby allied siege and super minions gain Armor and Magic Resist.",
+      "values": {
+        "SkipperADRatio": "1.2",
+        "SkipperADRatioVSStructures": "3",
+        "MaxStackDamageHPRatio": "0.05",
+        "MaxStackDamageVSStructuresHPRatio": "0.1",
+        "SkipperStackDuration": "10",
+        "RangedSkipperADRatio": "0.7",
+        "RangedSkipperADRatioVSStructures": "2",
+        "formula:MaxStackDamage": "{\"type\":\"conditional\",\"condition\":\"ranged\",\"whenTrue\":{\"type\":\"product\",\"nodes\":[{\"type\":\"sum\",\"nodes\":[{\"type\":\"product\",\"nodes\":[{\"type\":\"stat\",\"key\":\"baseAttackDamage\"},{\"type\":\"ranked\",\"values\":[1.2,1.2,1.2,1.2,1.2]}]},{\"type\":\"product\",\"nodes\":[{\"type\":\"stat\",\"key\":\"totalMaxHealth\"},{\"type\":\"ranked\",\"values\":[0.05,0.05,0.05,0.05,0.05]}]}]},{\"type\":\"literal\",\"value\":0.7}]},\"whenFalse\":{\"type\":\"sum\",\"nodes\":[{\"type\":\"product\",\"nodes\":[{\"type\":\"stat\",\"key\":\"baseAttackDamage\"},{\"type\":\"ranked\",\"values\":[1.2,1.2,1.2,1.2,1.2]}]},{\"type\":\"product\",\"nodes\":[{\"type\":\"stat\",\"key\":\"totalMaxHealth\"},{\"type\":\"ranked\",\"values\":[0.05,0.05,0.05,0.05,0.05]}]}]}}"
       }
     },
     "item:6662": {
@@ -12390,6 +13199,98 @@
         "formula:SpellbladeDamage": "sum(product({\"type\":\"stat\",\"key\":\"baseAttackDamage\"},ranked))"
       }
     },
+    "item:3168": {
+      "name": "Immortal Path",
+      "binding": "bound",
+      "description": "Slay Gain 0.6% Omnivamp on Champion takedown, stacking up to 10 times. Now and Forever While above half Health, deal 4% increased damage. While below half Health, gain 12% increased healing, shielding, and regeneration.",
+      "values": {
+        "OmnivampOnTakedown": "0.006",
+        "MaxStacks": "10",
+        "DamageMod": "0.04",
+        "HealingMod": "0.12"
+      }
+    },
+    "item:6673": {
+      "name": "Immortal Shieldbow",
+      "binding": "bound",
+      "description": "Lifeline Taking damage that would reduce your Health below 30% grants a Shield for 3 seconds.",
+      "values": {
+        "ShieldDuration": "3",
+        "Cooldown": "90",
+        "BuffDuration": "8",
+        "HealthThreshold": "0.3",
+        "formula:ShieldAmount": "{\"type\":\"conditional\",\"condition\":\"ranged\",\"whenTrue\":{\"type\":\"product\",\"nodes\":[{\"type\":\"sum\",\"nodes\":[{\"type\":\"level-breakpoints\",\"base\":400,\"initialPerLevel\":0,\"breakpoints\":[{\"level\":9,\"perLevel\":30}]}]},{\"type\":\"literal\",\"value\":0.8}]},\"whenFalse\":{\"type\":\"sum\",\"nodes\":[{\"type\":\"level-breakpoints\",\"base\":400,\"initialPerLevel\":0,\"breakpoints\":[{\"level\":9,\"perLevel\":30}]}]}}"
+      }
+    },
+    "item:4005": {
+      "name": "Imperial Mandate",
+      "binding": "bound",
+      "description": "Control Gain 20 Ability Haste for your abilities with Immobilizing effects. Command On Immobilizing an enemy champion, mark them as 7% Vulnerable for 4 seconds.",
+      "values": {
+        "DamageAmp": "0.07",
+        "DamageAmpDuration": "4",
+        "ImmobilizingAbilityAH": "20"
+      }
+    },
+    "item:6665": {
+      "name": "Jak'Sho, The Protean",
+      "binding": "bound",
+      "description": "Voidborn Resilience After 5 seconds of champion combat, increase your bonus Armor and Magic Resist by 30% until end of combat.",
+      "values": {
+        "BonusResistPercentage": "0.3",
+        "MaxStacks": "5"
+      }
+    },
+    "item:2504": {
+      "name": "Kaenic Rookern",
+      "binding": "bound",
+      "description": "Magebane After not taking magic damage for 15 seconds, gain a magic shield.",
+      "values": {
+        "ShieldAmount": "0.15",
+        "OutOfCombatDuration": "15",
+        "formula:ShieldCalc": "sum(product({\"type\":\"stat\",\"key\":\"totalMaxHealth\"},ranked))"
+      }
+    },
+    "item:3109": {
+      "name": "Knight's Vow",
+      "binding": "bound",
+      "description": "Sacrifice While near your Worthy ally, take 14% of the damage they receive and heal for 12% of the damage they deal to champions. Pledge (0s) Designate an ally as Worthy.",
+      "values": {
+        "DamageRedirection": "0.14",
+        "DamageRedirectionThreshold": "0.3",
+        "TetherRange": "1250",
+        "AllyHealingConversion": "0.12",
+        "Cooldown": "60"
+      }
+    },
+    "item:6672": {
+      "name": "Kraken Slayer",
+      "binding": "bound",
+      "description": "Bring It Down Every third Attack deals bonus physical damage On-Hit, increased based on their missing Health.",
+      "values": {
+        "AttackCount": "3",
+        "BuffDuration": "4",
+        "MaxAmpNumber": "1.75",
+        "RangedDamageMultiplier": "0.8",
+        "formula:DamageAmount": "{\"type\":\"conditional\",\"condition\":\"ranged\",\"whenTrue\":{\"type\":\"product\",\"nodes\":[{\"type\":\"sum\",\"nodes\":[{\"type\":\"level-breakpoints\",\"base\":150,\"initialPerLevel\":0,\"breakpoints\":[{\"level\":9,\"perLevel\":5}]}]},{\"type\":\"ranked\",\"values\":[0.8,0.8,0.8,0.8,0.8]}]},\"whenFalse\":{\"type\":\"sum\",\"nodes\":[{\"type\":\"level-breakpoints\",\"base\":150,\"initialPerLevel\":0,\"breakpoints\":[{\"level\":9,\"perLevel\":5}]}]}}",
+        "formula:MaximumDamage": "product({\"type\":\"conditional\",\"condition\":\"ranged\",\"whenTrue\":{\"type\":\"product\",\"nodes\":[{\"type\":\"sum\",\"nodes\":[{\"type\":\"level-breakpoints\",\"base\":150,\"initialPerLevel\":0,\"breakpoints\":[{\"level\":9,\"perLevel\":5}]}]},{\"type\":\"ranked\",\"values\":[0.8,0.8,0.8,0.8,0.8]}]},\"whenFalse\":{\"type\":\"sum\",\"nodes\":[{\"type\":\"level-breakpoints\",\"base\":150,\"initialPerLevel\":0,\"breakpoints\":[{\"level\":9,\"perLevel\":5}]}]}},ranked)"
+      }
+    },
+    "item:6653": {
+      "name": "Liandry's Torment",
+      "binding": "bound",
+      "description": "Torment Damaging Abilities burn enemies for 2% max Health magic damage per second for 3 seconds. Suffering For each second in combat with enemy champions, deal 2% bonus damage, up to 6%.",
+      "values": {
+        "BurnDuration": "3",
+        "BurnPercentHealthDamage": "0.02",
+        "DamageIncreasePerSecond": "0.02",
+        "DamageIncreaseMax": "0.06",
+        "TickFrequency": "0.5",
+        "MaxDamageHPThreshold": "1250",
+        "BuffCounterDuration": "3",
+        "MaxStackNumber": "3"
+      }
+    },
     "item:3100": {
       "name": "Lich Bane",
       "binding": "bound",
@@ -12404,6 +13305,170 @@
         "formula:SpellbladeDamage": "sum(product({\"type\":\"stat\",\"key\":\"baseAttackDamage\"},ranked),product({\"type\":\"stat\",\"key\":\"totalAbilityPower\"},ranked))"
       }
     },
+    "item:3190": {
+      "name": "Locket of the Iron Solari",
+      "binding": "bound",
+      "description": "Devotion Grant nearby allies a 290 - 360 Shield that decays over 2.5 seconds.",
+      "values": {
+        "ShieldDuration": "2.5",
+        "DiminishedEffectMulitplier": "0.25",
+        "DiminishedTimer": "20",
+        "Cooldown": "90",
+        "ShieldRange": "850",
+        "ShieldMinTOOLTIP": "290",
+        "ShieldMaxTOOLTIP": "360",
+        "formula:ShieldAmount": "sum({\"type\":\"level-breakpoints\",\"base\":290,\"initialPerLevel\":0,\"breakpoints\":[{\"level\":9,\"perLevel\":7}]})"
+      }
+    },
+    "item:3036": {
+      "name": "Lord Dominik's Regards",
+      "binding": "bound",
+      "description": "Giant Slayer Deal up to 15% bonus damage against champions based on their bonus Health. Maximum damage bonus reached at 1500 bonus Health.",
+      "values": {
+        "MaxBonusDamagePercent": "0.15",
+        "MaxBonusHealth": "1500"
+      }
+    },
+    "item:6655": {
+      "name": "Luden's Echo",
+      "binding": "bound",
+      "description": "Echo Damaging Abilities fire 6 Echoes that deal bonus magic damage to the target and nearby enemies. Remaining Echoes fire on the primary target, dealing 20% damage.",
+      "values": {
+        "Cooldown": "12",
+        "BaseDamage": "75",
+        "APRatio": "0.05",
+        "MaxCharges": "6",
+        "RepeatDamageReduction": "0.2",
+        "MissileRange": "650",
+        "formula:SingleTargetMax": "product(sum(ranked,product({\"type\":\"stat\",\"key\":\"totalAbilityPower\"},ranked)),{\"type\":\"literal\",\"value\":2})"
+      }
+    },
+    "item:3118": {
+      "name": "Malignance",
+      "binding": "bound",
+      "description": "Scorn Gain 20 Ultimate Ability Haste. Hatefog Damaging a champion with your Ultimate burns the ground beneath them for 3s, dealing magic damage per second and reducing their Magic Resist.",
+      "values": {
+        "AOESize": "250",
+        "UltimateHaste": "20",
+        "GroundDuration": "3",
+        "BaseDamage": "60",
+        "APRatio": "0.05",
+        "MaxRadius": "550",
+        "formula:MagicResistanceShred": "sum({\"type\":\"literal\",\"value\":10})"
+      }
+    },
+    "item:3004": {
+      "name": "Manamune",
+      "binding": "bound",
+      "description": "Awe Gain bonus Attack Damage. Manaflow (8s, max 4 charges) Landing Attacks and Abilities grants 3 max Mana (doubled vs. champions). Transforms into Muramana at 360 max Mana.",
+      "values": {
+        "ManaPerCharge": "3",
+        "ManaChargeAmmoCD": "8",
+        "ManaChargeMaxAmmo": "4",
+        "MaxMana": "360",
+        "InternalCDPerCastID": "6.5",
+        "formula:BonusADFromMana": "sum({\"type\":\"stat\",\"key\":\"totalMana\",\"coefficient\":0.02})"
+      }
+    },
+    "item:3156": {
+      "name": "Maw of Malmortius",
+      "binding": "bound",
+      "description": "Lifeline Taking magic damage that would reduce your Health below 30% grants a magic damage Shield for 3 seconds and 10% Omnivamp until end of combat.",
+      "values": {
+        "ShieldSize": "200",
+        "LowHealthThreshold": "0.3",
+        "ShieldDuration": "3",
+        "ShieldADScaling": "1.5",
+        "BuffDuration": "5",
+        "BuffExtension": "3",
+        "BuffVamp": "0.1",
+        "RangedShieldMod": "0.75",
+        "Cooldown": "90",
+        "formula:MeleeItemCalcValue": "sum(ranked,product({\"type\":\"stat\",\"key\":\"bonusAttackDamage\"},ranked))",
+        "formula:RangedItemCalcValue": "product(sum(ranked,product({\"type\":\"stat\",\"key\":\"bonusAttackDamage\"},ranked)),ranked)"
+      }
+    },
+    "item:3041": {
+      "name": "Mejai's Soulstealer",
+      "binding": "bound",
+      "description": "Glory Takedowns grant Glory, up to 25. 10 Glory is lost on death. Gain 5 Ability Power per Glory and 10% Move Speed at 10 or higher Glory.",
+      "values": {
+        "MaxGloryStacks": "25",
+        "APPerGlory": "5",
+        "GloryOnKill": "4",
+        "GloryOnAssist": "2",
+        "GloryLossOnDeath": "10",
+        "GloryThreshold": "10",
+        "MoveSpeedMod": "0.1"
+      }
+    },
+    "item:3222": {
+      "name": "Mikael's Blessing",
+      "binding": "bound",
+      "description": "Purify Remove all crowd control debuffs (excluding Airborne and Suppression) from an ally champion and restore 100 - 250 Health.",
+      "values": {
+        "CleanseCooldown": "120",
+        "HealAmountMin": "100",
+        "HealAmountMax": "250",
+        "Cooldown": "120"
+      }
+    },
+    "item:6617": {
+      "name": "Moonstone Renewer",
+      "binding": "bound",
+      "description": "Starlit Grace Healing or shielding an ally chains the effect to another ally (excluding yourself), healing 30% or shielding 35% of the original amount.",
+      "values": {
+        "EffectRange": "800",
+        "ChainHeal": "0.3",
+        "ChainShield": "0.35",
+        "SingleHeal": "0.3",
+        "SingleShield": "0.35"
+      }
+    },
+    "item:3165": {
+      "name": "Morellonomicon",
+      "binding": "bound",
+      "description": "Grievous Wounds Dealing magic damage to champions applies 40% Wounds for 3 seconds.",
+      "values": {
+        "GrievousAmount": "0.4",
+        "GrievousDuration": "3"
+      }
+    },
+    "item:3033": {
+      "name": "Mortal Reminder",
+      "binding": "bound",
+      "description": "Grievous Wounds Dealing physical damage applies 40% Wounds to enemy champions for 3 seconds.",
+      "values": {
+        "GrievousDuration": "3",
+        "GrievousAmount": "0.4"
+      }
+    },
+    "item:1103": {
+      "name": "Mosstomper Seedling",
+      "binding": "bound",
+      "description": "Jungle Companions Summon a Mosstomper that assists you against monsters. The companion grows as you hunt monsters, empowering your Smite. When fully grown, it completes your Jungle Quest and grants a Shield while out of combat and after killing large monsters.",
+      "values": {
+        "AvatarDamageCD": "10",
+        "TotalCounters": "35",
+        "Breakpoint1": "20",
+        "ChampKillAmount": "1",
+        "EpicKillAmount": "1",
+        "FallOffBuffDuration": "1.5",
+        "formula:MaxShield": "sum({\"type\":\"level-breakpoints\",\"base\":200,\"initialPerLevel\":0,\"breakpoints\":[{\"level\":11,\"perLevel\":20}]})"
+      }
+    },
+    "item:3042": {
+      "name": "Muramana",
+      "binding": "bound",
+      "description": "Awe Gain 2% max Mana as bonus Attack Damage. Shock Attacks against champions deal 1.2% max Mana as bonus physical damage On-Hit. Damaging Abilities against champions deal 3% - 4% max Mana as bonus physical damage.",
+      "values": {
+        "PerCastIDLockout": "6.5",
+        "formula:BonusADFromMana": "sum({\"type\":\"stat\",\"key\":\"totalMana\",\"coefficient\":0.02})",
+        "formula:OnHitDamage": "sum({\"type\":\"stat\",\"key\":\"totalMana\",\"coefficient\":0.012})",
+        "formula:MeleeItemCalcValue": "sum({\"type\":\"stat\",\"key\":\"totalMana\",\"coefficient\":0.04})",
+        "formula:RangedItemCalcValue": "sum({\"type\":\"stat\",\"key\":\"totalMana\",\"coefficient\":0.03})"
+      }
+    },
     "item:3115": {
       "name": "Nashor's Tooth",
       "binding": "bound",
@@ -12414,12 +13479,251 @@
         "formula:TotalOnHitDamage": "sum(ranked,product({\"type\":\"stat\",\"key\":\"totalAbilityPower\"},ranked))"
       }
     },
+    "item:6675": {
+      "name": "Navori Flickerblade",
+      "binding": "bound",
+      "description": "Transcendence Attacks reduce Basic Ability cooldowns by 15% of their remaining cooldown.",
+      "values": {
+        "CDRAmount": "0.15"
+      }
+    },
+    "item:3916": {
+      "name": "Oblivion Orb",
+      "binding": "bound",
+      "description": "Grievous Wounds Dealing magic damage to champions applies 40% Wounds for 3 seconds.",
+      "values": {
+        "GrievousAmount": "0.4",
+        "GrievousDuration": "3"
+      }
+    },
+    "item:2501": {
+      "name": "Overlord's Bloodmail",
+      "binding": "bound",
+      "description": "Tyranny Gain 2.5% of your bonus Health as Attack Damage. Retribution Gain up to 10% increased Attack Damage based on your percent missing Health.",
+      "values": {
+        "HPToADPercentage": "0.025",
+        "MissingHealthAD": "0.1",
+        "MissingHealthThreshold": "0.7"
+      }
+    },
+    "item:3047": {
+      "name": "Plated Steelcaps",
+      "binding": "bound",
+      "description": "Plating Reduces incoming damage from Attacks by 10%.",
+      "values": {
+        "FeatsArmor": "5"
+      }
+    },
+    "item:6698": {
+      "name": "Profane Hydra",
+      "binding": "bound",
+      "description": "Cleave Attacks deal physical damage to nearby enemies. Heretical Cleave Deal physical damage around you.",
+      "values": {
+        "LethalityAmount": "18",
+        "Cooldown": "10",
+        "CleaveRadius": "350",
+        "ActiveRadius": "450",
+        "HealthThreshold": "0.5",
+        "MaxProcPerAuto": "10",
+        "formula:SlashDamageMax": "sum({\"type\":\"stat\",\"key\":\"totalAttackDamage\",\"coefficient\":0.8})"
+      }
+    },
+    "item:2525": {
+      "name": "Protoplasm Harness",
+      "binding": "bound",
+      "description": "Lifeline (0s) Taking damage that would reduce your Health below 30% causes you to gain maximum Health for 5 seconds, then heal Health over the duration. While regenerating Health, you gain 15% increased Size, 10% Move Speed, and 25% Tenacity.",
+      "values": {
+        "LowHealthThreshold": "0.3",
+        "Duration": "5",
+        "MSAmount": "0.1",
+        "TenacityAmount": "0.25",
+        "Cooldown": "90",
+        "SizeIncrease": "0.15"
+      }
+    },
     "item:3089": {
       "name": "Rabadon's Deathcap",
       "binding": "bound",
       "description": "Magical Opus Increases your total Ability Power by 30%.",
       "values": {
         "APAmp": "0.3"
+      }
+    },
+    "item:3143": {
+      "name": "Randuin's Omen",
+      "binding": "bound",
+      "description": "Resilience Receive 30% less damage from Critical Strikes. Humility Slow nearby enemies by 70% for 2 seconds.",
+      "values": {
+        "PercentCritDamageReduction": "0.3",
+        "SlowAmount": "0.7",
+        "SlowDuration": "2",
+        "Radius": "500",
+        "Cooldown": "90"
+      }
+    },
+    "item:3094": {
+      "name": "Rapid Firecannon",
+      "binding": "bound",
+      "description": "Sharpshooter Your Energized Attack deals 40 bonus magic damage and gains 35% bonus Attack Range.",
+      "values": {
+        "RangePercentIncrease": "0.35",
+        "MaxRangeIncrease": "150",
+        "BonusDamage": "40"
+      }
+    },
+    "item:3074": {
+      "name": "Ravenous Hydra",
+      "binding": "bound",
+      "description": "Cleave Attacks deal physical damage to nearby enemies. Ravenous Crescent Deal physical damage to enemies around you. Your Life Steal applies to this damage.",
+      "values": {
+        "CleaveRadius": "350",
+        "Cooldown": "10",
+        "Radius": "450",
+        "ActiveADRatio": "0.8",
+        "VampAmp": "1",
+        "MaxProcPerAuto": "10",
+        "formula:PrimaryDamage": "sum(product({\"type\":\"stat\",\"key\":\"totalAttackDamage\"},ranked))"
+      }
+    },
+    "item:1043": {
+      "name": "Recurve Bow",
+      "binding": "bound",
+      "description": "Sting Attacks deal 15 bonus physical damage On-Hit.",
+      "values": {
+        "OnHitDamage": "15"
+      }
+    },
+    "item:3107": {
+      "name": "Redemption",
+      "binding": "bound",
+      "description": "Intervention Restore 150 - 350 Health to allied units and deal 10% max Health true damage to enemy champions after 2.5 seconds.",
+      "values": {
+        "HealMin": "150",
+        "HealMax": "350",
+        "DamageToChampions": "0.1",
+        "Cooldown": "90",
+        "AOESize": "550",
+        "CastRange": "5500",
+        "DiminishedEffect": "0.5",
+        "DiminishedTimer": "8",
+        "HPRegenIncrease": "0.25",
+        "BaseManaRegen": "0.25"
+      }
+    },
+    "item:4633": {
+      "name": "Riftmaker",
+      "binding": "bound",
+      "description": "Void Corruption For each second in combat with enemy champions, deal 2% bonus damage, up to 8%. At maximum strength, gain Omnivamp. Void Infusion Gain 2% of your bonus Health as Ability Power.",
+      "values": {
+        "SecondsInCombat": "4",
+        "EternityDamageIncreasePerSecond": "0.02",
+        "EternityDamageIncreaseMax": "0.08",
+        "BuffCounterDuration": "4",
+        "HealthToAPConversionPercent": "0.02",
+        "MaxAPMultiplier": "0.05",
+        "VampAmountMelee": "0.1",
+        "VampAmountRanged": "0.06"
+      }
+    },
+    "item:6657": {
+      "name": "Rod of Ages",
+      "binding": "bound",
+      "description": "Timeless This item gains 10 Health, 30 Mana and 3 Ability Power every 60 seconds up to 10 times. Upon reaching max stacks, gain a level. Eternity Taking damage from champions restores 10% of the damage as Mana. Casting an ability heals for 25% of Mana spent.",
+      "values": {
+        "HealthPerStack": "10",
+        "ManaPerStack": "30",
+        "APPerStack": "3",
+        "MaxStacks": "10",
+        "EternityManaRestore": "0.1",
+        "EternityHealthRestore": "0.25",
+        "EternityMaxHealPerCast": "20",
+        "EternityCDPerCast": "1",
+        "SecondsPerStack": "60"
+      }
+    },
+    "item:3085": {
+      "name": "Runaan's Hurricane",
+      "binding": "bound",
+      "description": "Wind's Fury Attacks fire bolts at 2 additional enemies near the target. Each bolt deals physical damage and applies On-Hit effects.",
+      "values": {
+        "BoltMinPercent": "40",
+        "BoltMaxPercent": "40",
+        "ExtraRangeOnBoltCheck": "65"
+      }
+    },
+    "item:1101": {
+      "name": "Scorchclaw Pup",
+      "binding": "bound",
+      "description": "Jungle Companions Summon a Scorchclaw that assists you against monsters. The companion grows as you hunt monsters, empowering your Smite. When fully grown, it completes your Jungle Quest and periodically imbues your next Attack or Ability to burn enemies and Slow them. Killing large monsters readies this immediately.",
+      "values": {
+        "Omnivamp": "0.07",
+        "AvatarMaxHPBurnTotal": "0.05",
+        "AvatarBurnDuration": "4",
+        "AvatarSlowAmount": "0.3",
+        "AvatarSlowDuration": "3",
+        "AvatarDistPerStack": "60",
+        "AvatarMaxStacks": "100",
+        "AvatarTickRatePerXSeconds": "1",
+        "AvatarAoERadius": "250",
+        "TotalCounters": "35",
+        "Breakpoint1": "20",
+        "ChampKillAmount": "1",
+        "EpicKillAmount": "1",
+        "StacksPerHalfSec": "3"
+      }
+    },
+    "item:3144": {
+      "name": "Scout's Slingshot",
+      "binding": "bound",
+      "description": "Bullseye Damaging a champion deals bonus magic damage. Attacks reduce this cooldown by 1 second.",
+      "values": {
+        "Cooldown": "40",
+        "formula:DamageAmount": "sum({\"type\":\"literal\",\"value\":40})"
+      }
+    },
+    "item:2420": {
+      "name": "Seeker's Armguard",
+      "binding": "bound",
+      "description": "Time Stop (Single use) Enter Stasis for 2.5 seconds.",
+      "values": {
+        "Duration": "2.5"
+      }
+    },
+    "item:3040": {
+      "name": "Seraph's Embrace",
+      "binding": "bound",
+      "description": "Awe Gain Ability Power. Lifeline (0s) Taking damage that would reduce your Health below 30% grants a Shield for 3 seconds.",
+      "values": {
+        "APFromMana": "0.02",
+        "HealthThreshold": "0.3",
+        "ShieldDuration": "3",
+        "LifelineCooldown": "90",
+        "Cooldown": "90",
+        "formula:BonusAPCalc": "sum({\"type\":\"stat\",\"key\":\"bonusMana\",\"coefficient\":0.02})",
+        "formula:ShieldValue": "sum({\"type\":\"stat\",\"key\":\"totalMana\",\"coefficient\":0.18})"
+      }
+    },
+    "item:6695": {
+      "name": "Serpent's Fang",
+      "binding": "bound",
+      "description": "Shield Reaver Damaging an enemy champion reduces Shields they gain by % for 3 seconds. If they were not already affected by Shield Reaver, reduce Shields on them by %.",
+      "values": {
+        "LethalityAmount": "15",
+        "ShieldShred": "50",
+        "ShieldWounds": "50",
+        "DebuffDuration": "3",
+        "ShieldWoundsRange": "35",
+        "ShieldShredRange": "35"
+      }
+    },
+    "item:4645": {
+      "name": "Shadowflame",
+      "binding": "bound",
+      "description": "Cinderbloom Magic and true damage Critically Strike enemies below 40% Health, dealing 20% increased damage.",
+      "values": {
+        "HealthThreshold": "0.4",
+        "SpellItemDamageAmp": "0.2",
+        "DamageOverTimeAmp": "0.2"
       }
     },
     "item:3057": {
@@ -12430,6 +13734,256 @@
         "SpellbladeCooldown": "1.5",
         "Cooldown": "1.5",
         "formula:SpellbladeDamage": "sum({\"type\":\"stat\",\"key\":\"baseAttackDamage\",\"coefficient\":1})"
+      }
+    },
+    "item:663058": {
+      "name": "Shield of Molten Stone",
+      "binding": "bound",
+      "description": "Immovable as the Earth Increase your armor by 20%, and gain Block Chance based on your Armor.",
+      "values": {
+        "ARMod": "0.2",
+        "MaxBlock": "0.5"
+      }
+    },
+    "item:3161": {
+      "name": "Spear of Shojin",
+      "binding": "bound",
+      "description": "Dragonforce Gain 25 Basic Ability Haste. Focused Will Dealing damage with Abilities increases your Champion's Ability and Passive damage by 3% for 6 seconds. (stacks 4 times).",
+      "values": {
+        "SpellDamageIncrease": "0.03",
+        "AHBase": "25",
+        "StackDuration": "6",
+        "StackCount": "4",
+        "RangedMod": "0.5",
+        "TooltipValue": "3",
+        "CastIDLockout": "1"
+      }
+    },
+    "item:3065": {
+      "name": "Spirit Visage",
+      "binding": "bound",
+      "description": "Boundless Vitality Heals and Shields on you are increased by 25%.",
+      "values": {
+        "HealingIncrease": "0.25",
+        "ShieldIncrease": "0.25"
+      }
+    },
+    "item:6616": {
+      "name": "Staff of Flowing Water",
+      "binding": "bound",
+      "description": "Rapids Healing or Shielding an ally grants you both 40 Ability Power and 15 Ability Haste for 6 seconds.",
+      "values": {
+        "BuffDuration": "6",
+        "APMod": "40",
+        "AHMod": "15"
+      }
+    },
+    "item:3087": {
+      "name": "Statikk Shiv",
+      "binding": "bound",
+      "description": "Electrospark Your Energized Attacks fire chain lightning, applying On-Hit effects and dealing magic damage to nearby targets. Electroshock Basic Attacks grant extra Energized stacks.",
+      "values": {
+        "BounceRange": "500",
+        "BonusEnergizedStacks": "9",
+        "ChainDamage": "60",
+        "NonChampChainDamage": "90"
+      }
+    },
+    "item:3053": {
+      "name": "Sterak's Gage",
+      "binding": "bound",
+      "description": "The Claws that Catch Gain bonus Attack Damage. Lifeline Taking damage that would reduce your Health below 30% grants a decaying Shield for 4.5 seconds.",
+      "values": {
+        "LowHealthThreshold": "0.3",
+        "ShieldDuration": "4.5",
+        "HealthPercent": "0.1",
+        "HealPercent": "0.02",
+        "RangedEffectiveness": "0.6",
+        "ReductionAmount": "0.5",
+        "BaseShieldRatio": "0.6",
+        "HealDuration": "5",
+        "ADtoAD": "0.5",
+        "TimeBeforeDecay": "0.75",
+        "TenacityDuration": "8",
+        "SizeIncrease": "0.1",
+        "Cooldown": "90",
+        "formula:BonusAD": "sum(product({\"type\":\"stat\",\"key\":\"baseAttackDamage\"},ranked))",
+        "formula:ShieldSize": "sum(product({\"type\":\"stat\",\"key\":\"bonusMaxHealth\"},ranked))"
+      }
+    },
+    "item:3095": {
+      "name": "Stormrazor",
+      "binding": "bound",
+      "description": "Energized Moving and Attacking generates an Energized Attack. Bolt Your Energized Attack applies bonus magic damage and grants 45% Movement Speed for 1.5 seconds.",
+      "values": {
+        "BuffStrength": "0.45",
+        "BuffDuration": "1.5",
+        "formula:TotalProcDamage": "sum({\"type\":\"literal\",\"value\":100})"
+      }
+    },
+    "item:4646": {
+      "name": "Stormsurge",
+      "binding": "bound",
+      "description": "Stormraider Dealing 25% of a champion's maximum Health within 2.5s applies Squall to them. Squall After 2 seconds, deal magic damage. If the target dies before Squall triggers, it damages nearby enemies.",
+      "values": {
+        "WindowDuration": "2.5",
+        "Cooldown": "30",
+        "DelayDuration": "2",
+        "APRatio": "0.1",
+        "DamageThreshold": "0.25",
+        "ProcMoveSpeedDuration": "1.5",
+        "RangedProcDamageMod": "1",
+        "BaseDamage": "125",
+        "formula:SquallDamage": "sum(ranked,product({\"type\":\"stat\",\"key\":\"totalAbilityPower\"},ranked))"
+      }
+    },
+    "item:6631": {
+      "name": "Stridebreaker",
+      "binding": "bound",
+      "description": "Cleave Attacks deal physical damage to nearby enemies. Breaking Shockwave Deal physical damage and Slow nearby enemies by 35%. Gain 35% decaying Move Speed per champion hit for 3 seconds.",
+      "values": {
+        "Cooldown": "15",
+        "ADRatio": "0.8",
+        "MSSlow": "-0.35",
+        "Duration": "3",
+        "CleaveRadius": "450",
+        "ActiveMS": "0.35",
+        "PassiveRadius": "350",
+        "MoveSpeedDuration": "2",
+        "DecayRate": "0.8",
+        "MaxProcPerAuto": "10",
+        "formula:SlashDamage": "sum(product({\"type\":\"stat\",\"key\":\"totalAttackDamage\"},ranked))"
+      }
+    },
+    "item:6610": {
+      "name": "Sundered Sky",
+      "binding": "bound",
+      "description": "Lightshield Strike Your first Attack against a champion Critically Strikes and restores Health.",
+      "values": {
+        "CritModifier": "0.8",
+        "Cooldown": "10",
+        "HealBaseADRatio": "0.9",
+        "MissingHealthHeal": "0.04",
+        "RangedHealMod": "0.5"
+      }
+    },
+    "item:3068": {
+      "name": "Sunfire Aegis",
+      "binding": "bound",
+      "description": "Immolate After taking or dealing damage, deal magic damage per second to nearby enemies for 3 seconds.",
+      "values": {
+        "Range": "300",
+        "MaxStacks": "1",
+        "AuraDuration": "3",
+        "TicksPerSecond": "1",
+        "formula:DamagePerTick": "sum({\"type\":\"literal\",\"value\":20},{\"type\":\"stat\",\"key\":\"bonusMaxHealth\",\"coefficient\":0.015})"
+      }
+    },
+    "item:3170": {
+      "name": "Swiftmarch",
+      "binding": "bound",
+      "description": "Fleetfooted Reduce the effectiveness of Slows by 25%. Noxian Fervor Gain 5% of your Move Speed as Adaptive Force.",
+      "values": {
+        "MoveSpeedMultiplier": "0.04",
+        "SlowResistTooltip": "0.25",
+        "MSAdaptiveRatio": "0.05"
+      }
+    },
+    "item:664011": {
+      "name": "Sword of Blossoming Dawn",
+      "binding": "bound",
+      "description": "Effervescence Gain + 1% Attack Speed for every 1% Heal and Shield Power you have. Peppermint On-Hit, heal the lowest health ally champion near you for , prioritizing lower health allies.",
+      "values": {
+        "BaseHealAmountTOOLTIPMIN": "10",
+        "BaseHealAmountTOOLTIPMAX": "25",
+        "ASPerHS": "1",
+        "HealbADRatio": "0.05",
+        "HealAPRatio": "0.035"
+      }
+    },
+    "item:663060": {
+      "name": "Sword of the Divine",
+      "binding": "bound",
+      "description": "Excoriate Each Critical strike deals random bonus Critical Strike Damage, scaling up to 50% of your Critical Strike Chance.",
+      "values": {
+        "AdaptiveForce": "90",
+        "CritChanceToDamage": "0.5"
+      }
+    },
+    "item:3070": {
+      "name": "Tear of the Goddess",
+      "binding": "bound",
+      "description": "Manaflow (8s, max 4 charges) Landing Abilities grants 3 max Mana (doubled vs. champions), up to 360. Helping Hand Attacks deal an additional 5 physical damage to minions.",
+      "values": {
+        "ManaPerCharge": "3",
+        "ManaChargeAmmoCD": "8",
+        "MaxMana": "360",
+        "ManaChargeMaxAmmo": "4",
+        "InternalCDPerCastID": "6.5"
+      }
+    },
+    "item:3302": {
+      "name": "Terminus",
+      "binding": "bound",
+      "description": "Shadow Attacks deal bonus magic damage On-Hit. Juxtaposition Alternate between Light and Dark Attacks against champions: Light Attacks grant Armor and Magic Resist for 5s. Dark Attacks grant 10% Armor Penetration and Magic Penetration for 5s.",
+      "values": {
+        "BuffDuration": "5",
+        "DebuffDuration": "5",
+        "PenMax": "0.3",
+        "PenPerHit": "0.1",
+        "formula:OnHitDamage": "sum({\"type\":\"literal\",\"value\":30},{\"type\":\"stat\",\"key\":\"bonusAttackDamage\",\"coefficient\":0.1},{\"type\":\"stat\",\"key\":\"totalAbilityPower\",\"coefficient\":0.1})",
+        "formula:ARMRPerHitScaling": "sum({\"type\":\"level-breakpoints\",\"base\":6,\"initialPerLevel\":0,\"breakpoints\":[{\"level\":11,\"perLevel\":0,\"bonus\":1},{\"level\":14,\"perLevel\":0,\"bonus\":1}]})"
+      }
+    },
+    "item:6676": {
+      "name": "The Collector",
+      "binding": "bound",
+      "description": "Death Your damage executes champions that are below 5% Health. Taxes Champion kills grant 25 bonus gold.",
+      "values": {
+        "LethalityAmount": "10",
+        "ExecuteThreshold": "0.05",
+        "GoldAmount": "25"
+      }
+    },
+    "item:3075": {
+      "name": "Thornmail",
+      "binding": "bound",
+      "description": "Thorns When struck by an Attack, deal magic damage to the attacker and apply 40% Wounds for 3 seconds if they are a champion.",
+      "values": {
+        "BaseDamage": "20",
+        "BonusArmorDamageRatio": "0.1",
+        "GrievousAmount": "0.4",
+        "GrievousDuration": "3",
+        "EnhancedGrievousAmount": "0.4"
+      }
+    },
+    "item:3077": {
+      "name": "Tiamat",
+      "binding": "bound",
+      "description": "Cleave Attacks deal physical damage to nearby enemies. Crescent Deal physical damage to enemies around you.",
+      "values": {
+        "CleaveRadius": "350",
+        "Cooldown": "10",
+        "Radius": "450",
+        "ActiveADRatio": "0.75",
+        "MaxProcPerAuto": "10",
+        "formula:PrimaryDamage": "sum(product({\"type\":\"stat\",\"key\":\"totalAttackDamage\"},ranked))"
+      }
+    },
+    "item:3748": {
+      "name": "Titanic Hydra",
+      "binding": "bound",
+      "description": "Cleave Attacks deal physical damage on-hit and to enemies behind the target. Titanic Crescent Empower your next Cleave to deal bonus physical damage On-Hit and deal bonus physical damage to enemies behind the target.",
+      "values": {
+        "PrimaryTargetHPRatio": "0.01",
+        "SplashHPRatio": "0.03",
+        "RangedEffectiveness": "0.5",
+        "ActivePrimaryTargetHPRatio": "0.04",
+        "ActiveSplashHPRatio": "0.09",
+        "Cooldown": "10",
+        "MaxProcPerAuto": "10",
+        "formula:CalcValue": "{\"type\":\"conditional\",\"condition\":\"ranged\",\"whenTrue\":{\"type\":\"product\",\"nodes\":[{\"type\":\"sum\",\"nodes\":[{\"type\":\"product\",\"nodes\":[{\"type\":\"stat\",\"key\":\"totalMaxHealth\"},{\"type\":\"ranked\",\"values\":[0.01,0.01,0.01,0.01,0.01]}]}]},{\"type\":\"ranked\",\"values\":[0.5,0.5,0.5,0.5,0.5]}]},\"whenFalse\":{\"type\":\"sum\",\"nodes\":[{\"type\":\"product\",\"nodes\":[{\"type\":\"stat\",\"key\":\"totalMaxHealth\"},{\"type\":\"ranked\",\"values\":[0.01,0.01,0.01,0.01,0.01]}]}]}}",
+        "formula:CalcValueC": "{\"type\":\"conditional\",\"condition\":\"ranged\",\"whenTrue\":{\"type\":\"product\",\"nodes\":[{\"type\":\"sum\",\"nodes\":[{\"type\":\"product\",\"nodes\":[{\"type\":\"stat\",\"key\":\"totalMaxHealth\"},{\"type\":\"ranked\",\"values\":[0.04,0.04,0.04,0.04,0.04]}]}]},{\"type\":\"ranked\",\"values\":[0.5,0.5,0.5,0.5,0.5]}]},\"whenFalse\":{\"type\":\"sum\",\"nodes\":[{\"type\":\"product\",\"nodes\":[{\"type\":\"stat\",\"key\":\"totalMaxHealth\"},{\"type\":\"ranked\",\"values\":[0.04,0.04,0.04,0.04,0.04]}]}]}}"
       }
     },
     "item:3078": {
@@ -12445,6 +13999,198 @@
         "formula:SpellbladeDamage": "sum(product({\"type\":\"stat\",\"key\":\"baseAttackDamage\"},ranked))"
       }
     },
+    "item:3179": {
+      "name": "Umbral Glaive",
+      "binding": "bound",
+      "description": "Nightstalker After being unseen by enemies briefly, your next attack against a champion deals an additional true damage. Blackout When you are near enemy Stealth Wards and traps, reveal them briefly. While revealing wards, your attacks deal bonus damage to them.",
+      "values": {
+        "LethalityAmount": "18",
+        "MeleeDamage": "3",
+        "RangedDamage": "2",
+        "Cooldown": "90",
+        "OutOfVisionDuration": "1",
+        "AttackReadyDuration": "4",
+        "formula:ProcDamage": "sum({\"type\":\"literal\",\"value\":50},{\"type\":\"stat\",\"key\":\"totalLethality\",\"coefficient\":1.5})"
+      }
+    },
+    "item:2502": {
+      "name": "Unending Despair",
+      "binding": "bound",
+      "description": "Anguish Every 4 seconds while in combat with champions, deal magic damage to nearby enemy champions and heal for 250% of the damage dealt.",
+      "values": {
+        "DrainRange": "650",
+        "Cooldown": "4",
+        "BonusHealthDrainPercentage": "0.03",
+        "HealMultiplier": "2.5",
+        "formula:DrainCalc": "sum(product({\"type\":\"stat\",\"key\":\"bonusMaxHealth\"},ranked))"
+      }
+    },
+    "item:4632": {
+      "name": "Verdant Barrier",
+      "binding": "bound",
+      "description": "Annul Grants a Spell Shield that blocks the next enemy Ability.",
+      "values": {
+        "MagicResistPerStack": "0.3",
+        "Period": "60",
+        "MaxMR": "9",
+        "CooldownReductionAmount": "0.05",
+        "SpellShieldCooldown": "60",
+        "Cooldown": "60"
+      }
+    },
+    "item:6699": {
+      "name": "Voltaic Cyclosword",
+      "binding": "bound",
+      "description": "Galvanize Damaging an Enemy Champions with an ability triggers Energized if it is ready. Firmament Your Energized Attack deals % target's Current Health as bonus physical damage and grants you bonus Lethality for 4 seconds.",
+      "values": {
+        "PercentCurrentHPMelee": "8",
+        "PercentCurrentHPRanged": "6",
+        "LethalityBonusModMelee": "15",
+        "LethalityBonusModRanged": "12",
+        "LethalityBonusDuration": "4",
+        "LethalityAmount": "10",
+        "NonChampCap": "200"
+      }
+    },
+    "item:3082": {
+      "name": "Warden's Mail",
+      "binding": "bound",
+      "description": "Rock Solid Reduce incoming damage from Attacks.",
+      "values": {
+        "MaxHPRatio": "0.005",
+        "WardenDamageMax": "0.2",
+        "BlockBase": "15"
+      }
+    },
+    "item:3083": {
+      "name": "Warmog's Armor",
+      "binding": "bound",
+      "description": "Warmog's Heart If you have 2000 bonus Health and have not taken damage within 8 seconds, restore Health per second. Warmog's Vitality Gain bonus Health equal to 12% of your Item Health (0).",
+      "values": {
+        "MaxHealthRatio": "0.015",
+        "SecondsPerHeal": "0.5",
+        "HealthThreshold": "2000",
+        "OOCTimerChampion": "8",
+        "OOCTimer": "3",
+        "HPAmp": "0.12"
+      }
+    },
+    "item:2526": {
+      "name": "Whispering Circlet",
+      "binding": "bound",
+      "description": "Harmony Gain % Heal and Shield Power. Manaflow (8s, max 5 charges) Landing Abilities grants 4 max Mana (doubled vs. champions). Transforms into Diadem of Songs at 360 max Mana.",
+      "values": {
+        "ManaChargeAmmoCD": "8",
+        "ManaChargeMaxAmmo": "5",
+        "ManaPerCharge": "4",
+        "MaxMana": "360",
+        "InternalCDPerCastID": "6.5",
+        "formula:BonusHSPCalc": "sum({\"type\":\"stat\",\"key\":\"bonusMana\",\"coefficient\":0.005})"
+      }
+    },
+    "item:3119": {
+      "name": "Winter's Approach",
+      "binding": "bound",
+      "description": "Awe Gain Health. Manaflow (8s, max 4 charges) Landing Attacks and Abilities grant 3 max Mana (doubled vs. champions). Transforms into Fimbulwinter at 360 max Mana.",
+      "values": {
+        "ManaPerCharge": "3",
+        "ManaChargeAmmoCD": "8",
+        "ManaChargeMaxAmmo": "4",
+        "MaxMana": "360",
+        "InternalCDPerCastID": "6.5",
+        "formula:BonusHPFromMana": "sum({\"type\":\"stat\",\"key\":\"bonusMana\",\"coefficient\":0.15})"
+      }
+    },
+    "item:3091": {
+      "name": "Wit's End",
+      "binding": "bound",
+      "description": "Fray Attacks deal bonus magic damage On-Hit.",
+      "values": {
+        "formula:OnHitDamage": "sum({\"type\":\"literal\",\"value\":45})"
+      }
+    },
+    "item:3032": {
+      "name": "Yun Tal Wildarrows",
+      "binding": "bound",
+      "description": "Practice Makes Lethal On-Attack, gain Critical Strike Chance permanently up to 25%. Flurry On-Attacking an enemy champion, gain 30% Attack Speed for 6 seconds (30 second cooldown). Attacks reduce this cooldown by 1 second, increased to 2 seconds for Critical Strikes.",
+      "values": {
+        "ASDuration": "6",
+        "CritMax": "25",
+        "Cooldown": "30",
+        "AACDR": "1",
+        "CritCDR": "2",
+        "ASMod": "0.3",
+        "CritPerStackMelee": "0.4",
+        "StackRangedMultiplier": "0.5"
+      }
+    },
+    "item:3871": {
+      "name": "Zaz'Zak's Realmspike",
+      "binding": "bound",
+      "description": "Void Explosion Dealing Ability damage to a champion causes an explosion that deals magic damage. Active (4 charges) Places an Invisible Stealth Ward that grants vision.",
+      "values": {
+        "StealthWardCap": "4",
+        "IncreasedWardRange": "300",
+        "GP10": "9",
+        "APRatio": "0.15",
+        "PercentHPDamage": "0.03",
+        "BaseDamage": "10",
+        "formula:TooltipDamage": "sum(ranked,product({\"type\":\"stat\",\"key\":\"totalAbilityPower\"},ranked))",
+        "formula:Cooldown": "sum({\"type\":\"literal\",\"value\":10})"
+      }
+    },
+    "item:3050": {
+      "name": "Zeke's Convergence",
+      "binding": "bound",
+      "description": "Frostfire Tempest Casting your Ultimate summons a storm around you for 5 seconds. The storm deals 30 magic damage per second to enemy champions and Slows them by 30%.",
+      "values": {
+        "Duration": "5",
+        "Cooldown": "45",
+        "SlowAmount": "0.3",
+        "DamagePerSecond": "30",
+        "StormRadius": "350",
+        "UltimateHaste": "15",
+        "ReadyDuration": "5"
+      }
+    },
+    "item:663172": {
+      "name": "Zephyr",
+      "binding": "bound",
+      "description": "Like the Wind Gain 5% Move Speed On-Hit for 6 seconds, stacking up to 25% Move Speed.",
+      "values": {
+        "BonusMS": "0.05",
+        "MaxMS": "0.25",
+        "Duration": "6"
+      }
+    },
+    "item:3157": {
+      "name": "Zhonya's Hourglass",
+      "binding": "bound",
+      "description": "Time Stop Enter Stasis for 2.5 seconds.",
+      "values": {
+        "Cooldown": "120",
+        "Duration": "2.5"
+      }
+    },
+    "rune:5007": {
+      "name": "Ability Haste",
+      "binding": "bound",
+      "description": "+8 Ability Haste",
+      "values": {
+        "HasteGain": "8"
+      }
+    },
+    "rune:8233": {
+      "name": "Absolute Focus",
+      "binding": "bound",
+      "description": "While above 70% health, gain an adaptive bonus of up to 18 Attack Damage or 30 Ability Power (based on level). Grants 1.8 Attack Damage or 3 Ability Power at level 1.",
+      "values": {
+        "HealthPercent": "0.7",
+        "MinAdaptive": "3",
+        "MaxAdaptive": "30",
+        "formula:AdaptiveForceCalc": "sum({\"type\":\"level-interpolation\",\"start\":3,\"end\":30})"
+      }
+    },
     "rune:5008": {
       "name": "Adaptive Force",
       "binding": "bound",
@@ -12452,6 +14198,117 @@
       "values": {
         "StatGain2": "9",
         "StatGain1": "5.4"
+      }
+    },
+    "rune:8439": {
+      "name": "Aftershock",
+      "binding": "bound",
+      "description": "After immobilizing an enemy champion, increase your Armor and Magic Resist by 45 + 75% of your Bonus Resists for 2.5s. Then explode, dealing magic damage to nearby enemies. Damage: 25 - 120 (+8% of your bonus health) Cooldown: 20s Resistance bonus from Aftershock capped at: 80-150 (based on level)",
+      "values": {
+        "DamageRadius": "350",
+        "Cooldown": "20",
+        "StartingBaseDamage": "25",
+        "MaxBaseDamage": "120",
+        "DelayBeforeBurst": "2.5",
+        "HealthRatio": "0.08",
+        "FlatResists": "45",
+        "BonusResistMin": "80",
+        "BonusResistMax": "150",
+        "PercentBonusResist": "0.75",
+        "formula:DamageCalc": "sum({\"type\":\"level-interpolation\",\"start\":25,\"end\":120},product({\"type\":\"stat\",\"key\":\"bonusMaxHealth\"},ranked))",
+        "formula:ArmorBuff": "sum(ranked,product({\"type\":\"stat\",\"key\":\"bonusArmor\"},ranked))",
+        "formula:MaxResistCalc": "sum({\"type\":\"level-interpolation\",\"start\":80,\"end\":150})",
+        "formula:MagicResistBuff": "sum(ranked,product({\"type\":\"stat\",\"key\":\"bonusMagicResist\"},ranked))"
+      }
+    },
+    "rune:8229": {
+      "name": "Arcane Comet",
+      "binding": "bound",
+      "description": "Damaging a champion with an ability hurls a comet at their location, dealing increased damage based on distance. Adaptive Damage: 15 - 100 based on level (+0.05 AP and +0.1 bonus AD) Cooldown: 20 - 8s Damage amplification scales up to 100% at 750 range.",
+      "values": {
+        "RechargeTime": "20",
+        "DamageBase": "15",
+        "DamageMax": "100",
+        "APRatio": "0.05",
+        "ADRatio": "0.1",
+        "RechargeTimeMin": "8",
+        "PercentRefund": "0.2",
+        "DotPercentRefund": "0.05",
+        "AoEPercentRefund": "0.1",
+        "MaxDamageAmp": "1",
+        "MaxRange": "750",
+        "formula:DamageCalc": "sum({\"type\":\"level-interpolation\",\"start\":15,\"end\":100},product({\"type\":\"stat\",\"key\":\"totalAbilityPower\"},ranked),product({\"type\":\"stat\",\"key\":\"bonusAttackDamage\"},ranked))",
+        "formula:CooldownCalc": "sum({\"type\":\"clamp\",\"node\":{\"type\":\"level-interpolation\",\"start\":20,\"end\":8},\"min\":0.3,\"max\":20})"
+      }
+    },
+    "rune:5005": {
+      "name": "Attack Speed",
+      "binding": "bound",
+      "description": "+10% Attack Speed",
+      "values": {
+        "StatGain": "10"
+      }
+    },
+    "rune:8224": {
+      "name": "Axiom Arcanist",
+      "binding": "bound",
+      "description": "Your Ultimate has 12% increased damage, healing, and shielding. (AoE damage is reduced to a 8% increase) Scoring a takedown on an enemy champion reduces your Ultimate's current cooldown by 7%.",
+      "values": {
+        "UltimateRefundBase": "7",
+        "DamageAmp": "0.12",
+        "AOEAmp": "0.08"
+      }
+    },
+    "rune:8345": {
+      "name": "Biscuit Delivery",
+      "binding": "bound",
+      "description": "Biscuit Delivery: Gain a Total Biscuit of Everlasting Will every 2 mins, until 6 min. Biscuits restore 20 + 2% of your maximum health, increased by up to 100% based on missing Health. Consuming or selling a Biscuit permanently increases your max health by 30.",
+      "values": {
+        "BiscuitMinuteInterval": "2",
+        "SwapOverMinute": "6",
+        "PermanentHP": "30",
+        "HealthHealPercent": "0.015",
+        "DurationOfEffect": "5",
+        "FlatHeal": "20",
+        "MaximumHealIncrease": "1"
+      }
+    },
+    "rune:8473": {
+      "name": "Bone Plating",
+      "binding": "bound",
+      "description": "After taking damage from an enemy champion, the next 3 spells or attacks you receive from them deal 30-60 (based on level) less damage. Duration: 1.5s Cooldown: 55s",
+      "values": {
+        "BlockBase": "30",
+        "BlockMax": "60",
+        "BlockCount": "3",
+        "BlockDuration": "1.5",
+        "Cooldown": "55",
+        "formula:BlockCalc": "sum({\"type\":\"level-interpolation\",\"start\":30,\"end\":60})"
+      }
+    },
+    "rune:8126": {
+      "name": "Cheap Shot",
+      "binding": "bound",
+      "description": "Damaging champions with impaired movement or actions deals 10 - 45 bonus true damage (based on level). Cooldown: 4s Activates on damage occurring after the impairment.",
+      "values": {
+        "DamageIncMin": "10",
+        "DamageIncMax": "45",
+        "Cooldown": "4",
+        "formula:DamageCalc": "sum({\"type\":\"level-interpolation\",\"start\":10,\"end\":45})"
+      }
+    },
+    "rune:8429": {
+      "name": "Conditioning",
+      "binding": "bound",
+      "description": "After 12 min gain +8 Armor and +8 Magic Resist and increase your Armor and Magic Resist by 3%.",
+      "values": {
+        "ArmorBase": "8",
+        "MRBase": "8",
+        "ExtraResist": "0.03",
+        "Range": "800",
+        "MinutesRequired": "12",
+        "formula:ArmorCalcTooltip": "sum(ranked,product({\"type\":\"stat\",\"key\":\"totalArmor\"},ranked))",
+        "formula:MagicResistCalcTooltip": "sum(ranked,product({\"type\":\"stat\",\"key\":\"totalMagicResist\"},ranked))"
       }
     },
     "rune:8010": {
@@ -12468,6 +14325,15 @@
         "RangedHealingPercent": "0.05"
       }
     },
+    "rune:8347": {
+      "name": "Cosmic Insight",
+      "binding": "bound",
+      "description": "+18 Summoner Spell Haste +10 Item Haste",
+      "values": {
+        "ItemHaste": "10",
+        "SummonerHaste": "18"
+      }
+    },
     "rune:8014": {
       "name": "Coup de Grace",
       "binding": "bound",
@@ -12475,6 +14341,53 @@
       "values": {
         "EnemyHealthPercentageThreshold": "0.4",
         "BonusPercentDamage": "0.08"
+      }
+    },
+    "rune:8017": {
+      "name": "Cut Down",
+      "binding": "bound",
+      "description": "Deal 8% more damage to champions who have more than 60% health.",
+      "values": {
+        "MinBonusDamagePercent": "0.05",
+        "MaxBonusDamagePercent": "0.15",
+        "MinHealthDifference": "0.1",
+        "MaxHealthDifference": "1",
+        "EnemyHealthPercentageThreshold": "0.6",
+        "BonusPercentDamage": "0.08"
+      }
+    },
+    "rune:8128": {
+      "name": "Dark Harvest",
+      "binding": "bound",
+      "description": "Damaging a Champion below 50% health deals adaptive damage and harvests their soul, permanently increasing Dark Harvest's damage by 11. Dark Harvest damage: 30 (+11 damage per soul) (+0.1 bonus AD) (+0.05 AP) Cooldown: 35s (resets to 1.0s on takedown)",
+      "values": {
+        "HarvestThreshold": "0.5",
+        "Cooldown": "35",
+        "BaseDamage": "30",
+        "ADRatio": "0.1",
+        "APRatio": "0.05",
+        "DamagePerSoulEssence": "11",
+        "CooldownResetValue": "1",
+        "formula:TotalDamage": "sum(ranked,product({\"type\":\"stat\",\"key\":\"totalAbilityPower\"},ranked),product({\"type\":\"stat\",\"key\":\"bonusAttackDamage\"},ranked))"
+      }
+    },
+    "rune:8992": {
+      "name": "Deathfire Touch",
+      "binding": "bound",
+      "description": "Damaging a champion with an ability burns them for 3 - 12 based on level (+2.5% AP) (+7% bonus AD) magic damage per second. After burning for 3 seconds, the damage of the burn increases by 75% while they remain on fire. Duration: Single Target: 4s Area of Effect: 2s Damage over Time: 1s",
+      "values": {
+        "ADRatio": "0.07",
+        "APRatio": "0.025",
+        "Duration": "4",
+        "TimeToAmp": "3",
+        "DamageMultiplier": "0.75",
+        "AoEDuration": "2",
+        "DotDuration": "1",
+        "Level1DamageTOOLTIP": "3",
+        "TicksPerSecond": "2",
+        "APRatioTT": "2.5",
+        "ADRatioTT": "7",
+        "formula:DamageCalc": "sum({\"type\":\"level-interpolation\",\"start\":3,\"end\":12},product({\"type\":\"stat\",\"key\":\"totalAbilityPower\"},ranked),product({\"type\":\"stat\",\"key\":\"bonusAttackDamage\"},ranked))"
       }
     },
     "rune:8112": {
@@ -12492,6 +14405,67 @@
         "formula:TotalDamage": "sum({\"type\":\"level-interpolation\",\"start\":70,\"end\":240},product({\"type\":\"stat\",\"key\":\"totalAbilityPower\"},ranked),product({\"type\":\"stat\",\"key\":\"bonusAttackDamage\"},ranked))"
       }
     },
+    "rune:8369": {
+      "name": "First Strike",
+      "binding": "bound",
+      "description": "Attacks or abilities against an enemy champion within 0.25s of entering champion combat grant 10 gold and First Strike for 3 seconds, causing you to deal 7% extra damage against champions, and granting 50% (35% for ranged champions) of bonus damage dealt as gold. Cooldown: 25 - 15s",
+      "values": {
+        "Duration": "3",
+        "DamageAmp": "0.07",
+        "OOCTimer": "10",
+        "GoldProcBonus": "10",
+        "GoldPercentBonus": "0.5",
+        "GoldPercentBonusRanged": "0.35",
+        "GraceWindow": "0.25",
+        "MissileNoiseNumberLimiter": "3",
+        "MissileNoiseRangeLimiter": "1500",
+        "ModesCooldownReduction": "1"
+      }
+    },
+    "rune:8236": {
+      "name": "Gathering Storm",
+      "binding": "bound",
+      "description": "Every 10 min gain AP or AD, adaptive. 10 min: + 8 AP or 5 AD 20 min: + 24 AP or 14 AD 30 min: + 48 AP or 29 AD 40 min: + 80 AP or 48 AD 50 min: + 120 AP or 72 AD 60 min: + 168 AP or 101 AD etc...",
+      "values": {
+        "UpdateAfterMinutes": "10",
+        "AdaptiveAP": "8",
+        "AdaptiveAD": "6"
+      }
+    },
+    "rune:8437": {
+      "name": "Grasp of the Undying",
+      "binding": "bound",
+      "description": "Every 4s in combat, your next basic attack on a champion will:Deal bonus magic damage equal to 3.5% of your max healthHeal you for 1.3% of your max healthPermanently increase your health by 5 Ranged Champions: Damage, healing, and permanent health gained are 40% effective.",
+      "values": {
+        "PercentHealthDamage": "0.035",
+        "Window": "5",
+        "TriggerTime": "4",
+        "PercentHealthHeal": "0.013",
+        "MaxHealthPerProc": "5",
+        "RangedPenaltyMod": "0.4",
+        "RangedHealthPerProc": "2",
+        "MeleeFlatHeal": "0",
+        "formula:DamageCalc": "{\"type\":\"conditional\",\"condition\":\"ranged\",\"whenTrue\":{\"type\":\"product\",\"nodes\":[{\"type\":\"sum\",\"nodes\":[{\"type\":\"product\",\"nodes\":[{\"type\":\"stat\",\"key\":\"totalMaxHealth\"},{\"type\":\"ranked\",\"values\":[0.035,0.035,0.035,0.035,0.035]}]}]},{\"type\":\"ranked\",\"values\":[0.4,0.4,0.4,0.4,0.4]}]},\"whenFalse\":{\"type\":\"sum\",\"nodes\":[{\"type\":\"product\",\"nodes\":[{\"type\":\"stat\",\"key\":\"totalMaxHealth\"},{\"type\":\"ranked\",\"values\":[0.035,0.035,0.035,0.035,0.035]}]}]}}"
+      }
+    },
+    "rune:9923": {
+      "name": "Hail of Blades",
+      "binding": "bound",
+      "description": "Gain 90% (60% for ranged champions) Attack Speed and bonus true damage when you attack an enemy champion for up to 3 attacks. No more than 3s can elapse between attacks or this effect will end. Cooldown: 10s. On-Hit Damage: 2 - 20 (+0.12 bonus AD, +0.1 AP) damage. Attack resets increase the attack limit by 1. Allows you to temporarily exceed the Attack Speed limit.",
+      "values": {
+        "NumHits": "3",
+        "Duration": "3",
+        "ASBoost": "0.9",
+        "Cooldown": "10",
+        "ASBoostRanged": "0.6",
+        "BonusDamageMin": "2",
+        "BonusDamageMax": "20",
+        "BonusADRatio": "0.12",
+        "APRatio": "0.1",
+        "MaxBonusHits": "2",
+        "formula:BonusDamage": "sum({\"type\":\"ranked-level-interpolation\",\"starts\":[2,2,2,2,2],\"ends\":[20,20,20,20,20]},product({\"type\":\"stat\",\"key\":\"totalAbilityPower\"},ranked),product({\"type\":\"stat\",\"key\":\"bonusAttackDamage\"},ranked))"
+      }
+    },
     "rune:5011": {
       "name": "Health",
       "binding": "bound",
@@ -12507,6 +14481,98 @@
       "values": {
         "StatGainMin": "10",
         "StatGainMax": "180"
+      }
+    },
+    "rune:8316": {
+      "name": "Jack Of All Trades",
+      "binding": "bound",
+      "description": "For each different stat gained from items, gain one Jack stack. Each stack grants you 1 Ability Haste. Gain 8 or 20 bonus Adaptive Force at 5 and 10 stacks, respectively.",
+      "values": {
+        "HastePerStack": "1"
+      }
+    },
+    "rune:8299": {
+      "name": "Last Stand",
+      "binding": "bound",
+      "description": "Deal 5% - 11% increased damage to champions while you are below 60% health. Max damage gained at 30% health.",
+      "values": {
+        "MinBonusDamagePercent": "0.05",
+        "MaxBonusDamagePercent": "0.11",
+        "HealthThresholdStart": "0.6",
+        "HealthThresholdEnd": "0.3"
+      }
+    },
+    "rune:9104": {
+      "name": "Legend: Alacrity",
+      "binding": "bound",
+      "description": "Gain 3% attack speed plus an additional 1.5% for every Legend stack (max 10 stacks). Earn progress toward Legend stacks for every champion takedown, epic monster takedown, large monster kill, and minion kill.",
+      "values": {
+        "AttackSpeedPerStack": "0.015",
+        "AttackSpeedBase": "0.03",
+        "MaxLegendStacks": "10"
+      }
+    },
+    "rune:9103": {
+      "name": "Legend: Bloodline",
+      "binding": "bound",
+      "description": "Gain 0.45% Life Steal for every Legend stack (max 15 stacks). At maximum Legend stacks, gain 85 max health. Earn progress toward Legend stacks for every champion takedown, epic monster takedown, large monster kill, and minion kill.",
+      "values": {
+        "LifeStealPerStack": "0.45",
+        "LifeStealBase": "0",
+        "MaxLegendStacks": "15",
+        "BonusHealth": "85"
+      }
+    },
+    "rune:9105": {
+      "name": "Legend: Haste",
+      "binding": "bound",
+      "description": "Gain 1.5 basic ability haste for every Legend stack (max 10 stacks). Earn progress toward Legend stacks for every champion takedown, epic monster takedown, large monster kill, and minion kill.",
+      "values": {
+        "HastePerStack": "1.5",
+        "HasteBase": "0",
+        "MaxLegendStacks": "10"
+      }
+    },
+    "rune:8008": {
+      "name": "Lethal Tempo",
+      "binding": "bound",
+      "description": "Attacking an enemy champion grants you [6% Melee || 4% Ranged] Attack Speed for 6 seconds, up to 6. At max stacks, deal [9 - 30 Melee || 6 - 24 Ranged] bonus adaptive damage On-Attack, increased by 1% per 1% Bonus Attack Speed.",
+      "values": {
+        "Duration": "6",
+        "MaxStacks": "6",
+        "TTASPerStackMelee": "0.06",
+        "PerfectlyTimedForgivance": "0.25",
+        "TTASPerStackRanged": "0.04",
+        "TTMinNoteDamageMelee": "9",
+        "TTMaxNoteDamageMelee": "30",
+        "TTMinNoteDamageRanged": "6",
+        "TTMaxNoteDamageRanged": "24",
+        "formula:ASPerStack": "{\"type\":\"conditional\",\"condition\":\"ranged\",\"whenTrue\":{\"type\":\"product\",\"nodes\":[{\"type\":\"sum\",\"nodes\":[{\"type\":\"literal\",\"value\":0.06}]},{\"type\":\"literal\",\"value\":0.8}]},\"whenFalse\":{\"type\":\"sum\",\"nodes\":[{\"type\":\"literal\",\"value\":0.06}]}}",
+        "formula:NoteDamage": "{\"type\":\"conditional\",\"condition\":\"ranged\",\"whenTrue\":{\"type\":\"product\",\"nodes\":[{\"type\":\"product\",\"nodes\":[{\"type\":\"sum\",\"nodes\":[{\"type\":\"level-interpolation\",\"start\":9,\"end\":30}]},{\"type\":\"sum\",\"nodes\":[{\"type\":\"literal\",\"value\":1},{\"type\":\"stat\",\"key\":\"bonusAttackSpeed\",\"coefficient\":1}]}]},{\"type\":\"literal\",\"value\":0.667}]},\"whenFalse\":{\"type\":\"product\",\"nodes\":[{\"type\":\"sum\",\"nodes\":[{\"type\":\"level-interpolation\",\"start\":9,\"end\":30}]},{\"type\":\"sum\",\"nodes\":[{\"type\":\"literal\",\"value\":1},{\"type\":\"stat\",\"key\":\"bonusAttackSpeed\",\"coefficient\":1}]}]}}"
+      }
+    },
+    "rune:8226": {
+      "name": "Manaflow Band",
+      "binding": "bound",
+      "description": "Hitting an enemy champion with an ability permanently increases your maximum mana by 25, up to 250 mana. After reaching 250 bonus mana, restore 1% of your missing mana every 5 seconds. Cooldown: 15 seconds",
+      "values": {
+        "Cooldown": "15",
+        "ManaIncrease": "25",
+        "MaxManaIncrease": "250",
+        "PercentManaRestore": "0.01",
+        "PercentManaRestoreCooldown": "5"
+      }
+    },
+    "rune:8451": {
+      "name": "Overgrowth",
+      "binding": "bound",
+      "description": "Absorb life essence from monsters or enemy minions that die near you, permanently gaining 3 maximum health for every 8. When you've absorbed 120 monsters or enemy minions, gain an additional 3.5% maximum health.",
+      "values": {
+        "Range": "1400",
+        "UnitsPerTier": "8",
+        "FlatHealthPerTier": "3",
+        "ThresholdUnits": "120",
+        "ThresholdMaxHealthRatio": "0.035"
       }
     },
     "rune:8005": {
@@ -12531,6 +14597,16 @@
         "Cooldown": "6"
       }
     },
+    "rune:8453": {
+      "name": "Revitalize",
+      "binding": "bound",
+      "description": "Gain 5% Heal and Shield Power. Heals and shields you cast or receive are 10% stronger on targets below 40% health.",
+      "values": {
+        "HealShieldPower": "0.05",
+        "HealthCutOff": "40",
+        "ExtraAmp": "10"
+      }
+    },
     "rune:8237": {
       "name": "Scorch",
       "binding": "bound",
@@ -12541,6 +14617,101 @@
         "DamageMax": "40",
         "DotDuration": "1",
         "OOCTimer": "0"
+      }
+    },
+    "rune:8401": {
+      "name": "Shield Bash",
+      "binding": "bound",
+      "description": "Whenever you gain a new shield, your next basic attack against a champion deals 5 - 30 (+2.5% Bonus Health) (+15.0% New Shield Amount) bonus adaptive damage. You have up to 2s after the shield expires to use this effect.",
+      "values": {
+        "ProcDuration": "2",
+        "ShieldRatio": "15",
+        "BonusHealthRatio": "2.5",
+        "BonusShieldMult": "0.1",
+        "ProcBaseMin": "5",
+        "ProcBaseMax": "30"
+      }
+    },
+    "rune:8143": {
+      "name": "Sudden Impact",
+      "binding": "bound",
+      "description": "Damaging basic attacks and abilities deal a bonus 20 - 80 True Damage based on level to enemy champions after using a dash, leap, blink, teleport, or when leaving stealth for 4s. Cooldown: 10s",
+      "values": {
+        "ArmedDuration": "4",
+        "Cooldown": "10",
+        "MinDamageTooltip": "20",
+        "MaxDamageTooltip": "80",
+        "formula:BaseDamage": "sum({\"type\":\"level-interpolation\",\"start\":20,\"end\":80})"
+      }
+    },
+    "rune:8214": {
+      "name": "Summon Aery",
+      "binding": "bound",
+      "description": "Damaging enemy champions with basic attacks or abilities sends Aery to them, dealing 10 - 50 based on level (+0.05 AP) (+0.1 bonus AD). Empowering or protecting allies with abilities sends Aery to them, shielding them for 20 - 100 based on level (+0.05 AP) (+0.1 bonus AD). Aery cannot be sent out again until she returns to you.",
+      "values": {
+        "ShieldBase": "20",
+        "ShieldMax": "100",
+        "ShieldRatio": "0.05",
+        "DamageMax": "50",
+        "DamageBase": "10",
+        "DamageAPRatio": "0.05",
+        "DamageADRatio": "0.1",
+        "ShieldRatioAD": "0.1",
+        "ShieldDuration": "2.5",
+        "formula:DamageCalc": "sum({\"type\":\"level-interpolation\",\"start\":10,\"end\":50},product({\"type\":\"stat\",\"key\":\"totalAbilityPower\"},ranked),product({\"type\":\"stat\",\"key\":\"bonusAttackDamage\"},ranked))"
+      }
+    },
+    "rune:8210": {
+      "name": "Transcendence",
+      "binding": "bound",
+      "description": "Gain bonuses upon reaching the following levels: Level 5: +5 Ability Haste Level 8: +5 Ability Haste Level 11: On Champion takedown, reduce the remaining cooldown of basic abilities by 20%.",
+      "values": {
+        "HasteBonus1": "0.05",
+        "LevelToTurnOn": "5",
+        "LevelToTurnOn2": "8",
+        "HasteBonus2": "0.05",
+        "KillCooldownRefund": "0.2",
+        "LevelToTurnOn3": "11"
+      }
+    },
+    "rune:8313": {
+      "name": "Triple Tonic",
+      "binding": "bound",
+      "description": "Upon reaching level 3, gain an Elixir of Avarice. Upon reaching level 6, gain an Elixir of Force. Upon reaching level 9, gain an Elixir of Skill.",
+      "values": {
+        "FirstElixirLevel": "3",
+        "SecondElixirLevel": "6",
+        "ThirdElixirLevel": "9"
+      }
+    },
+    "rune:8106": {
+      "name": "Ultimate Hunter",
+      "binding": "bound",
+      "description": "Your ultimate gains 6 Ability Haste, plus an additional 5 Ability Haste per Bounty Hunter stack. Bounty Hunter stacks are earned the first time you get a takedown on each enemy champion.",
+      "values": {
+        "AdditionalUltAH": "5",
+        "StartingUltAH": "6"
+      }
+    },
+    "rune:8242": {
+      "name": "Unflinching",
+      "binding": "bound",
+      "description": "Gain 10 Armor and Magic Resist when crowd controlled and for 2 seconds after.",
+      "values": {
+        "ResistMin": "10",
+        "ResistMax": "10",
+        "Duration": "2"
+      }
+    },
+    "rune:8232": {
+      "name": "Waterwalking",
+      "binding": "bound",
+      "description": "Gain 10 Move Speed and 13 - 30 Adaptive Force (based on level) when in the river. May you be as swift as the rushing river and agile as a startled Rift Scuttler.",
+      "values": {
+        "MovementSpeed": "10",
+        "MinAdaptive": "13",
+        "MaxAdaptive": "30",
+        "formula:AdaptiveForceCalc": "sum({\"type\":\"level-interpolation\",\"start\":13,\"end\":30})"
       }
     }
   }

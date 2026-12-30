@@ -2,16 +2,14 @@ import { describeFormula } from "../src/domain/describe-formula.ts";
 import type { FormulaNode } from "../src/domain/formula";
 import type { DamageType, EffectOperation, EffectProgramDefinition, EffectTemplateId, EffectTriggerDefinition, ItemDefinition, RuneDefinition } from "../src/domain/model";
 import { stackThenProc } from "./effect-templates.ts";
-import { wikiDurations } from "./wiki-values.ts";
+import { itemParts, runeParts } from "./gear-catalog.ts";
+import { compileGear, type PatchSource } from "./gear-effects.ts";
 
-/** Reads one item or rune from the patch data. Both functions throw when the value is gone. */
-export type PatchSource = {
-  value: (name: string) => number;
-  formula: (name: string) => FormulaNode;
-};
+export type { PatchSource };
 
-type ItemModule = (item: ItemDefinition, source: PatchSource) => void;
-type RuneModule = (rune: RuneDefinition, source: PatchSource) => void;
+/** A module that builds shared parts answers with the coverage those parts earned. */
+type ItemModule = (item: ItemDefinition, source: PatchSource) => ItemDefinition["classification"] | void;
+type RuneModule = (rune: RuneDefinition, source: PatchSource) => RuneDefinition["classification"] | void;
 
 const literal = (value: number): FormulaNode => ({ type: "literal", value });
 const state = (key: string): FormulaNode => ({ type: "state", key });
@@ -34,28 +32,8 @@ function itemOnHit(item: ItemDefinition, label: string, damageType: DamageType, 
   }])];
 }
 
-/** Sheen and its upgrades share one charge and one cooldown, so owning two never doubles the hit. */
-const spellblade = (damageType: DamageType, extra = ""): ItemModule => (item, source) => {
-  item.effectPrograms = [program("item", item, "Spellblade", "stacking-proc", stackThenProc({
-    id: `item:${item.id}:spellblade`,
-    key: "spellblade",
-    label: "Spellblade",
-    required: 1,
-    duration: wikiDurations.spellblade.seconds,
-    scope: "participant",
-    buildOn: [{ event: "cast" }],
-    releaseOn: [{ event: "on-hit", order: 15 }],
-    operations: [damage(`${item.name} - Spellblade`, damageType, source.formula("SpellbladeDamage"))],
-    cooldown: { key: "spellblade-cooldown", seconds: source.value("SpellbladeCooldown") },
-  }))];
-  item.coverageNote = `Casting an ability empowers the next on-hit attack, with its cooldown.${extra}`;
-};
-
 export const itemModules: ReadonlyMap<number, ItemModule> = new Map<number, ItemModule>([
-  [3057, spellblade("physical")],
-  [3078, spellblade("physical", " Quicken only grants movement speed.")],
-  [3100, spellblade("magic", " The attack speed while empowered does not change a manually timed combo.")],
-  [6662, spellblade("physical", " The frost field only slows.")],
+  ...[...itemParts].map(([id, parts]): [number, ItemModule] => [id, (item, source) => compileGear("item", item, parts, source)]),
   [3115, (item, source) => {
     itemOnHit(item, "Icathian Bite", "magic", source.formula("TotalOnHitDamage"));
     item.coverageNote = "Every on-hit attack deals its bonus magic damage.";
@@ -88,6 +66,9 @@ export const itemModules: ReadonlyMap<number, ItemModule> = new Map<number, Item
 ]);
 
 export const runeModules: ReadonlyMap<number, RuneModule> = new Map<number, RuneModule>([
+  ...[...runeParts].map(([id, parts]): [number, RuneModule] => [id, (rune, source) => compileGear("rune", rune, parts, source)]),
+  [5005, (rune, source) => { rune.staticModifiers = [{ stat: "attackSpeed", mode: "flat", values: [source.value("StatGain")] }]; }],
+  [5007, (rune, source) => { rune.staticModifiers = [{ stat: "abilityHaste", mode: "flat", values: [source.value("HasteGain")] }]; }],
   [5011, (rune, source) => { rune.staticModifiers = [{ stat: "health", mode: "flat", values: [source.value("StatGain")] }]; }],
   [5001, (rune, source) => { rune.staticModifiers = [{ stat: "health", mode: "level-linear", values: [source.value("StatGainMin"), source.value("StatGainMax")] }]; }],
   [5008, (rune, source) => { rune.staticModifiers = [{ stat: "attackDamage", mode: "adaptive", values: [source.value("StatGain1"), source.value("StatGain2")] }]; }],

@@ -147,3 +147,13 @@ export const copiedUltimates: Record<string, { perAttackDamage: number; perBonus
 export const missingHealthStopsAt: Record<string, number> = {
   "champion:92:R": 0.25,
 };
+
+/** Timings and amounts of runes that the game files leave out. */
+export const wikiGear = {
+  cometFlight: { page: "Arcane Comet", seconds: 0.825 },
+  aeryFlight: { page: "Summon Aery", seconds: 0.45 },
+  /** Flying there and staying 2 seconds. The page gives no time for the way back. */
+  aeryAway: { page: "Summon Aery", seconds: 2.45 },
+  /** 25 ability power, or 15 attack damage. */
+  elixirOfForce: { page: "Triple Tonic", adaptiveForce: 25 },
+} as const;

@@ -2,10 +2,10 @@
   "schemaVersion": 3,
   "patch": "16.24",
   "gameVersion": "16.24.8469498+branch.releases-16-24.content.release",
-  "generatedAt": "2026-12-30T00:48:43.227Z",
+  "generatedAt": "2026-12-30T00:53:02.409Z",
   "locale": "en_US",
   "championCount": 173,
-  "itemCount": 222,
+  "itemCount": 226,
   "runeCount": 69,
   "spellCoverage": {
     "modeled": 572,
@@ -14,15 +14,16 @@
   },
   "unsupportedSpells": [],
   "itemCoverage": {
-    "modeled": 8,
-    "unsupported": 132,
-    "stat-only": 82
+    "modeled": 111,
+    "stat-only": 100,
+    "partial": 13,
+    "unsupported": 2
   },
   "runeCoverage": {
-    "unsupported": 35,
+    "stat-only": 5,
+    "modeled": 33,
     "out-of-scope": 26,
-    "stat-only": 3,
-    "modeled": 5
+    "partial": 5
   },
   "championSourceCoverage": {
     "out-of-scope": 131,

@@ -38,12 +38,33 @@ export function resolveStats(
   let percentMagicPen = 0;
   let critDamage = champion.stats.critDamage ?? DEFAULT_CRIT_DAMAGE;
   let abilityPowerMultiplier = 1;
+  let shieldsReceived = 1;
+  let abilityHaste = 0;
+  let itemHaste = 0;
+  let healShieldPower = 0;
+  let manaRegenPercent = 0;
+  let itemAdaptiveForce = 0;
+  const statKinds = new Set<string>();
+  const applied = new Set<number>();
 
   for (const itemId of config.itemIds.slice(0, 6)) {
     const item = itemIndex.get(itemId);
     if (!item) continue;
     const { stats } = item;
-    for (const modifier of item.staticModifiers ?? []) abilityPowerMultiplier *= 1 + modifier.value;
+    // The stats of a second copy count, its unique passive does not.
+    for (const modifier of applied.has(itemId) ? [] : item.staticModifiers ?? []) {
+      if (modifier.stat === "abilityPower") abilityPowerMultiplier *= 1 + modifier.value;
+      else shieldsReceived *= 1 + modifier.value;
+    }
+    applied.add(itemId);
+    for (const line of item.statsText ?? []) {
+      const kind = line.replace(/[\d.]+/, "").trim();
+      if (kind !== "Adaptive Force") statKinds.add(kind);
+    }
+    abilityHaste += stats.abilityHaste ?? 0;
+    healShieldPower += (stats.healShieldPowerPercent ?? 0) / 100;
+    manaRegenPercent += stats.manaRegenPercent ?? 0;
+    itemAdaptiveForce += stats.adaptiveForce ?? 0;
     itemHealth += stats.health;
     itemMana += stats.mana ?? 0;
     itemAttackSpeed += stats.attackSpeedPercent ?? 0;
@@ -62,12 +83,23 @@ export function resolveStats(
     .map((id) => runeIndex.get(id))
     .filter(Boolean) as RuneDefinition[];
   let runeHealth = 0;
+  let runeAttackSpeed = 0;
+  if (itemAdaptiveForce && prefersAbilityPower(itemAttackDamage, abilityPower, champion.stats.adaptiveType)) abilityPower += itemAdaptiveForce;
+  else itemAttackDamage += itemAdaptiveForce * 0.6;
   for (const rune of selectedRunes) {
     for (const modifier of rune.staticModifiers ?? []) {
       if (modifier.stat === "health") {
         runeHealth += modifier.mode === "level-linear"
           ? (modifier.values[0] ?? 0) + ((modifier.values[1] ?? modifier.values[0] ?? 0) - (modifier.values[0] ?? 0)) * (Math.max(1, config.level) - 1) / 17
           : modifier.values[0] ?? 0;
+      } else if (modifier.stat === "attackSpeed") {
+        runeAttackSpeed += modifier.values[0] ?? 0;
+      } else if (modifier.stat === "abilityHaste") {
+        abilityHaste += modifier.values[0] ?? 0;
+      } else if (modifier.stat === "itemHaste") {
+        itemHaste += modifier.values[0] ?? 0;
+      } else if (modifier.stat === "healShieldPower") {
+        healShieldPower += modifier.values[0] ?? 0;
       } else if (modifier.mode === "adaptive") {
         if (prefersAbilityPower(itemAttackDamage, abilityPower, champion.stats.adaptiveType)) abilityPower += modifier.values[1] ?? 0;
         else itemAttackDamage += modifier.values[0] ?? 0;
@@ -115,6 +147,16 @@ export function resolveStats(
     critDamage: overrides.critDamage ?? critDamage,
     baseCritDamage: champion.stats.critDamage ?? DEFAULT_CRIT_DAMAGE,
     attackSpeed: champion.stats.attackSpeed * (1 + attackSpeedGrowth),
-    bonusAttackSpeed: attackSpeedGrowth + itemAttackSpeed / 100,
+    bonusAttackSpeed: attackSpeedGrowth + (itemAttackSpeed + runeAttackSpeed) / 100,
+    ranged: champion.stats.attackRange > 300,
+    abilityHaste,
+    basicHaste: 0,
+    ultimateHaste: 0,
+    itemHaste,
+    itemHealth,
+    healShieldPower,
+    manaRegenPercent,
+    shieldStrength: (1 + healShieldPower) * shieldsReceived,
+    itemStatKinds: statKinds.size,
   };
 }

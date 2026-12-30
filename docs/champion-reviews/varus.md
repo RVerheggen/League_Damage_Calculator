@@ -23,7 +23,7 @@ Set "Champion takedown" on the champion. All values come from the patch data. Se
 - Template or handler: timed-stat-modifier
 - Reason: Set "Champion takedown" on the champion. All values come from the patch data.
 
-4200% bonus attack speed
+42 per 100% bonus attack speed
 
 ### Living Vengeance Ability power
 
@@ -33,7 +33,7 @@ Set "Champion takedown" on the champion. All values come from the patch data. Se
 - Template or handler: timed-stat-modifier
 - Reason: Set "Champion takedown" on the champion. All values come from the patch data.
 
-4200% bonus attack speed
+42 per 100% bonus attack speed
 
 ### Living Vengeance Attack speed
 
@@ -53,7 +53,7 @@ Set "Champion takedown" on the champion. All values come from the patch data. Se
 - Template or handler: timed-stat-modifier
 - Reason: Set "Minion kill" on the champion. All values come from the patch data.
 
-1400% bonus attack speed
+14 per 100% bonus attack speed
 
 ### Living Vengeance Ability power
 
@@ -63,7 +63,7 @@ Set "Champion takedown" on the champion. All values come from the patch data. Se
 - Template or handler: timed-stat-modifier
 - Reason: Set "Minion kill" on the champion. All values come from the patch data.
 
-1400% bonus attack speed
+14 per 100% bonus attack speed
 
 ### Living Vengeance Attack speed
 

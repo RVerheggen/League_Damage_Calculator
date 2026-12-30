@@ -15,6 +15,13 @@ const statLabels: Record<string, string> = {
   Lethality: "lethality",
 };
 
+const plainStats: Record<string, string> = {
+  itemHealth: "health from items",
+  itemStatKinds: "different item stats",
+  healShieldPower: "heal and shield power",
+  manaRegenPercent: "base mana regen",
+};
+
 const targetLabels: Record<string, string> = {
   maxHealth: "target max health",
   bonusHealth: "target bonus health",
@@ -42,6 +49,7 @@ function numbers(values: number[], scale: number, percent: boolean) {
 
 function statLabel(key: string) {
   if (key === "missingHealthShare") return "missing health share";
+  if (key in plainStats) return plainStats[key];
   const match = key.match(/^(base|bonus|total)(.+)$/);
   if (!match) return key;
   const label = statLabels[match[2]] ?? match[2];
@@ -155,6 +163,7 @@ export function describeFormula(node: FormulaNode, percent = false, scale = 1): 
         if (others.length === 1 && !stat && flat !== null) return `(${describeFormula(others[0], true, flat * (target.coefficient ?? 1))}) ${label}`;
       } else if (stat?.type === "stat" && !others.length) {
         const coefficient = stat.coefficient ?? 1;
+        if (/(CritChance|CritDamage|AttackSpeed)$/.test(stat.key) && factors.every((value) => value * coefficient > 5)) return `${numbers(factors, coefficient, false)} per 100% ${statLabel(stat.key)}`;
         return percent
           ? `${numbers(factors, coefficient * 100, true)} per 100 ${statLabel(stat.key)}`
           : `${numbers(factors, coefficient, true)} ${statLabel(stat.key)}`;
@@ -167,6 +176,7 @@ export function describeFormula(node: FormulaNode, percent = false, scale = 1): 
       if (described.some((entry) => entry.includes(UNDESCRIBED))) return UNDESCRIBED;
       return [...described, ...(constant && constant !== "1" ? [constant] : [])].join(" x ");
     }
+    case "conditional": return node.condition === "ranged" ? `${describeFormula(node.whenFalse, percent, scale)} (melee) or ${describeFormula(node.whenTrue, percent, scale)} (ranged)` : UNDESCRIBED;
     default: return UNDESCRIBED;
   }
 }

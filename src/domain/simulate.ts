@@ -7,9 +7,11 @@ import {
   type ActionParameterDefinition,
   type ChampionDefinition,
   type DamageCondition,
+  type DamageSource,
   type DamageType,
   type DamageVector,
   type EffectEvent,
+  type EffectProgramDefinition,
   type ItemDefinition,
   type ResolvedStats,
   type RuneDefinition,
@@ -26,6 +28,7 @@ import {
   createEffectRuntimeState,
   executeEffectEvent,
   expireRuntimeState,
+  fadeRuntimeShields,
   applyRuntimeDamageModifiers,
   applyRuntimeDamageTaken,
   applyRuntimeFlatReduction,
@@ -168,7 +171,7 @@ function genericAbilityDamage(
         missingHealthShare: defender.maxHealth > 0 ? Math.max(0, 1 - targetCurrentHealth / defender.maxHealth) : 0,
       },
       inputs: Object.fromEntries(Object.entries({ ...inputs, ...parameters }).filter((entry): entry is [string, boolean | number | string] => entry[1] !== undefined)),
-      conditions: Object.fromEntries(Object.entries({ ...inputs, ...parameters }).map(([key, value]) => [key, Boolean(value)])),
+      conditions: { ...Object.fromEntries(Object.entries({ ...inputs, ...parameters }).map(([key, value]) => [key, Boolean(value)])), ranged: Boolean(attacker.ranged) },
     };
     if (spell.damage) return combinedAbilityDamage(spell.damage, context, parameters, spell.actionParameters ?? [], defender.maxHealth > 0 ? targetCurrentHealth / defender.maxHealth : 0, critChance, ranks);
     const amount = evaluateFormula(primaryCalculation!.formula, context);
@@ -191,10 +194,19 @@ function genericAbilityDamage(
 }
 
 function programsFor(champion: ChampionDefinition, items: ItemDefinition[], runes: RuneDefinition[]) {
+  const seen = new Set<string>();
+  const holders = new Map<string, string>();
+  // A unique passive works once, also when two items or two copies of an item carry it.
+  const once = (program: EffectProgramDefinition) => {
+    if (seen.has(program.id) || (program.unique && (holders.get(program.unique) ?? program.sourceId) !== program.sourceId)) return false;
+    seen.add(program.id);
+    if (program.unique) holders.set(program.unique, program.sourceId);
+    return true;
+  };
   return [
     ...champion.effectPrograms,
-    ...items.flatMap((item) => item.effectPrograms ?? []),
-    ...runes.flatMap((rune) => rune.effectPrograms ?? []),
+    ...items.flatMap((item) => item.effectPrograms ?? []).filter(once),
+    ...runes.flatMap((rune) => rune.effectPrograms ?? []).filter(once),
   ];
 }
 
@@ -207,19 +219,24 @@ function actionDefinition(champion: ChampionDefinition, actionId: string, key: s
     ?? champion.actions.find((entry) => entry.kind === kind && entry.key === key);
 }
 
-function cooldownValues(champion: ChampionDefinition, ranks: Record<string, number>) {
+/** Ability haste never reaches a full reduction: 100 haste halves the cooldown. */
+function hastened(cooldown: number, key: string, stats: ResolvedStats) {
+  return cooldown * 100 / (100 + (stats.abilityHaste ?? 0) + ((key === "R" ? stats.ultimateHaste : stats.basicHaste) ?? 0));
+}
+
+function cooldownValues(champion: ChampionDefinition, ranks: Record<string, number>, stats: ResolvedStats) {
   return Object.fromEntries(champion.spells.flatMap((spell) => {
     const seconds = rankValue(spell.cooldown, Math.max(1, ranks[spell.key] ?? 1));
-    return [[`cooldown:${spell.key}`, seconds], [`base-cooldown:${spell.key}`, seconds]];
+    return [[`cooldown:${spell.key}`, hastened(seconds, spell.key, stats)], [`base-cooldown:${spell.key}`, seconds]];
   }));
 }
 
-function applyMultipliers(damage: DamageVector, state: EffectRuntimeState, timestamp: number) {
-  return applyRuntimeDamageModifiers(damage, state, "attacker", timestamp);
+function applyMultipliers(damage: DamageVector, state: EffectRuntimeState, timestamp: number, from?: DamageSource) {
+  return applyRuntimeDamageModifiers(damage, state, "attacker", timestamp, from);
 }
 
-function mitigate(damage: DamageVector, attacker: ResolvedStats, defender: ResolvedStats, state: EffectRuntimeState, timestamp: number) {
-  return applyRuntimeDamageTaken(mitigateDamage(damage, attacker, defender), state, "defender", timestamp);
+function mitigate(damage: DamageVector, attacker: ResolvedStats, defender: ResolvedStats, state: EffectRuntimeState, timestamp: number, from?: DamageSource) {
+  return applyRuntimeDamageTaken(mitigateDamage(damage, attacker, defender), state, "defender", timestamp, from);
 }
 
 function resolveNodeMitigation(node: StepTrigger, attacker: ResolvedStats, defender: ResolvedStats, state: EffectRuntimeState, timestamp: number): StepTrigger {
@@ -233,21 +250,31 @@ function resolveNodeMitigation(node: StepTrigger, attacker: ResolvedStats, defen
     };
   }
   if (node.kind === "state") return node;
-  const preMitigation = applyMultipliers(node.preMitigation, state, timestamp);
-  return { ...node, preMitigation, postMitigation: mitigate(applyRuntimeFlatReduction(preMitigation, state, "defender"), attacker, defender, state, timestamp) };
+  const preMitigation = applyMultipliers(node.preMitigation, state, timestamp, node.from);
+  return { ...node, preMitigation, postMitigation: mitigate(applyRuntimeFlatReduction(preMitigation, state, "defender"), attacker, defender, state, timestamp, node.from) };
 }
 
-const damageLeaves = (nodes: StepTrigger[]): DamageVector[] => nodes.flatMap((node) => node.children?.length ? damageLeaves(node.children) : node.kind === "damage" ? [node.preMitigation] : []);
+type DamagePart = { damage: DamageVector; from: DamageSource };
+/** Every separate amount the attacker's effects added to this step. */
+const damageLeaves = (nodes: StepTrigger[]): DamagePart[] => nodes.flatMap((node) => node.children?.length ? damageLeaves(node.children) : node.kind === "damage" && node.from ? [{ damage: node.preMitigation, from: node.from }] : []);
+const total = (parts: DamagePart[]) => parts.reduce((sum, part) => addDamage(sum, part.damage), emptyDamage());
+const scaled = (damage: DamageVector, share: number) => share === 1 ? damage : damageVector(damage.physical * share, damage.magic * share, damage.true * share);
 const minus = (left: DamageVector, right: DamageVector) => damageVector(Math.max(0, left.physical - right.physical), Math.max(0, left.magic - right.magic), Math.max(0, left.true - right.true));
 
-/** Fixed reductions count per hit, so the step is split into its listed effects and the hits of the action itself. */
-function afterFlatReductions(pre: DamageVector, effects: StepTrigger[], hits: DamageVector[], state: EffectRuntimeState, timestamp: number) {
-  if (!state.flatReductions.size) return pre;
-  const leaves = damageLeaves(effects);
-  const own = minus(pre, leaves.reduce(addDamage, emptyDamage()));
-  const scaled = hits.length ? hits.map((hit) => applyMultipliers(hit, state, timestamp)) : [own];
-  const removed = [...leaves, ...(own.total > 0.0001 ? scaled : [])].reduce((total, hit) => addDamage(total, minus(hit, applyRuntimeFlatReduction(hit, state, "defender"))), emptyDamage());
-  return minus(pre, removed);
+/** Blocks that take a fixed amount off a whole step, after resistances. */
+function afterBlocks(parts: DamagePart[], state: EffectRuntimeState, timestamp: number) {
+  const nodes: StepTrigger[] = [];
+  let left = parts;
+  for (const [key, block] of state.blocks) {
+    const covered = (part: DamagePart) => block.side === "defender" && (!block.from || block.from.includes(part.from));
+    const amount = total(left.filter(covered)).total;
+    if (amount <= 0 || timestamp > block.expiresAt || block.charges <= 0) continue;
+    const removed = Math.min(block.amount, amount * block.maximumShare);
+    left = left.map((part) => covered(part) ? { ...part, damage: scaled(part.damage, 1 - removed / amount) } : part);
+    if ((block.charges -= 1) <= 0) state.blocks.delete(key);
+    nodes.push({ source: block.source, label: block.label, kind: "state", note: `Blocked ${removed.toFixed(1)} damage.`, preMitigation: emptyDamage(), postMitigation: emptyDamage() });
+  }
+  return { parts: left, nodes };
 }
 
 function eventContext(
@@ -313,6 +340,13 @@ function defenderEventContext(
   };
 }
 
+/** What a hit dealt, for effects that wait for one type of damage or for damage of the champion itself. */
+function dealtValues(parts: DamagePart[], hits: DamageVector[], healthAfter: number): Record<string, boolean | number> {
+  const has = (type: DamageType, own = false) => parts.some((part) => part.damage[type] > 0 && (!own || (part.from !== "item" && part.from !== "rune")));
+  const count = (type: DamageType) => Math.max(has(type) ? 1 : 0, hits.filter((hit) => hit[type] > 0).length);
+  return { dealt: parts.some((part) => part.damage.total > 0), physical: has("physical"), magic: has("magic"), true: has("true"), championMagic: has("magic", true), physicalHits: count("physical"), healthAfter };
+}
+
 function singleDamageType(damage: DamageVector): DamageType | undefined {
   const types = (["physical", "magic", "true"] as const).filter((type) => damage[type] > 0);
   return types.length === 1 ? types[0] : undefined;
@@ -367,15 +401,24 @@ export function simulate(
     defender: applyRuntimeStatModifiers(baseDefender, runtime, "defender", 0),
   };
   health = openingStats.defender.currentHealth;
+  runtime.targetHealth = { current: health, max: openingStats.defender.maxHealth, bonus: openingStats.defender.bonusHealth ?? 0 };
 
   /** Takes damage off the target, then checks kill thresholds and a second health bar. */
   const takeDamage = (post: DamageVector, at: number, attacker: ResolvedStats, defender: ResolvedStats, id: string) => {
+    fadeRuntimeShields(runtime, at);
+    const nodes: StepTrigger[] = [];
+    if (post.total > 0) {
+      const shields = runtime.shields.defender + [...runtime.shieldEntries.values()].filter((entry) => entry.side === "defender" && entry.damageType)
+        .reduce((sum, entry) => sum + Math.min(entry.amount, post[entry.damageType!]), 0);
+      nodes.push(...executeEffectEvent(defenderPrograms, runtime, defenderEventContext("incoming-damage", at, undefined, undefined, true, defender, attacker, scenario, {
+        healthAfter: (health - Math.max(0, post.total - shields)) / Math.max(1, defender.maxHealth), physical: post.physical > 0, magic: post.magic > 0,
+      }, undefined, health)).nodes);
+    }
     const absorbed = absorbRuntimeShield(runtime, "defender", post);
     let healthDamage = Math.max(0, post.total - absorbed);
     const healthBefore = health;
     health = Math.max(0, health - healthDamage);
     let overkill = Math.max(0, healthDamage - healthBefore);
-    const nodes: StepTrigger[] = [];
     for (const [key, entry] of runtime.executes) {
       if (entry.side === "attacker" && at <= entry.expiresAt && health > 0) {
         const threshold = entry.damageType ? mitigate(packet(entry.damageType, entry.amount), attacker, defender, runtime, at).total : entry.amount;
@@ -397,18 +440,42 @@ export function simulate(
       nodes.push(...executeEffectEvent(defenderPrograms, runtime, defenderEventContext("health-bar-lost", at, undefined, undefined, true, baseDefender, attacker, scenario, {}, undefined, health)).nodes);
     }
     if (!lethalStepId && health <= 0 && healthDamage > 0) lethalStepId = id;
+    runtime.targetHealth = { current: health, max: waitingDefender || !second ? defender.maxHealth : baseDefender.maxHealth, bonus: defender.bonusHealth ?? 0 };
+    if (post.total > 0) runtime.damageLog.push({ at, amount: post.total });
     return { absorbed, healthDamage, overkill, nodes };
   };
 
+  /** Moves part of the damage to later true damage, when the target has an effect that does so. */
+  const deferDamage = (post: DamageVector, at: number, id: string) => {
+    let left = post;
+    for (const entry of runtime.deferrals.values()) {
+      const amount = (left.physical + left.magic) * entry.share;
+      if (entry.side !== "defender" || amount <= 0) continue;
+      left = damageVector(left.physical * (1 - entry.share), left.magic * (1 - entry.share), left.true);
+      const ticks = Math.max(1, Math.round(entry.seconds));
+      for (let tick = 1; tick <= ticks; tick += 1) runtime.scheduledPackets.push({
+        id: `${id}:deferred:${tick}`, executeAt: at + entry.seconds * tick / ticks, label: `${entry.label} ${tick}/${ticks}`, raw: packet("true", amount / ticks), source: entry.source, settled: true,
+        note: "Damage that was held back earlier.",
+      });
+    }
+    return left;
+  };
+
   const resolveScheduledPackets = (until: number) => {
-    const due = runtime.scheduledPackets.filter((scheduled) => scheduled.executeAt <= until).sort((left, right) => left.executeAt - right.executeAt);
-    runtime.scheduledPackets = runtime.scheduledPackets.filter((scheduled) => scheduled.executeAt > until);
-    for (const scheduled of due) {
+    for (;;) {
+      const scheduled = runtime.scheduledPackets.filter((entry) => entry.executeAt <= until).sort((left, right) => left.executeAt - right.executeAt)[0];
+      if (!scheduled) break;
+      runtime.scheduledPackets = runtime.scheduledPackets.filter((entry) => entry !== scheduled);
       const attacker = applyRuntimeStatModifiers(baseAttacker, runtime, "attacker", scheduled.executeAt);
       const defender = applyRuntimeResistanceModifiers(applyRuntimeStatModifiers(baseDefender, runtime, "defender", scheduled.executeAt), runtime, "defender", scheduled.executeAt);
-      const pre = applyMultipliers(scheduled.raw, runtime, scheduled.executeAt);
-      const post = mitigate(applyRuntimeFlatReduction(pre, runtime, "defender"), attacker, defender, runtime, scheduled.executeAt);
+      const pre = scheduled.settled ? scheduled.raw : applyMultipliers(scheduled.raw, runtime, scheduled.executeAt, scheduled.from);
+      const post = scheduled.settled ? pre : deferDamage(mitigate(applyRuntimeFlatReduction(pre, runtime, "defender"), attacker, defender, runtime, scheduled.executeAt, scheduled.from), scheduled.executeAt, scheduled.id);
       const { absorbed, healthDamage, overkill, nodes } = takeDamage(post, scheduled.executeAt, attacker, defender, scheduled.id);
+      if (!scheduled.settled && post.total > 0) {
+        const values = { ranged: Boolean(attacker.ranged), later: true, ...dealtValues([{ damage: post, from: scheduled.from ?? "item" }], [], health / Math.max(1, defender.maxHealth)) };
+        nodes.push(...executeEffectEvent(attackerPrograms, runtime, eventContext("after-damage", scheduled.executeAt, undefined, undefined, false, attacker, defender, health, scenario, values)).nodes);
+        nodes.push(...executeEffectEvent(defenderPrograms, runtime, defenderEventContext("after-damage", scheduled.executeAt, undefined, undefined, false, defender, attacker, scenario, values, singleDamageType(post), health)).nodes);
+      }
       steps.push({
         id: scheduled.id,
         timestamp: scheduled.executeAt,
@@ -446,8 +513,9 @@ export function simulate(
     let criticalMultiplier = 1;
     let hits: DamageVector[] = [];
     let onHits: Array<{ strength: number; dealt: DamageVector }> = [];
+    let attackValues: Record<string, number> = {};
     const sharedEventValues: Record<string, boolean | number | string> = {
-      ...cooldownValues(attackerChampion, scenario.attacker.abilityRanks),
+      ...cooldownValues(attackerChampion, scenario.attacker.abilityRanks, attacker),
       hitCount: Math.max(1, Number(action.parameters.hitCount ?? 1)),
       ranged: attackerChampion.stats.attackRange > 300,
       conquerorStacks: attackerChampion.stats.attackRange > 300 ? 1 : 2,
@@ -497,6 +565,7 @@ export function simulate(
         const earlier = pre;
         pre = addDamage(earlier, packet("physical", attackDamage));
         const critShare = scenario.randomnessMode === "expected" ? Math.max(0, Math.min(100, attacker.critChance)) / 100 : action.outcome === "crit" ? 1 : 0;
+        attackValues = { criticalMultiplier, critShare, criticalDamageShare: 1 - (1 - critShare) / criticalMultiplier };
         let onHitRepeats = 0;
         const land = (event: "basic-attack-hit" | "on-hit") => {
           const effects = executeEffectEvent(attackerPrograms, runtime, eventContext(event, timestamp, action, source, true, attacker, defender, health, scenario, { ...sharedEventValues, criticalMultiplier, critShare }));
@@ -509,7 +578,7 @@ export function simulate(
           return effects.onHitRepeats;
         };
         onHitRepeats += land("basic-attack-hit");
-        land("on-hit");
+        onHitRepeats += land("on-hit");
         for (let strike = 0; strike < onHitRepeats; strike += 1) land("on-hit");
       }
     } else if (action.kind === "ability") {
@@ -525,7 +594,7 @@ export function simulate(
         formula = `${spell.name} is passive and cannot be cast.`;
       } else {
         source = definition.sourceId;
-        const cooldown = rankValue(spell.cooldown, rank);
+        const cooldown = hastened(rankValue(spell.cooldown, rank), key, attacker);
         const readyAt = runtime.cooldownReadyAt[source] ?? 0;
         const continuesCast = spell.damage?.recasts?.some((condition) => matchesCondition(condition, action.parameters, spell.actionParameters ?? [])) ?? false;
         if (!continuesCast && timestamp < readyAt) stepWarnings.push(`${spell.name} was used ${(readyAt - timestamp).toFixed(2)} seconds before its modeled cooldown ended. Sandbox execution continued.`);
@@ -593,15 +662,25 @@ export function simulate(
     pre = addDamage(pre, before.damage);
     triggers.push(...before.nodes);
     const incomingType = singleDamageType(pre);
-    const defenderBefore = executeEffectEvent(defenderPrograms, runtime, defenderEventContext("before-damage", timestamp, action, source, connected, defender, attacker, scenario, sharedEventValues, incomingType, health));
+    const defenderBefore = executeEffectEvent(defenderPrograms, runtime, defenderEventContext("before-damage", timestamp, action, source, connected, defender, attacker, scenario, { ...sharedEventValues, ...attackValues }, incomingType, health));
     triggers.push(...defenderBefore.nodes);
     attacker = applyRuntimeStatModifiers(baseAttacker, runtime, "attacker", timestamp);
     defender = applyRuntimeResistanceModifiers(applyRuntimeStatModifiers(baseDefender, runtime, "defender", timestamp), runtime, "defender", timestamp);
-    pre = applyMultipliers(pre, runtime, timestamp);
+    runtime.targetHealth = { current: health, max: defender.maxHealth, bonus: defender.bonusHealth ?? 0 };
+    // Some effects change or block damage from one source only, so the action itself and every effect are followed separately.
+    const effects = damageLeaves(triggers);
+    const own = minus(pre, total(effects));
+    const ownSource: DamageSource = action.kind === "ability" && source ? sourceKey(source) as DamageSource : "attack";
+    const ownParts = own.total <= 0.0001 ? [] : (runtime.flatReductions.size && hits.length ? hits : [own]).map((damage): DamagePart => ({ damage, from: ownSource }));
+    const dealt = [...ownParts, ...effects].map((part): DamagePart => ({ ...part, damage: applyMultipliers(part.damage, runtime, timestamp, part.from) }));
+    pre = total(dealt);
     const resolvedTriggers = triggers.map((trigger) => resolveNodeMitigation(trigger, attacker, defender, runtime, timestamp));
-    const post = mitigate(afterFlatReductions(pre, resolvedTriggers, hits, runtime, timestamp), attacker, defender, runtime, timestamp);
+    // Fixed reductions count per hit.
+    const blocked = afterBlocks(dealt.map((part): DamagePart => ({ ...part, damage: mitigate(applyRuntimeFlatReduction(part.damage, runtime, "defender"), attacker, defender, runtime, timestamp, part.from) })), runtime, timestamp);
+    const post = deferDamage(total(blocked.parts), timestamp, action.id);
     const { absorbed, healthDamage, overkill, nodes: damageNodes } = takeDamage(post, timestamp, attacker, defender, action.id);
-    resolvedTriggers.push(...damageNodes);
+    resolvedTriggers.push(...blocked.nodes, ...damageNodes);
+    Object.assign(sharedEventValues, attackValues, dealtValues(blocked.parts, hits, health / Math.max(1, defender.maxHealth)));
 
     const after = executeEffectEvent(attackerPrograms, runtime, eventContext("after-damage", timestamp, action, source, connected, attacker, defender, health, scenario, sharedEventValues));
     const defenderAfter = executeEffectEvent(defenderPrograms, runtime, defenderEventContext("after-damage", timestamp, action, source, connected, defender, attacker, scenario, sharedEventValues, incomingType, health));
@@ -628,7 +707,7 @@ export function simulate(
     });
   }
 
-  if (scenario.settings.resolvePendingDamage && runtime.scheduledPackets.length) resolveScheduledPackets(Math.max(...runtime.scheduledPackets.map((scheduled) => scheduled.executeAt)));
+  while (scenario.settings.resolvePendingDamage && runtime.scheduledPackets.length) resolveScheduledPackets(Math.max(...runtime.scheduledPackets.map((scheduled) => scheduled.executeAt)));
 
   const totals = steps.reduce((total, step) => ({
     preMitigation: addDamage(total.preMitigation, step.preMitigation),

@@ -44,6 +44,7 @@ export function defaultScenario(patch: string): ScenarioV2 {
       action("ability", "E", 0.18, { wallCollision: true }),
       action("ability", "R", 0.3, { chargePercent: 0 }),
     ],
+    comboFor: 78,
     settings: { resolvePendingDamage: true, continueAfterLethal: false },
   };
 }

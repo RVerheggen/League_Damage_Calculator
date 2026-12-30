@@ -170,7 +170,10 @@ Game things use the League client's own icons from the current patch: champions,
 Health, AD, AP, armor and magic resist in one row, each with its game icon.
 
 ### Item slots and runes
-Empty slots show a plus. Unselected runes are greyed out; selected ones get full color and their path's accent.
+Empty slots show a plus. Unselected runes are greyed out; selected ones get full color and their path's accent. Every rune, shard and path shows its name below the icon.
+
+### Details
+Abilities, items and runes show their details on hover and keyboard focus, and on a tap by touch (`details-tooltip.tsx`). Details are at most 70% of the screen high, so there is always room beside them to tap them away. A tap on a chosen item shows its details with a button to choose another one, and rows in the item list get an info button on touch screens.
 
 ## Do's and Don'ts
 

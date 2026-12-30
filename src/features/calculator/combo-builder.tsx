@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState, type ComponentProps, type ReactNode } from "react";
-import { ArrowDownIcon, ArrowUpIcon, ChevronDownIcon, ClockIcon, PlusIcon, Square2StackIcon, TrashIcon } from "@heroicons/react/16/solid";
+import { ArrowDownIcon, ArrowUpIcon, ChevronDownIcon, ClockIcon, PlusIcon, SparklesIcon, Square2StackIcon, TrashIcon } from "@heroicons/react/16/solid";
 import { Badge } from "@/components/ui/badge";
 import { DragHandleIcon } from "./drag-handle-icon";
 import { Button } from "@/components/ui/button";
@@ -89,6 +89,7 @@ export function ComboBuilder({
   result,
   settings,
   ultimatePicker,
+  onSuggest,
   onChange,
 }: {
   combo: ComboAction[];
@@ -98,6 +99,8 @@ export function ComboBuilder({
   settings: ReactNode;
   /** Shown on every step with the ultimate, for a champion that copies one. */
   ultimatePicker?: ReactNode;
+  /** Replaces the steps by a combo that suits the champion. Left out while that combo is already there. */
+  onSuggest?: () => void;
   onChange: (combo: ComboAction[]) => void;
 }) {
   const stepsById = useMemo(() => new Map(result?.steps.map((step) => [step.id, step])), [result]);
@@ -143,6 +146,7 @@ export function ComboBuilder({
             )) ?? <Button size="sm" variant="outline" onClick={() => add("attack", "AA")}><PlusIcon /> AA</Button>}
             <Button size="sm" variant="outline" onClick={() => add("wait", "WAIT")}><ClockIcon /> Wait</Button>
             <SummonerSpellMenu spells={summonerSpells} champion={champion} onAdd={addSummonerSpell} />
+            {onSuggest && <Button size="sm" variant="ghost" onClick={onSuggest}><SparklesIcon /> Suggest a combo</Button>}
           </div>
       </div>
         <div className="divide-y divide-border">

@@ -526,6 +526,8 @@ export type ItemDefinition = {
   stats: ItemStats;
   classification: Coverage | "stat-only" | "irrelevant";
   coverageNote?: string;
+  /** Groups of which the game lets a champion own a single item, such as boots. */
+  onlyOneOf?: string[];
   inputs?: ScenarioInputDefinition[];
   /** Options these effects add to combo steps while the attacker has the item. */
   actionParameters?: Array<{ on: string[]; definition: ActionParameterDefinition }>;
@@ -633,6 +635,8 @@ export type ScenarioV2 = {
   attacker: CombatantConfig;
   defender: CombatantConfig;
   combo: ComboAction[];
+  /** The champion the combo was suggested for. Gone once the visitor changes a step. */
+  comboFor?: number;
   settings: {
     resolvePendingDamage: boolean;
     continueAfterLethal: boolean;

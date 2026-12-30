@@ -322,3 +322,66 @@ test("a bleed, burn or poison that is still running stops at the kill", () => {
   // Without these the test would prove nothing.
   for (const name of ["Darius AA", "Naafiri Q", "Brand Q", "Teemo AA", "Twitch AA"]) assert.ok(ticking.has(name), name);
 });
+
+test("Zed's Death Mark repeats the damage dealt while the target is marked", () => {
+  const share = 0.25;
+  const steps: Step[] = [["AA"], ["R"], ["AA", 0.5], ["AA", 0.5], ["WAIT", 3], ["AA"]];
+  // The mark goes off after 3 seconds, before the wait ends. Only the two attacks in between count, also when armor reduces them.
+  for (const armor of [0, 100]) closeTo(totals(run(238, steps, { armor }), "physical")[4], 100 + 200 * share);
+  closeTo(totals(run(238, [["R"], ["WAIT", 4]]))[1], 100);
+  // An attack after the mark is not stored for anything.
+  closeTo(totals(run(238, steps)).at(-1)!, 100);
+});
+
+test("Zoe's bubble puts the target to sleep, and the next hit wakes it with true damage", () => {
+  const zoe = (steps: Step[], build: Build = {}) => run(142, steps, build);
+  // Too early: the target is still drowsy, so the hit is normal and a later one wakes it.
+  const early = zoe([["E"], ["AA", 0.5], ["AA", 1.2]]);
+  assert.deepEqual(early.steps.map((step) => step.preMitigation.true > 0), [false, false, false, true]);
+  // The extra damage repeats what the hit dealt after armor, up to the limit of 70.
+  const [, attack, wake] = zoe([["E"], ["AA", 1.5]], { armor: 100 }).steps;
+  closeTo(wake.postMitigation.true, Math.min(70, attack.postMitigation.total));
+  closeTo(zoe([["E"], ["AA", 1.5]]).steps[2].healthDamage, 70);
+  // Asleep, the target has 30% less magic resist.
+  const ratio = (delay: number) => { const { preMitigation, postMitigation } = zoe([["E"], ["Q", delay]], { magicResist: 100 }).steps[1]; return postMitigation.magic / preMitigation.magic; };
+  closeTo(ratio(0.5), 0.5);
+  closeTo(ratio(1.5), 1 / 1.7);
+  closeTo(ratio(4), 0.5);
+  // Nothing happens to a target that slept out.
+  assert.equal(zoe([["E"], ["AA", 4]]).steps.length, 2);
+});
+
+test("Shaco's attack from behind out of Deceive is always a critical strike", () => {
+  const attack = (outcome: "normal" | "crit", behind: boolean, cast = true) => {
+    const result = run(35, [...(cast ? [["Q"] as Step] : []), ["AA", 0.1, outcome, { passiveFromBehind: behind }]]);
+    return { damage: totals(result).at(-1)!, crit: result.openingStats.attacker.critDamage / 100 };
+  };
+  const { crit } = attack("normal", false);
+  const [plain, behind] = [attack("normal", false).damage, attack("normal", true, false).damage];
+  const whole = plain + behind - 100;
+  closeTo(attack("normal", true).damage, whole * (1 + 0.6 * (crit - 1)));
+  // A critical strike by chance keeps its higher damage, and counts for the bonus damage of Deceive too.
+  closeTo(attack("crit", true).damage, whole * crit);
+  closeTo(attack("crit", false).damage, plain * crit);
+});
+
+test("Varus's ultimate adds Blight stacks that a later ability detonates", () => {
+  const magic = (wait: number) => totals(run(110, [["R"], ["WAIT", wait], ["E"]], { ranks: { W: 1 } }), "magic")[2];
+  const [none, one, all] = [magic(0.1), magic(0.6), magic(2)];
+  assert.ok(none < one);
+  closeTo(all - none, 3 * (one - none));
+});
+
+test("Aphelios attacks with his weapons during his abilities", () => {
+  const cast = (key: string, parameters: Record<string, boolean | number | string>) => totals(run(523, [[key, 0.1, "normal", parameters]]))[0];
+  closeTo(cast("Q", { weapon: "infernum" }) - cast("Q", { weapon: "infernum", offHandAttack: false }), 100);
+  const plain = cast("R", { weapon: "severum" });
+  closeTo(plain, cast("R", { weapon: "crescendum" }));
+  // The blast deals 50 plus 25% bonus attack damage more, and the attack 10%.
+  closeTo(cast("R", { weapon: "infernum" }) - plain, 50 + 0.25 * run(523, [["AA"]]).openingStats.attacker.bonusAttackDamage + 10);
+  // The Calibrum mark of the ultimate deals 50 more, once.
+  const marked = totals(run(523, [["R", 0.1, "normal", { weapon: "calibrum" }], ["AA", 0.1, "normal", { passiveCalibrumMark: true }], ["AA", 0.1, "normal", { passiveCalibrumMark: true }]]));
+  closeTo(marked[1] - marked[2], 50);
+  const sentry = (criticalHits: number) => cast("Q", { weapon: "crescendum", sentryAttacks: 2, criticalHits });
+  assert.ok(sentry(1) > sentry(0) && sentry(2) > sentry(1));
+});

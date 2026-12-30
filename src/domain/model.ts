@@ -122,7 +122,9 @@ export type EffectOperation =
   | { type: "stat-modifier"; key: string; stat: RuntimeStat; mode: "flat" | "percent"; formula: FormulaNode; duration?: FormulaNode; activeWhileState?: string; /** Only while a shield from this source holds, such as "champion:54:P". */ activeWhileShield?: string; /** Reads stats from before any other modifier. */ fromBase?: boolean; /** Changes the stat of the other side instead of the owner's. */ opponent?: boolean; label: string }
   /** Changes damage the owner deals, or takes. With `as` the amount is added as a separate damage type. */
   | { type: "damage-amplifier"; key: string; damageType?: DamageType; applies?: "dealt" | "taken"; as?: DamageType; /** Only damage from these sources. */ from?: DamageSource[]; /** Worked out again for every hit, for amounts that follow health or time. */ live?: boolean; formula: FormulaNode; duration?: FormulaNode; label: string }
-  | { type: "resistance-modifier"; key: string; stat: "armor" | "magicResist"; mode: "flat-reduction" | "percent-reduction"; formula: FormulaNode; duration?: FormulaNode; label: string }
+  | { type: "resistance-modifier"; key: string; stat: "armor" | "magicResist"; mode: "flat-reduction" | "percent-reduction"; formula: FormulaNode; /** Seconds before it starts. The duration counts from there. */ delay?: FormulaNode; duration?: FormulaNode; label: string }
+  /** The attack of this step is a critical strike, for this multiple of its damage unless its own critical strike deals more. */
+  | { type: "critical-strike"; label: string; formula: FormulaNode }
   /** "basic-abilities" and "ultimate" stand for the abilities of whoever owns the effect. */
   | { type: "cooldown-modifier"; sourceId: string; mode: "remaining-flat" | "remaining-percent" | "total-percent" | "set-total" | /** Ready after this many seconds at the latest. */ "at-most" | /** Extra haste for this ability alone, right after its cast. */ "haste"; formula: FormulaNode; label: string }
   | {
@@ -141,6 +143,8 @@ export type EffectOperation =
       /** Ticks that come this long after the state began deal a larger share. */
       grows?: { state: string; after: number; share: number };
       scope?: StateScope;
+      /** The amount follows from damage that was already reduced, so it is not reduced again. */
+      settled?: boolean;
     }
   | { type: "trace"; label: string; description: string };
 

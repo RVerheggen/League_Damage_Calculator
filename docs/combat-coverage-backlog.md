@@ -77,6 +77,7 @@ The runtime supports counters, refresh, consumption, expiry, buffs, debuffs, shi
 - Shields for one damage type, such as Morgana's, only absorb that type.
 - Abilities that can only help an ally, move, or hide are Out Of Scope with the reason.
 - Sylas R casts the ultimate of the target, or of the champion chosen on the combo step. `src/domain/stolen-ultimate.ts` puts that ultimate in place of his own, with its options and his stats, rank, and cooldown. An ultimate without ability power scaling gets 0.6% ability power per 1% total attack damage and 0.4% per 1% bonus attack damage, from the wiki. What a stolen ultimate changes about later hits is not included, and the step says so.
+- Zed R stores the damage dealt during the mark and repeats a share of it (`repeatDealt`). Zoe E puts the target to sleep after a delay, so a combo needs a pause before the hit that wakes it (`sleep`). Shaco Q makes the attack from behind a certain critical strike (`sureCritical`).
 - Values the game files leave out are listed in `scripts/wiki-values.ts`, with where they come from.
 - Where the wiki and the game files disagree:
   - Warwick W below 25% health: the game text says "increased by 200%", the wiki shows double. Double is used.
@@ -84,7 +85,7 @@ The runtime supports counters, refresh, consumption, expiry, buffs, debuffs, shi
 
 ## Abilities that stay Partially Modeled
 
-42 abilities are left. Each shows its own note in the app and on its review page. The main groups are:
+37 abilities are left. Each shows its own note in the app and on its review page. The main groups are:
 
 - Pets and clones that attack on their own: Shaco R, Ivern R, Yorick R, Zyra R, and the clone of Wukong Q.
 - Cooldowns that depend on another stat: Yasuo Q, Yone Q, Veigar W, K'Sante Q, and Bel'Veth Q and W.
@@ -92,6 +93,10 @@ The runtime supports counters, refresh, consumption, expiry, buffs, debuffs, shi
 
 To check once the wiki can be read again:
 
+- Zed R repeats physical and magic damage from before resistances, items and runes included. True damage is left out.
+- Zoe E lowers magic resist for the 2 seconds in its text, also after the target wakes up. The wake-up damage equals what the hit dealt after resistances, without items and runes.
+- Shaco Q from behind: a critical strike by chance deals its usual damage, and every other attack gets the lower critical strike of Deceive.
+- Aphelios Q: Onslaught, the attack after Duskwave, and the Sentry can strike critically for the usual critical strike damage. The attack after R always deals the damage its text gives for a critical strike, which grows with critical strike chance.
 - How long the empowered attacks of Twisted Fate W, Alistar E, Kassadin W, and Varus W stay ready, and the damage of Briar E without charge. These come from an older list of champion data.
 - Whether attack speed shortens the cooldown of Yone W.
 - The value of later minigun stacks of Jinx Q and the maximum number of feathers of Xayah E.
@@ -134,7 +139,7 @@ No champion module needs a custom handler.
 - Varus Blighted Quiver: magic on-hit packet, per-target Blight marks, Q, E, and R consumption, Q charge amplification, cooldown reduction, consumption, and expiry.
 - Varus Piercing Arrow: typed charge input with minimum and maximum CommunityDragon damage bindings.
 
-Varus R remains Partially Modeled because the Blight stacks it adds over time are not included.
+Varus R adds its Blight stacks one by one after the hit.
 
 ## Timed on-hit family delivered
 

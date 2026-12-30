@@ -96,7 +96,7 @@ Description signature: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Every hit of this ability can be chosen. Not included yet: Critical strikes of Onslaught and the Sentry, and everything the off-hand weapon adds, are not included. Add attacks that follow Duskwave as separate attacks.
+Every hit of this ability can be chosen. Not included yet: What Infernum, Calibrum or Crescendum adds as the off-hand weapon is not included.
 
 ### Weapon Abilites Damage
 
@@ -114,9 +114,9 @@ All damage parts come from the patch data.
 - Disposition: custom
 - Coverage: unsupported
 - Template or handler: champion:523:Q:review-required
-- Reason: Not included yet: Critical strikes of Onslaught and the Sentry, and everything the off-hand weapon adds, are not included. Add attacks that follow Duskwave as separate attacks.
+- Reason: Not included yet: What Infernum, Calibrum or Crescendum adds as the off-hand weapon is not included.
 
-Critical strikes of Onslaught and the Sentry, and everything the off-hand weapon adds, are not included. Add attacks that follow Duskwave as separate attacks.
+What Infernum, Calibrum or Crescendum adds as the off-hand weapon is not included.
 
 ## W - Phase
 
@@ -166,7 +166,7 @@ It only shows which weapon comes next.
 
 ## R - Moonlight Vigil
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 657b0b126683a598a246825751f5a9d70e94f6dd6f7584b93f0495d27ec06e0f
 
@@ -175,7 +175,7 @@ Description signature: 657b0b126683a598a246825751f5a9d70e94f6dd6f7584b93f0495d27
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Every hit of this ability can be chosen. Not included yet: The attack with the main weapon that follows, and what that weapon adds, are not included.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. All values come from the patch data.
 
 ### Moonlight Vigil Damage
 
@@ -183,16 +183,16 @@ Every hit of this ability can be chosen. Not included yet: The attack with the m
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: Every hit of this ability can be chosen.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
 All damage parts come from the patch data.
 
-### Moonlight Vigil Other Effects
+### Moonlight Vigil - Stronger Calibrum Mark
 
-- Relevance: attacker
-- Disposition: custom
-- Coverage: unsupported
-- Template or handler: champion:523:R:review-required
-- Reason: Not included yet: The attack with the main weapon that follows, and what that weapon adds, are not included.
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: limited-attack-state
+- Reason: All values come from the patch data.
 
-The attack with the main weapon that follows, and what that weapon adds, are not included.
+50 / 80 / 110 / 140 / 170

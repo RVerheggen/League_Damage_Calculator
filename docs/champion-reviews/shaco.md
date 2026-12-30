@@ -47,7 +47,7 @@ Set "From behind" on a combo step. All values come from the patch data. Set "Fro
 
 ## Q - Deceive
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 0f4b89a02872c2921c410db00b38487bebf22036e3d5f9b8b2ff23ee986cbb02
 
@@ -56,7 +56,7 @@ Description signature: 0f4b89a02872c2921c410db00b38487bebf22036e3d5f9b8b2ff23ee9
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-All values come from the patch data. Not included yet: The attack from behind counts the extra damage of the passive, but the sure critical strike is not included.
+All values come from the patch data.
 
 ### Deceive
 
@@ -68,15 +68,15 @@ All values come from the patch data. Not included yet: The attack from behind co
 
 25 / 35 / 45 / 55 / 65 + 60% bonus AD
 
-### Deceive Other Effects
+### Deceive Critical Strike
 
 - Relevance: both
-- Disposition: custom
-- Coverage: unsupported
-- Template or handler: champion:35:Q:review-required
-- Reason: Not included yet: The attack from behind counts the extra damage of the passive, but the sure critical strike is not included.
+- Disposition: template
+- Coverage: modeled
+- Template or handler: limited-attack-state
+- Reason: All values come from the patch data.
 
-The attack from behind counts the extra damage of the passive, but the sure critical strike is not included.
+the attack from behind always strikes critically for 100% + 60% per 100% total critical damage - 60% damage
 
 ## W - Jack In The Box
 

@@ -71,6 +71,7 @@ type RuntimeResistanceModifier = {
   stat: "armor" | "magicResist";
   mode: "flat-reduction" | "percent-reduction";
   amount: number;
+  startsAt: number;
   expiresAt: number | null;
   label: string;
 };
@@ -152,6 +153,8 @@ export type EffectExecution = {
   onHitRepeats: number;
   /** Extra times the current ability lands. */
   castRepeats: number;
+  /** The attack strikes critically for at least this multiple of its damage. */
+  criticalStrike?: number;
   nodes: StepTrigger[];
 };
 
@@ -255,9 +258,9 @@ function rankFor(program: EffectProgramDefinition, context: EffectEventContext) 
 }
 
 /** The target's resistance before this side's flat reductions, so a growing reduction is not taken from its own result. */
-function unreducedResistance(target: ResolvedStats, state: EffectRuntimeState, side: RuntimeSide, stat: "armor" | "magicResist") {
+function unreducedResistance(target: ResolvedStats, state: EffectRuntimeState, side: RuntimeSide, stat: "armor" | "magicResist", timestamp: number) {
   return [...state.resistanceModifiers.values()]
-    .filter((entry) => entry.side !== side && entry.stat === stat && entry.mode === "flat-reduction")
+    .filter((entry) => entry.side !== side && entry.stat === stat && entry.mode === "flat-reduction" && timestamp >= entry.startsAt)
     .reduce((total, entry) => total + entry.amount, target[stat]);
 }
 
@@ -287,8 +290,8 @@ function formulaContext(
       bonusHealth: context.defender.bonusHealth ?? 0,
       missingHealth: Math.max(0, context.defender.maxHealth - context.targetCurrentHealth),
       missingHealthShare: context.defender.maxHealth > 0 ? Math.max(0, 1 - context.targetCurrentHealth / context.defender.maxHealth) : 0,
-      armor: unreducedResistance(context.defender, state, context.side, "armor"),
-      magicResist: unreducedResistance(context.defender, state, context.side, "magicResist"),
+      armor: unreducedResistance(context.defender, state, context.side, "armor", context.timestamp),
+      magicResist: unreducedResistance(context.defender, state, context.side, "magicResist", context.timestamp),
     },
     counters: values,
     state: values,
@@ -380,7 +383,7 @@ function executeOperation(
   program: EffectProgramDefinition,
   context: EffectEventContext,
   nodes: StepTrigger[],
-  execution: Pick<EffectExecution, "replacedAttack" | "onHitRepeats" | "castRepeats"> & { replacement?: StepTrigger },
+  execution: Pick<EffectExecution, "replacedAttack" | "onHitRepeats" | "castRepeats" | "criticalStrike"> & { replacement?: StepTrigger },
 ) {
   const source = triggerSource(program);
   const scope = "scope" in operation ? operation.scope ?? "source-target" : "source-target";
@@ -460,6 +463,12 @@ function executeOperation(
     execution.replacedAttack = raw;
     execution.replacement = { source, label: operation.label, kind: "damage", ...(context.side === "attacker" ? { from: "attack" as const } : {}), preMitigation: raw, postMitigation: emptyDamage(), note: `Replaces the plain attack: ${operation.formulaLabel}` };
     nodes.push(execution.replacement);
+    return emptyDamage();
+  }
+  if (operation.type === "critical-strike") {
+    const amount = evaluate(operation.formula, state, program, context);
+    execution.criticalStrike = Math.max(execution.criticalStrike ?? 1, amount);
+    nodes.push(stateNode(source, operation.label, `This attack strikes critically for ${Number((amount * 100).toFixed(1))}% damage.`));
     return emptyDamage();
   }
   if (operation.type === "repeat-on-hit") {
@@ -608,6 +617,7 @@ function executeOperation(
   }
   if (operation.type === "resistance-modifier") {
     const amount = evaluate(operation.formula, state, program, context);
+    const startsAt = context.timestamp + (operation.delay ? Math.max(0, evaluate(operation.delay, state, program, context)) : 0);
     state.resistanceModifiers.set(`${context.side}:${program.sourceId}:${operation.key}`, {
       key: operation.key,
       // A reduction weakens the other side.
@@ -615,7 +625,8 @@ function executeOperation(
       stat: operation.stat,
       mode: operation.mode,
       amount,
-      expiresAt: durationExpiry(operation.duration, state, program, context),
+      startsAt,
+      expiresAt: durationExpiry(operation.duration, state, program, { ...context, timestamp: startsAt }),
       label: operation.label,
     });
     nodes.push(stateNode(source, operation.label, `Applied a ${operation.stat} reduction.`));
@@ -674,6 +685,7 @@ function executeOperation(
         raw: packet(resolveDamageType(operation, context.attacker), amountPerTick * (operation.grows && executeAt - began > operation.grows.after + 1e-6 ? 1 + operation.grows.share : 1)),
         source,
         ...(context.side === "attacker" ? { from: damageSource(program) } : {}),
+        ...(operation.settled ? { settled: true } : {}),
         note: operation.formulaLabel,
       });
     }
@@ -692,7 +704,7 @@ export function executeEffectEvent(
 ): EffectExecution {
   let damage = emptyDamage();
   const nodes: StepTrigger[] = [];
-  const execution: Pick<EffectExecution, "replacedAttack" | "onHitRepeats" | "castRepeats"> & { replacement?: StepTrigger } = { onHitRepeats: 0, castRepeats: 0 };
+  const execution: Pick<EffectExecution, "replacedAttack" | "onHitRepeats" | "castRepeats" | "criticalStrike"> & { replacement?: StepTrigger } = { onHitRepeats: 0, castRepeats: 0 };
   const triggers = programs
     .flatMap((program, declarationIndex) => program.triggers
       .filter((trigger) => trigger.event === context.event)
@@ -720,8 +732,8 @@ export function executeEffectEvent(
       });
     }
   }
-  const { replacedAttack, onHitRepeats, castRepeats } = execution;
-  return { damage, nodes, replacedAttack, onHitRepeats, castRepeats };
+  const { replacedAttack, onHitRepeats, castRepeats, criticalStrike } = execution;
+  return { damage, nodes, replacedAttack, onHitRepeats, castRepeats, criticalStrike };
 }
 
 export function expireRuntimeState(state: EffectRuntimeState, timestamp: number): StepTrigger[] {
@@ -880,7 +892,7 @@ export function applyRuntimeFlatReduction(incoming: DamageVector, state: EffectR
 export function applyRuntimeResistanceModifiers(base: ResolvedStats, state: EffectRuntimeState, side: RuntimeSide, timestamp: number) {
   let next = { ...base };
   for (const entry of state.resistanceModifiers.values()) {
-    if (entry.side !== side || (entry.expiresAt !== null && timestamp >= entry.expiresAt)) continue;
+    if (entry.side !== side || timestamp < entry.startsAt || (entry.expiresAt !== null && timestamp >= entry.expiresAt)) continue;
     const current = next[entry.stat];
     next = { ...next, [entry.stat]: entry.mode === "flat-reduction" ? current - entry.amount : current * (1 - entry.amount) };
   }

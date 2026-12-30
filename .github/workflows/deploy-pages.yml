@@ -1,4 +1,6 @@
-name: Deploy All In to GitHub Pages
+# The app itself is hosted by Cloudflare Pages. This checks every push, and
+# publishes the page that forwards visitors of the old address.
+name: Check All In and forward the old address
 
 on:
   push:
@@ -45,10 +47,13 @@ jobs:
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v6
 
-      - name: Upload static site
+      - name: Forward every other path too
+        run: cp forward/index.html forward/404.html
+
+      - name: Upload forwarding page
         uses: actions/upload-pages-artifact@v5
         with:
-          path: dist
+          path: forward
 
   deploy:
     environment:

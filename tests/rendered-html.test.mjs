@@ -2,20 +2,31 @@ import assert from "node:assert/strict";
 import { access, readFile } from "node:fs/promises";
 import test from "node:test";
 
-const repositoryName = process.env.GITHUB_REPOSITORY?.split("/").at(-1);
-const expectedBase = process.env.GITHUB_ACTIONS === "true" && repositoryName
-  ? `/${repositoryName}/`
-  : "/";
-
 test("builds a static All In application shell", async () => {
   const html = await readFile(new URL("../dist/index.html", import.meta.url), "utf8");
   assert.match(html, /<title>All In - LoL Combo Damage Calculator<\/title>/i);
   assert.match(html, /<div id="root"><\/div>/);
-  assert.match(html, new RegExp(`(?:src|href)="${expectedBase}assets/`));
+  assert.match(html, /(?:src|href)="\/assets\//);
   assert.match(html, /https:\/\/allin-lol\.pages\.dev\/all-in-social\.png/);
   assert.doesNotMatch(html, /_vinext|codex-preview|react-loading-skeleton/i);
   await access(new URL("../dist/data/current.json", import.meta.url));
   await access(new URL("../dist/.nojekyll", import.meta.url));
+});
+
+test("the old address forwards visitors with their shared setup", async () => {
+  const [page, workflow] = await Promise.all([
+    readFile(new URL("../forward/index.html", import.meta.url), "utf8"),
+    readFile(new URL("../.github/workflows/deploy-pages.yml", import.meta.url), "utf8"),
+  ]);
+  const script = page.match(/<script>([\s\S]*?)<\/script>/)[1];
+  const forward = (search, hash) => {
+    let target;
+    new Function("window", script)({ location: { search, hash, replace: (url) => { target = url; } } });
+    return target;
+  };
+  assert.equal(forward("", ""), "https://allin-lol.pages.dev/");
+  assert.equal(forward("?a=1", "#s=abc%20d"), "https://allin-lol.pages.dev/?a=1#s=abc%20d");
+  assert.match(workflow, /path: forward\r?\n/);
 });
 
 test("uses Vite and contains no Sites or server runtime", async () => {
@@ -26,7 +37,7 @@ test("uses Vite and contains no Sites or server runtime", async () => {
     readFile(new URL("../src/features/calculator/use-game-data.ts", import.meta.url), "utf8"),
   ]);
   assert.match(entry, /createRoot\(root\)\.render/);
-  assert.match(viteConfig, /GITHUB_REPOSITORY/);
+  assert.match(viteConfig, /defineConfig/);
   assert.match(dataHook, /import\.meta\.env\.BASE_URL/);
   assert.doesNotMatch(dataHook, /fetch\("\/data\//);
   assert.doesNotMatch(packageJson, /vinext|@openai\/sites|@cloudflare\/vite|wrangler/);

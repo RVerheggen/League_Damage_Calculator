@@ -247,5 +247,5 @@ test("the workflow has the least rights, no expressions inside shell scripts and
   assert.deepEqual([...workflow.matchAll(/^\s+([\w-]+): write$/gm)].map((match) => match[1]), ["contents", "pull-requests"]);
   assert.doesNotMatch(workflow, /secrets\./);
   for (const [, action] of workflow.matchAll(/uses: (\S+)/g)) assert.ok(deploy.includes(`uses: ${action}`), action);
-  assert.deepEqual([...deploy.matchAll(/^\s+run: (.*)$/gm)].map((match) => match[1]).filter((command) => command !== "npm ci"), CHECKS.map(({ command }) => command));
+  assert.deepEqual([...deploy.matchAll(/^\s+run: (.*)$/gm)].map((match) => match[1]).filter((command) => command !== "npm ci" && !command.startsWith("cp forward/")), CHECKS.map(({ command }) => command));
 });

@@ -13,6 +13,11 @@ export const wikiDurations = {
   "champion:89:Q": { page: "Leona", seconds: 6 },
   "champion:122:W": { page: "Darius", seconds: 4 },
   "champion:5:Q": { page: "Xin Zhao", seconds: 5 },
+  // The next four come from an older list of champion data (patch 15.15), because the wiki could not be opened. To check.
+  "champion:4:W": { page: "Twisted Fate", seconds: 6 },
+  "champion:12:E": { page: "Alistar", seconds: 6 },
+  "champion:38:W": { page: "Kassadin", seconds: 5 },
+  "champion:110:W": { page: "Varus", seconds: 5.5 },
   spellblade: { page: "Sheen", seconds: 10 },
 } as const;
 
@@ -25,6 +30,15 @@ export const trophies = { page: "Rengar", maximum: 6, shareForOne: 0.01 } as con
 /** Titan's Wrath deals half of its damage at once and the rest later. The game text only says "over 2 seconds". */
 export const secondHalfAfter = { "champion:111:W": { page: "Nautilus", seconds: 1.25 } } as const;
 
+/** The share of on-hit damage an ability applies, from the page "On-hit effect". Other abilities have it in the game files. */
+export const onHitShares = { "champion:523:Q": { page: "Aphelios", share: 0.25 }, "champion:60:Q": { page: "Elise", share: 1 } } as const;
+
+/** The share of the full damage an uncharged cast deals. From an older list of champion data (patch 15.15), to check on the wiki. The game text only says "up to". */
+export const chargeStartsAt = { "champion:233:E": { page: "Briar", share: 0.025 } } as const;
+
+/** What each attack speed stack after the first is worth. The game text only gives the total of all stacks. */
+export const laterStackShare = { "champion:222:Q": { page: "Jinx", share: 0.5 } } as const;
+
 /** Packmates attack at Naafiri's own speed, although the files also list a speed of their own. */
 export const petsAtOwnSpeed = { 950: { page: "Naafiri" } } as const;
 
@@ -35,7 +49,6 @@ export const petsAtOwnSpeed = { 950: { page: "Naafiri" } } as const;
  */
 export const abilitiesApplyingOnHit: Readonly<Record<string, string>> = {
   "champion:19:Q": "Jaws of the Beast",
-  "champion:19:R": "Infinite Duress",
   "champion:28:E": "Whiplash",
   "champion:39:Q": "Bladesurge",
   "champion:41:Q": "Parrrley",
@@ -72,12 +85,14 @@ export const crowdControlWithoutDamage: Readonly<Record<string, { name: string; 
   "champion:27:W": { name: "Mega Adhesive", effect: "applies" },
   "champion:29:W": { name: "Venom Cask", effect: "applies" },
   "champion:30:W": { name: "Wall of Pain", effect: "applies" },
+  "champion:33:E": { name: "Frenzying Taunt", effect: "applies" },
   "champion:40:R": { name: "Monsoon", effect: "applies" },
   "champion:45:E": { name: "Event Horizon", effect: "applies" },
   "champion:48:E": { name: "Pillar of Ice", effect: "applies" },
   "champion:59:W": { name: "Golden Aegis", effect: "applies" },
   "champion:60:E": { name: "Cocoon / Rappel", effect: "applies" },
   "champion:75:W": { name: "Wither", effect: "applies" },
+  "champion:876:R": { name: "Lilting Lullaby", effect: "applies" },
   "champion:888:R": { name: "Hostile Takeover", effect: "applies" },
   "champion:11:R": { name: "Highlander", effect: "self" },
   "champion:12:R": { name: "Unbreakable Will", effect: "self" },
@@ -94,12 +109,20 @@ export const crowdControlWithoutDamage: Readonly<Record<string, { name: string; 
   "champion:266:R": { name: "World Ender", effect: "minions" },
   "champion:114:E": { name: "Bladework", effect: "attack" },
   "champion:31:E": { name: "Vorpal Spikes", effect: "attack" },
+  "champion:48:Q": { name: "Chomp", effect: "attack" },
   "champion:5:Q": { name: "Three Talon Strike", effect: "attack" },
   "champion:72:Q": { name: "Shattered Earth / Upheaval", effect: "attack" },
   "champion:77:E": { name: "Blazing Stampede", effect: "attack" },
+  "champion:106:Q": { name: "Thundering Smash", effect: "attack" },
   "champion:904:Q": { name: "The Darkin Glaive", effect: "attack" },
   "champion:41:E": { name: "Powder Keg", effect: "attack" },
+  "champion:4:W": { name: "Pick a Card", effect: "attack" },
+  "champion:58:W": { name: "Ruthless Predator", effect: "attack" },
+  "champion:43:R": { name: "Mantra", effect: "later" },
   "champion:19:E": { name: "Primal Howl", effect: "later" },
+  "champion:28:W": { name: "Allure", effect: "later" },
+  "champion:51:W": { name: "Yordle Snap Trap", effect: "later" },
+  "champion:245:W": { name: "Parallel Convergence", effect: "later" },
   "champion:429:R": { name: "Fate's Call", effect: "later" },
   "champion:23:W": { name: "Mocking Shout", effect: "conditional" },
   "champion:420:E": { name: "Test of Spirit", effect: "conditional" },
@@ -123,3 +146,13 @@ export const copiedUltimates: Record<string, { perAttackDamage: number; perBonus
 export const missingHealthStopsAt: Record<string, number> = {
   "champion:92:R": 0.25,
 };
+
+/** Timings and amounts of runes that the game files leave out. */
+export const wikiGear = {
+  cometFlight: { page: "Arcane Comet", seconds: 0.825 },
+  aeryFlight: { page: "Summon Aery", seconds: 0.45 },
+  /** Flying there and staying 2 seconds. The page gives no time for the way back. */
+  aeryAway: { page: "Summon Aery", seconds: 2.45 },
+  /** 25 ability power, or 15 attack damage. */
+  elixirOfForce: { page: "Triple Tonic", adaptiveForce: 25 },
+} as const;

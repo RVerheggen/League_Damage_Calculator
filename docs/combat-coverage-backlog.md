@@ -19,12 +19,12 @@ Schema 3 contains review records for all 865 primary champion sources:
 - 692 Q, W, E, and R sources
 - 865 reviewed sources
 - 0 unreviewed sources
-- 331 Modeled sources
-- 404 Partially Modeled sources
+- 692 Modeled sources
+- 42 Partially Modeled sources
 - 0 Unsupported sources
-- 130 Out Of Scope sources
+- 131 Out Of Scope sources
 
-Ability-only coverage is 211 Modeled, 404 Partially Modeled, 0 Unsupported, and 77 Out Of Scope. Passive coverage is 120 Modeled, 0 Partially Modeled, 0 Unsupported, and 53 Out Of Scope.
+Ability-only coverage is 572 Modeled, 42 Partially Modeled, 0 Unsupported, and 78 Out Of Scope. Passive coverage is 120 Modeled, 0 Partially Modeled, 0 Unsupported, and 53 Out Of Scope.
 
 Each generated record includes stable source IDs, attacker and defender relevance, template, custom, or out-of-scope disposition, exact retained behavior text, exclusions, a specific coverage reason, patch and source signatures, validation notes, and formula or value bindings where reviewed. A conservative record retains the full remaining behavior as Unsupported when it has not yet been split into executable components. Complete review coverage does not imply complete modeling coverage.
 
@@ -54,11 +54,19 @@ The runtime supports counters, refresh, consumption, expiry, buffs, debuffs, shi
 
 ## Ability damage options delivered
 
-227 abilities list every hit they can deal in `scripts/ability-damage-catalog.ts`: extra hits, repeated hits, charge, recasts, conditional versions, missing health, and mixed damage types. Damage names point to the patch data, so numbers follow each patch.
+491 abilities have their damage described in `scripts/ability-damage-catalog.ts`: extra hits, repeated hits, charge, recasts, conditional versions, missing health, and mixed damage types. Damage names point to the patch data, so numbers follow each patch.
 
 - By default a cast is complete and lands every hit on one enemy at full charge. Bonuses that need earlier setup start off.
-- Damage over time is counted at the moment of the cast.
-- An ability is only Modeled when its text promises nothing else that matters. Shields, damage reduction, resistance changes, attack speed, kill thresholds, cooldown changes, and on-hit effects at reduced strength keep it Partially Modeled.
+- Damage over time and delayed hits land after the cast (`over` in the catalog), with the duration and rate from the patch data. Every tick uses the health and resistances of its own moment. Known limits:
+  - An ability that can be set off early (`fused`) has a control for the seconds until it goes off. It starts at the full time.
+  - An ability that only reaches the target later sets off items, runes and marks when it lands, and a spell shield can stop it there.
+  - Travel time, cast time and the time to charge an ability (Varus Q, Sion Q) are not counted. Neither are delays the patch data does not name: Caitlyn R, Vel'Koz W and Rek'Sai R.
+  - Without a tick rate in the patch data, an ability ticks every half second.
+  - Ticks go on when the next step of the combo starts, also for channels that the step would interrupt.
+  - Casting again does not refresh or replace damage that is still running.
+  - Ticks do not refresh burns of items such as Liandry's Torment.
+- An ability is only Modeled when its text promises nothing else that matters. Anything that is missing keeps it Partially Modeled, with a note that names exactly what is missing.
+- Abilities whose whole effect is one hit are listed in `singleHits`. They are in the review ledger, so a changed text asks for a new review.
 
 ## Abilities that change other hits delivered
 
@@ -69,10 +77,24 @@ The runtime supports counters, refresh, consumption, expiry, buffs, debuffs, shi
 - Shields for one damage type, such as Morgana's, only absorb that type.
 - Abilities that can only help an ally, move, or hide are Out Of Scope with the reason.
 - Sylas R casts the ultimate of the target, or of the champion chosen on the combo step. `src/domain/stolen-ultimate.ts` puts that ultimate in place of his own, with its options and his stats, rank, and cooldown. An ultimate without ability power scaling gets 0.6% ability power per 1% total attack damage and 0.4% per 1% bonus attack damage, from the wiki. What a stolen ultimate changes about later hits is not included, and the step says so.
-- Values the game files leave out come from the wiki and are listed in `scripts/wiki-values.ts`: the five seconds of Xin Zhao Q, and the delay of the second half of Nautilus W.
+- Values the game files leave out are listed in `scripts/wiki-values.ts`, with where they come from.
 - Where the wiki and the game files disagree:
   - Warwick W below 25% health: the game text says "increased by 200%", the wiki shows double. Double is used.
   - Fiora E: the game files give 3 seconds, the wiki 4. The files are used.
+
+## Abilities that stay Partially Modeled
+
+42 abilities are left. Each shows its own note in the app and on its review page. The main groups are:
+
+- Pets and clones that attack on their own: Shaco R, Ivern R, Yorick R, Zyra R, and the clone of Wukong Q.
+- Cooldowns that depend on another stat: Yasuo Q, Yone Q, Veigar W, K'Sante Q, and Bel'Veth Q and W.
+- Cases where the text does not settle the rule, so the calculator picks one and says so: whether a hit already profits from the resistance it removes (Kayle Q, Olaf Q, Sion E, Kog'Maw Q, Wukong Q, Jayce R), whether an empowered attack replaces the normal one (Hecarim E, Zac Q), and how a critical strike counts (Viktor Q, Vi E, Bel'Veth Q).
+
+To check once the wiki can be read again:
+
+- How long the empowered attacks of Twisted Fate W, Alistar E, Kassadin W, and Varus W stay ready, and the damage of Briar E without charge. These come from an older list of champion data.
+- Whether attack speed shortens the cooldown of Yone W.
+- The value of later minigun stacks of Jinx Q and the maximum number of feathers of Xayah E.
 
 ## Champion passives delivered
 
@@ -112,7 +134,7 @@ No champion module needs a custom handler.
 - Varus Blighted Quiver: magic on-hit packet, per-target Blight marks, Q, E, and R consumption, Q charge amplification, cooldown reduction, consumption, and expiry.
 - Varus Piercing Arrow: typed charge input with minimum and maximum CommunityDragon damage bindings.
 
-Varus W remains Partially Modeled because its active missing-health Q empowerment and Chain of Corruption's delayed non-damage stack applications are still unsupported.
+Varus R remains Partially Modeled because the Blight stacks it adds over time are not included.
 
 ## Timed on-hit family delivered
 
@@ -130,7 +152,7 @@ Kog'Maw's bonus range and monster cap, Gwen's dash, range, and attack reset, and
 - Shen Twilight Assault: three attacks, typed Spirit Blade champion collision, normal and empowered damage, eight-second expiry, and conditional attack speed.
 - Malphite Thunderclap: base passive armor, six-second armed attack, first aftershock, and five-second repeated aftershocks.
 
-Malphite W remains Partially Modeled because live Granite Shield loss is not yet linked to the passive armor multiplier. Master Yi P and Sett P are modeled in the passive catalog. Kled W, Draven Q, and Xayah W are modeled in `abilityStateCatalog`.
+Master Yi P and Sett P are modeled in the passive catalog. Kled W, Draven Q, and Xayah W are modeled in `abilityStateCatalog`.
 
 The full patch 16.16 candidate audit and the boundary between these shapes is in [repeated-attack-family-audit.md](./repeated-attack-family-audit.md).
 
@@ -138,66 +160,24 @@ The full patch 16.16 candidate audit and the boundary between these shapes is in
 
 The catalog currently assigns reviewed components to these reusable families:
 
-- direct-damage: 762
-- conditional-amplifier: 75
-- stacking-proc: 70
-- shield-with-lockout: 63
-- timed-on-hit: 62
-- scheduled-damage: 56
-- timed-stat-modifier: 53
-- cooldown-modifier: 49
-- resistance-modifier: 38
-- limited-attack-state: 19
-- attack-cycle: 9
-- arm-next-hit: 7
-- recurring-attack-state: 4
-- mark-and-consume: 3
+- direct-damage: 490
+- timed-stat-modifier: 186
+- limited-attack-state: 76
+- on-hit: 75
+- shield-with-lockout: 64
+- cooldown-modifier: 51
+- conditional-amplifier: 40
+- stacking-proc: 30
+- resistance-modifier: 26
+- arm-next-hit: 18
+- scheduled-damage: 16
+- mark-and-consume: 12
+- attack-cycle: 11
+- timed-on-hit: 9
+- automatic-attack-sequence: 3
 - multi-hit-action: 2
-- automatic-attack-sequence: 1
 
 These are component assignments, not counts of fully modeled sources.
-
-## Next family priorities
-
-### P0: champion buffs and on-hit passives
-
-- Automatic attack sequences: Kled Violent Tendencies needs passive cooldown-ready activation from a basic attack.
-- Recurring attack states: Draven Spinning Axe needs typed catch results and support for up to two held axes.
-- Fixed-count follow-ups: Xin Zhao Three Talon Strike and Taric Bravado share per-hit cooldown changes, while Rek'Sai Queen's Wrath refreshes its duration on each consumed attack.
-- Conditional empowered attacks: Camille Precision Protocol, Renekton Ruthless Predator, Nasus Siphoning Strike, Trundle Chomp, and Wukong Crushing Blow.
-
-### P0: offensive stat stacking
-
-- Lethal Tempo and Hail of Blades
-- Legend: Alacrity
-- Gathering Storm
-- Jack Of All Trades
-- Waterwalking
-- Triple Tonic
-
-### P0: damage amplifiers
-
-- First Strike
-- Cut Down
-- Last Stand
-- Axiom Arcanist
-- Press the Attack exposure
-- Deathfire Touch
-
-### P0: resistance reduction and shred
-
-- Champion armor and magic-resistance reductions should be grouped by application, stacking, refresh, expiry, and per-target scope before selecting isolated abilities.
-
-### P1: on-hit items and spell-triggered procs
-
-- Add trigger-policy tags and reduced-strength on-hit effects.
-- Add Dark Harvest, Arcane Comet, Summon Aery, Cheap Shot, Sudden Impact, Shield Bash, and Grasp of the Undying.
-
-### P1: delayed and defensive effects
-
-- Chain of Corruption delayed Blight application requires scheduled non-damage operations.
-- Bone Plating requires defender-side packet reduction with charge count, duration, and cooldown.
-- Conditioning, Overgrowth, Revitalize, Unflinching, Absolute Focus, and Manaflow Band need typed pre-combat or timed state.
 
 ## Patch update gates
 
@@ -220,11 +200,21 @@ These are component assignments, not counts of fully modeled sources.
 - Inspect generated Modeled, Partially Modeled, Unsupported, and Out Of Scope totals after every sync.
 - Do not promote a component to Modeled until its application, ordering, stacking, consumption, expiry, mitigation, timing, and relevant edge cases have golden tests.
 
-## Items and runes
+## Items and runes delivered
 
-- Modeled items: Abyssal Mask, Blade of the Ruined King, Iceborn Gauntlet, Lich Bane, Nashor's Tooth, Rabadon's Deathcap, Sheen, and Trinity Force
-- Flat and percent penetration and critical strike damage from items apply; a stat line that is not applied marks its item as unsupported
-- Abilities that deal two damage types at once, such as Fizz Q, only count the first
-- Modeled runes: Conqueror, Coup de Grace, Electrocute, Press the Attack, and Scorch
-- Good next candidates for the same patterns: Kraken Slayer, Wit's End, Recurve Bow, Terminus, Guinsoo's Rageblade, Essence Reaver, and Dusk and Dawn
-- Abilities that apply on-hit effects at reduced strength do not trigger on-hit items
+`scripts/gear-catalog.ts` describes every item and rune that changes more than its listed stats, with the shared blocks from `scripts/passive-effects.ts` and `scripts/gear-effects.ts`. In patch 16.24, 111 items are Modeled, 13 Partially Modeled, 100 Stat-Only and 2 Unsupported. For runes that is 33 Modeled, 5 Partially Modeled, 5 Stat-Only and 26 Out Of Scope.
+
+- Effects with the same name, such as Spellblade or Lifeline, work once.
+- Something the player uses, or that needs a position, is an option on the combo step. Stacks collected during the game are a setting. Both start off or at zero.
+- Protection that is normally ready at the start of a fight, such as a spell shield or Bone Plating, is a setting on the target and starts on.
+- Ability haste and item haste shorten cooldowns.
+- Abilities that apply on-hit effects at a part of their strength start on-hit items at that same part, once per hit.
+- Where the text and the game files disagree: Lethal Tempo gives ranged champions 4% attack speed per stack in its text and 4.8% in the files. The files are used.
+
+Still open:
+
+- Empowered attacks against Plated Steelcaps, Armored Advance, and Warden's Mail.
+- Burns and stacks started by an ability that a spell shield blocked.
+- Bloodletter's Curse stacks per hit, and critical strikes of abilities against Randuin's Omen.
+- Protoplasm Harness and Sword of the Divine.
+- The return times of Arcane Comet and Summon Aery.

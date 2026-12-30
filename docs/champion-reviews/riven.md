@@ -50,7 +50,7 @@ All damage parts come from the patch data.
 
 ## W - Ki Burst
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: ce6fd9fd4d4d38809087ab914af518bf11f622469c6495637e3c12679f2d7b9c
 
@@ -59,27 +59,17 @@ Description signature: ce6fd9fd4d4d38809087ab914af518bf11f622469c6495637e3c12679
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Ki Burst Primary Damage
+### Ki Burst Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Ki Burst Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Riven's sword emits a burst of runic energy, dealing physical damage and Stunning for seconds.
+All damage parts come from the patch data.
 
 ## E - Valor
 
@@ -106,7 +96,7 @@ Set "Valor" on the champion. All values come from the patch data.
 
 ## R - Blade of the Exile
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: d7468542ee3cb23d88e52e44eddb090adee6fe3527afd50fb7f8fd20976088fa
 
@@ -115,7 +105,7 @@ Description signature: d7468542ee3cb23d88e52e44eddb090adee6fe3527afd50fb7f8fd209
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Every hit of this ability can be chosen. Not included yet: This is the wind slash; the bonus attack damage from the first cast is not included.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. All values come from the patch data.
 
 ### Blade of the Exile Damage
 
@@ -123,16 +113,16 @@ Every hit of this ability can be chosen. Not included yet: This is the wind slas
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: Every hit of this ability can be chosen.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
 All damage parts come from the patch data.
 
-### Blade of the Exile Other Effects
+### Blade of the Exile Attack damage
 
-- Relevance: attacker
-- Disposition: custom
-- Coverage: unsupported
-- Template or handler: champion:92:R:review-required
-- Reason: Not included yet: This is the wind slash; the bonus attack damage from the first cast is not included.
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: All values come from the patch data.
 
-This is the wind slash; the bonus attack damage from the first cast is not included.
+20%

@@ -27,7 +27,7 @@ It only changes move speed or range.
 
 ## Q - Starcall
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 493958760ec391a604f4a05f6db9e501cb1978a5eca1b06cd3550fc554403ce3
 
@@ -36,27 +36,17 @@ Description signature: 493958760ec391a604f4a05f6db9e501cb1978a5eca1b06cd3550fc55
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the scheduled-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Starcall Primary Damage
+### Starcall Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Starcall Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: scheduled-damage
-- Reason: The full patch description is retained and assigned to the scheduled-damage family, but a complete reviewed binding has not been compiled yet.
-
-Soraka calls down a star, dealing magic damage and Slowing by % for seconds. Hitting an enemy champion grants Soraka Rejuvenation, which restores Health over seconds and grants % Move Speed decaying over the same duration.
+All damage parts come from the patch data.
 
 ## W - Astral Infusion
 
@@ -83,7 +73,7 @@ Soraka restores Health to another allied champion. If Soraka is affected by Reju
 
 ## E - Equinox
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 0932d572c1e7743f4730bab72542a7236ad13200e280ddd8ed3200fe3e195d4c
 
@@ -92,27 +82,17 @@ Description signature: 0932d572c1e7743f4730bab72542a7236ad13200e280ddd8ed3200fe3
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Equinox Primary Damage
+### Equinox Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Equinox Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: conditional-amplifier
-- Reason: The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
-
-Soraka creates a starfield that deals magic damage to champions. The field lingers for seconds, Silencing enemies inside. When the zone disappears, champions inside the zone are Rooted for second(s) and take magic damage.
+All damage parts come from the patch data.
 
 ## R - Wish
 

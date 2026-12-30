@@ -50,7 +50,7 @@ All damage parts come from the patch data.
 
 ## W - Void Seeker
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 01f13eb762171154ed17d993f356586cf9a8a3b85fec81f7dd8ae54159d234a4
 
@@ -59,27 +59,27 @@ Description signature: 01f13eb762171154ed17d993f356586cf9a8a3b85fec81f7dd8ae5415
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the timed-stat-modifier family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. All values come from the patch data.
 
-### Void Seeker Primary Damage
+### Void Seeker Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Void Seeker Remaining Combat Behavior
+### Void Seeker Cooldown
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: timed-stat-modifier
-- Reason: The full patch description is retained and assigned to the timed-stat-modifier family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: cooldown-modifier
+- Reason: All values come from the patch data.
 
-Kai'Sa fires a void blast that deals magic damage, applies stacks of Plasma, and grants True Sight of the first enemy hit for seconds. Evolved: Kai'Sa instead applies stacks of Plasma and hitting a champion reduces the Cooldown by %. Current: / Ability Power
+W is ready sooner after a hit once it is evolved
 
 ## E - Supercharge
 

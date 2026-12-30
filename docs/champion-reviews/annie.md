@@ -27,7 +27,7 @@ It only stuns, slows or moves.
 
 ## Q - Disintegrate
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 28ecf4da40a6b8ed98b7d3a4b5311ad9acd6029e75bca9e01c6d6b918c8bcf17
 
@@ -36,31 +36,21 @@ Description signature: 28ecf4da40a6b8ed98b7d3a4b5311ad9acd6029e75bca9e01c6d6b918
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the cooldown-modifier family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Disintegrate Primary Damage
+### Disintegrate Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Disintegrate Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: cooldown-modifier
-- Reason: The full patch description is retained and assigned to the cooldown-modifier family, but a complete reviewed binding has not been compiled yet.
-
-Annie hurls a fireball, dealing magic damage. If the target dies, Annie refunds the Mana cost and reduces the Cooldown by 50%.
+All damage parts come from the patch data.
 
 ## W - Incinerate
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 9314a65a35e1c175ad163e8e2ed2bc9f85264568ebbb7c6b835f46e64f171600
 
@@ -69,31 +59,21 @@ Description signature: 9314a65a35e1c175ad163e8e2ed2bc9f85264568ebbb7c6b835f46e64
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Incinerate Primary Damage
+### Incinerate Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Incinerate Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Annie projects a wave of fire, dealing magic damage.
+All damage parts come from the patch data.
 
 ## E - Molten Shield
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 0d60d4ebf55d73ddb665aef9fc937789e69e5b37f265499e464baf2f82d5e131
 
@@ -102,31 +82,31 @@ Description signature: 0d60d4ebf55d73ddb665aef9fc937789e69e5b37f265499e464baf2f8
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. Set "Molten Shield" on the champion. All values come from the patch data.
 
-### Molten Shield Primary Damage
+### Molten Shield Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Molten Shield Remaining Combat Behavior
+### Molten Shield
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
+- Coverage: modeled
 - Template or handler: shield-with-lockout
-- Reason: The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet.
+- Reason: Set "Molten Shield" on the champion. All values come from the patch data.
 
-Annie grants an ally champion Shield for seconds and Decaying Move Speed for seconds. While the shield holds, enemies who hit the shielded ally with an Attack or Ability receive magic damage once per shield. Tibbers always gains the effects of Molten Shield when summoned.
+60 / 95 / 130 / 165 / 200 + 40% AP
 
 ## R - Summon: Tibbers
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: ff05ba62089ec10bd19f367c33a0da815640a353dc83cad023f71846d5893e97
 
@@ -135,7 +115,7 @@ Description signature: ff05ba62089ec10bd19f367c33a0da815640a353dc83cad023f71846d
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Every hit of this ability can be chosen. Not included yet: Tibbers' own attacks are not included. Also open: its passive part, attack speed or attack damage gained.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. All values come from the patch data. Tibbers' health and resistances only protect Tibbers.
 
 ### Summon: Tibbers Damage
 
@@ -143,16 +123,26 @@ Every hit of this ability can be chosen. Not included yet: Tibbers' own attacks 
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: Every hit of this ability can be chosen.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
 All damage parts come from the patch data.
 
-### Summon: Tibbers Other Effects
+### Summon
 
-- Relevance: attacker
-- Disposition: custom
-- Coverage: unsupported
-- Template or handler: champion:1:R:review-required
-- Reason: Not included yet: Tibbers' own attacks are not included. Also open: its passive part, attack speed or attack damage gained.
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: All values come from the patch data.
 
-Tibbers' own attacks are not included. Also open: its passive part, attack speed or attack damage gained.
+Tibbers Magic penetration: 10 / 15 / 20 / 25 / 30%
+
+### Summon: Tibbers
+
+- Relevance: neither
+- Disposition: out-of-scope
+- Coverage: out-of-scope
+- Template or handler: none
+- Reason: This does not change the damage of a combo.
+
+Tibbers' health and resistances only protect Tibbers.

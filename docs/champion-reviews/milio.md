@@ -27,7 +27,7 @@ The bonus damage needs an ally to attack.
 
 ## Q - Ultra Mega Fire Kick
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: d9bf4ad015f4a1e2392f17278f9491635e95e153aa2ea52ee4c2ead61b319bde
 
@@ -36,27 +36,17 @@ Description signature: d9bf4ad015f4a1e2392f17278f9491635e95e153aa2ea52ee4c2ead61
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Ultra Mega Fire Kick Primary Damage
+### Ultra Mega Fire Kick Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Ultra Mega Fire Kick Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Milio kicks a fireball, Knocking Back the first enemy hit. If it hits, the ball bounces past them and explodes, dealing magic damage to surrounding enemies and Slowing them by for seconds. Hitting at least one enemy champion with Ultra Mega Fire Kick refunds % of it's Mana cost.
+All damage parts come from the patch data.
 
 ## W - Cozy Campfire
 

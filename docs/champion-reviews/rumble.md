@@ -93,7 +93,7 @@ Set "Scrap Shield" on the champion. All values come from the patch data. Set "Sc
 
 ## E - Electro Harpoon
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 041154fe3fb6fc3e553b8e3052e05dc370b4d7f35bf2b6b778aff1a320a6e44f
 
@@ -102,7 +102,7 @@ Description signature: 041154fe3fb6fc3e553b8e3052e05dc370b4d7f35bf2b6b778aff1a32
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Every hit of this ability can be chosen. Not included yet: Also open: changes to armor or magic resist.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. All values come from the patch data.
 
 ### Electro Harpoon Damage
 
@@ -110,19 +110,39 @@ Every hit of this ability can be chosen. Not included yet: Also open: changes to
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: Every hit of this ability can be chosen.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
 All damage parts come from the patch data.
 
-### Electro Harpoon Other Effects
+### Electro Harpoon Hits
 
-- Relevance: attacker
-- Disposition: custom
-- Coverage: unsupported
-- Template or handler: champion:68:E:review-required
-- Reason: Not included yet: Also open: changes to armor or magic resist.
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: resistance-modifier
+- Reason: All values come from the patch data.
 
-Also open: changes to armor or magic resist.
+a second hit lowers more magic resist
+
+### Electro Harpoon Magic Resist Reduction
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: resistance-modifier
+- Reason: All values come from the patch data.
+
+10 / 12 / 14 / 16 / 18% to 20 / 24 / 28 / 32 / 36% by earlier harpoon
+
+### Electro Harpoon Magic Resist Reduction
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: resistance-modifier
+- Reason: All values come from the patch data.
+
+15 / 18 / 21 / 24 / 27% to 30 / 36 / 42 / 48 / 54% by earlier harpoon
 
 ## R - The Equalizer
 

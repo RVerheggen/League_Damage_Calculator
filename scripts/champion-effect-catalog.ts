@@ -521,24 +521,25 @@ function knownSources(): Map<string, KnownSource> {
   });
 
   set(54, "W", {
-    coverage: "partial",
-    coverageNote: "Thunderclap's base armor passive, six-second armed attack, first aftershock, and five-second repeated aftershocks are modeled. Granite Shield can triple the passive armor, but live shield loss is not yet linked to this modifier, so that interaction remains visibly incomplete.",
+    coverage: "modeled",
+    coverageNote: "The passive armor, the empowered attack and the aftershocks are included. The armor is higher for as long as Granite Shield holds.",
     effects: [
       { id: "malphite-w-armor", label: "Thunderclap Armor", kind: "stat-buff", coverage: "modeled", description: "An invested W rank grants percent armor." },
       { id: "malphite-w-first", label: "Thunderclap First Attack", kind: "next-attack", coverage: "modeled", description: "The next successful attack within six seconds adds the initial bonus and an aftershock." },
       { id: "malphite-w-aftershock", label: "Thunderclap Aftershocks", kind: "passive-proc", coverage: "modeled", description: "Later successful attacks add aftershock damage for five seconds after the first attack." },
-      { id: "malphite-w-shield-armor", label: "Granite Shield Armor Multiplier", kind: "stat-buff", coverage: "unsupported", description: "Granite Shield triples the passive armor while the shield remains active." },
+      { id: "malphite-w-shield-armor", label: "Granite Shield Armor Multiplier", kind: "stat-buff", coverage: "modeled", description: "Granite Shield raises the passive armor while the shield remains active." },
     ],
     components: [
       component("malphite-w-armor", "Thunderclap Passive Armor", "An invested W rank grants 10 / 15 / 20 / 25 / 30% armor.", "modeled", "timed-stat-modifier", "Applied at scenario start from rank data.", { valueBindings: ["Obduracy.BonusArmorPassive"] }),
       component("malphite-w-attacks", "Thunderclap Attack Sequence", "Casting W arms the next attack for six seconds. That attack adds the initial damage and an aftershock, then later attacks add aftershocks for five seconds.", "modeled", "timed-on-hit", "Compiled as an armed state followed by a timed repeated on-hit state.", { formulaBindings: ["Obduracy.TotalBonusDamage", "Obduracy.ThunderclapSplash"], valueBindings: ["MalphiteCleave.Effect3", "Obduracy.ThunderclapBuffDuration"] }),
-      component("malphite-w-shield-armor", "Granite Shield Armor Multiplier", "The passive armor is tripled while Granite Shield remains active.", "unsupported", "timed-stat-modifier", "The runtime does not yet link generated shield depletion and recharge to an active stat modifier. The base passive remains modeled."),
+      component("malphite-w-shield-armor", "Granite Shield Armor Multiplier", "The passive armor is raised while Granite Shield remains active.", "modeled", "timed-stat-modifier", "The extra armor ends when the shield breaks. The shield does not come back during a combo.", { valueBindings: ["Obduracy.BonusArmorPassiveMultiplier"] }),
       component("malphite-w-cone", "Aftershock Cone", "Aftershock also damages enemies in a cone.", "out-of-scope", null, "The supported target is the selected champion hit by the basic attack."),
       component("malphite-w-monsters", "Aftershock Monster Modifier", "Aftershock has a monster-only damage modifier.", "out-of-scope", null, "The supported target is a champion."),
     ],
     programs: [program("champion:54:W:thunderclap", "Thunderclap", "champion", sourceId(54, "W"), "timed-on-hit", "W", [
       { id: "malphite-w-passive", event: "scenario-start", priority: 10, conditions: [{ type: "rank-at-least", sourceId: "W", value: 1 }], operations: [
         { type: "stat-modifier", key: "thunderclap-armor", stat: "armor", mode: "percent", formula: ranked([0.1, 0.15, 0.2, 0.25, 0.3]), label: "Thunderclap Passive Armor" },
+        { type: "stat-modifier", key: "thunderclap-shield-armor", stat: "armor", mode: "percent", formula: literal(0), activeWhileShield: sourceId(54, "P"), label: "Thunderclap Granite Shield Armor" },
       ] },
       { id: "malphite-w-follow-up", event: "basic-attack-hit", priority: 5, conditions: [{ type: "state-active", key: "thunderclap-follow-up", scope: "participant" }, { type: "hit", value: true }], operations: [
         { type: "damage", label: "Thunderclap Aftershock", damageType: "physical", formula: sum(ranked([15, 25, 35, 45, 55]), stat("totalAbilityPower", 0.3), stat("totalArmor", 0.15)), formulaLabel: "15 / 25 / 35 / 45 / 55 + 30% AP + 15% armor" },
@@ -561,10 +562,8 @@ function knownSources(): Map<string, KnownSource> {
     [78, "Q", "Hammer Shock", "Each impact adds a share of the target's maximum health. The initial smash and the delayed eruption are separate hits."],
     [78, "E", "Heroic Charge", "Terrain collision repeats the tackle damage."],
     [78, "R", "Keeper's Verdict", "Charge percentage scales the damage between the snap cast and a full charge."],
-    [44, "E", "Dazzle", "The structured formula combines AP and bonus armor."],
     [36, "Q", "Infected Bonesaw", "Damage uses the target's current health with a rank-based minimum."],
     [86, "R", "Demacian Justice", "True damage grows with the target's missing health."],
-    [516, "W", "Bellows Breath", "The full breath deals a share of the target's maximum health."],
   ];
   for (const [championId, key, label, description] of formulaSources) {
     set(championId, key, {
@@ -646,18 +645,26 @@ function knownSources(): Map<string, KnownSource> {
   });
 
   set(110, "W", {
-    coverage: "partial",
-    coverageNote: "Blighted Quiver on-hit damage, Blight stacks, ability detonation, Q charge amplification, expiry, and cooldown reduction are modeled. The active missing-health Q empowerment and Chain of Corruption's delayed stack application remain unsupported.",
+    coverage: "modeled",
+    coverageNote: "The bonus damage on attacks, Blight stacks and their detonation, the shorter cooldowns, and the empowered Piercing Arrow are included. Chain of Corruption adds its stacks over time.",
+    effects: [
+      { id: "varus-w-on-hit", label: "Blighted Quiver On-Hit", kind: "passive-proc", coverage: "modeled", description: "Attacks add magic damage and a Blight stack." },
+      { id: "varus-w-blight", label: "Blight Detonation", kind: "passive-proc", coverage: "modeled", description: "The other abilities use the Blight stacks for a share of the target's max health and shorten the cooldowns." },
+      { id: "varus-w-active", label: "Blighted Quiver Active", kind: "passive-proc", coverage: "modeled", description: "The next Piercing Arrow also deals a share of the target's missing health." },
+      { id: "varus-w-chain", label: "Chain Of Corruption Stacks", kind: "passive-proc", coverage: "modeled", description: "Chain of Corruption adds Blight stacks over time." },
+    ],
     components: [
       component("varus-w-on-hit", "Blighted Quiver On-Hit", "Basic attacks add patch-ranked magic damage and a Blight stack.", "modeled", "timed-on-hit", "Compiled by the generic timed-on-hit template.", { formulaBindings: ["VarusW.OnHitDamage"] }),
       component("varus-w-blight", "Blight Detonation", "Q, E, and R consume up to three expiring marks for per-stack maximum-health magic damage. Q charge increases the detonation.", "modeled", "mark-and-consume", "Compiled by the generic mark-and-consume template.", { formulaBindings: ["VarusW.PercentHPPerStack"], valueBindings: ["VarusW.MaxStacks", "VarusW.DebuffDuration", "VarusW.CDRPerBlightStack"] }),
       component("varus-w-cooldowns", "Blight Cooldown Reduction", "Each consumed stack reduces the remaining Q, W, and E cooldowns by a share of their total cooldown, with Q charge scaling.", "modeled", "cooldown-modifier", "Emitted as generic remaining-cooldown operations."),
-      component("varus-w-active", "Blighted Quiver Active", "The active empowers the next Piercing Arrow with missing-health magic damage.", "unsupported", "mark-and-consume", "A reviewed state binding for the active missing-health packet is still required."),
-      component("varus-w-r-stacks", "Chain Of Corruption Stack Application", "Chain of Corruption applies three Blight stacks over time after its initial hit.", "unsupported", "scheduled-damage", "The runtime does not yet schedule non-damage state operations."),
+      component("varus-w-active", "Blighted Quiver Active", "The active empowers the next Piercing Arrow with missing-health magic damage.", "modeled", "mark-and-consume", "The cast holds a state that the next Piercing Arrow uses.", { formulaBindings: ["VarusW.QEmpowerPercentHP"], valueBindings: ["VarusW.VarusWMaxChargeHPDamage"] }),
+      component("varus-w-r-stacks", "Chain Of Corruption Stack Application", "Chain of Corruption applies three Blight stacks over time after its initial hit.", "modeled", "mark-and-consume", "The stacks are added as time passes between combo steps.", { valueBindings: ["VarusR.PassiveStacksAdded", "VarusR.TimeBetweenStackAddition"] }),
       component("varus-w-monster-cap", "Monster Damage Cap", "Blight damage is capped against monsters.", "out-of-scope", null, "The supported target is a champion."),
     ],
     programs: [boundProgram("champion:110:W:blighted-quiver", "Blighted Quiver", sourceId(110, "W"), "mark-and-consume", "W")],
     parameters: [],
+    primaryCalculation: null,
+    spellPatch: { damageType: null, baseDamage: five(), ratioAD: 0, ratioAP: 0, scalings: [] },
   });
 
   set(110, "Q", {
@@ -931,6 +938,11 @@ function bindCompiledProgramData(champion: ChampionLike, binObject: Record<strin
     const onHit = calculationFormula(champion, "W", "OnHitDamage");
     const percentPerStack = calculationFormula(champion, "W", "PercentHPPerStack");
     const learned = { type: "rank-at-least" as const, sourceId: "W", value: 1 };
+    const empowerShare = calculationFormula(champion, "W", "QEmpowerPercentHP");
+    const empowered = product(targetHealth("missingHealth"), structuredClone(empowerShare), sum(literal(1), input("chargePercent", chargeCoefficient, 0)));
+    const chain = spellWith("VarusR", "PassiveStacksAdded", "TimeBetweenStackAddition");
+    const [chainMaximum, chainStep] = [dataValue(chain, "PassiveStacksAdded"), dataValue(chain, "TimeBetweenStackAddition")];
+    const chainStacks: FormulaNode = { type: "min", nodes: [literal(chainMaximum), { type: "floor", node: product(state("chain-time"), literal(1 / chainStep)) }] };
     const detonate = (key: string, charge?: FormulaNode) => {
       const scale = (...nodes: FormulaNode[]) => product(...nodes, ...(charge ? [structuredClone(charge)] : []));
       const perStack = { type: "product" as const, nodes: [targetHealth("maxHealth"), structuredClone(percentPerStack)] };
@@ -950,6 +962,22 @@ function bindCompiledProgramData(champion: ChampionLike, binObject: Record<strin
         buildOn: [{ event: "basic-attack-hit", conditions: [learned] }],
         releaseOn: [detonate("Q", sum(literal(1), input("chargePercent", chargeCoefficient, 0))), detonate("E"), detonate("R")],
       }),
+      { id: "varus-w-empower", event: "cast", priority: 10, conditions: [{ type: "source-id", value: sourceId(110, "W") }], operations: [{ type: "set-state", key: "empowered-arrow", value: literal(1), duration: literal(wikiDurations["champion:110:W"].seconds), label: "Blighted Quiver Active" }] },
+      { id: "varus-w-empowered-arrow", event: "ability-hit", priority: 25, conditions: [{ type: "source-id", value: sourceId(110, "Q") }, { type: "state-active", key: "empowered-arrow" }], operations: [
+        hits("Blighted Quiver Empowered Arrow", "magic", empowered, `${describeFormula(empowerShare, true)} of the target's missing health, up to ${text([chargeCoefficient], 10000)}% more from Q charge`),
+        { type: "consume-state", key: "empowered-arrow", label: "Blighted Quiver Active Used" },
+      ] },
+      { id: "varus-w-chain", event: "ability-hit", priority: 30, conditions: [learned, { type: "source-id", value: sourceId(110, "R") }], operations: [
+        { type: "set-state", key: "chain-time", value: literal(0), label: "Chain Of Corruption Timer" }, { type: "set-state", key: "chain-given", value: literal(0), label: "Chain Of Corruption Stacks Given" },
+      ] },
+      { id: "varus-w-chain-time", event: "time-advanced", priority: 5, conditions: [{ type: "state-active", key: "chain-time" }], operations: [{ type: "increment-state", key: "chain-time", amount: event("elapsed"), label: "Chain Of Corruption Timer" }] },
+      { id: "varus-w-chain-stack", event: "time-advanced", priority: 6, conditions: [{ type: "state-value", key: "chain-time", operator: "gte", value: chainStep }], operations: [
+        { type: "increment-state", key: "blight", amount: sum(chainStacks, product(literal(-1), state("chain-given"))), maximum: literal(maximum), duration: literal(duration), label: "Blight Stack From Chain Of Corruption" },
+        { type: "set-state", key: "chain-given", value: chainStacks, label: "Chain Of Corruption Stacks Given" },
+      ] },
+      { id: "varus-w-chain-over", event: "time-advanced", priority: 7, conditions: [{ type: "state-value", key: "chain-given", operator: "gte", value: chainMaximum }], operations: [
+        { type: "consume-state", key: "chain-time", label: "Chain Of Corruption Over" }, { type: "consume-state", key: "chain-given", label: "Chain Of Corruption Over" },
+      ] },
     ]);
   });
 
@@ -1094,6 +1122,7 @@ function bindCompiledProgramData(champion: ChampionLike, binObject: Record<strin
     const splash = calculationFormula(champion, "W", "ThunderclapSplash");
     for (const operation of operations) {
       if (operation.type === "stat-modifier" && operation.key === "thunderclap-armor") operation.formula = ranked(rankedDataValues(w, "BonusArmorPassive"));
+      else if (operation.type === "stat-modifier" && operation.key === "thunderclap-shield-armor") operation.formula = product(ranked(rankedDataValues(w, "BonusArmorPassive")), literal(dataValue(w, "BonusArmorPassiveMultiplier") - 1));
       else if (operation.type === "set-state" && operation.key === "thunderclap-armed") operation.duration = structuredClone(armDuration);
       else if (operation.type === "set-state" && operation.key === "thunderclap-follow-up") operation.duration = structuredClone(followUpDuration);
       else if (operation.type === "damage" && operation.label === "Thunderclap First Attack") operation.formula = structuredClone(first);
@@ -1200,8 +1229,6 @@ function bindCompiledProgramData(champion: ChampionLike, binObject: Record<strin
     setPrimary("R", product(calculationFormula(champion, "R", "Damage"), sum(literal(snap), input("chargePercent", (1 - snap) / 100, 0))));
   });
 
-  bind(44, "E", () => setPrimary("E", calculationFormula(champion, "E", "TotalDamage")));
-
   bind(36, "Q", () => {
     const q = spellWith("Infected Bonesaw", "CurrentHealthDamage", "MinimumDamage");
     setPrimary("Q", { type: "max", nodes: [ranked(rankedDataValues(q, "MinimumDamage")), product(targetHealth("currentHealth"), ranked(rankedDataValues(q, "CurrentHealthDamage")))] });
@@ -1210,12 +1237,6 @@ function bindCompiledProgramData(champion: ChampionLike, binObject: Record<strin
   bind(86, "R", () => {
     const r = spellWith("Demacian Justice", "BaseDamage", "ExecuteDamage");
     setPrimary("R", sum(ranked(rankedDataValues(r, "BaseDamage", 3)), product(targetHealth("missingHealth"), ranked(rankedDataValues(r, "ExecuteDamage", 3)))));
-  });
-
-  bind(516, "W", () => {
-    const w = spellWith("Bellows Breath", "PercentHPPerTick", "NumberOfTicks");
-    const ticks = dataValue(w, "NumberOfTicks");
-    setPrimary("W", product(targetHealth("maxHealth"), ranked(rankedDataValues(w, "PercentHPPerTick").map((value) => value * ticks))));
   });
 
   const calculationBindings: Record<string, [string, string, boolean]> = {
@@ -1380,7 +1401,7 @@ export function applyChampionCatalog(champion: ChampionLike, patch: string, sour
   for (const { on, definition } of passiveOptions) {
     // An option only shows on abilities that can hit with damage.
     const damaging = (action: ActionDefinition) => action.kind === "attack" || Boolean(champion.spells.find((spell) => spell.key === action.key)?.damageType);
-    for (const action of actions) if (on.includes(action.key) && damaging(action)) action.parameters = [...action.parameters, structuredClone(definition)];
+    for (const action of actions) if (on.includes(action.key) && damaging(action) && !action.parameters.some(({ id }) => id === definition.id)) action.parameters = [...action.parameters, structuredClone(definition)];
   }
   champion.actions = actions;
   champion.inputs = inputs;
@@ -1400,10 +1421,10 @@ export const stableChampionSourceId = sourceId;
  * A new module is treated as hand-typed until it is listed here.
  */
 const boundSourceIds = new Set([
-  sourceId(2, "R"), sourceId(11, "E"), sourceId(24, "W"), sourceId(31, "E"), sourceId(36, "Q"), sourceId(44, "E"), sourceId(53, "E"), sourceId(54, "W"),
+  sourceId(2, "R"), sourceId(11, "E"), sourceId(24, "W"), sourceId(31, "E"), sourceId(36, "Q"), sourceId(53, "E"), sourceId(54, "W"),
   sourceId(67, "Q"), sourceId(67, "W"), sourceId(67, "E"), sourceId(67, "R"), sourceId(78, "Q"), sourceId(78, "E"), sourceId(78, "R"),
   sourceId(86, "Q"), sourceId(86, "R"), sourceId(89, "Q"), sourceId(96, "W"), sourceId(98, "Q"), sourceId(105, "W"), sourceId(110, "Q"), sourceId(110, "W"),
-  sourceId(122, "W"), sourceId(131, "P"), sourceId(166, "P"), sourceId(166, "Q"), sourceId(516, "W"), sourceId(875, "Q"), sourceId(887, "E"),
+  sourceId(122, "W"), sourceId(131, "P"), sourceId(166, "P"), sourceId(166, "Q"), sourceId(875, "Q"), sourceId(887, "E"),
 ]);
 
 /** Every hand-written module that produces results and must be checked against new patches. */

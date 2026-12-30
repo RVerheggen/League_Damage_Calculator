@@ -273,6 +273,11 @@ function parseBinCalculation(name: string, spellData: any, seen = new Set<string
   const dataValues = new Map<string, number[]>((spellData?.DataValues ?? []).map((value: any) => [String(value.name).toLowerCase(), rankedBinValues(value.values)]));
   const effects = (spellData?.mEffectAmount ?? []).map((effect: any) => rankedBinValues(effect.value));
   const unresolvedParts: string[] = [];
+  const dataValue = (key: unknown) => {
+    const values = dataValues.get(String(key).toLowerCase());
+    if (!values && spellData?.namesMustExist) unresolvedParts.push(`missing value ${String(key)}`);
+    return values ?? five();
+  };
   const statKey = (part: any) => {
     const stat = Number(part.mStat ?? 0);
     const statName = binStatNames[stat] ?? `unknownStat${stat}`;
@@ -284,13 +289,13 @@ function parseBinCalculation(name: string, spellData: any, seen = new Set<string
     if (!part || typeof part !== "object") return { type: "literal", value: 0 };
     const type = String(part.__type ?? "UnknownCalculationPart");
     if (type === "NumberCalculationPart") return { type: "literal", value: Number(part.mNumber ?? 0) };
-    if (type === "NamedDataValueCalculationPart") return { type: "ranked", values: dataValues.get(String(part.mDataValue).toLowerCase()) ?? five() };
+    if (type === "NamedDataValueCalculationPart") return { type: "ranked", values: dataValue(part.mDataValue) };
     if (type === "EffectValueCalculationPart") return { type: "ranked", values: effects[Math.max(0, Number(part.mEffectIndex ?? 1) - 1)] ?? five() };
     if (type === "StatByCoefficientCalculationPart") return { type: "stat", key: statKey(part), coefficient: Number(part.mCoefficient ?? 0) };
     if (type === "StatByNamedDataValueCalculationPart") {
       return { type: "product", nodes: [
         { type: "stat", key: statKey(part) },
-        { type: "ranked", values: dataValues.get(String(part.mDataValue).toLowerCase()) ?? five() },
+        { type: "ranked", values: dataValue(part.mDataValue) },
       ] };
     }
     if (type === "BuffCounterByCoefficientCalculationPart") return { type: "counter", key: String(part.mBuffName ?? part.mBuffHash ?? "buff"), coefficient: Number(part.mCoefficient ?? 0) };
@@ -381,10 +386,14 @@ function parseBinCalculation(name: string, spellData: any, seen = new Set<string
     };
   }
   const baseFormula: SerializedFormulaNode = { type: "sum", nodes: (calculation.mFormulaParts ?? []).map(parsePart) };
+  const multiplied: SerializedFormulaNode = calculation.mMultiplier
+    ? { type: "product", nodes: [baseFormula, parsePart(calculation.mMultiplier)] }
+    : baseFormula;
   return {
-    formula: calculation.mMultiplier
-      ? { type: "product", nodes: [baseFormula, parsePart(calculation.mMultiplier)] }
-      : baseFormula,
+    // Champions that attack from range get only this share.
+    formula: calculation.mRangedMultiplier
+      ? { type: "conditional", condition: "ranged", whenTrue: { type: "product", nodes: [multiplied, parsePart(calculation.mRangedMultiplier)] }, whenFalse: multiplied }
+      : multiplied,
     displayAsPercent: Boolean(calculation.mDisplayAsPercent),
     unresolvedParts,
   };
@@ -534,7 +543,8 @@ function passiveModel(championId: number, name: string, passiveSpell: any, binOb
 /** Builds an ability that sets something up instead of hitting, such as a mark that later attacks use. */
 function spellModel(championId: number, spell: any, detail: any, binSpell: any, binObject: Record<string, any>, bindingErrors: Map<string, string>) {
   const fragments = abilityStateCatalog[`${championId}:${spell.key}`];
-  if (!fragments) return undefined;
+  // When the damage itself could not be read, the ability is not complete either.
+  if (!fragments || bindingErrors.has(`champion:${championId}:${spell.key}`)) return undefined;
   try {
     const model = compilePassive(championId, spell.name, fragments, { description: String(detail?.dynamicDescription ?? ""), ...patchValues(binSpell, binObject) }, spell.key);
     return { ...model, castable: !abilitiesNeverCast.has(`${championId}:${spell.key}`) };
@@ -637,7 +647,7 @@ function unreadStats(lines: string[], stats: ItemDefinition["stats"]) {
     "Health": stats.health, "Attack Damage": stats.attackDamage, "Ability Power": stats.abilityPower, "Armor": stats.armor,
     "Magic Resist": stats.magicResist, "Lethality": stats.lethality, "% Critical Strike Chance": stats.critChancePercent,
     "% Critical Strike Damage": stats.critDamagePercent, "Magic Penetration": stats.flatMagicPen,
-    "% Magic Penetration": stats.percentMagicPen, "% Armor Penetration": stats.percentArmorPen,
+    "% Magic Penetration": stats.percentMagicPen, "% Armor Penetration": stats.percentArmorPen, "Adaptive Force": stats.adaptiveForce ?? 0,
   };
   return lines.filter((line) => {
     const match = line.match(/^([\d.]+)(%?)\s*(.+)$/);
@@ -648,10 +658,12 @@ function unreadStats(lines: string[], stats: ItemDefinition["stats"]) {
   });
 }
 
-function itemStats(stats: any, description: string, record: any) {
+function itemStats(stats: any, description: string, record: any, lines: string[]) {
   const percentage = (key: string) => Number((Number(record?.[key] ?? 0) * 100).toFixed(2));
   const read = (key: string) => Number(stats?.[key] ?? 0);
   const lethalityMatch = description.match(/<attention>\s*([\d.]+)\s*<\/attention>\s*Lethality/i);
+  // These have no field of their own in the item file, so they come from the same line the player reads.
+  const shown = (label: string) => Number(lines.map((line) => line.match(new RegExp(`^([\\d.]+)%? ${label}$`))?.[1]).find(Boolean) ?? 0);
   const magicPenMatch = description.match(/<attention>\s*([\d.]+)\s*<\/attention>\s*Magic Penetration/i);
   return {
     health: read("FlatHPPoolMod"),
@@ -668,11 +680,22 @@ function itemStats(stats: any, description: string, record: any) {
     percentArmorPen: percentage("mPercentArmorPenetrationMod"),
     percentMagicPen: percentage("mPercentMagicPenetrationMod"),
     critDamagePercent: percentage("mFlatCritDamageMod"),
+    abilityHaste: shown("Ability Haste"),
+    healShieldPowerPercent: shown("Heal and Shield Power"),
+    manaRegenPercent: shown("Base Mana Regen"),
+    adaptiveForce: shown("Adaptive Force"),
   };
 }
 
+/** The hash the game files use for a name they do not spell out: 32-bit FNV-1a of the lower-case name. */
+function hashedName(name: string) {
+  let hash = 0x811c9dc5;
+  for (const letter of name.toLowerCase()) hash = Math.imul(hash ^ letter.charCodeAt(0), 0x01000193) >>> 0;
+  return `{${hash.toString(16).padStart(8, "0")}}`;
+}
+
 function runeClassification(name: string) {
-  const statOnly = new Set(["Adaptive Force", "Health", "Health Scaling"]);
+  const statOnly = new Set(["Adaptive Force", "Health", "Health Scaling", "Attack Speed", "Ability Haste"]);
   const irrelevant = new Set([
     "Taste of Blood", "Deep Ward", "Grisly Mementos", "Sixth Sense", "Relentless Hunter", "Treasure Hunter",
     "Glacial Augment", "Unsealed Spellbook", "Cash Back", "Hextech Flashtraption", "Magical Footwear",
@@ -686,13 +709,14 @@ function runeClassification(name: string) {
 }
 
 function runeCoverageNote(classification: string) {
-  if (classification === "stat-only") return "The structured stat is applied during combatant stat setup and requires no separate proc.";
+  if (classification === "stat-only") return "This stat counts in full.";
   if (classification === "out-of-scope") return "The reviewed effect changes healing, movement, economy, vision, resources, or crowd control without changing the supported damage result.";
-  return "The perk can change a supported combat result, but a complete reviewed effect module is not registered yet.";
+  return "This rune is new and was not reviewed yet, so it does not count.";
 }
 
 /** Never answers "modeled": only a module that built an effect may claim that. */
 function itemClassification(description: string, effectText: string) {
+  if (!effectText) return "stat-only";
   if (/\bdeal(?:s|ing)?\b|on-hit|spellblade|burn|wound|shield|detonat|explode|immolate|lifeline|stasis|invulnerab|reduce incoming|damage reduction|take(?:s)?\s+\d+(?:\.\d+)?%\s+more\s+(?:physical|magic|true|adaptive)?\s*damage|amplif(?:y|ies)|increased?\s+(?:physical|magic|true|adaptive)?\s*damage/i.test(description)) return "unsupported";
   // An effect that changes offensive or defensive stats, executes, or adds damage also changes the result.
   if (/attack damage|ability power|adaptive force|critical strike chance|vulnerable|executes?\b|bonus (?:physical|magic|true) damage|(?:increase|gain)(?![^.]*restore)[^.]*(?:armor|magic resist|health)\b|reduc(?:e|es|ing) (?:all|incoming)|receive \d+% less|damage taken is/i.test(effectText)) return "unsupported";
@@ -700,8 +724,8 @@ function itemClassification(description: string, effectText: string) {
 }
 
 function itemCoverageNote(classification: string) {
-  if (classification === "stat-only") return "Only the structured item stats affect the current one-on-one damage result.";
-  return "The description contains a damage, mitigation, shield, or proc effect that still needs a complete reviewed module.";
+  if (classification === "stat-only") return "Only the listed stats of this item matter for the damage.";
+  return "This effect is new and was not reviewed yet, so only the listed stats count.";
 }
 
 function assertFiniteNumbers(value: unknown, location = "snapshot") {
@@ -937,15 +961,20 @@ async function main() {
 
   const itemRecords = Object.values<any>(itemBinResult.data);
   const cdragonItems = new Map(itemsResult.data.map((item) => [String(item.id), item]));
+  /** Items such as Muramana cannot be bought, but another item in the shop turns into them. */
+  const grown = (id: string, item: any) => {
+    const before = ddragonItems.data.data?.[String(item.specialRecipe)];
+    return Boolean(before?.gold?.purchasable && String((cdragonItems.get(String(item.specialRecipe)) as any)?.description ?? before.description ?? "").replace(/<[^>]+>/g, "").includes(`Transforms into ${(cdragonItems.get(id) as any)?.name ?? item.name}`));
+  };
   const itemCandidates = Object.entries<any>(ddragonItems.data.data ?? {})
-    .filter(([, item]) => item.maps?.["11"] && item.gold?.purchasable && item.gold?.total > 0)
+    .filter(([id, item]) => item.maps?.["11"] && item.gold?.total > 0 && (item.gold?.purchasable || grown(id, item)))
     .map(([id, item]) => {
       const cdragon = cdragonItems.get(id) as any;
       const description = cdragon?.description ?? item.description ?? "";
       const name = cdragon?.name ?? item.name;
       const cleanedDescription = cleanHtml(description);
       const sections = itemTextSections(description);
-      const stats = itemStats(item.stats, description, itemRecords.find((entry) => entry?.itemID === Number(id)));
+      const stats = itemStats(item.stats, description, itemRecords.find((entry) => entry?.itemID === Number(id)), sections.statsText);
       const missingStats = unreadStats(sections.statsText, stats);
       const classification = missingStats.length ? "unsupported" : itemClassification(cleanedDescription, sections.effectText);
       return {
@@ -1021,9 +1050,10 @@ async function main() {
 
   const perkRecords = Object.values<any>(perkBinResult.data);
   /** Reads an item or rune record through the same parser as champion abilities. */
-  const patchSource = (values: Array<[string, unknown]>, calculations: Record<string, unknown> = {}) => {
+  const patchSource = (values: Array<[string, unknown]>, calculations: Record<string, unknown> = {}, description = "") => {
     const numbers = new Map(values.filter((entry): entry is [string, number] => typeof entry[1] === "number"));
-    const spellData = { DataValues: [...numbers].map(([name, value]) => ({ name, values: five(value) })), mSpellCalculations: calculations };
+    // Some formulas name a value by its hash only.
+    const spellData = { DataValues: [...numbers].flatMap(([name, value]) => [name, hashedName(name)].map((key) => ({ name: key, values: five(value) }))), mSpellCalculations: calculations, namesMustExist: true };
     const used: Record<string, ParsedBinCalculation> = {};
     const source: PatchSource = {
       value(name) {
@@ -1037,19 +1067,31 @@ async function main() {
         used[name] = parsed;
         return parsed.formula;
       },
+      ability: {
+        description,
+        calculation: (name) => {
+          const parsed = parseBinCalculation(name, spellData) ?? parseBinCalculation(hashedName(name), spellData);
+          if (parsed) used[name] = parsed;
+          return parsed as ReturnType<AbilitySource["calculation"]>;
+        },
+        data: (name) => numbers.has(name) ? five(source.value(name)) : null,
+      },
     };
-    return { source, evidence: () => spellValues(spellData, used) };
+    return { source, evidence: () => spellValues({ ...spellData, DataValues: [...numbers].map(([name, value]) => ({ name, values: five(value) })) }, used) };
   };
   /** Runs a module and derives its coverage from what it built, so a label can never outrun the code. */
-  const applyModule = <T extends ItemDefinition | RuneDefinition>(kind: "item" | "rune", entry: T, module: ((entry: T, source: PatchSource) => void) | undefined, values: Array<[string, unknown]>, calculations?: Record<string, unknown>) => {
+  const applyModule = <T extends ItemDefinition | RuneDefinition>(kind: "item" | "rune", entry: T, module: ((entry: T, source: PatchSource) => T["classification"] | void) | undefined, values: Array<[string, unknown]>, calculations?: Record<string, unknown>) => {
     if (!module) return;
-    const patchData = patchSource(values, calculations);
+    const patchData = patchSource(values, calculations, ("effectText" in entry && entry.effectText) || entry.description);
     let bindingError: string | undefined;
     try {
-      module(entry, patchData.source);
-      if (entry.effectPrograms?.length || (kind === "item" && entry.staticModifiers?.length)) entry.classification = "modeled";
+      const classification = module(entry, patchData.source);
+      if (classification) entry.classification = classification;
+      else if (entry.effectPrograms?.length || (kind === "item" && entry.staticModifiers?.length)) entry.classification = "modeled";
     } catch (error) {
       bindingError = error instanceof Error ? error.message : String(error);
+      console.warn(`${kind}:${entry.id} ${entry.name}: ${bindingError}`);
+      Object.assign(entry, { effectPrograms: [], staticModifiers: [], inputs: [], actionParameters: [] });
       entry.classification = "unsupported";
       entry.coverageNote = "The reviewed module could not read this patch's values, so its effect is not applied.";
     }

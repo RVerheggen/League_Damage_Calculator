@@ -27,7 +27,7 @@ It only restores health or mana.
 
 ## Q - Prowling Projectile
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 6bf95b13e2eed5564757865d30f866c1d062295547c255b390e486a80dafd463
 
@@ -36,7 +36,7 @@ Description signature: 6bf95b13e2eed5564757865d30f866c1d062295547c255b390e486a80
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Every hit of this ability can be chosen. Not included yet: Also open: critical strikes.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. The bonus damage on attacks is for an ally.
 
 ### Prowling Projectile Damage
 
@@ -44,19 +44,19 @@ Every hit of this ability can be chosen. Not included yet: Also open: critical s
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: Every hit of this ability can be chosen.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
 All damage parts come from the patch data.
 
-### Prowling Projectile Other Effects
+### Prowling Projectile
 
-- Relevance: attacker
-- Disposition: custom
-- Coverage: unsupported
-- Template or handler: champion:350:Q:review-required
-- Reason: Not included yet: Also open: critical strikes.
+- Relevance: neither
+- Disposition: out-of-scope
+- Coverage: out-of-scope
+- Template or handler: none
+- Reason: This does not change the damage of a combo.
 
-Also open: critical strikes.
+The bonus damage on attacks is for an ally.
 
 ## W - You and Me!
 
@@ -116,7 +116,7 @@ All values come from the patch data. Set "Zoomies" on the champion. All values c
 
 ## R - Final Chapter
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 64cf3a03b754f33b569fbbcb55644172e967ddce28bc51081a6f8d18d728134a
 
@@ -125,7 +125,7 @@ Description signature: 64cf3a03b754f33b569fbbcb55644172e967ddce28bc51081a6f8d18d
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Every hit of this ability can be chosen. Not included yet: Also open: the shield.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. The healing and the shield are for allies.
 
 ### Final Chapter Damage
 
@@ -133,16 +133,16 @@ Every hit of this ability can be chosen. Not included yet: Also open: the shield
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: Every hit of this ability can be chosen.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
 All damage parts come from the patch data.
 
-### Final Chapter Other Effects
+### Final Chapter
 
-- Relevance: attacker
-- Disposition: custom
-- Coverage: unsupported
-- Template or handler: champion:350:R:review-required
-- Reason: Not included yet: Also open: the shield.
+- Relevance: neither
+- Disposition: out-of-scope
+- Coverage: out-of-scope
+- Template or handler: none
+- Reason: This does not change the damage of a combo.
 
-Also open: the shield.
+The healing and the shield are for allies.

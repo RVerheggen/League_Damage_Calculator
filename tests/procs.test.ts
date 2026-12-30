@@ -117,8 +117,10 @@ test("current data labels an item or rune as modeled only when it has an effect"
   const { patch } = read<{ patch: string }>("../public/data/current.json");
   const current = [...read<ItemDefinition[]>(`../public/data/${patch}/items.json`), ...read<RuneDefinition[]>(`../public/data/${patch}/runes.json`)];
   for (const entry of current) {
-    const hasEffect = Boolean(entry.effectPrograms?.length) || ("price" in entry && Boolean(entry.staticModifiers?.length));
-    assert.equal(entry.classification === "modeled", hasEffect, entry.name);
+    const hasEffect = Boolean(entry.effectPrograms?.length || entry.staticModifiers?.length);
+    // Something that is only partly covered may still have a working part, and it always says what is missing.
+    if (entry.classification === "partial") assert.ok(hasEffect && /Not counted yet/.test(entry.coverageNote ?? ""), entry.name);
+    else if (entry.classification !== "stat-only") assert.equal(entry.classification === "modeled", hasEffect, entry.name);
   }
   for (const name of ["Sheen", "Trinity Force", "Lich Bane", "Iceborn Gauntlet", "Blade of The Ruined King", "Nashor's Tooth", "Electrocute", "Press the Attack", "Coup de Grace"]) {
     assert.equal(current.find((entry) => entry.name === name)?.classification, "modeled", name);
@@ -153,7 +155,7 @@ test("crowd control without damage counts once for Electrocute, and a miss does 
 test("item penetration applies, combines by multiplying, and never goes below zero", () => {
   const physical = (ids: number[], armor: number) => run(67, [["AA"]], { items: ids, armor }).steps[0].healthDamage;
   const { base } = run(67, [["AA"]]);
-  closeTo(physical([3036], 100), base * 100 / (100 + 65));
+  closeTo(physical([3033], 100), base * 100 / (100 + 70));
   closeTo(run(67, [], { items: [3036, 3033] }).stats.percentArmorPen, 100 - 65 * 70 / 100);
   const magic = (ids: number[], magicResist: number) => run(103, [["Q", 0, "normal", { returnHit: false }]], { items: ids, magicResist }).steps[0].healthDamage;
   const plain = magic([], 0);
@@ -175,7 +177,7 @@ test("Rabadon's Deathcap raises total ability power, including power gained duri
   closeTo((magic([3089], [8010]) - magic([3089], [])) / (magic([3135], [8010]) - magic([3135], [])), 1.3);
 });
 
-test("current data applies every penetration and crit stat in the shop text or says that it does not", () => {
+test("current data applies every penetration and crit stat in the shop text", () => {
   const { patch } = read<{ patch: string }>("../public/data/current.json");
   for (const item of read<ItemDefinition[]>(`../public/data/${patch}/items.json`)) {
     for (const line of item.statsText ?? []) {
@@ -183,10 +185,11 @@ test("current data applies every penetration and crit stat in the shop text or s
       if (!match) continue;
       const { stats } = item;
       const value = match[3] === "Critical Strike Damage" ? stats.critDamagePercent
+        : match[3] === "Adaptive Force" ? stats.adaptiveForce
         : match[3] === "Armor Penetration" ? stats.percentArmorPen
         : match[3] === "Magic Penetration" ? (match[2] ? stats.percentMagicPen : stats.flatMagicPen) : undefined;
-      if (value === undefined) assert.match(item.coverageNote ?? "", /not applied yet/, item.name);
-      else closeTo(value, Number(match[1]));
+      assert.ok(value !== undefined, item.name);
+      closeTo(value, Number(match[1]));
     }
   }
   for (const [source, entry] of Object.entries(crowdControlWithoutDamage)) {

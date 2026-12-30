@@ -27,7 +27,7 @@ It only works when someone dies.
 
 ## Q - Blade of the Ruined King
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 355e100cf3a5d316881ac743d664a2a4f370ada2e91c6fd539020a0240a5c969
 
@@ -36,7 +36,7 @@ Description signature: 355e100cf3a5d316881ac743d664a2a4f370ada2e91c6fd539020a024
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Every hit of this ability can be chosen. Not included yet: The bonus damage on attacks is not included. Also open: its passive part.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. All values come from the patch data.
 
 ### Blade of the Ruined King Damage
 
@@ -44,23 +44,33 @@ Every hit of this ability can be chosen. Not included yet: The bonus damage on a
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: Every hit of this ability can be chosen.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
 All damage parts come from the patch data.
 
-### Blade of the Ruined King Other Effects
+### Blade of the Ruined King - Passive
 
-- Relevance: attacker
-- Disposition: custom
-- Coverage: unsupported
-- Template or handler: champion:234:Q:review-required
-- Reason: Not included yet: The bonus damage on attacks is not included. Also open: its passive part.
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: on-hit
+- Reason: All values come from the patch data.
 
-The bonus damage on attacks is not included. Also open: its passive part.
+max(2 / 3 / 4 / 5 / 6% target current health, 10 / 15 / 20 / 25 / 30) to max((1 + 70% total critical damage - 0.7) x 100% target current health x 0.02 / 0.03 / 0.04 / 0.05 / 0.06, 10 / 15 / 20 / 25 / 30) by critical strike
+
+### Blade of the Ruined King Second Strike
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: mark-and-consume
+- Reason: All values come from the patch data.
+
+20% total AD + 15% AP on the first attack after an ability
 
 ## W - Spectral Maw
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 4903e855311afe18ffb6f32c42b5b4a6fa21601d8bc87e02a1a4458b0efb6b6d
 
@@ -69,27 +79,17 @@ Description signature: 4903e855311afe18ffb6f32c42b5b4a6fa21601d8bc87e02a1a4458b0
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Spectral Maw Primary Damage
+### Spectral Maw Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Spectral Maw Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Begin Charging: Viego begins gathering Mist, Slowing himself by %. Release: Viego dashes forward and hurls the gathered Mist. Deals magic damage and Stuns the first enemy hit for to seconds based on charge time.
+All damage parts come from the patch data.
 
 ## E - Harrowed Path
 

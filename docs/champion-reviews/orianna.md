@@ -27,7 +27,7 @@ bonus magic damage that grows with each attack on the same target
 
 ## Q - Command: Attack
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: fb4d7ddf7494ac28cc8f0ddc79226de23882dbb724c06a001bc9669f4097e8c8
 
@@ -36,31 +36,21 @@ Description signature: fb4d7ddf7494ac28cc8f0ddc79226de23882dbb724c06a001bc9669f4
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Command: Attack Primary Damage
+### Command: Attack Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Command: Attack Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: conditional-amplifier
-- Reason: The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
-
-Orianna commands her Ball to move to an area, dealing magic damage to enemies it passes through and nearby enemies at the destination. Damage is reduced to magic damage for enemies after the first hit.
+All damage parts come from the patch data.
 
 ## W - Command: Dissonance
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: b2e4fc4f21a481d79ebef7d15d94941153891818358416c82fcf81a91df94cae
 
@@ -69,31 +59,21 @@ Description signature: b2e4fc4f21a481d79ebef7d15d94941153891818358416c82fcf81a91
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the scheduled-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Command: Dissonance Primary Damage
+### Command: Dissonance Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Command: Dissonance Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: scheduled-damage
-- Reason: The full patch description is retained and assigned to the scheduled-damage family, but a complete reviewed binding has not been compiled yet.
-
-Orianna commands her Ball to release an electric pulse, dealing magic damage to surrounding enemies. The pulse leaves behind an energy field for seconds, Slowing enemies by % and granting allies % Move Speed, decaying over seconds.
+All damage parts come from the patch data.
 
 ## E - Command: Protect
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 28ec426695994394ff90d6a1fc9c3f5bdbdebba3134812a9f63227fb03988f42
 
@@ -102,31 +82,51 @@ Description signature: 28ec426695994394ff90d6a1fc9c3f5bdbdebba3134812a9f63227fb0
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. Set "Command: Protect" on the champion. All values come from the patch data. Set "Holds the Ball" on the champion. All values come from the patch data.
 
-### Command: Protect Primary Damage
+### Command: Protect Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Command: Protect Remaining Combat Behavior
+### Command
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
+- Coverage: modeled
 - Template or handler: shield-with-lockout
-- Reason: The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet.
+- Reason: Set "Command: Protect" on the champion. All values come from the patch data.
 
-Passive: The Ball adds Armor and Magic Resist to the allied champion it is attached to. Active: Orianna commands her Ball to attach to an allied champion, granting them Shield for seconds. Enemies the Ball passes through take magic damage.
+Protect Shield: 55 / 90 / 125 / 160 / 195 + 45% AP
+
+### Command
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: Set "Holds the Ball" on the champion. All values come from the patch data.
+
+Protect Armor: 6 / 12 / 18 / 24 / 30
+
+### Command
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: Set "Holds the Ball" on the champion. All values come from the patch data.
+
+Protect Magic resist: 6 / 12 / 18 / 24 / 30
 
 ## R - Command: Shockwave
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 5731e8d4a23a3311f41e04f363b72875047c1ecf49256487c87d00b5c493c4b6
 
@@ -135,24 +135,14 @@ Description signature: 5731e8d4a23a3311f41e04f363b72875047c1ecf49256487c87d00b5c
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Command: Shockwave Primary Damage
+### Command: Shockwave Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Command: Shockwave Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Orianna commands her Ball to unleash a shockwave, dealing magic damage to nearby enemies and Knocking them in the direction of the Ball.
+All damage parts come from the patch data.

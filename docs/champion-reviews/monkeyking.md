@@ -36,27 +36,47 @@ Description signature: 386ebf216d8e3f4d2cee100d5dc535e2391e49bb9d1a9b7f52e3d0f5d
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet.
+All values come from the patch data. Not included yet: The hits of the clone are not included. It is not certain whether the lower armor already counts for the hit that causes it. It counts after it.
 
-### Crushing Blow Primary Damage
+### Crushing Blow Armor Reduction
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
 - Coverage: modeled
-- Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Template or handler: resistance-modifier
+- Reason: All values come from the patch data.
 
-The structured primary CommunityDragon calculation is executable.
+10 / 15 / 20 / 25 / 30%
 
-### Crushing Blow Remaining Combat Behavior
+### Crushing Blow
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: timed-on-hit
-- Reason: The full patch description is retained and assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: limited-attack-state
+- Reason: All values come from the patch data.
 
-Wukong and his Clone's next Attack gains range, deals an additional physical damage, and removes % Armor for seconds. This Ability's cooldown is reduced by seconds every time Wukong or his Clone hit an enemy with an Attack or Ability. This Ability triggers spell effects upon dealing damage.
+20 / 45 / 70 / 95 / 120 + 50% bonus AD
+
+### Crushing Blow Cooldown
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: cooldown-modifier
+- Reason: All values come from the patch data.
+
+Q is ready 0.5 seconds sooner
+
+### Crushing Blow Other Effects
+
+- Relevance: both
+- Disposition: custom
+- Coverage: unsupported
+- Template or handler: champion:62:Q:review-required
+- Reason: Not included yet: The hits of the clone are not included. It is not certain whether the lower armor already counts for the hit that causes it. It counts after it.
+
+The hits of the clone are not included. It is not certain whether the lower armor already counts for the hit that causes it. It counts after it.
 
 ## W - Warrior Trickster
 
@@ -83,7 +103,7 @@ Wukong dashes and becomes Invisible for second, leaving behind a stationary Clon
 
 ## E - Nimbus Strike
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: e1685f1046e532b80f877c9af039582344ac6bc3e433678c680ea0e141b6b36a
 
@@ -92,31 +112,31 @@ Description signature: e1685f1046e532b80f877c9af039582344ac6bc3e433678c680ea0e14
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. All values come from the patch data.
 
-### Nimbus Strike Primary Damage
+### Nimbus Strike Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Nimbus Strike Remaining Combat Behavior
+### Nimbus Strike Attack speed
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: conditional-amplifier
-- Reason: The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: All values come from the patch data.
 
-Wukong dashes to an enemy, sending out Clones that mimic the dash to up to additional enemies nearby. Each enemy struck takes magic damage. He and his Clone gain % Attack Speed for seconds.
+40 / 45 / 50 / 55 / 60%
 
 ## R - Cyclone
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 6edeb38c640e05e0748abb0d0b342b60a574fa0e0fa3e6f4b1a2d94e8034f688
 
@@ -125,7 +145,7 @@ Description signature: 6edeb38c640e05e0748abb0d0b342b60a574fa0e0fa3e6f4b1a2d94e8
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Every hit of this ability can be chosen. Not included yet: Also open: cooldown changes.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. Besides the damage it only knocks up and changes move speed.
 
 ### Cyclone Damage
 
@@ -133,16 +153,16 @@ Every hit of this ability can be chosen. Not included yet: Also open: cooldown c
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: Every hit of this ability can be chosen.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
 All damage parts come from the patch data.
 
-### Cyclone Other Effects
+### Cyclone
 
-- Relevance: attacker
-- Disposition: custom
-- Coverage: unsupported
-- Template or handler: champion:62:R:review-required
-- Reason: Not included yet: Also open: cooldown changes.
+- Relevance: neither
+- Disposition: out-of-scope
+- Coverage: out-of-scope
+- Template or handler: none
+- Reason: This does not change the damage of a combo.
 
-Also open: cooldown changes.
+Besides the damage it only knocks up and changes move speed.

@@ -93,7 +93,7 @@ As the attacker it only lowers the target's attack damage, and the target does n
 
 ## E - Spinning Slash
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: d336d4f9c966fad35a0f8ab05ea422c344d8c969b72a7ae2a4ebbd2d3560f3d6
 
@@ -102,27 +102,27 @@ Description signature: d336d4f9c966fad35a0f8ab05ea422c344d8c969b72a7ae2a4ebbd2d3
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the cooldown-modifier family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. All values come from the patch data.
 
-### Spinning Slash Primary Damage
+### Spinning Slash Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Spinning Slash Remaining Combat Behavior
+### Spinning Slash Cooldown
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
+- Coverage: modeled
 - Template or handler: cooldown-modifier
-- Reason: The full patch description is retained and assigned to the cooldown-modifier family, but a complete reviewed binding has not been compiled yet.
+- Reason: All values come from the patch data.
 
-Tryndamere spins through his enemies, dealing physical damage and generating Fury per enemy hit, increased to Fury against enemy champions. This Ability's Cooldown is reduced by seconds when Tryndamere critically strikes, and reduced by seconds when critically striking a champion.
+E is ready 1.5 seconds sooner per hit
 
 ## R - Undying Rage
 

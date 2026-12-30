@@ -27,7 +27,7 @@ All values come from the patch data.
 
 ## Q - Tongue Lash
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: eec5deeb0ee16081a764301f6490d51fdd4dd994ccc96bf7226757f0a961f881
 
@@ -36,31 +36,21 @@ Description signature: eec5deeb0ee16081a764301f6490d51fdd4dd994ccc96bf7226757f0a
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Tongue Lash Primary Damage
+### Tongue Lash Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Tongue Lash Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Deals magic damage to the first enemy hit and Slows them by % for seconds. On champion hit, heals Tahm for +% of his missing Health and applies a stack of An Acquired Taste dealing extra magic damage. If that champion already had 3 stacks of An Acquired Taste, they will also be Stunned for seconds, consuming the stacks. Activate Devour while your tongue is in midair to devour enemy champions who already have 3 stacks of An Acquired Taste from a distance when you hit them.
+All damage parts come from the patch data.
 
 ## W - Abyssal Dive
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 5bac76dc9ce0863002d1d2233141c3c002d6da94407a9eee9f30eebeca11f730
 
@@ -69,27 +59,27 @@ Description signature: 5bac76dc9ce0863002d1d2233141c3c002d6da94407a9eee9f30eebec
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the cooldown-modifier family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. All values come from the patch data.
 
-### Abyssal Dive Primary Damage
+### Abyssal Dive Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Abyssal Dive Remaining Combat Behavior
+### Abyssal Dive Cooldown
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
+- Coverage: modeled
 - Template or handler: cooldown-modifier
-- Reason: The full patch description is retained and assigned to the cooldown-modifier family, but a complete reviewed binding has not been compiled yet.
+- Reason: All values come from the patch data.
 
-Dive down and then re-appear at target location, dealing magic damage and Knock Up all enemies in an area for second. Hitting at least one enemy champion refunds % of the Cooldown and Mana cost. Devoured allies can be taken along for the ride (but can always hop out early).
+W is ready sooner after a hit
 
 ## E - Thick Skin
 
@@ -116,7 +106,7 @@ number of grey health
 
 ## R - Devour
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 5f63ce82183495f66893cef9695003fd1d30a7fb782e9a8e8ac44b056eeb9bda
 
@@ -125,7 +115,7 @@ Description signature: 5f63ce82183495f66893cef9695003fd1d30a7fb782e9a8e8ac44b056
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Every hit of this ability can be chosen. Not included yet: Also open: the shield.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. All values come from the patch data. The shield is only for a swallowed ally.
 
 ### Devour Damage
 
@@ -133,16 +123,26 @@ Every hit of this ability can be chosen. Not included yet: Also open: the shield
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: Every hit of this ability can be chosen.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
 All damage parts come from the patch data.
 
-### Devour Other Effects
+### Devour Cooldown
 
-- Relevance: attacker
-- Disposition: custom
-- Coverage: unsupported
-- Template or handler: champion:223:R:review-required
-- Reason: Not included yet: Also open: the shield.
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: cooldown-modifier
+- Reason: All values come from the patch data.
 
-Also open: the shield.
+120 / 100 / 80 / 60 / 40 seconds
+
+### Devour
+
+- Relevance: neither
+- Disposition: out-of-scope
+- Coverage: out-of-scope
+- Template or handler: none
+- Reason: This does not change the damage of a combo.
+
+The shield is only for a swallowed ally.

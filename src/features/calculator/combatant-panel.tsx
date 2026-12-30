@@ -67,10 +67,6 @@ export function CombatantPanel({
   const [itemSlot, setItemSlot] = useState(0);
   const itemSlots = useMemo(() => Array.from({ length: 6 }, (_, index) => items.find((item) => item.id === config.itemIds[index])), [config.itemIds, items]);
   const selectedItems = useMemo(() => itemSlots.filter(Boolean) as ItemDefinition[], [itemSlots]);
-  const inputDefinitions = useMemo(() => [
-    ...(champion?.inputs ?? []),
-    ...selectedItems.flatMap((item) => item.inputs ?? []),
-  ].filter((input) => !input.side || (input.side === "attacker") === (side === "attacker")), [champion, selectedItems, side]);
   const runeIndex = useMemo(() => new Map(runes.map((rune) => [rune.id, rune])), [runes]);
   const treeRuneIds = useMemo(() => config.runeIds.filter((id) => (runeIndex.get(id)?.styleId ?? 1) > 0), [config.runeIds, runeIndex]);
   const legacyShardIds = useMemo(() => config.runeIds.filter((id) => runeIndex.get(id)?.styleId === 0), [config.runeIds, runeIndex]);
@@ -79,6 +75,11 @@ export function CombatantPanel({
     () => [...treeRuneIds, ...selectedShardIds.filter((id): id is number => typeof id === "number")].map((id) => runeIndex.get(id)).filter(Boolean) as RuneDefinition[],
     [treeRuneIds, selectedShardIds, runeIndex],
   );
+  const inputDefinitions = useMemo(() => [...new Map([
+    ...(champion?.inputs ?? []),
+    ...selectedItems.flatMap((item) => item.inputs ?? []),
+    ...selectedRunes.flatMap((rune) => rune.inputs ?? []),
+  ].map((input) => [input.id, input])).values()].filter((input) => !input.side || (input.side === "attacker") === (side === "attacker")), [champion, selectedItems, selectedRunes, side]);
 
   const setOverride = (key: keyof StatOverrides, raw: string) => {
     const overrides = { ...config.overrides };

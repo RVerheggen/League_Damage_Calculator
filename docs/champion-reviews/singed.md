@@ -73,7 +73,7 @@ Singed hurls a cask of sticky liquid, Grounding and Slowing enemies in the area 
 
 ## E - Fling
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 423c80a3e55e5e094d19781aa8e5d7f10e75a566157400ca42ddbb909ff778b1
 
@@ -82,27 +82,17 @@ Description signature: 423c80a3e55e5e094d19781aa8e5d7f10e75a566157400ca42ddbb909
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the scheduled-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Fling Primary Damage
+### Fling Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Fling Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: scheduled-damage
-- Reason: The full patch description is retained and assigned to the scheduled-damage family, but a complete reviewed binding has not been compiled yet.
-
-Singed flings an enemy over his shoulder, dealing plus % max Health magic damage. If Singed flings a target into his Mega Adhesive, they are Rooted for seconds.
+All damage parts come from the patch data.
 
 ## R - Insanity Potion
 

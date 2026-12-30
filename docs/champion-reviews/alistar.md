@@ -27,7 +27,7 @@ It only restores health or mana.
 
 ## Q - Pulverize
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: bc06d190129fd05b0c0da4e2221100c982e72753c263ae6ffa06ebef80d9daad
 
@@ -36,31 +36,21 @@ Description signature: bc06d190129fd05b0c0da4e2221100c982e72753c263ae6ffa06ebef8
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Pulverize Primary Damage
+### Pulverize Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Pulverize Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Alistar smashes the ground, Knocking Up enemies for second and dealing magic damage.
+All damage parts come from the patch data.
 
 ## W - Headbutt
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 5fba06c96948b6bdeba208f8f55b273e0f4bbde42ba9b51a7eb135f0cd93230b
 
@@ -69,31 +59,21 @@ Description signature: 5fba06c96948b6bdeba208f8f55b273e0f4bbde42ba9b51a7eb135f0c
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Headbutt Primary Damage
+### Headbutt Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Headbutt Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Alistar rams into an enemy, Knocking them Back and dealing magic damage.
+All damage parts come from the patch data.
 
 ## E - Trample
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 1a2d92641939cab1ee168f939fb3b0ae10a2dbe3bf54f1dc79da8ca7f330a191
 
@@ -102,7 +82,7 @@ Description signature: 1a2d92641939cab1ee168f939fb3b0ae10a2dbe3bf54f1dc79da8ca7f
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Every hit of this ability can be chosen. Not included yet: Also open: the exact moment of the empowered attack.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. All values come from the patch data.
 
 ### Trample Damage
 
@@ -110,19 +90,19 @@ Every hit of this ability can be chosen. Not included yet: Also open: the exact 
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: Every hit of this ability can be chosen.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
 All damage parts come from the patch data.
 
-### Trample Other Effects
+### Trample
 
-- Relevance: attacker
-- Disposition: custom
-- Coverage: unsupported
-- Template or handler: champion:12:E:review-required
-- Reason: Not included yet: Also open: the exact moment of the empowered attack.
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: limited-attack-state
+- Reason: All values come from the patch data.
 
-Also open: the exact moment of the empowered attack.
+20 to 275 by level
 
 ## R - Unbreakable Will
 

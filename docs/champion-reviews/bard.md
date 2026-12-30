@@ -27,7 +27,7 @@ Set "Uses a Meep" on a combo step. All values come from the patch data.
 
 ## Q - Cosmic Binding
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 650e69ed3d568790c2ba365ade44d7a3cf6441d6baaee0c1b0f9e467f201240e
 
@@ -36,27 +36,17 @@ Description signature: 650e69ed3d568790c2ba365ade44d7a3cf6441d6baaee0c1b0f9e467f
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Cosmic Binding Primary Damage
+### Cosmic Binding Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Cosmic Binding Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Bard fires an energy bolt, dealing magic damage to the first two enemies hit. The first target hit is Slowed by % for s. If the bolt hits a second enemy or a wall, any enemies hit are Stunned for s.
+All damage parts come from the patch data.
 
 ## W - Caretaker's Shrine
 

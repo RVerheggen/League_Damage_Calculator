@@ -47,7 +47,7 @@ All values come from the patch data. Set "Netted target" on a combo step. All va
 
 ## Q - Piltover Peacemaker
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: c21142aacc843c6064ed37110a5108c93a384312a64fa955f18fc15a3052f2ff
 
@@ -56,31 +56,21 @@ Description signature: c21142aacc843c6064ed37110a5108c93a384312a64fa955f18fc15a3
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Piltover Peacemaker Primary Damage
+### Piltover Peacemaker Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Piltover Peacemaker Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: conditional-amplifier
-- Reason: The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
-
-Caitlyn revs her rifle to fire a piercing shot dealing physical damage. After the bolt strikes the first target, it opens into a wider shot that deals physical damage. Enemies revealed by Yordle Snap Trap always take full damage.
+All damage parts come from the patch data.
 
 ## W - Yordle Snap Trap
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: b71477c1c0c477db9bf8aa8a853bfa348d87ac7a36387aac6baf8602d9e45e2d
 
@@ -89,31 +79,21 @@ Description signature: b71477c1c0c477db9bf8aa8a853bfa348d87ac7a36387aac6baf8602d
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
+Turn on "Trapped target" on the attack that follows.
 
-### Yordle Snap Trap Primary Damage
+### Yordle Snap Trap
 
-- Relevance: attacker
-- Disposition: template
+- Relevance: both
+- Disposition: custom
 - Coverage: modeled
-- Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Template or handler: none
+- Reason: Turn on "Trapped target" on the attack that follows.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Yordle Snap Trap Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: conditional-amplifier
-- Reason: The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
-
-Caitlyn sets a trap that Roots the first champion that steps on it for seconds and granting True Sight of them for 3 seconds. Traps last for seconds, and traps may be active at once. This Ability has charges ( second refresh). Targets rooted by this Ability take an additional physical damage from Headshot.
+Turn on "Trapped target" on the attack that follows.
 
 ## E - 90 Caliber Net
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 538bc784ecc75e3924a633eeb3bbaea88de420cf4ba2bdea98909c2c89ac119a
 
@@ -122,31 +102,21 @@ Description signature: 538bc784ecc75e3924a633eeb3bbaea88de420cf4ba2bdea98909c2c8
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### 90 Caliber Net Primary Damage
+### 90 Caliber Net Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### 90 Caliber Net Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Caitlyn fires a net, pushing her backwards. The net Slows the first target hit by % for second and deals magic damage.
+All damage parts come from the patch data.
 
 ## R - Ace in the Hole
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 81dda8cb7de324a4ef88736f22f3359f8e7160222e5d4fe69f129497cdb28ddc
 
@@ -155,24 +125,14 @@ Description signature: 81dda8cb7de324a4ef88736f22f3359f8e7160222e5d4fe69f129497c
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Ace in the Hole Primary Damage
+### Ace in the Hole Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Ace in the Hole Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: conditional-amplifier
-- Reason: The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
-
-Caitlyn takes a moment to channel and line up the perfect shot, then she fires, dealing physical damage, but other enemy champions can intercept it. This Ability grants True Sight of the target during the channel. Damage scales with Caitlyn's Critical Strike chance and Critical Strike Damage.
+All damage parts come from the patch data.

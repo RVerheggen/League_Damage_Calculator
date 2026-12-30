@@ -42,6 +42,8 @@ export function ComboBuilder({
   onChange: (combo: ComboAction[]) => void;
 }) {
   const stepsById = useMemo(() => new Map(result?.steps.map((step) => [step.id, step])), [result]);
+  /** What each step still deals after it, such as a burn that ticks. */
+  const laterById = useMemo(() => new Map(combo.map((entry) => [entry.id, (result?.steps ?? []).reduce((total, step) => step.id.startsWith(`${entry.id}:`) ? total + step.healthDamage : total, 0)])), [combo, result]);
   const [draggedIndex, setDraggedIndex] = useState<number | null>(null);
   const update = (id: string, next: Partial<ComboAction>) => onChange(combo.map((entry) => entry.id === id ? { ...entry, ...next } : entry));
   const move = (index: number, direction: -1 | 1) => {
@@ -90,6 +92,7 @@ export function ComboBuilder({
               ? declaredParameters.filter((parameter) => controls.has(parameter.id))
               : [...controls].map((control) => fallbackParameterDefinitions[control]).filter(Boolean);
             const step = stepsById.get(entry.id);
+            const later = laterById.get(entry.id) ?? 0;
             return (
             <div
               key={entry.id}
@@ -183,7 +186,8 @@ export function ComboBuilder({
                 </div>
               </div>
               <div className="min-w-16 text-right">
-                {step && entry.kind !== "wait" && <><strong className="block text-lg leading-tight font-semibold">{Math.round(step.healthDamage).toLocaleString()}</strong><span className="text-sm text-muted-foreground">{Math.round(step.targetHealth).toLocaleString()} left</span></>}
+                {step && entry.kind !== "wait" && <><strong className="block text-lg leading-tight font-semibold">{Math.round(step.healthDamage).toLocaleString()}</strong>{later >= 0.5 && <span className="block text-sm">+{Math.round(later).toLocaleString()} later</span>}<span className="text-sm text-muted-foreground">{Math.round(step.targetHealth).toLocaleString()} left</span></>}
+                {!step && result?.lethalStepId && entry.enabled && entry.kind !== "wait" && <span className="text-sm text-muted-foreground">After the kill</span>}
               </div>
               <div className="col-span-2 flex items-center justify-end gap-1 sm:col-span-1">
               <Switch className="mr-2" checked={entry.enabled} onCheckedChange={(checked) => update(entry.id, { enabled: checked })} aria-label={`Enable action ${index + 1}`} />

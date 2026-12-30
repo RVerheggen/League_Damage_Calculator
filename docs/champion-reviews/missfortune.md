@@ -27,7 +27,7 @@ Set "Attacked another target first" on a combo step. All values come from the pa
 
 ## Q - Double Up
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 5607d70e561d055f4c3bd79f63e89d5dde1fcc1da23806180b98e611545c1359
 
@@ -36,27 +36,17 @@ Description signature: 5607d70e561d055f4c3bd79f63e89d5dde1fcc1da23806180b98e6115
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Double Up Primary Damage
+### Double Up Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Double Up Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Miss Fortune fires a bouncing shot, dealing physical damage to an enemy and to another one behind them. The second shot can critically strike for physical damage. It always critically strikes if the first shot kills its target.
+All damage parts come from the patch data.
 
 ## W - Strut
 
@@ -116,7 +106,7 @@ All damage parts come from the patch data.
 
 ## R - Bullet Time
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: e75867260db4985c2b3135d691206cb949a3f7f0986238cfe35a2250c722a780
 
@@ -125,7 +115,7 @@ Description signature: e75867260db4985c2b3135d691206cb949a3f7f0986238cfe35a2250c
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Every hit of this ability can be chosen. Not included yet: Critical strikes are not included. Also open: critical strikes.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
 ### Bullet Time Damage
 
@@ -133,16 +123,6 @@ Every hit of this ability can be chosen. Not included yet: Critical strikes are 
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: Every hit of this ability can be chosen.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
 All damage parts come from the patch data.
-
-### Bullet Time Other Effects
-
-- Relevance: attacker
-- Disposition: custom
-- Coverage: unsupported
-- Template or handler: champion:21:R:review-required
-- Reason: Not included yet: Critical strikes are not included. Also open: critical strikes.
-
-Critical strikes are not included. Also open: critical strikes.

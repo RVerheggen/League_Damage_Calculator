@@ -50,7 +50,7 @@ All damage parts come from the patch data.
 
 ## W - Parallel Convergence
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 871bf911e544c189dcf9bd7f5056f857dffd1a23bc3cf0a60d9ea46bc340b3bf
 
@@ -59,31 +59,31 @@ Description signature: 871bf911e544c189dcf9bd7f5056f857dffd1a23bc3cf0a60d9ea46bc
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
+All values come from the patch data. Set "Parallel Convergence" on the champion. All values come from the patch data.
 
-### Parallel Convergence Primary Damage
+### Parallel Convergence
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
 - Coverage: modeled
-- Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Template or handler: on-hit
+- Reason: All values come from the patch data.
 
-The structured primary CommunityDragon calculation is executable.
+(3% + 3% per 100 AP) target missing health
 
-### Parallel Convergence Remaining Combat Behavior
+### Parallel Convergence Shield
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: stacking-proc
-- Reason: The full patch description is retained and assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: shield-with-lockout
+- Reason: Set "Parallel Convergence" on the champion. All values come from the patch data.
 
-Passive: Ekko's Attacks against enemies below % Health deal missing Health magic damage. Active: Ekko launches a chronosphere lasting seconds after a delay that Slows enemies inside by %. If Ekko enters the sphere, he detonates it, Stunning for seconds and gaining Shield.
+100 / 120 / 140 / 160 / 180 + 150% AP
 
 ## E - Phase Dive
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: b7c0829f013391c9c592e52b42bbc56e16e46184050516b9f27ce4a81ac16d52
 
@@ -92,31 +92,21 @@ Description signature: b7c0829f013391c9c592e52b42bbc56e16e46184050516b9f27ce4a81
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet.
+All values come from the patch data.
 
-### Phase Dive Primary Damage
+### Phase Dive
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
 - Coverage: modeled
-- Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Template or handler: limited-attack-state
+- Reason: All values come from the patch data.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Phase Dive Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: timed-on-hit
-- Reason: The full patch description is retained and assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet.
-
-Ekko dashes and empowers his next Attack to have bonus range, teleport him to his target, and deal an additional magic damage.
+50 / 75 / 100 / 125 / 150 + 40% AP
 
 ## R - Chronobreak
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 2b05e79cdace213280acafbf22c70810fa835c14a81e595910d407d5f84add05
 
@@ -125,24 +115,14 @@ Description signature: 2b05e79cdace213280acafbf22c70810fa835c14a81e595910d407d5f
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Chronobreak Primary Damage
+### Chronobreak Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Chronobreak Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Ekko turns back time, entering Stasis while teleporting to where he was 4 seconds ago and dealing magic damage to nearby enemies. In addition, Ekko restores Health, increased by % for each 1% Health he lost in last 4 seconds.
+All damage parts come from the patch data.

@@ -23,7 +23,7 @@ Set "Champion takedown" on the champion. All values come from the patch data. Se
 - Template or handler: timed-stat-modifier
 - Reason: Set "Champion takedown" on the champion. All values come from the patch data.
 
-4200% bonus attack speed
+42 per 100% bonus attack speed
 
 ### Living Vengeance Ability power
 
@@ -33,7 +33,7 @@ Set "Champion takedown" on the champion. All values come from the patch data. Se
 - Template or handler: timed-stat-modifier
 - Reason: Set "Champion takedown" on the champion. All values come from the patch data.
 
-4200% bonus attack speed
+42 per 100% bonus attack speed
 
 ### Living Vengeance Attack speed
 
@@ -53,7 +53,7 @@ Set "Champion takedown" on the champion. All values come from the patch data. Se
 - Template or handler: timed-stat-modifier
 - Reason: Set "Minion kill" on the champion. All values come from the patch data.
 
-1400% bonus attack speed
+14 per 100% bonus attack speed
 
 ### Living Vengeance Ability power
 
@@ -63,7 +63,7 @@ Set "Champion takedown" on the champion. All values come from the patch data. Se
 - Template or handler: timed-stat-modifier
 - Reason: Set "Minion kill" on the champion. All values come from the patch data.
 
-1400% bonus attack speed
+14 per 100% bonus attack speed
 
 ### Living Vengeance Attack speed
 
@@ -122,7 +122,7 @@ Charging slows Varus.
 
 ## W - Blighted Quiver
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 20d93c7aefc00cc215d7317c7c01dd34f2b842e29ce17eeaabf6a30d633824a5
 
@@ -131,7 +131,7 @@ Description signature: 20d93c7aefc00cc215d7317c7c01dd34f2b842e29ce17eeaabf6a30d6
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Blighted Quiver on-hit damage, Blight stacks, ability detonation, Q charge amplification, expiry, and cooldown reduction are modeled. The active missing-health Q empowerment and Chain of Corruption's delayed stack application remain unsupported.
+The bonus damage on attacks, Blight stacks and their detonation, the shorter cooldowns, and the empowered Piercing Arrow are included. Chain of Corruption adds its stacks over time.
 
 ### Blighted Quiver On-Hit
 
@@ -173,21 +173,27 @@ Each consumed stack reduces the remaining Q, W, and E cooldowns by a share of th
 
 - Relevance: attacker
 - Disposition: template
-- Coverage: unsupported
+- Coverage: modeled
 - Template or handler: mark-and-consume
-- Reason: A reviewed state binding for the active missing-health packet is still required.
+- Reason: The cast holds a state that the next Piercing Arrow uses.
 
 The active empowers the next Piercing Arrow with missing-health magic damage.
+
+Formula bindings: VarusW.QEmpowerPercentHP
+
+Value bindings: VarusW.VarusWMaxChargeHPDamage
 
 ### Chain Of Corruption Stack Application
 
 - Relevance: attacker
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: scheduled-damage
-- Reason: The runtime does not yet schedule non-damage state operations.
+- Coverage: modeled
+- Template or handler: mark-and-consume
+- Reason: The stacks are added as time passes between combo steps.
 
 Chain of Corruption applies three Blight stacks over time after its initial hit.
+
+Value bindings: VarusR.PassiveStacksAdded, VarusR.TimeBetweenStackAddition
 
 ### Monster Damage Cap
 
@@ -201,7 +207,7 @@ Blight damage is capped against monsters.
 
 ## E - Hail of Arrows
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: dca890e3b2e4b3a01e2c36ec85fb05c291384d661a94374edf466907a51f29f2
 
@@ -210,27 +216,17 @@ Description signature: dca890e3b2e4b3a01e2c36ec85fb05c291384d661a94374edf466907a
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Hail of Arrows Primary Damage
+### Hail of Arrows Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Hail of Arrows Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Varus fires a hail of arrows that deals physical damage and desecrates the ground for seconds, Slowing enemies by % and applying % Grievous Wounds.
+All damage parts come from the patch data.
 
 ## R - Chain of Corruption
 
@@ -243,24 +239,24 @@ Description signature: b160de087eb8d2f3d324fe91e491dc0b7704caea262845942ab6b8a80
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: The Blight stacks it adds over time are not included.
 
-### Chain of Corruption Primary Damage
+### Chain of Corruption Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Chain of Corruption Remaining Combat Behavior
+### Chain of Corruption Other Effects
 
 - Relevance: attacker
-- Disposition: template
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: conditional-amplifier
-- Reason: The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:110:R:review-required
+- Reason: Not included yet: The Blight stacks it adds over time are not included.
 
-Varus flings out a tendril of corruption, Rooting the first champion hit for seconds and dealing magic damage. Rooted enemies gain Blight stacks over the duration. The corruption spreads from its target to uninfected enemy champions. If it reaches them, they take the same damage and Root.
+The Blight stacks it adds over time are not included.

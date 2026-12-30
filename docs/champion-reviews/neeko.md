@@ -83,7 +83,7 @@ The clone deals no damage.
 
 ## E - Tangle-Barbs
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: b79619de82e14b23ab44fe42c6f91675e73037f4d09f9fa522e3c32233d77903
 
@@ -92,31 +92,21 @@ Description signature: b79619de82e14b23ab44fe42c6f91675e73037f4d09f9fa522e3c3223
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the scheduled-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Tangle-Barbs Primary Damage
+### Tangle-Barbs Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Tangle-Barbs Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: scheduled-damage
-- Reason: The full patch description is retained and assigned to the scheduled-damage family, but a complete reviewed binding has not been compiled yet.
-
-Neeko slings a tangle that deals magic damage and Roots for seconds. The tangle becomes empowered after hitting an enemy, growing larger, moving faster, and Rooting for seconds.
+All damage parts come from the patch data.
 
 ## R - Pop Blossom
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: aa3415da274812bd4533f68ba9499f473fc0b63360ffff764f2955fc4aa1dd03
 
@@ -125,24 +115,14 @@ Description signature: aa3415da274812bd4533f68ba9499f473fc0b63360ffff764f2955fc4
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the scheduled-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Pop Blossom Primary Damage
+### Pop Blossom Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Pop Blossom Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: scheduled-damage
-- Reason: The full patch description is retained and assigned to the scheduled-damage family, but a complete reviewed binding has not been compiled yet.
-
-After a delay Neeko leaps into the air, Knocking Up all nearby enemies for seconds. She then crashes down, dealing magic damage to all nearby enemies and Stunning them for seconds. This Ability can be prepared in secret if Neeko is disguised. seconds after casting this ability Neeko breaks her disguise.
+All damage parts come from the patch data.

@@ -47,7 +47,7 @@ Set "Frost Armor ready" on the champion. All values come from the patch data. Se
 
 ## Q - Arctic Assault
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: fb5d0456774ca0ab908e249ff41dee775ffa53a1fce6da001f0a413a023d4772
 
@@ -56,27 +56,17 @@ Description signature: fb5d0456774ca0ab908e249ff41dee775ffa53a1fce6da001f0a413a0
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Arctic Assault Primary Damage
+### Arctic Assault Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Arctic Assault Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Sejuani charges, dealing magic damage to enemies and Knocking them Up for seconds. The charge ends after hitting an enemy champion.
+All damage parts come from the patch data.
 
 ## W - Winter's Wrath
 
@@ -103,7 +93,7 @@ All damage parts come from the patch data.
 
 ## E - Permafrost
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 90833880700aa57da80504f9f376ba32cf6f45defb1b3e31f97fec33aec8b5a8
 
@@ -112,27 +102,17 @@ Description signature: 90833880700aa57da80504f9f376ba32cf6f45defb1b3e31f97fec33a
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Permafrost Primary Damage
+### Permafrost Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Permafrost Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Passive: Nearby melee allied champions' Attacks apply a stack to champions and jungle monsters. Active: Sejuani deals magic damage to target enemy with 4 stacks and Stuns them for second.
+All damage parts come from the patch data.
 
 ## R - Glacial Prison
 

@@ -50,7 +50,7 @@ All damage parts come from the patch data.
 
 ## W - Denting Blows
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: b90a729efbcefc752d302f4a0783242b8d5d7d38d38af8380ff3428e4f44f100
 
@@ -59,27 +59,37 @@ Description signature: b90a729efbcefc752d302f4a0783242b8d5d7d38d38af8380ff3428e4
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet.
+All values come from the patch data.
 
-### Denting Blows Primary Damage
+### Denting Blows
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
 - Coverage: modeled
-- Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Template or handler: stacking-proc
+- Reason: All values come from the patch data.
 
-The structured primary CommunityDragon calculation is executable.
+(4 / 5 / 6 / 7 / 8% + 3.5% per 100 bonus AD) target max health
 
-### Denting Blows Remaining Combat Behavior
+### Denting Blows Armor Reduction
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: shield-with-lockout
-- Reason: The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: resistance-modifier
+- Reason: All values come from the patch data.
 
-Passive: Every 3rd Attack on the same target deals an additional max Health physical damage, removes % Armor and grants Vi % Attack Speed for seconds. It also reduces the remaining Cooldown of Blast Shield by seconds.
+20%
+
+### Denting Blows Attack speed
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: All values come from the patch data.
+
+30 / 35 / 40 / 45 / 50%
 
 ## E - Relentless Force
 
@@ -92,31 +102,31 @@ Description signature: 9e77c00844a6f7cd6f1cbe3e6a8564766ab34e6c7f9db3ea4c7da5335
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet.
+All values come from the patch data. Not included yet: It is not certain how much a critical strike adds to its extra damage. It is counted without.
 
-### Relentless Force Primary Damage
+### Relentless Force
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
 - Coverage: modeled
-- Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Template or handler: limited-attack-state
+- Reason: All values come from the patch data.
 
-The structured primary CommunityDragon calculation is executable.
+10 / 35 / 60 / 85 / 110 + 10% total AD + 100% AP
 
-### Relentless Force Remaining Combat Behavior
+### Relentless Force Other Effects
 
-- Relevance: attacker
-- Disposition: template
+- Relevance: both
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: timed-on-hit
-- Reason: The full patch description is retained and assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:254:E:review-required
+- Reason: Not included yet: It is not certain how much a critical strike adds to its extra damage. It is counted without.
 
-Vi's next Attack deals physical damage to the target and enemies behind them. This Ability has 2 charges ( second refresh).
+It is not certain how much a critical strike adds to its extra damage. It is counted without.
 
 ## R - Cease and Desist
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 006ec68b84472769434a57fe6480ced158c379c66690d0b961f29363bf9cf3ee
 
@@ -125,24 +135,14 @@ Description signature: 006ec68b84472769434a57fe6480ced158c379c66690d0b961f29363b
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Cease and Desist Primary Damage
+### Cease and Desist Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Cease and Desist Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Vi singles out an enemy champion, revealing them and dashing unstoppably towards them. Upon reaching them, Vi Knocks them Up for seconds and deals physical damage. Any other enemies Vi collides with are dealt damage, knocked aside, and Stunned for seconds.
+All damage parts come from the patch data.

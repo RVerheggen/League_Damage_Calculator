@@ -37,7 +37,7 @@ All values come from the patch data. All values come from the patch data.
 
 ## Q - Winter's Bite
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: ca6b0274ecc81b3b7a161ab2ef2ebb9116ba149bb3ca96e7342432a029beb91b
 
@@ -46,27 +46,17 @@ Description signature: ca6b0274ecc81b3b7a161ab2ef2ebb9116ba149bb3ca96e7342432a02
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Winter's Bite Primary Damage
+### Winter's Bite Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Winter's Bite Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: shield-with-lockout
-- Reason: The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet.
-
-Braum propels freezing ice from his shield, dealing magic damage to the first enemy hit and Slowing them by % decaying over seconds. Applies a stack of Concussive Blows.
+All damage parts come from the patch data.
 
 ## W - Stand Behind Me
 
@@ -136,7 +126,7 @@ the first hit deals no damage
 
 ## R - Glacial Fissure
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: d55ee381b20b1d8328fb9603781439cec139faaad9c5df4c37ee84d6f3826c9f
 
@@ -145,24 +135,14 @@ Description signature: d55ee381b20b1d8328fb9603781439cec139faaad9c5df4c37ee84d6f
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Glacial Fissure Primary Damage
+### Glacial Fissure Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Glacial Fissure Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Braum slams the ground sending forth a fissure that Knocks Up enemies in its path and nearby Braum, and deals magic damage. The first target hit is Knocked Up for between and seconds, increasing with distance from Braum. All others hit are Knocked Up for seconds. The fissure also creates a zone for seconds, that Slows by %.
+All damage parts come from the patch data.

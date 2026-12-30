@@ -51,7 +51,7 @@ The cleave deals increased damage to monsters.
 
 ## Q - Crescent Strike
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: ec47b8a607c937df634b9fc5a553c0579779f8d7a3250e20af14ae87b5474d8c
 
@@ -60,31 +60,21 @@ Description signature: ec47b8a607c937df634b9fc5a553c0579779f8d7a3250e20af14ae87b
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Crescent Strike Primary Damage
+### Crescent Strike Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Crescent Strike Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: stacking-proc
-- Reason: The full patch description is retained and assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
-
-Diana unleashes an arc of lunar energy, dealing magic damage and marking with Moonlight for seconds. Moonlight reveals enemies that are not stealthed.
+All damage parts come from the patch data.
 
 ## W - Pale Cascade
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 3d0ff9545bbf4b8e6ecdd466ea7d1872b10bff5780ab66fd922bf313aebee6b4
 
@@ -93,7 +83,7 @@ Description signature: 3d0ff9545bbf4b8e6ecdd466ea7d1872b10bff5780ab66fd922bf313a
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Every hit of this ability can be chosen. Not included yet: Also open: the shield.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. Set "Pale Cascade" on the champion. All values come from the patch data. Set "Pale Cascade Second Shield" on the champion. All values come from the patch data.
 
 ### Pale Cascade Damage
 
@@ -101,23 +91,33 @@ Every hit of this ability can be chosen. Not included yet: Also open: the shield
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: Every hit of this ability can be chosen.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
 All damage parts come from the patch data.
 
-### Pale Cascade Other Effects
+### Pale Cascade Shield
 
-- Relevance: attacker
-- Disposition: custom
-- Coverage: unsupported
-- Template or handler: champion:131:W:review-required
-- Reason: Not included yet: Also open: the shield.
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: shield-with-lockout
+- Reason: Set "Pale Cascade" on the champion. All values come from the patch data.
 
-Also open: the shield.
+45 / 60 / 75 / 90 / 105 + 30% AP + 14% bonus health
+
+### Pale Cascade Second Shield
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: shield-with-lockout
+- Reason: Set "Pale Cascade Second Shield" on the champion. All values come from the patch data.
+
+45 / 60 / 75 / 90 / 105 + 30% AP + 14% bonus health
 
 ## E - Lunar Rush
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 8f168c95d5bf8b57139dfb0b1e43729c63e7e97c0b5b218f24cc4aeba35604bb
 
@@ -126,31 +126,31 @@ Description signature: 8f168c95d5bf8b57139dfb0b1e43729c63e7e97c0b5b218f24cc4aeba
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the cooldown-modifier family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. All values come from the patch data.
 
-### Lunar Rush Primary Damage
+### Lunar Rush Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Lunar Rush Remaining Combat Behavior
+### Lunar Rush Cooldown
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
+- Coverage: modeled
 - Template or handler: cooldown-modifier
-- Reason: The full patch description is retained and assigned to the cooldown-modifier family, but a complete reviewed binding has not been compiled yet.
+- Reason: All values come from the patch data.
 
-Diana becomes as the vengeful moon, dashing to an enemy and dealing magic damage. If the target is afflicted with Moonlight, this Ability's Cooldown is refreshed.
+E is ready again when it hits a marked target
 
 ## R - Moonfall
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: b25c2d2935bb58e34955d1b366d1f0e9fc0cebef43d8ca96d71f50ea6f63a740
 
@@ -159,24 +159,14 @@ Description signature: b25c2d2935bb58e34955d1b366d1f0e9fc0cebef43d8ca96d71f50ea6
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Moonfall Primary Damage
+### Moonfall Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Moonfall Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Diana Pulls In, Slows by %, and reveals nearby enemies for seconds. If Diana hits at least one enemy champion, she calls to the moon, dealing magic damage plus for each champion pulled beyond the first, up to a max of an additional damage.
+All damage parts come from the patch data.

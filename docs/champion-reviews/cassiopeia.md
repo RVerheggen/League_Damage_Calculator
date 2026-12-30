@@ -27,7 +27,7 @@ It only changes move speed or range.
 
 ## Q - Noxious Blast
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: e6873b20360b414c6d9756b4ceefb70d1c3e34b4f0c628fbf7a206ecc105e8e5
 
@@ -36,27 +36,17 @@ Description signature: e6873b20360b414c6d9756b4ceefb70d1c3e34b4f0c628fbf7a206ecc
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the scheduled-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Noxious Blast Primary Damage
+### Noxious Blast Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Noxious Blast Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: scheduled-damage
-- Reason: The full patch description is retained and assigned to the scheduled-damage family, but a complete reviewed binding has not been compiled yet.
-
-Cassiopeia blasts noxious gas, Poisoning enemies and dealing magic damage over seconds. Hitting a champion grants Cassiopeia % Move Speed decaying over seconds.
+All damage parts come from the patch data.
 
 ## W - Miasma
 
@@ -83,7 +73,7 @@ All damage parts come from the patch data.
 
 ## E - Twin Fang
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 949ab82be8160f255f48deb4f7bbf1f83d351a272b606ac3fab9c47182f844d0
 
@@ -92,7 +82,7 @@ Description signature: 949ab82be8160f255f48deb4f7bbf1f83d351a272b606ac3fab9c4718
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Every hit of this ability can be chosen. Not included yet: Also open: the kill threshold or kill bonus.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. The rest only restores health and mana.
 
 ### Twin Fang Damage
 
@@ -100,23 +90,23 @@ Every hit of this ability can be chosen. Not included yet: Also open: the kill t
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: Every hit of this ability can be chosen.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
 All damage parts come from the patch data.
 
-### Twin Fang Other Effects
+### Twin Fang
 
-- Relevance: attacker
-- Disposition: custom
-- Coverage: unsupported
-- Template or handler: champion:69:E:review-required
-- Reason: Not included yet: Also open: the kill threshold or kill bonus.
+- Relevance: neither
+- Disposition: out-of-scope
+- Coverage: out-of-scope
+- Template or handler: none
+- Reason: This does not change the damage of a combo.
 
-Also open: the kill threshold or kill bonus.
+The rest only restores health and mana.
 
 ## R - Petrifying Gaze
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 9ad5f9936ffdf07c4fc657d8b08600a986bb6217c2ff804a6d9b64612be84d8d
 
@@ -125,24 +115,14 @@ Description signature: 9ad5f9936ffdf07c4fc657d8b08600a986bb6217c2ff804a6d9b64612
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Petrifying Gaze Primary Damage
+### Petrifying Gaze Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Petrifying Gaze Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Cassiopeia unleashes a petrifying gaze, dealing magic damage and Stunning enemies facing her for seconds. Enemies facing away are Slowed by % decaying over the same duration instead.
+All damage parts come from the patch data.

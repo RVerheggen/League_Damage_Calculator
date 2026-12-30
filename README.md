@@ -49,6 +49,14 @@ Use `--patch 16.16` to rebuild a specific patch. The two newest patches stay bun
 
 The game files do not state a few facts: how long Jax W, Darius W, Blitzcrank E, Leona Q, and Spellblade stay ready, which abilities apply on-hit effects, and which abilities without damage put crowd control on the target. Those are kept with their source page from the [League of Legends Wiki](https://wiki.leagueoflegends.com) in `scripts/wiki-values.ts`. They are read by hand, because the wiki asks automated tools not to use its API.
 
+### Automatic patch updates
+
+`.github/workflows/patch-update.yml` looks for a new patch every day. You can also start it by hand from the Actions tab. When there is one, it syncs the data, runs all checks and opens a pull request from `patch/<patch>`. If a check fails, the pull request is a draft that says which one. It never merges and never approves a review.
+
+This needs one setting: **Settings > Actions > General > Workflow permissions > Allow GitHub Actions to create and approve pull requests**.
+
+After you push to the patch branch, the workflow leaves that branch alone. To start over from the current `main`, close the pull request, delete the branch and run the workflow by hand.
+
 ## Stack-and-proc effects
 
 `scripts/ability-damage-catalog.ts` describes which hits an ability deals and which options the combo builder offers, using the names from the patch data. `scripts/ability-damage.ts` compiles those lines during a sync. If a name disappears, the ability falls back to its single main calculation and is listed for review.

@@ -27,7 +27,7 @@ It only restores health or mana.
 
 ## Q - Dark Binding
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 8721e113c883f21fdcf505627202a556f5d2d7e63637b2c68f57b67b8451ec57
 
@@ -36,31 +36,21 @@ Description signature: 8721e113c883f21fdcf505627202a556f5d2d7e63637b2c68f57b67b8
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Dark Binding Primary Damage
+### Dark Binding Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Dark Binding Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Morgana hurls a blast of starfire that Roots the first enemy hit for seconds and deals magic damage.
+All damage parts come from the patch data.
 
 ## W - Tormented Shadow
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: f7faba7ecbc4c6e86f84f6069698c36930b8393949c7977d10292908fc121aa7
 
@@ -69,7 +59,7 @@ Description signature: f7faba7ecbc4c6e86f84f6069698c36930b8393949c7977d10292908f
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Every hit of this ability can be chosen. Not included yet: Also open: cooldown changes.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. All values come from the patch data.
 
 ### Tormented Shadow Damage
 
@@ -77,19 +67,29 @@ Every hit of this ability can be chosen. Not included yet: Also open: cooldown c
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: Every hit of this ability can be chosen.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
 All damage parts come from the patch data.
 
-### Tormented Shadow Other Effects
+### Tormented Shadow Cooldown
 
-- Relevance: attacker
-- Disposition: custom
-- Coverage: unsupported
-- Template or handler: champion:25:W:review-required
-- Reason: Not included yet: Also open: cooldown changes.
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: cooldown-modifier
+- Reason: All values come from the patch data.
 
-Also open: cooldown changes.
+W is ready 5% of the cooldown sooner per hit
+
+### Tormented Shadow Cooldown
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: cooldown-modifier
+- Reason: All values come from the patch data.
+
+W is ready 5% of the cooldown sooner
 
 ## E - Black Shield
 
@@ -116,7 +116,7 @@ Set "Black Shield" on the champion. All values come from the patch data.
 
 ## R - Soul Shackles
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: f292d5681663a8c7181c9942f804b552d1ee085471e01c7cdae68a9642b7b0fa
 
@@ -125,24 +125,14 @@ Description signature: f292d5681663a8c7181c9942f804b552d1ee085471e01c7cdae68a964
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Soul Shackles Primary Damage
+### Soul Shackles Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Soul Shackles Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: conditional-amplifier
-- Reason: The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
-
-Morgana chains herself to nearby enemy Champions, dealing magic damage and Slowing them by %. After seconds, enemies unable to break the chains take an additional magic damage and are Stunned for seconds. While casting this Ability, Morgana gains % Move Speed.
+All damage parts come from the patch data.

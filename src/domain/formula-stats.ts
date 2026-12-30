@@ -31,5 +31,12 @@ export function formulaStats(stats: ResolvedStats): Record<string, number> {
     bonusCritDamage: (stats.critDamage - (stats.baseCritDamage ?? stats.critDamage)) / 100,
     missingHealthShare: stats.maxHealth > 0 ? Math.max(0, 1 - stats.currentHealth / stats.maxHealth) : 0,
     totalLethality: stats.lethality,
+    abilityHaste: stats.abilityHaste ?? 0,
+    itemHealth: stats.itemHealth ?? 0,
+    itemStatKinds: stats.itemStatKinds ?? 0,
+    healShieldPower: stats.healShieldPower ?? 0,
+    manaRegenPercent: stats.manaRegenPercent ?? 0,
+    // Item haste shortens the waiting time of item effects.
+    itemCooldown: 100 / (100 + (stats.itemHaste ?? 0)),
   };
 }

@@ -90,7 +90,7 @@ The spread only hits other enemies.
 
 ## W - Arc of Judgment | Arc of Ruin
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: b50b964815c5f15225aee00802368503b8c209c4854cd60c521aeb7d594e610a
 
@@ -99,7 +99,7 @@ Description signature: b50b964815c5f15225aee00802368503b8c209c4854cd60c521aeb7d5
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Every hit of this ability can be chosen. Not included yet: The laser version during the ultimate is not included.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
 ### Arc of Judgment | Arc of Ruin Damage
 
@@ -107,19 +107,9 @@ Every hit of this ability can be chosen. Not included yet: The laser version dur
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: Every hit of this ability can be chosen.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
 All damage parts come from the patch data.
-
-### Arc of Judgment | Arc of Ruin Other Effects
-
-- Relevance: attacker
-- Disposition: custom
-- Coverage: unsupported
-- Template or handler: champion:804:W:review-required
-- Reason: Not included yet: The laser version during the ultimate is not included.
-
-The laser version during the ultimate is not included.
 
 ## E - Kanmei's Steps | Untouchable Shadow
 

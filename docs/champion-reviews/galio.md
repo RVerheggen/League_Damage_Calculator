@@ -50,7 +50,7 @@ All damage parts come from the patch data.
 
 ## W - Shield of Durand
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: ece2f953c029ea58f6dea54f35fb323c656163e9ffa927c63d8ddee8cc1af412
 
@@ -59,7 +59,7 @@ Description signature: ece2f953c029ea58f6dea54f35fb323c656163e9ffa927c63d8ddee8c
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Every hit of this ability can be chosen. Not included yet: Also open: its passive part, the shield.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. Set "Shield of Durand Magic Shield" on the champion. All values come from the patch data. Set "Shield of Durand" on the champion. All values come from the patch data.
 
 ### Shield of Durand Damage
 
@@ -67,23 +67,43 @@ Every hit of this ability can be chosen. Not included yet: Also open: its passiv
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: Every hit of this ability can be chosen.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
 All damage parts come from the patch data.
 
-### Shield of Durand Other Effects
+### Shield of Durand Magic Shield
 
-- Relevance: attacker
-- Disposition: custom
-- Coverage: unsupported
-- Template or handler: champion:3:W:review-required
-- Reason: Not included yet: Also open: its passive part, the shield.
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: shield-with-lockout
+- Reason: Set "Shield of Durand Magic Shield" on the champion. All values come from the patch data.
 
-Also open: its passive part, the shield.
+8 / 11 / 14 / 17 / 20% total health
+
+### Shield of Durand
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: conditional-amplifier
+- Reason: Set "Shield of Durand" on the champion. All values come from the patch data.
+
+25 / 30 / 35 / 40 / 45% + 4% per 100 AP + 8% per 100 bonus magic resist + 1% per 100 bonus health less from magic damage
+
+### Shield of Durand
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: conditional-amplifier
+- Reason: Set "Shield of Durand" on the champion. All values come from the patch data.
+
+12.5 / 15 / 17.5 / 20 / 22.5% + 2% per 100 AP + 4% per 100 bonus magic resist + 0.5% per 100 bonus health less from physical damage
 
 ## E - Justice Punch
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: e0aa544c8f306c129ecc8df0914cd8dfcaa2c712b6d8fcec377a1c740338b8a0
 
@@ -92,31 +112,21 @@ Description signature: e0aa544c8f306c129ecc8df0914cd8dfcaa2c712b6d8fcec377a1c740
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Justice Punch Primary Damage
+### Justice Punch Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Justice Punch Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: conditional-amplifier
-- Reason: The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
-
-Galio lunges forward with a mighty blow, Knocking Up for seconds and dealing magic damage to the first champion hit. Other enemies in the way take magic damage. Galio's dash stops on hitting terrain.
+All damage parts come from the patch data.
 
 ## R - Hero's Entrance
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: de0bfd57f571af12d427bdfd8b4b404ce4e8360e99aa69d6988299382d1edead
 
@@ -125,24 +135,14 @@ Description signature: de0bfd57f571af12d427bdfd8b4b404ce4e8360e99aa69d6988299382
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Hero's Entrance Primary Damage
+### Hero's Entrance Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Hero's Entrance Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: shield-with-lockout
-- Reason: The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet.
-
-Galio designates an allied champion's position as his landing spot, granting all allied champions in the area Shield of Durand's passive Shield for seconds. Galio then flies to his landing zone. When Galio lands, he Knocks Up for seconds and deals magic damage.
+All damage parts come from the patch data.

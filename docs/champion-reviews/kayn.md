@@ -13,7 +13,17 @@ Description signature: 0dc50fec5f82971fe93bf7318ccb176ff25720aa779376acaa6cde047
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Set "Shadow Assassin" on the champion. All values come from the patch data.
+All values come from the patch data. Set "Shadow Assassin" on the champion. All values come from the patch data.
+
+### The Darkin Scythe Renewed
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: conditional-amplifier
+- Reason: All values come from the patch data.
+
+Umbral Trespass starts the bonus damage of the Shadow Assassin again
 
 ### The Darkin Scythe - Shadow Assassin
 
@@ -50,7 +60,7 @@ All damage parts come from the patch data.
 
 ## W - Blade's Reach
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 8e42a0fedaed04b3f07c1ca3c6c6dcc7dfb9065c7ebaee8cd4d404c1abca2d12
 
@@ -59,27 +69,17 @@ Description signature: 8e42a0fedaed04b3f07c1ca3c6c6dcc7dfb9065c7ebaee8cd4d404c1a
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the scheduled-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Blade's Reach Primary Damage
+### Blade's Reach Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Blade's Reach Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: scheduled-damage
-- Reason: The full patch description is retained and assigned to the scheduled-damage family, but a complete reviewed binding has not been compiled yet.
-
-Kayn swipes his scythe upward, dealing physical damage and Slowing enemies hit by %, decaying over seconds. Shadow Assassin: Kayn can move while using this Ability and increases its range. Darkin Slayer: Additionally Knocks Up enemies hit for second.
+All damage parts come from the patch data.
 
 ## E - Shadow Step
 
@@ -106,7 +106,7 @@ It only changes move speed and restores health.
 
 ## R - Umbral Trespass
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: a130b784871c38723b04bd28d233d807c02fbae8bd68b2514fcede8dfe3c2b16
 
@@ -115,7 +115,7 @@ Description signature: a130b784871c38723b04bd28d233d807c02fbae8bd68b2514fcede8df
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Every hit of this ability can be chosen. Not included yet: Also open: its passive part, cooldown changes.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. As Shadow Assassin it also starts the bonus damage of the passive again. Turn on "Shadow Assassin" on the champion.
 
 ### Umbral Trespass Damage
 
@@ -123,16 +123,16 @@ Every hit of this ability can be chosen. Not included yet: Also open: its passiv
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: Every hit of this ability can be chosen.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
 All damage parts come from the patch data.
 
-### Umbral Trespass Other Effects
+### Umbral Trespass
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: custom
-- Coverage: unsupported
-- Template or handler: champion:141:R:review-required
-- Reason: Not included yet: Also open: its passive part, cooldown changes.
+- Coverage: modeled
+- Template or handler: none
+- Reason: As Shadow Assassin it also starts the bonus damage of the passive again. Turn on "Shadow Assassin" on the champion.
 
-Also open: its passive part, cooldown changes.
+As Shadow Assassin it also starts the bonus damage of the passive again. Turn on "Shadow Assassin" on the champion.

@@ -27,7 +27,7 @@ Set "Granite Shield ready" on the champion. All values come from the patch data.
 
 ## Q - Seismic Shard
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 77353cd964fa4d13c9bb94238542bfead20c746b5e650d3b1ff186db37734b8b
 
@@ -36,31 +36,21 @@ Description signature: 77353cd964fa4d13c9bb94238542bfead20c746b5e650d3b1ff186db3
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Seismic Shard Primary Damage
+### Seismic Shard Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Seismic Shard Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Malphite launches a shard of earth at an enemy, dealing magic damage and Slowing them by % for seconds. Malphite also steals the amount Slowed, gaining it as Move Speed for seconds.
+All damage parts come from the patch data.
 
 ## W - Thunderclap
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 190deff158e9dbdc618ac89172f583bf7659722bc2441641a8e009cff68c8cda
 
@@ -69,7 +59,7 @@ Description signature: 190deff158e9dbdc618ac89172f583bf7659722bc2441641a8e009cff
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Thunderclap's base armor passive, six-second armed attack, first aftershock, and five-second repeated aftershocks are modeled. Granite Shield can triple the passive armor, but live shield loss is not yet linked to this modifier, so that interaction remains visibly incomplete.
+The passive armor, the empowered attack and the aftershocks are included. The armor is higher for as long as Granite Shield holds.
 
 ### Thunderclap Passive Armor
 
@@ -101,11 +91,13 @@ Value bindings: MalphiteCleave.Effect3, Obduracy.ThunderclapBuffDuration
 
 - Relevance: attacker
 - Disposition: template
-- Coverage: unsupported
+- Coverage: modeled
 - Template or handler: timed-stat-modifier
-- Reason: The runtime does not yet link generated shield depletion and recharge to an active stat modifier. The base passive remains modeled.
+- Reason: The extra armor ends when the shield breaks. The shield does not come back during a combo.
 
-The passive armor is tripled while Granite Shield remains active.
+The passive armor is raised while Granite Shield remains active.
+
+Value bindings: Obduracy.BonusArmorPassiveMultiplier
 
 ### Aftershock Cone
 
@@ -129,7 +121,7 @@ Aftershock has a monster-only damage modifier.
 
 ## E - Ground Slam
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: f5faf9a99b0a944adc84e1657056ba2630efe9aff717b1a6fdfc890ce5c7b43e
 
@@ -138,31 +130,31 @@ Description signature: f5faf9a99b0a944adc84e1657056ba2630efe9aff717b1a6fdfc890ce
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the timed-stat-modifier family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. Set "Ground Slam" on the champion. All values come from the patch data.
 
-### Ground Slam Primary Damage
+### Ground Slam Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Ground Slam Remaining Combat Behavior
+### Ground Slam Attack speed
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
+- Coverage: modeled
 - Template or handler: timed-stat-modifier
-- Reason: The full patch description is retained and assigned to the timed-stat-modifier family, but a complete reviewed binding has not been compiled yet.
+- Reason: Set "Ground Slam" on the champion. All values come from the patch data.
 
-Malphite slams the ground, dealing magic damage and reducing Attack Speed by % for seconds.
+-30 / -35 / -40 / -45 / -50%
 
 ## R - Unstoppable Force
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 77eb4129359c2bbfff33c506b0b771343045377a64d3fa31dd36d97e463be9d9
 
@@ -171,24 +163,14 @@ Description signature: 77eb4129359c2bbfff33c506b0b771343045377a64d3fa31dd36d97e4
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Unstoppable Force Primary Damage
+### Unstoppable Force Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Unstoppable Force Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Malphite charges with the force of a landslide, dashing Unstoppably. At the end of the dash, Malphite Knocks Up for seconds and deals magic damage.
+All damage parts come from the patch data.

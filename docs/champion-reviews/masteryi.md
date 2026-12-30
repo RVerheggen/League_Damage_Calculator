@@ -27,7 +27,7 @@ All values come from the patch data.
 
 ## Q - Alpha Strike
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 62abacde4c15a9f819f1db2d0de1bbc69885ed0596b69b3ff4bbc6bcdb747e74
 
@@ -36,7 +36,7 @@ Description signature: 62abacde4c15a9f819f1db2d0de1bbc69885ed0596b69b3ff4bbc6bcd
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Every hit of this ability can be chosen. Not included yet: Also open: on-hit effects at reduced strength.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. All values come from the patch data.
 
 ### Alpha Strike Damage
 
@@ -44,19 +44,19 @@ Every hit of this ability can be chosen. Not included yet: Also open: on-hit eff
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: Every hit of this ability can be chosen.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
 All damage parts come from the patch data.
 
-### Alpha Strike Other Effects
+### Alpha Strike Cooldown
 
-- Relevance: attacker
-- Disposition: custom
-- Coverage: unsupported
-- Template or handler: champion:11:Q:review-required
-- Reason: Not included yet: Also open: on-hit effects at reduced strength.
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: cooldown-modifier
+- Reason: All values come from the patch data.
 
-Also open: on-hit effects at reduced strength.
+Q is ready 1 seconds sooner
 
 ## W - Meditate
 

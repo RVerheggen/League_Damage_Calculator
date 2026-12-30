@@ -27,7 +27,7 @@ It only works when someone dies.
 
 ## Q - Ice Shard
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 48fa069dbec1ac8c7043654039f8c1ef56ca605f3b12c7f23ce11f226aaa51c9
 
@@ -36,31 +36,21 @@ Description signature: 48fa069dbec1ac8c7043654039f8c1ef56ca605f3b12c7f23ce11f226
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Ice Shard Primary Damage
+### Ice Shard Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Ice Shard Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Lissandra throws a spear of ice that shatters on the first enemy hit, dealing magic damage, Slowing them by % for seconds, and also damaging and slowing the enemies behind them.
+All damage parts come from the patch data.
 
 ## W - Ring of Frost
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: ffa026e56ad5851cd49df2bddfc8b84b16b77678e1e394e5b0f11646a26e0e8d
 
@@ -69,31 +59,21 @@ Description signature: ffa026e56ad5851cd49df2bddfc8b84b16b77678e1e394e5b0f11646a
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Ring of Frost Primary Damage
+### Ring of Frost Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Ring of Frost Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Lissandra creates an ice field, Rooting nearby enemies for seconds and dealing magic damage.
+All damage parts come from the patch data.
 
 ## E - Glacial Path
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 878882448d98da2ebe8023f35c334a2762d8a6ef998cdfe8afad0ac0ec22e510
 
@@ -102,31 +82,21 @@ Description signature: 878882448d98da2ebe8023f35c334a2762d8a6ef998cdfe8afad0ac0e
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Glacial Path Primary Damage
+### Glacial Path Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Glacial Path Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Lissandra casts forth an ice claw that deals magic damage. Lissandra can Recast while the claw travels to teleport to its location.
+All damage parts come from the patch data.
 
 ## R - Frozen Tomb
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: c20ecc5a4ec61db0dc6dbfb27f0564bdafedcc8588fe82ede34f48246bc0db37
 
@@ -135,24 +105,24 @@ Description signature: c20ecc5a4ec61db0dc6dbfb27f0564bdafedcc8588fe82ede34f48246
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. Set "Frozen Tomb" on the champion. All values come from the patch data.
 
-### Frozen Tomb Primary Damage
+### Frozen Tomb Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Frozen Tomb Remaining Combat Behavior
+### Frozen Tomb Protection
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: conditional-amplifier
+- Reason: Set "Frozen Tomb" on the champion. All values come from the patch data.
 
-Lissandra encases herself or an enemy champion in ice. Enemies are Stunned for seconds. When self cast, Lissandra enters Stasis for seconds and restores Health, increased by % for each % missing Health. In either case, dark ice eminates from the target, dealing magic damage. The ice persists for seconds, Slowing enemies by %.
+takes no damage for 2.5 seconds

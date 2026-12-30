@@ -47,7 +47,7 @@ attacks keep the stacks active
 
 ## Q - Bladesurge
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 991e342c41017ec01501860f4d42fc9207af42588cabdfcebb5e6185d68378cf
 
@@ -56,31 +56,31 @@ Description signature: 991e342c41017ec01501860f4d42fc9207af42588cabdfcebb5e6185d
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the cooldown-modifier family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. All values come from the patch data.
 
-### Bladesurge Primary Damage
+### Bladesurge Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Bladesurge Remaining Combat Behavior
+### Bladesurge Cooldown
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
+- Coverage: modeled
 - Template or handler: cooldown-modifier
-- Reason: The full patch description is retained and assigned to the cooldown-modifier family, but a complete reviewed binding has not been compiled yet.
+- Reason: All values come from the patch data.
 
-Irelia dashes to an enemy, dealing physical damage and restoring Health to herself. If the enemy dies or was Unsteady, the Cooldown is refreshed. Deals damage to minions.
+Q is ready again when it hits a marked target
 
 ## W - Defiant Dance
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: a342481c65ec7a8a1d4e210df9ad6b5e097f8b7fe7504a976cb4d558e0f911f2
 
@@ -89,7 +89,7 @@ Description signature: a342481c65ec7a8a1d4e210df9ad6b5e097f8b7fe7504a976cb4d558e
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Every hit of this ability can be chosen. Not included yet: Also open: damage reduced or avoided by the caster.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. Set "Defiant Dance" on the champion. All values come from the patch data.
 
 ### Defiant Dance Damage
 
@@ -97,23 +97,33 @@ Every hit of this ability can be chosen. Not included yet: Also open: damage red
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: Every hit of this ability can be chosen.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
 All damage parts come from the patch data.
 
-### Defiant Dance Other Effects
+### Defiant Dance
 
-- Relevance: attacker
-- Disposition: custom
-- Coverage: unsupported
-- Template or handler: champion:39:W:review-required
-- Reason: Not included yet: Also open: damage reduced or avoided by the caster.
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: conditional-amplifier
+- Reason: Set "Defiant Dance" on the champion. All values come from the patch data.
 
-Also open: damage reduced or avoided by the caster.
+40% to 70% by level + 8% per 100 AP less from physical damage
+
+### Defiant Dance
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: conditional-amplifier
+- Reason: Set "Defiant Dance" on the champion. All values come from the patch data.
+
+20% to 35% by level + 4% per 100 AP less from magic damage
 
 ## E - Flawless Duet
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 828e9f3c5e28824db4ceb313cd6fdcec6200a7a3bad719aed064bfee92bf9315
 
@@ -122,27 +132,17 @@ Description signature: 828e9f3c5e28824db4ceb313cd6fdcec6200a7a3bad719aed064bfee9
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Flawless Duet Primary Damage
+### Flawless Duet Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Flawless Duet Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Irelia throws a blade into the ground and can Recast for up to seconds. Recast: Irelia throws a second blade, then they fly towards each other Stunning for seconds and dealing magic damage. Champions and large jungle monsters become Unsteady for seconds.
+All damage parts come from the patch data.
 
 ## R - Vanguard's Edge
 

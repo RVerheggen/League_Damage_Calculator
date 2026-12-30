@@ -27,7 +27,7 @@ All values come from the patch data.
 
 ## Q - Razor Shuriken
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 852cfa55330549e954d56bdf5c43f4c81557cd0205b014f54fb3150eb61b5760
 
@@ -36,27 +36,17 @@ Description signature: 852cfa55330549e954d56bdf5c43f4c81557cd0205b014f54fb3150eb
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Razor Shuriken Primary Damage
+### Razor Shuriken Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Razor Shuriken Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Zed and his Shadows throw their shurikens, each dealing physical damage to the first enemy they pass through, and physical damage to each additional enemy.
+All damage parts come from the patch data.
 
 ## W - Living Shadow
 
@@ -83,7 +73,7 @@ Passive: Zed gains Energy whenever he and his Shadows strike an enemy with the s
 
 ## E - Shadow Slash
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 1b04c971f30c9c3982b701e2944b1ef9e9ba07276ef35f7eb5fa1f370b15fc22
 
@@ -92,27 +82,27 @@ Description signature: 1b04c971f30c9c3982b701e2944b1ef9e9ba07276ef35f7eb5fa1f370
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. All values come from the patch data.
 
-### Shadow Slash Primary Damage
+### Shadow Slash Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Shadow Slash Remaining Combat Behavior
+### Shadow Slash Cooldown
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: conditional-amplifier
-- Reason: The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: cooldown-modifier
+- Reason: All values come from the patch data.
 
-Zed and his Shadows slash, dealing physical damage to nearby enemies. Each enemy champion hit by Zed's slash reduces Living Shadow's Cooldown by seconds. Enemies hit by a Shadow's slash are Slowed by % for seconds. Enemies hit by multiple slashes take no additional damage but are Slowed by % instead.
+W is ready 3 seconds sooner
 
 ## R - Death Mark
 
@@ -125,24 +115,24 @@ Description signature: eb8b9303b1feb15d7931e68a4a3bd9971a242389b31de77fe75f7d408
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: The share of the damage dealt during the mark that it repeats is not included.
 
-### Death Mark Primary Damage
+### Death Mark Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Death Mark Remaining Combat Behavior
+### Death Mark Other Effects
 
 - Relevance: attacker
-- Disposition: template
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: stacking-proc
-- Reason: The full patch description is retained and assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:238:R:review-required
+- Reason: Not included yet: The share of the damage dealt during the mark that it repeats is not included.
 
-Zed becomes Untargetable and dashes to an enemy champion, marking them. After seconds, the mark triggers, dealing physical damage and repeating % of all damage dealt to the target by Zed while the mark was active. The dash leaves a Shadow behind for seconds. Zed can Recast this Ability to switch positions with this Shadow.
+The share of the damage dealt during the mark that it repeats is not included.

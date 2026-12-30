@@ -27,7 +27,7 @@ All values come from the patch data.
 
 ## Q - Snip Snip!
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 33658a397c9e4a4cee02c2501172f232ec8a0b9d8abd3fe4852f0134bd943899
 
@@ -36,7 +36,7 @@ Description signature: 33658a397c9e4a4cee02c2501172f232ec8a0b9d8abd3fe4852f0134b
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Every hit of this ability can be chosen. Not included yet: Her passive on each snip is not included. Also open: its passive part.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. All values come from the patch data.
 
 ### Snip Snip! Damage
 
@@ -44,19 +44,19 @@ Every hit of this ability can be chosen. Not included yet: Her passive on each s
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: Every hit of this ability can be chosen.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
 All damage parts come from the patch data.
 
-### Snip Snip! Other Effects
+### Snip Snip! - A Thousand Cuts
 
-- Relevance: attacker
-- Disposition: custom
-- Coverage: unsupported
-- Template or handler: champion:887:Q:review-required
-- Reason: Not included yet: Her passive on each snip is not included. Also open: its passive part.
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: on-hit
+- Reason: All values come from the patch data.
 
-Her passive on each snip is not included. Also open: its passive part.
+(1 + 0.6% AP) x (number of snips + 1) x 100% target max health x 0.01
 
 ## W - Hallowed Mist
 
@@ -154,7 +154,7 @@ E dashes, resets the basic-attack timer, and grants attack range.
 
 ## R - Needlework
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 081694781294595f2aefcd578f838ccaaedb4e20cce10ba2b1964c205df8ac07
 
@@ -163,7 +163,7 @@ Description signature: 081694781294595f2aefcd578f838ccaaedb4e20cce10ba2b1964c205
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Every hit of this ability can be chosen. Not included yet: Her passive on each needle is not included. Also open: cooldown changes.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. All values come from the patch data.
 
 ### Needlework Damage
 
@@ -171,16 +171,36 @@ Every hit of this ability can be chosen. Not included yet: Her passive on each n
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: Every hit of this ability can be chosen.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
 All damage parts come from the patch data.
 
-### Needlework Other Effects
+### Needlework - A Thousand Cuts
 
-- Relevance: attacker
-- Disposition: custom
-- Coverage: unsupported
-- Template or handler: champion:887:R:review-required
-- Reason: Not included yet: Her passive on each needle is not included. Also open: cooldown changes.
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: on-hit
+- Reason: All values come from the patch data.
 
-Her passive on each needle is not included. Also open: cooldown changes.
+(1% + 0.6% per 100 AP) target max health
+
+### Needlework - A Thousand Cuts
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: on-hit
+- Reason: All values come from the patch data.
+
+(3% + 1.8% per 100 AP) target max health
+
+### Needlework - A Thousand Cuts
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: on-hit
+- Reason: All values come from the patch data.
+
+(5% + 3% per 100 AP) target max health

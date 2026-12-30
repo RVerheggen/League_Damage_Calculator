@@ -50,7 +50,7 @@ Tristana goes full-auto, gaining % Attack Speed for seconds.
 
 ## W - Rocket Jump
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: b3bf68a8cdeee1908ee630b7a2d7c7b86cf430b7124530abf55b3443689e7bf0
 
@@ -59,31 +59,31 @@ Description signature: b3bf68a8cdeee1908ee630b7a2d7c7b86cf430b7124530abf55b34436
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. All values come from the patch data.
 
-### Rocket Jump Primary Damage
+### Rocket Jump Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Rocket Jump Remaining Combat Behavior
+### Rocket Jump Cooldown
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: stacking-proc
-- Reason: The full patch description is retained and assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: cooldown-modifier
+- Reason: All values come from the patch data.
 
-Tristana launches herself, dealing magic damage and Slowing by % for seconds upon landing. Champion takedowns and max stack Explosive Charge detonations on champions refresh this Ability's Cooldown.
+W is ready again when Explosive Charge goes off with all stacks
 
 ## E - Explosive Charge
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 40119df30a83aca74370f817982a3d21214df1f0bc2674687ea6911d653998a7
 
@@ -92,7 +92,7 @@ Description signature: 40119df30a83aca74370f817982a3d21214df1f0bc2674687ea6911d6
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Every hit of this ability can be chosen. Not included yet: Also open: its passive part.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. The passive part only hits enemies around a target that dies.
 
 ### Explosive Charge Damage
 
@@ -100,23 +100,23 @@ Every hit of this ability can be chosen. Not included yet: Also open: its passiv
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: Every hit of this ability can be chosen.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
 All damage parts come from the patch data.
 
-### Explosive Charge Other Effects
+### Explosive Charge
 
-- Relevance: attacker
-- Disposition: custom
-- Coverage: unsupported
-- Template or handler: champion:18:E:review-required
-- Reason: Not included yet: Also open: its passive part.
+- Relevance: neither
+- Disposition: out-of-scope
+- Coverage: out-of-scope
+- Template or handler: none
+- Reason: This does not change the damage of a combo.
 
-Also open: its passive part.
+The passive part only hits enemies around a target that dies.
 
 ## R - Buster Shot
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 9b7087f91da975425957a9700775aa34d4c7935eb9d94f53a09075a84cd6a7ca
 
@@ -125,24 +125,14 @@ Description signature: 9b7087f91da975425957a9700775aa34d4c7935eb9d94f53a09075a84
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Buster Shot Primary Damage
+### Buster Shot Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Buster Shot Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Tristana fires a massive cannonball, dealing magic damage to the target, Knocking Back and Stunning them and surrounding enemies for seconds.
+All damage parts come from the patch data.

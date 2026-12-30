@@ -36,27 +36,57 @@ Description signature: 736a6871cd77405590b9d1fc88f80ae0e04d89e8229b4f951b89085a8
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: It is not certain whether the empowered attack can critically strike. It is counted without. All values come from the patch data. Set "Siphon Power" on the champion. All values come from the patch data. Set "Siphon Power Upgraded" on the champion. All values come from the patch data.
 
-### Siphon Power Primary Damage
+### Siphon Power Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Siphon Power Remaining Combat Behavior
+### Siphon Power Other Effects
 
 - Relevance: attacker
-- Disposition: template
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: timed-on-hit
-- Reason: The full patch description is retained and assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:112:Q:review-required
+- Reason: Not included yet: It is not certain whether the empowered attack can critically strike. It is counted without.
 
-Viktor blasts an enemy, dealing magic damage and granting Viktor Shield for seconds. Viktor's next Attack within 4 seconds deals magic damage. Upgraded: Grants Shield and Viktor additionally gains % Move Speed for seconds.
+It is not certain whether the empowered attack can critically strike. It is counted without.
+
+### Siphon Power
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: limited-attack-state
+- Reason: All values come from the patch data.
+
+20 / 45 / 70 / 95 / 120 + 50% AP + 100% total AD
+
+### Siphon Power Shield
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: shield-with-lockout
+- Reason: Set "Siphon Power" on the champion. All values come from the patch data.
+
+30 to 130 by level + 20% AP
+
+### Siphon Power Upgraded Shield
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: shield-with-lockout
+- Reason: Set "Siphon Power Upgraded" on the champion. All values come from the patch data.
+
+48 to 208 by level + 32% AP
 
 ## W - Gravity Field
 

@@ -2,56 +2,57 @@
   "schemaVersion": 3,
   "patch": "16.24",
   "gameVersion": "16.24.8469498+branch.releases-16-24.content.release",
-  "generatedAt": "2026-12-30T00:08:58.450Z",
+  "generatedAt": "2026-12-30T13:48:43.867Z",
   "locale": "en_US",
   "championCount": 173,
-  "itemCount": 222,
+  "itemCount": 226,
   "runeCount": 69,
   "spellCoverage": {
-    "partial": 404,
-    "modeled": 211,
-    "out-of-scope": 77
+    "modeled": 572,
+    "partial": 42,
+    "out-of-scope": 78
   },
   "unsupportedSpells": [],
   "itemCoverage": {
-    "modeled": 8,
-    "unsupported": 132,
-    "stat-only": 82
+    "modeled": 111,
+    "stat-only": 100,
+    "partial": 13,
+    "unsupported": 2
   },
   "runeCoverage": {
-    "unsupported": 35,
+    "stat-only": 5,
+    "modeled": 33,
     "out-of-scope": 26,
-    "stat-only": 3,
-    "modeled": 5
+    "partial": 5
   },
   "championSourceCoverage": {
-    "out-of-scope": 130,
-    "partial": 404,
-    "modeled": 331
+    "out-of-scope": 131,
+    "modeled": 692,
+    "partial": 42
   },
   "reviewedChampionSourceCount": 865,
   "unreviewedChampionSourceCount": 0,
   "reviewDisposition": {
-    "out-of-scope": 165,
-    "template": 1170,
-    "custom": 111
+    "out-of-scope": 197,
+    "template": 1108,
+    "custom": 57
   },
   "effectFamilies": {
-    "direct-damage": 660,
-    "cooldown-modifier": 32,
-    "shield-with-lockout": 52,
-    "timed-stat-modifier": 124,
-    "resistance-modifier": 19,
-    "attack-cycle": 10,
-    "conditional-amplifier": 42,
-    "stacking-proc": 50,
-    "limited-attack-state": 36,
-    "scheduled-damage": 37,
-    "on-hit": 57,
-    "timed-on-hit": 21,
+    "direct-damage": 490,
+    "shield-with-lockout": 64,
+    "timed-stat-modifier": 186,
+    "resistance-modifier": 26,
+    "cooldown-modifier": 51,
+    "attack-cycle": 11,
+    "conditional-amplifier": 40,
+    "limited-attack-state": 76,
+    "stacking-proc": 30,
+    "on-hit": 73,
+    "scheduled-damage": 17,
+    "timed-on-hit": 9,
     "arm-next-hit": 18,
+    "mark-and-consume": 12,
     "automatic-attack-sequence": 3,
-    "mark-and-consume": 7,
     "multi-hit-action": 2
   },
   "unknownCalculationParts": {

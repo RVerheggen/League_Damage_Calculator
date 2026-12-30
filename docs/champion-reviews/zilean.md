@@ -27,7 +27,7 @@ It only gives gold, experience or vision.
 
 ## Q - Time Bomb
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: a2162bdcb1ccd63b3a66db498f5976a9dc464429198a754a03de1de5e1ad3356
 
@@ -36,27 +36,17 @@ Description signature: a2162bdcb1ccd63b3a66db498f5976a9dc464429198a754a03de1de5e
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Time Bomb Primary Damage
+### Time Bomb Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Time Bomb Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: stacking-proc
-- Reason: The full patch description is retained and assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
-
-Zilean tosses a time-delayed bomb that sticks to the first unit which comes within a small area around it. After seconds it detonates, dealing magic damage. Placing a second bomb on a unit that already has one detonates the first bomb immediately and Stuns enemies in the blast for seconds.
+All damage parts come from the patch data.
 
 ## W - Rewind
 

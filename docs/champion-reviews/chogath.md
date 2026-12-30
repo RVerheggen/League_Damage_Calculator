@@ -27,7 +27,7 @@ It only restores health or mana.
 
 ## Q - Rupture
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: e30f3fde38c2ed78d31fa2cd3f5501ef9adcf53f2e1c5014c50e3cc6850e2e3b
 
@@ -36,31 +36,21 @@ Description signature: e30f3fde38c2ed78d31fa2cd3f5501ef9adcf53f2e1c5014c50e3cc68
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Rupture Primary Damage
+### Rupture Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Rupture Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Cho'Gath ruptures the ground, Knocking Up enemies for second, dealing magic damage, and Slowing them by % for seconds.
+All damage parts come from the patch data.
 
 ## W - Feral Scream
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: cdfd5f817e10b950bf0ba2c02520e5259344ce055a403f10a8ee60dfbe2e1ed1
 
@@ -69,27 +59,17 @@ Description signature: cdfd5f817e10b950bf0ba2c02520e5259344ce055a403f10a8ee60dfb
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Feral Scream Primary Damage
+### Feral Scream Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Feral Scream Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Cho'Gath roars, Silencing enemies for seconds and dealing magic damage.
+All damage parts come from the patch data.
 
 ## E - Vorpal Spikes
 
@@ -150,7 +130,7 @@ The maximum-health packet is capped against monsters.
 
 ## R - Feast
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 6a3d38a63c97b47cd6708636ac54bfa4d6b21be4009c7f08e1164c698ce1456f
 
@@ -159,24 +139,24 @@ Description signature: 6a3d38a63c97b47cd6708636ac54bfa4d6b21be4009c7f08e1164c698
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. All values come from the patch data.
 
-### Feast Primary Damage
+### Feast Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Feast Remaining Combat Behavior
+### Feast Max health
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: All values come from the patch data.
 
-Cho'Gath ravenously feeds on an enemy, dealing true damage to champions or to minions or jungle monsters. If this kills the target, Cho'Gath gains a stack, which causes him to grow in size and gain max Health. Only stacks can be gained from minions and non-epic jungle monsters.
+(number of feast) x 80 / 120 / 160 / 200 / 240

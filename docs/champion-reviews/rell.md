@@ -56,75 +56,9 @@ Description signature: e69222cb198647ee45f2deea8d1da5493fc2a0167f7043e45e7ebe2ee
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: It destroys shields before it deals damage. That is not included.
 
-### Shattering Strike Primary Damage
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: modeled
-- Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
-
-The structured primary CommunityDragon calculation is executable.
-
-### Shattering Strike Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: shield-with-lockout
-- Reason: The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet.
-
-Rell thrusts her lance, Stunning targets for seconds, destroying all Shields, and dealing magic damage.
-
-## W - Ferromancy: Crash Down
-
-Coverage: partial
-
-Description signature: eefb4b9739c2e30c2dafc80c9cea36e6a29abc5159165b03298684e21a8a3b60
-
-- championDetail: 02a5c9f42f1d67cf1f1b7a9ee6883f05edd517f9bf997f46acdd11f6188ef140
-- championBin: 26eb2800d9e69d98326c2da8ebcb6e3dc6a2a456ead3f198951f6cef80fdadfd
-
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
-
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet.
-
-### Ferromancy: Crash Down Primary Damage
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: modeled
-- Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
-
-The structured primary CommunityDragon calculation is executable.
-
-### Ferromancy: Crash Down Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: shield-with-lockout
-- Reason: The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet.
-
-Passive - Mounted Alacrity: Rell gains Move Speed while mounted. Active - Ferromancy: Crash Down: Rell leaps off her mount, Knocking Up enemies and dealing magic damage. Rell gains Shield, which lasts until she remounts. Rell then enters her armored form, gaining % increased Armor and Magic Resist, % Attack Speed and Attack Range. In this armored form, she can use Ferromancy: Mount Up.
-
-## E - Full Tilt
-
-Coverage: partial
-
-Description signature: 02ca596d7b75d10f60269dac0abc2b4b0a3629ffcdd3708d2257fe2c0d0e3372
-
-- championDetail: 02a5c9f42f1d67cf1f1b7a9ee6883f05edd517f9bf997f46acdd11f6188ef140
-- championBin: 26eb2800d9e69d98326c2da8ebcb6e3dc6a2a456ead3f198951f6cef80fdadfd
-
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
-
-Every hit of this ability can be chosen. Not included yet: Also open: the exact moment of the empowered attack.
-
-### Full Tilt Damage
+### Shattering Strike Damage
 
 - Relevance: attacker
 - Disposition: template
@@ -134,19 +68,125 @@ Every hit of this ability can be chosen. Not included yet: Also open: the exact 
 
 All damage parts come from the patch data.
 
-### Full Tilt Other Effects
+### Shattering Strike Other Effects
 
 - Relevance: attacker
 - Disposition: custom
 - Coverage: unsupported
-- Template or handler: champion:526:E:review-required
-- Reason: Not included yet: Also open: the exact moment of the empowered attack.
+- Template or handler: champion:526:Q:review-required
+- Reason: Not included yet: It destroys shields before it deals damage. That is not included.
 
-Also open: the exact moment of the empowered attack.
+It destroys shields before it deals damage. That is not included.
+
+## W - Ferromancy: Crash Down
+
+Coverage: modeled
+
+Description signature: eefb4b9739c2e30c2dafc80c9cea36e6a29abc5159165b03298684e21a8a3b60
+
+- championDetail: 02a5c9f42f1d67cf1f1b7a9ee6883f05edd517f9bf997f46acdd11f6188ef140
+- championBin: 26eb2800d9e69d98326c2da8ebcb6e3dc6a2a456ead3f198951f6cef80fdadfd
+
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
+
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. All values come from the patch data. Set "Ferromancy: Crash Down" on the champion. All values come from the patch data.
+
+### Ferromancy: Crash Down Damage
+
+- Relevance: attacker
+- Disposition: template
+- Coverage: modeled
+- Template or handler: direct-damage
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
+
+All damage parts come from the patch data.
+
+### Ferromancy
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: limited-attack-state
+- Reason: All values come from the patch data.
+
+Crash Down - Mount Up: 10 / 25 / 40 / 55 / 70 + 40% AP
+
+### Ferromancy
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: All values come from the patch data.
+
+Crash Down Attack speed: 20%
+
+### Armored Form
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: All values come from the patch data.
+
+starts with Crash Down and ends with Mount Up
+
+### Ferromancy
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: shield-with-lockout
+- Reason: Set "Ferromancy: Crash Down" on the champion. All values come from the patch data.
+
+Crash Down Shield: 20 / 40 / 60 / 80 / 100 + 11% total health
+
+### Ferromancy
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: Set "Ferromancy: Crash Down" on the champion. All values come from the patch data.
+
+Crash Down Armor: 15%
+
+### Ferromancy
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: Set "Ferromancy: Crash Down" on the champion. All values come from the patch data.
+
+Crash Down Magic resist: 15%
+
+## E - Full Tilt
+
+Coverage: modeled
+
+Description signature: 02ca596d7b75d10f60269dac0abc2b4b0a3629ffcdd3708d2257fe2c0d0e3372
+
+- championDetail: 02a5c9f42f1d67cf1f1b7a9ee6883f05edd517f9bf997f46acdd11f6188ef140
+- championBin: 26eb2800d9e69d98326c2da8ebcb6e3dc6a2a456ead3f198951f6cef80fdadfd
+
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
+
+All values come from the patch data.
+
+### Full Tilt
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: limited-attack-state
+- Reason: All values come from the patch data.
+
+(5 / 5.5 / 6 / 6.5 / 7% + 3% per 100 AP) target max health
 
 ## R - Magnet Storm
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: d2ad1427885dc7738071dc91419dd5589fbe3f36131a8119726f85b543f9ce99
 
@@ -155,24 +195,14 @@ Description signature: d2ad1427885dc7738071dc91419dd5589fbe3f36131a8119726f85b54
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the scheduled-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Magnet Storm Primary Damage
+### Magnet Storm Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Magnet Storm Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: scheduled-damage
-- Reason: The full patch description is retained and assigned to the scheduled-damage family, but a complete reviewed binding has not been compiled yet.
-
-Rell explodes in a magnetic fury, violently Pulling nearby enemies towards herself. Then Rell constantly Drags nearby enemies towards herself and deals magic damage over the next seconds.
+All damage parts come from the patch data.

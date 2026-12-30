@@ -27,7 +27,7 @@ It only restores health or mana.
 
 ## Q - Bramble Smash
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: ecc4c06863d919260d733beb1dcad80e9f0b22cf476e8c1d13f3487eaf2a77a4
 
@@ -36,31 +36,21 @@ Description signature: ecc4c06863d919260d733beb1dcad80e9f0b22cf476e8c1d13f3487ea
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Bramble Smash Primary Damage
+### Bramble Smash Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Bramble Smash Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Maokai smashes his fist into the ground, dealing plus % max Health magic damage and briefly Slowing. Nearby enemies are also Knocked Back.
+All damage parts come from the patch data.
 
 ## W - Twisted Advance
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 11fec04fdfaa0accb06b13849fdafac46954a40758f242c0fb5de722af3f29e8
 
@@ -69,31 +59,21 @@ Description signature: 11fec04fdfaa0accb06b13849fdafac46954a40758f242c0fb5de722a
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Twisted Advance Primary Damage
+### Twisted Advance Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Twisted Advance Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Maokai transforms into a moving mass of roots, becoming Untargetable and dashing to an enemy. Upon arrival, he Roots the enemy for second(s) and deals magic damage.
+All damage parts come from the patch data.
 
 ## E - Sapling Toss
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 7693aad0b4c0b1dec9a4cd7056550b7597079f124700c51eca56543625c5b819
 
@@ -102,7 +82,7 @@ Description signature: 7693aad0b4c0b1dec9a4cd7056550b7597079f124700c51eca5654362
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Every hit of this ability can be chosen. Not included yet: Also open: cooldown changes.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. It also shortens the wait for the healing of the passive.
 
 ### Sapling Toss Damage
 
@@ -110,23 +90,23 @@ Every hit of this ability can be chosen. Not included yet: Also open: cooldown c
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: Every hit of this ability can be chosen.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
 All damage parts come from the patch data.
 
-### Sapling Toss Other Effects
+### Sapling Toss
 
-- Relevance: attacker
-- Disposition: custom
-- Coverage: unsupported
-- Template or handler: champion:57:E:review-required
-- Reason: Not included yet: Also open: cooldown changes.
+- Relevance: neither
+- Disposition: out-of-scope
+- Coverage: out-of-scope
+- Template or handler: none
+- Reason: This does not change the damage of a combo.
 
-Also open: cooldown changes.
+It also shortens the wait for the healing of the passive.
 
 ## R - Nature's Grasp
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: ff0ff2e8052fb76f06d232ec59754d7f99c54938f38abf303caedddabc21b53f
 
@@ -135,24 +115,14 @@ Description signature: ff0ff2e8052fb76f06d232ec59754d7f99c54938f38abf303caedddab
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the scheduled-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Nature's Grasp Primary Damage
+### Nature's Grasp Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Nature's Grasp Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: scheduled-damage
-- Reason: The full patch description is retained and assigned to the scheduled-damage family, but a complete reviewed binding has not been compiled yet.
-
-Maokai summons a colossal wave of brambles and thorns, Rooting enemies for to seconds, increasing with distance travelled, and dealing magic damage. Hitting a champion gives Maokai % Move Speed, decaying over seconds.
+All damage parts come from the patch data.

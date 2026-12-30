@@ -99,7 +99,7 @@ Shen creates a defensive zone at his Spirit Blade for seconds. Attacks against a
 
 ## E - Shadow Dash
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 41627c05acc0751feb601ae420740690c0e6e2b539d6e0b9756fe9d6814517d4
 
@@ -108,27 +108,17 @@ Description signature: 41627c05acc0751feb601ae420740690c0e6e2b539d6e0b9756fe9d68
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Shadow Dash Primary Damage
+### Shadow Dash Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Shadow Dash Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Passive: Dealing damage with Twilight Assault or this Ability recovers Energy. Active: Shen dashes, Taunting champions and jungle monsters for seconds and dealing physical damage.
+All damage parts come from the patch data.
 
 ## R - Stand United
 

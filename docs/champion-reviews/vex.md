@@ -27,7 +27,7 @@ Set "Target has Gloom" on a combo step. All values come from the patch data.
 
 ## Q - Mistral Bolt
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: d4e5819ea2b732f88ff63eb1162a9132d615a998c964ebf8e8bf16ebf78f3841
 
@@ -36,31 +36,21 @@ Description signature: d4e5819ea2b732f88ff63eb1162a9132d615a998c964ebf8e8bf16ebf
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the scheduled-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Mistral Bolt Primary Damage
+### Mistral Bolt Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Mistral Bolt Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: scheduled-damage
-- Reason: The full patch description is retained and assigned to the scheduled-damage family, but a complete reviewed binding has not been compiled yet.
-
-Vex launches a wave of mist that deals magic damage. After a delay, the wave becomes smaller and faster. Consumes Gloom on enemies hit.
+All damage parts come from the patch data.
 
 ## W - Personal Space
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 6a9e662e1721453be205c145535451a24c32075eee00577422723c8393eb0070
 
@@ -69,31 +59,31 @@ Description signature: 6a9e662e1721453be205c145535451a24c32075eee00577422723c839
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. Set "Personal Space" on the champion. All values come from the patch data.
 
-### Personal Space Primary Damage
+### Personal Space Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Personal Space Remaining Combat Behavior
+### Personal Space Shield
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
+- Coverage: modeled
 - Template or handler: shield-with-lockout
-- Reason: The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet.
+- Reason: Set "Personal Space" on the champion. All values come from the patch data.
 
-Vex gains Shield for seconds and emits a shockwave that deals magic damage. Consumes Gloom on enemies hit.
+50 / 75 / 100 / 125 / 150 + 75% AP
 
 ## E - Looming Darkness
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 90c559601f438da7783e18526252773b8a52cf39ccba1414f19763da9ef0450c
 
@@ -102,31 +92,21 @@ Description signature: 90c559601f438da7783e18526252773b8a52cf39ccba1414f19763da9
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the cooldown-modifier family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Looming Darkness Primary Damage
+### Looming Darkness Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Looming Darkness Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: cooldown-modifier
-- Reason: The full patch description is retained and assigned to the cooldown-modifier family, but a complete reviewed binding has not been compiled yet.
-
-Vex commands Shadow to fly to a location, increasing in size as it travels. Upon arriving, it deals magic damage and Slows by % for seconds. Killing an enemy with this ability reduces Doom'n Gloom's Cooldown by %. Applies Gloom to enemies hit.
+All damage parts come from the patch data.
 
 ## R - Shadow Surge
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: ecf1011a6aceada9ce1b4b3e6a0db89b46941af18afa38f3fea4ba70c47faf9e
 
@@ -135,7 +115,7 @@ Description signature: ecf1011a6aceada9ce1b4b3e6a0db89b46941af18afa38f3fea4ba70c
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Every hit of this ability can be chosen. Not included yet: Also open: cooldown changes.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. The bonus for a kill only counts once the target is dead.
 
 ### Shadow Surge Damage
 
@@ -143,16 +123,16 @@ Every hit of this ability can be chosen. Not included yet: Also open: cooldown c
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: Every hit of this ability can be chosen.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
 All damage parts come from the patch data.
 
-### Shadow Surge Other Effects
+### Shadow Surge
 
-- Relevance: attacker
-- Disposition: custom
-- Coverage: unsupported
-- Template or handler: champion:711:R:review-required
-- Reason: Not included yet: Also open: cooldown changes.
+- Relevance: neither
+- Disposition: out-of-scope
+- Coverage: out-of-scope
+- Template or handler: none
+- Reason: This does not change the damage of a combo.
 
-Also open: cooldown changes.
+The bonus for a kill only counts once the target is dead.

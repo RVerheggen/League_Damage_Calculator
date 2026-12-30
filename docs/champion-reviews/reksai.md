@@ -106,7 +106,7 @@ All damage parts come from the patch data.
 
 ## R - Void Rush
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 0f9b381ea653050e6978feb25f61e87f0ef5232f41816902236dd341e830b49a
 
@@ -115,24 +115,24 @@ Description signature: 0f9b381ea653050e6978feb25f61e87f0ef5232f41816902236dd341e
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the cooldown-modifier family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. All values come from the patch data.
 
-### Void Rush Primary Damage
+### Void Rush Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Void Rush Remaining Combat Behavior
+### Void Rush Cooldown
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
+- Coverage: modeled
 - Template or handler: cooldown-modifier
-- Reason: The full patch description is retained and assigned to the cooldown-modifier family, but a complete reviewed binding has not been compiled yet.
+- Reason: All values come from the patch data.
 
-Rek'Sai targets an enemy damaged by her in the last seconds and then dives underground, becoming Untargetable. Moments later, she leaps unstoppably at her target, dealing plus % max Health physical damage and resets the cooldown of Burrow / Un-burrow.
+E is ready again

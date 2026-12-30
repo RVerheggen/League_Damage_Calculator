@@ -50,7 +50,7 @@ All damage parts come from the patch data.
 
 ## W - Vision of Empire
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 30dc52cbc1f06481c89e33b67b34c759646b38fdec96fa88e4d493142382c920
 
@@ -59,31 +59,21 @@ Description signature: 30dc52cbc1f06481c89e33b67b34c759646b38fdec96fa88e4d493142
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Vision of Empire Primary Damage
+### Vision of Empire Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Vision of Empire Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Swain opens a demon eye, revealing a location for 1.5 seconds, then deals magic damage and Slows by % for seconds. Champions hit grant Swain a Soul Fragment and are revealed for seconds.
+All damage parts come from the patch data.
 
 ## E - Nevermove
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: b501392d982b6dfc780f58b3c30b23e678461210193a6d2bf12f800907c82848
 
@@ -92,27 +82,17 @@ Description signature: b501392d982b6dfc780f58b3c30b23e678461210193a6d2bf12f80090
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Nevermove Primary Damage
+### Nevermove Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Nevermove Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: stacking-proc
-- Reason: The full patch description is retained and assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
-
-Swain launches a wave of demonic power that returns, detonating on the first enemy hit to deal magic damage and Root enemies in the area for seconds. Rooting a champion allows Swain to reactivate this ability to pull all champions Rooted by Nevermove toward him, gaining a Soul Fragment for each.
+All damage parts come from the patch data.
 
 ## R - Demonic Ascension
 

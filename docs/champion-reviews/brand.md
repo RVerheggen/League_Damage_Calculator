@@ -37,7 +37,7 @@ All values come from the patch data. All values come from the patch data.
 
 ## Q - Sear
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: b29f9064740eccb5116c5cae119ed2bd3c00c2d7b49e68cf2e657eae9d869476
 
@@ -46,27 +46,17 @@ Description signature: b29f9064740eccb5116c5cae119ed2bd3c00c2d7b49e68cf2e657eae9
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Sear Primary Damage
+### Sear Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Sear Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Brand launches a fireball that deals magic damage to the first enemy hit. If the target is Ablaze, they will be Stunned for seconds.
+All damage parts come from the patch data.
 
 ## W - Pillar of Flame
 
@@ -93,7 +83,7 @@ All damage parts come from the patch data.
 
 ## E - Conflagration
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 72a72ea0e54100252d977815fd2865faac2300273153d4f06b461bcf67edcf9d
 
@@ -102,27 +92,17 @@ Description signature: 72a72ea0e54100252d977815fd2865faac2300273153d4f06b461bcf6
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Conflagration Primary Damage
+### Conflagration Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Conflagration Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Brand conjures a powerful blast at his target, dealing magic damage to surrounding units. If the target is Ablaze, the spread range is doubled.
+All damage parts come from the patch data.
 
 ## R - Pyroclasm
 

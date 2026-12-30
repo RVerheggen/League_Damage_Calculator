@@ -27,7 +27,7 @@ It only restores health or mana.
 
 ## Q - Arcanopulse
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: db944d45ec7ffc26dec03c11bfb3303979e6a54c3fe41f35a25370c2ef640b53
 
@@ -36,27 +36,17 @@ Description signature: db944d45ec7ffc26dec03c11bfb3303979e6a54c3fe41f35a25370c2e
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Arcanopulse Primary Damage
+### Arcanopulse Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Arcanopulse Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Begin Charging: Xerath begins charging an arcane beam, Slowing himself gradually up to 50%. Release: Xerath fires the beam, dealing magic damage. The range increases with time charged.
+All damage parts come from the patch data.
 
 ## W - Eye of Destruction
 
@@ -83,7 +73,7 @@ All damage parts come from the patch data.
 
 ## E - Shocking Orb
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: c22efc69d9ad05fb85386cc4d9a1ce50f9335984d4a3f111bf695e0da380db89
 
@@ -92,27 +82,17 @@ Description signature: c22efc69d9ad05fb85386cc4d9a1ce50f9335984d4a3f111bf695e0da
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Shocking Orb Primary Damage
+### Shocking Orb Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Shocking Orb Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Xerath fires an orb of raw magic, Stunning the first enemy hit for up to seconds based on distance travelled, and dealing magic damage.
+All damage parts come from the patch data.
 
 ## R - Rite of the Arcane
 

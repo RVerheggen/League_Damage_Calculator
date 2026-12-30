@@ -27,7 +27,7 @@ All values come from the patch data.
 
 ## Q - Ritual Nails
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 75e897b37aaa55110a033e37d38d2c787d73cb473053a24aa2df34f3d119d8af
 
@@ -36,7 +36,7 @@ Description signature: 75e897b37aaa55110a033e37d38d2c787d73cb473053a24aa2df34f3d
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Every hit of this ability can be chosen. Not included yet: Consuming Soul Nails is not included.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. All values come from the patch data.
 
 ### Ritual Nails Damage
 
@@ -44,23 +44,23 @@ Every hit of this ability can be chosen. Not included yet: Consuming Soul Nails 
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: Every hit of this ability can be chosen.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
 All damage parts come from the patch data.
 
-### Ritual Nails Other Effects
+### Soul Nails
 
-- Relevance: attacker
-- Disposition: custom
-- Coverage: unsupported
-- Template or handler: champion:805:Q:review-required
-- Reason: Not included yet: Consuming Soul Nails is not included.
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: mark-and-consume
+- Reason: All values come from the patch data.
 
-Consuming Soul Nails is not included.
+25 / 27.5 / 30 / 32.5 / 35% AP + 15 / 22 / 29 / 36 / 43 per nail, and more for two or three nails
 
 ## W - Soul Ignition
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 5df35275e26c40b16b7981fde14173ec075fd0efcced382371d148840dd9fa4e
 
@@ -69,31 +69,31 @@ Description signature: 5df35275e26c40b16b7981fde14173ec075fd0efcced382371d148840
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the timed-stat-modifier family, but a complete reviewed binding has not been compiled yet.
+All values come from the patch data. The rest only costs and restores his own health.
 
-### Soul Ignition Primary Damage
+### Soul Ignition Attack speed
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
 - Coverage: modeled
-- Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
-
-The structured primary CommunityDragon calculation is executable.
-
-### Soul Ignition Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
 - Template or handler: timed-stat-modifier
-- Reason: The full patch description is retained and assigned to the timed-stat-modifier family, but a complete reviewed binding has not been compiled yet.
+- Reason: All values come from the patch data.
 
-Locke ignites his own soul, gaining Attack Speed and Move Speed that decays over seconds. For seconds, he suffers % current Health true damage per second but Heals back the last damage taken, and an additional Health based on missing Health and time passed, up to a maximum of Health remaining. Can be Recast to end early.
+40% to 70% by level
+
+### Soul Ignition
+
+- Relevance: neither
+- Disposition: out-of-scope
+- Coverage: out-of-scope
+- Template or handler: none
+- Reason: This does not change the damage of a combo.
+
+The rest only costs and restores his own health.
 
 ## E - Ashen Pursuit
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: c713d7d6d24602d5a3c40f134b85579e1e9e02ed735ac3b7b61757de0d78c04f
 
@@ -102,7 +102,7 @@ Description signature: c713d7d6d24602d5a3c40f134b85579e1e9e02ed735ac3b7b61757de0
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Every hit of this ability can be chosen. Not included yet: Consuming Soul Nails is not included. Also open: the exact moment of the empowered attack, cooldown changes.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. All values come from the patch data. The bonus for a kill only counts once the target is dead.
 
 ### Ashen Pursuit Damage
 
@@ -110,23 +110,33 @@ Every hit of this ability can be chosen. Not included yet: Consuming Soul Nails 
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: Every hit of this ability can be chosen.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
 All damage parts come from the patch data.
 
-### Ashen Pursuit Other Effects
+### Ashen Pursuit - Dash
 
-- Relevance: attacker
-- Disposition: custom
-- Coverage: unsupported
-- Template or handler: champion:805:E:review-required
-- Reason: Not included yet: Consuming Soul Nails is not included. Also open: the exact moment of the empowered attack, cooldown changes.
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: limited-attack-state
+- Reason: All values come from the patch data.
 
-Consuming Soul Nails is not included. Also open: the exact moment of the empowered attack, cooldown changes.
+40 / 60 / 80 / 100 / 120 + 40% AP
+
+### Ashen Pursuit
+
+- Relevance: neither
+- Disposition: out-of-scope
+- Coverage: out-of-scope
+- Template or handler: none
+- Reason: This does not change the damage of a combo.
+
+The bonus for a kill only counts once the target is dead.
 
 ## R - Purgatory
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: e6b4f7820ad00e00f5607487a75834cee67b5aa5fb3a1509c4d8dd9c632de688
 
@@ -135,24 +145,24 @@ Description signature: e6b4f7820ad00e00f5607487a75834cee67b5aa5fb3a1509c4d8dd9c6
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. All values come from the patch data.
 
-### Purgatory Primary Damage
+### Purgatory Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Purgatory Remaining Combat Behavior
+### Purgatory - Finisher
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: stacking-proc
-- Reason: The full patch description is retained and assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: on-hit
+- Reason: All values come from the patch data.
 
-Locke throws a binding artifact to a location, dealing magic damage and Slowing enemies in the area by %, decaying over seconds. The artifact marks enemies hit for seconds, sealing away marked enemy champions brought below , and resetting the duration of the mark on other affected champions. After the duration ends, if at least one champion was sealed, the artifact lands on the ground. Locke can pick up the artifact to permanently increase its execution threshold by %, and refund % of his total Cooldown, for each champion sealed.
+kills below (10 / 11 / 12 / 13 / 14% + 0.5% per stack) target max health

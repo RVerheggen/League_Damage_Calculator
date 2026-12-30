@@ -27,7 +27,7 @@ Set "Hits a vital" on a combo step. All values come from the patch data.
 
 ## Q - Lunge
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 7fb476c8a0f39e1b09690de8568e946459739f21813a2edffbafc11f4c0589e9
 
@@ -36,31 +36,31 @@ Description signature: 7fb476c8a0f39e1b09690de8568e946459739f21813a2edffbafc11f4
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the cooldown-modifier family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. All values come from the patch data.
 
-### Lunge Primary Damage
+### Lunge Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Lunge Remaining Combat Behavior
+### Lunge Cooldown
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
+- Coverage: modeled
 - Template or handler: cooldown-modifier
-- Reason: The full patch description is retained and assigned to the cooldown-modifier family, but a complete reviewed binding has not been compiled yet.
+- Reason: All values come from the patch data.
 
-Fiora lunges in a direction and stabs the closest enemy, ward, or structure, dealing physical damage. The strike will prioritize Vitals and enemies it will kill. If Fiora strikes an enemy, this Ability's Cooldown is reduced by %.
+Q is ready sooner after a hit
 
 ## W - Riposte
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: da5cc844897b4442821ab1ab41210bdbf67bd30075f1e43b7ab0449c660ea934
 
@@ -69,27 +69,37 @@ Description signature: da5cc844897b4442821ab1ab41210bdbf67bd30075f1e43b7ab0449c6
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the timed-stat-modifier family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. Set "Riposte" on the champion. All values come from the patch data. Set "Riposte Hit" on the champion. All values come from the patch data.
 
-### Riposte Primary Damage
+### Riposte Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Riposte Remaining Combat Behavior
+### Riposte Protection
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: timed-stat-modifier
-- Reason: The full patch description is retained and assigned to the timed-stat-modifier family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: conditional-amplifier
+- Reason: Set "Riposte" on the champion. All values come from the patch data.
 
-Fiora parries all incoming damage, disables, and negative effects for seconds, then stabs. The stab deals magic damage to the first champion hit and Slows Move Speed by % and Attack Speed by % for seconds. If Fiora parries an Immobilizing effect, the stabbed enemy is Stunned rather than Slowed.
+takes no damage for 0.75 seconds
+
+### Riposte Attack speed
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: Set "Riposte Hit" on the champion. All values come from the patch data.
+
+-25%
 
 ## E - Bladework
 

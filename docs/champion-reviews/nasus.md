@@ -27,7 +27,7 @@ It only restores health or mana.
 
 ## Q - Siphoning Strike
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 6478f9fa80a16a16e28e7146faf520c25606a9086702852d5b57b32ef68802bc
 
@@ -36,27 +36,17 @@ Description signature: 6478f9fa80a16a16e28e7146faf520c25606a9086702852d5b57b32ef
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet.
+All values come from the patch data.
 
-### Siphoning Strike Primary Damage
+### Siphoning Strike
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
 - Coverage: modeled
-- Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Template or handler: limited-attack-state
+- Reason: All values come from the patch data.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Siphoning Strike Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: timed-on-hit
-- Reason: The full patch description is retained and assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet.
-
-Nasus' next Attack deals physical damage. Killing an enemy with this Attack permanently increases its damage by , increased to against champions, large minions and large jungle monsters.
+30 / 50 / 70 / 90 / 110 + number of stacks + (critical strike multiplier - 1) x 30 / 50 / 70 / 90 / 110
 
 ## W - Wither
 
@@ -83,7 +73,7 @@ Nasus ages a champion, Slowing them by %, increasing to % over seconds. Their At
 
 ## E - Spirit Fire
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 2faf081b8647e76a17745a78e1bbc3826f83d824cf24f8b12ad8a66e5514cf42
 
@@ -92,7 +82,7 @@ Description signature: 2faf081b8647e76a17745a78e1bbc3826f83d824cf24f8b12ad8a66e5
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Every hit of this ability can be chosen. Not included yet: Also open: changes to armor or magic resist.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. All values come from the patch data.
 
 ### Spirit Fire Damage
 
@@ -100,23 +90,23 @@ Every hit of this ability can be chosen. Not included yet: Also open: changes to
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: Every hit of this ability can be chosen.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
 All damage parts come from the patch data.
 
-### Spirit Fire Other Effects
+### Spirit Fire Armor Reduction
 
-- Relevance: attacker
-- Disposition: custom
-- Coverage: unsupported
-- Template or handler: champion:75:E:review-required
-- Reason: Not included yet: Also open: changes to armor or magic resist.
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: resistance-modifier
+- Reason: All values come from the patch data.
 
-Also open: changes to armor or magic resist.
+30 / 35 / 40 / 45 / 50%
 
 ## R - Fury of the Sands
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: fa38a2a78a0f01e997185c3c32d2e1c019590c37e47c886eeebd5cdf24ff766e
 
@@ -125,7 +115,7 @@ Description signature: fa38a2a78a0f01e997185c3c32d2e1c019590c37e47c886eeebd5cdf2
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Every hit of this ability can be chosen. Not included yet: Also open: changes to armor or magic resist, cooldown changes.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. All values come from the patch data. Set "Fury of the Sands" on the champion. All values come from the patch data.
 
 ### Fury of the Sands Damage
 
@@ -133,16 +123,66 @@ Every hit of this ability can be chosen. Not included yet: Also open: changes to
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: Every hit of this ability can be chosen.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
 All damage parts come from the patch data.
 
-### Fury of the Sands Other Effects
+### Fury of the Sands Active
 
-- Relevance: attacker
-- Disposition: custom
-- Coverage: unsupported
-- Template or handler: champion:75:R:review-required
-- Reason: Not included yet: Also open: changes to armor or magic resist, cooldown changes.
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: limited-attack-state
+- Reason: All values come from the patch data.
 
-Also open: changes to armor or magic resist, cooldown changes.
+the shorter Siphoning Strike cooldown and the extra health
+
+### Fury of the Sands Cooldown
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: cooldown-modifier
+- Reason: All values come from the patch data.
+
+Q is ready 50% of the cooldown sooner
+
+### Fury of the Sands Max health
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: All values come from the patch data.
+
+300 / 450 / 600 / 750 / 900
+
+### Fury of the Sands Max health
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: Set "Fury of the Sands" on the champion. All values come from the patch data.
+
+300 / 450 / 600 / 750 / 900
+
+### Fury of the Sands Armor
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: Set "Fury of the Sands" on the champion. All values come from the patch data.
+
+40 / 55 / 70 / 85 / 100
+
+### Fury of the Sands Magic resist
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: Set "Fury of the Sands" on the champion. All values come from the patch data.
+
+40 / 55 / 70 / 85 / 100

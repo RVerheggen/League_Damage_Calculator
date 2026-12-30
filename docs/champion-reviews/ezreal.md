@@ -27,7 +27,7 @@ All values come from the patch data.
 
 ## Q - Mystic Shot
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: e7d4a9938bd8cbcc428fbc297fb11a1914c3b7826dd539f67ce230f53a809b21
 
@@ -36,31 +36,31 @@ Description signature: e7d4a9938bd8cbcc428fbc297fb11a1914c3b7826dd539f67ce230f53
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the cooldown-modifier family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. All values come from the patch data.
 
-### Mystic Shot Primary Damage
+### Mystic Shot Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Mystic Shot Remaining Combat Behavior
+### Mystic Shot Cooldown
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
+- Coverage: modeled
 - Template or handler: cooldown-modifier
-- Reason: The full patch description is retained and assigned to the cooldown-modifier family, but a complete reviewed binding has not been compiled yet.
+- Reason: All values come from the patch data.
 
-Ezreal fires a bolt of energy, dealing physical damage to the first enemy hit and reducing his Ability Cooldowns by seconds.
+Q, W, E, R are ready 1.5 seconds sooner
 
 ## W - Essence Flux
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: c2b5fc02c4a1754539a25dd4908bb4e1aba441e0e14ff46b9530afeaea0fcc7f
 
@@ -69,31 +69,21 @@ Description signature: c2b5fc02c4a1754539a25dd4908bb4e1aba441e0e14ff46b9530afeae
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
+All values come from the patch data.
 
-### Essence Flux Primary Damage
+### Essence Flux
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
 - Coverage: modeled
-- Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Template or handler: limited-attack-state
+- Reason: All values come from the patch data.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Essence Flux Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: stacking-proc
-- Reason: The full patch description is retained and assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
-
-Ezreal fires a magical orb that sticks to the first champion, structure, or epic jungle monster hit for seconds. If Ezreal hits that target with an Attack or Ability, it detonates, dealing magic damage. Detonating with an Ability refunds the Mana cost of that Ability plus Mana.
+80 / 135 / 190 / 245 / 300 + 115% bonus AD + 100% AP
 
 ## E - Arcane Shift
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 1855a42f0368406ba3206a9f9c0ee85db44ca6ba6fe3ac70ec9e147cae5d0d44
 
@@ -102,31 +92,21 @@ Description signature: 1855a42f0368406ba3206a9f9c0ee85db44ca6ba6fe3ac70ec9e147ca
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Arcane Shift Primary Damage
+### Arcane Shift Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Arcane Shift Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Ezreal teleports then fires a bolt at the nearest enemy, dealing magic damage. The bolt prioritizes enemies affected by Essence Flux.
+All damage parts come from the patch data.
 
 ## R - Trueshot Barrage
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: d25caa498f98a867115b0db2b60f0e5b2b5a4f6d8b213b9febf8802be993a82d
 
@@ -135,24 +115,14 @@ Description signature: d25caa498f98a867115b0db2b60f0e5b2b5a4f6d8b213b9febf8802be
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Trueshot Barrage Primary Damage
+### Trueshot Barrage Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Trueshot Barrage Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: conditional-amplifier
-- Reason: The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
-
-Ezreal fires a massive energy arc that deals magic damage. Damage to minions and non-epic jungle monsters is reduced to magic damage.
+All damage parts come from the patch data.

@@ -1,5 +1,6 @@
 "use client";
 
+import { Fragment } from "react";
 import { ExclamationTriangleIcon } from "@heroicons/react/16/solid";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
@@ -52,6 +53,7 @@ function TriggerNode({ trigger, depth = 0 }: { trigger: StepTrigger; depth?: num
 export function ResultsPanel({ result, error }: { result: SimulationResult | null; error?: string | null }) {
   if (error) return <Alert variant="destructive"><ExclamationTriangleIcon /><AlertTitle>Calculation Paused</AlertTitle><AlertDescription>{error}</AlertDescription></Alert>;
   if (!result) return <section className="panel grid min-h-40 place-items-center p-4 text-sm text-muted-foreground">Loading the selected champions...</section>;
+  const kill = result.steps.findIndex((step) => step.id === result.lethalStepId);
   return (
     <section className="panel p-4 sm:p-5">
       <h2 className="panel-title">Full breakdown</h2>
@@ -61,8 +63,10 @@ export function ResultsPanel({ result, error }: { result: SimulationResult | nul
       )}
       <div className="mt-4"><BreakdownTable before={result.totals.preMitigation} after={result.totals.postMitigation} /></div>
           <Accordion className="mt-4 border-t border-border">
-            {result.steps.map((step) => (
-              <AccordionItem key={step.id} value={step.id} className="border-border">
+            {result.steps.map((step, index) => (
+              <Fragment key={step.id}>
+              {kill >= 0 && index === kill + 1 && <h3 className="border-b border-border pt-5 pb-2 text-sm font-medium text-muted-foreground">After the kill</h3>}
+              <AccordionItem value={step.id} className="border-border">
                 <AccordionTrigger className="hover:no-underline">
                   <div className="grid w-full grid-cols-[3.5rem_minmax(0,1fr)_auto] items-center gap-2 pr-3">
                     <span className="text-left font-normal text-muted-foreground">{step.timestamp.toFixed(2)}s</span>
@@ -82,6 +86,7 @@ export function ResultsPanel({ result, error }: { result: SimulationResult | nul
                   {step.warnings.map((warning) => <p key={warning} className="text-sm text-warning">{warning}</p>)}
                 </AccordionContent>
               </AccordionItem>
+              </Fragment>
             ))}
           </Accordion>
     </section>

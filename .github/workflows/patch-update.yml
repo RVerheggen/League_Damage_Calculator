@@ -1,0 +1,57 @@
+name: Pick up new League patches
+
+on:
+  schedule:
+    - cron: "23 7 * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: patch-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v6
+        with:
+          ref: main
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Look for a new patch
+        id: look
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node --experimental-strip-types scripts/patch-job.ts look
+
+      - name: Install dependencies
+        if: steps.look.outputs.patch
+        run: npm ci
+
+      - name: Sync the game data
+        if: steps.look.outputs.patch
+        shell: bash
+        run: npm run data:sync 2>&1 | tee "$RUNNER_TEMP/patch-sync.log"
+
+      - name: Run the checks
+        if: steps.look.outputs.patch
+        run: node --experimental-strip-types scripts/patch-job.ts check
+
+      - name: Open or update the pull request
+        if: steps.look.outputs.patch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node --experimental-strip-types scripts/patch-job.ts publish

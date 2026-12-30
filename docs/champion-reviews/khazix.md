@@ -50,7 +50,7 @@ All damage parts come from the patch data.
 
 ## W - Void Spike
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 5b4685e7e3dfd258cef55eeb3ed03f100909125a2ae7b4e03bdd7a69426e5921
 
@@ -59,31 +59,21 @@ Description signature: 5b4685e7e3dfd258cef55eeb3ed03f100909125a2ae7b4e03bdd7a694
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Void Spike Primary Damage
+### Void Spike Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Void Spike Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Kha'Zix fires a spike dealing physical damage to the first enemy hit in a small area. If Kha'Zix is inside the area, he restores Health
+All damage parts come from the patch data.
 
 ## E - Leap
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 935eef7a055ff60e19ee351324cfe6ab0fc37e7633de0d60630c14684fd9a90b
 
@@ -92,27 +82,17 @@ Description signature: 935eef7a055ff60e19ee351324cfe6ab0fc37e7633de0d60630c14684
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Leap Primary Damage
+### Leap Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Leap Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Kha'Zix leaps, dealing physical damage upon landing.
+All damage parts come from the patch data.
 
 ## R - Void Assault
 

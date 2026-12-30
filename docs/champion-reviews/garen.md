@@ -103,7 +103,7 @@ number of resists
 
 ## E - Judgment
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: e7dd87a4eeb373c7e80cab93c49442af2960a588448e7ba3c451521cc6e1561d
 
@@ -112,7 +112,7 @@ Description signature: e7dd87a4eeb373c7e80cab93c49442af2960a588448e7ba3c451521cc
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Every hit of this ability can be chosen. Not included yet: Extra spins from attack speed and critical strikes are not included. Also open: changes to armor or magic resist.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. All values come from the patch data.
 
 ### Judgment Damage
 
@@ -120,19 +120,19 @@ Every hit of this ability can be chosen. Not included yet: Extra spins from atta
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: Every hit of this ability can be chosen.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
 All damage parts come from the patch data.
 
-### Judgment Other Effects
+### Judgment Armor Reduction
 
-- Relevance: attacker
-- Disposition: custom
-- Coverage: unsupported
-- Template or handler: champion:86:E:review-required
-- Reason: Not included yet: Extra spins from attack speed and critical strikes are not included. Also open: changes to armor or magic resist.
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: resistance-modifier
+- Reason: All values come from the patch data.
 
-Extra spins from attack speed and critical strikes are not included. Also open: changes to armor or magic resist.
+25%
 
 ## R - Demacian Justice
 

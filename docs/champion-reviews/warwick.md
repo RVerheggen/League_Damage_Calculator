@@ -27,7 +27,7 @@ All values come from the patch data.
 
 ## Q - Jaws of the Beast
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: c0b87a16c4fd300457714803b0870a9d54faab689386c2db5d911b637d174f9b
 
@@ -36,27 +36,17 @@ Description signature: c0b87a16c4fd300457714803b0870a9d54faab689386c2db5d911b637
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Jaws of the Beast Primary Damage
+### Jaws of the Beast Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Jaws of the Beast Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Tap: Warwick lunges forward and bites, dealing plus % max Health magic damage and healing for % of the damage dealt. Hold: Warwick lunges and clamps his jaws on the target, leaping behind them. While clamped, Warwick follows all movement of the target. After releasing his hold, he does the same damage and healing.
+All damage parts come from the patch data.
 
 ## W - Blood Hunt
 
@@ -106,7 +96,7 @@ Set "Primal Howl" on the champion. All values come from the patch data.
 
 ## R - Infinite Duress
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 29767383900ef3e9aa904d9213d82e30764b07674fc26cee702c1163403cf043
 
@@ -115,24 +105,14 @@ Description signature: 29767383900ef3e9aa904d9213d82e30764b07674fc26cee702c11634
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Infinite Duress Primary Damage
+### Infinite Duress Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Infinite Duress Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Warwick leaps a huge distance that scales with his Move Speed, Suppressing the first champion he collides with while he channels for seconds. He attacks that champion 3 times over the duration, dealing magic damage. Warwick heals for 100% of all damage dealt during the channel.
+All damage parts come from the patch data.

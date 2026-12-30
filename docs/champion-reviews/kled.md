@@ -146,7 +146,7 @@ All damage parts come from the patch data.
 
 ## R - Chaaaaaaaarge!!!
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 8ecc67b4f70ff22f2f2ee3ecfacdb65c57a43d3574f7d0376ef0294f9a3bac90
 
@@ -155,7 +155,7 @@ Description signature: 8ecc67b4f70ff22f2f2ee3ecfacdb65c57a43d3574f7d0376ef0294f9
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Every hit of this ability can be chosen. Not included yet: Also open: the shield.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. Set "Chaaaaaaaarge!!!" on the champion. All values come from the patch data.
 
 ### Chaaaaaaaarge!!! Damage
 
@@ -163,16 +163,16 @@ Every hit of this ability can be chosen. Not included yet: Also open: the shield
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: Every hit of this ability can be chosen.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
 All damage parts come from the patch data.
 
-### Chaaaaaaaarge!!! Other Effects
+### Chaaaaaaaarge!!! Shield
 
-- Relevance: attacker
-- Disposition: custom
-- Coverage: unsupported
-- Template or handler: champion:240:R:review-required
-- Reason: Not included yet: Also open: the shield.
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: shield-with-lockout
+- Reason: Set "Chaaaaaaaarge!!!" on the champion. All values come from the patch data.
 
-Also open: the shield.
+200 / 300 / 400 / 500 / 600 + 300% bonus AD

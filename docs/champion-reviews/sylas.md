@@ -50,7 +50,7 @@ All damage parts come from the patch data.
 
 ## W - Kingslayer
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 174949c9b0ab4bf21da000566b44b0a295a4366b5eea7a54cfaa8aa78215574e
 
@@ -59,31 +59,21 @@ Description signature: 174949c9b0ab4bf21da000566b44b0a295a4366b5eea7a54cfaa8aa78
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Kingslayer Primary Damage
+### Kingslayer Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Kingslayer Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Sylas lunges at an enemy with magical force dealing magic damage. Against champions, Sylas restores between and Health based on his missing Health (max healing at or below % Health).
+All damage parts come from the patch data.
 
 ## E - Abscond / Abduct
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: f63e237465ac8c9d4a8bc01caa2903f432c3079d03fafe69bb56b0aba7fc1c2d
 
@@ -92,27 +82,17 @@ Description signature: f63e237465ac8c9d4a8bc01caa2903f432c3079d03fafe69bb56b0aba
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Abscond / Abduct Primary Damage
+### Abscond / Abduct Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Abscond / Abduct Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Sylas quickly dashes, and prepares a Recast for 3.5 seconds. Recast: Sylas throws his chains, pulling himself to the first enemy hit, dealing magic damage, and Knocking Up for seconds.
+All damage parts come from the patch data.
 
 ## R - Hijack
 

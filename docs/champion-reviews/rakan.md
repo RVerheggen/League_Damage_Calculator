@@ -27,7 +27,7 @@ Set "Fey Feathers ready" on the champion. All values come from the patch data.
 
 ## Q - Gleaming Quill
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 50f7ca6812b44e3c53d65844d6cc3a36afdd3b10158d61905ff2cccb7d84566b
 
@@ -36,31 +36,21 @@ Description signature: 50f7ca6812b44e3c53d65844d6cc3a36afdd3b10158d61905ff2cccb7
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the scheduled-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Gleaming Quill Primary Damage
+### Gleaming Quill Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Gleaming Quill Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: scheduled-damage
-- Reason: The full patch description is retained and assigned to the scheduled-damage family, but a complete reviewed binding has not been compiled yet.
-
-Rakan flings a magical feather that deals magic damage to the first enemy hit. If the feather hits a champion or epic jungle monster, Rakan restores Health to himself and nearby allies after seconds or when he touches an allied champion.
+All damage parts come from the patch data.
 
 ## W - Grand Entrance
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 7970619378a64a3a2b0fa820a833e52895020751ce1c0ae3de3f1913d6618f91
 
@@ -69,27 +59,17 @@ Description signature: 7970619378a64a3a2b0fa820a833e52895020751ce1c0ae3de3f1913d
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Grand Entrance Primary Damage
+### Grand Entrance Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Grand Entrance Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Rakan dashes, then spirals into the air, Knocking Up for second and dealing magic damage.
+All damage parts come from the patch data.
 
 ## E - Battle Dance
 
@@ -116,7 +96,7 @@ It can only shield an ally.
 
 ## R - The Quickness
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 3ca828a874400e1a4946815f87a3c5f495508b06d2b850a4c429bac51f809ae8
 
@@ -125,24 +105,14 @@ Description signature: 3ca828a874400e1a4946815f87a3c5f495508b06d2b850a4c429bac51
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### The Quickness Primary Damage
+### The Quickness Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### The Quickness Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Rakan gains % Move Speed for seconds. Rakan deals magic damage and Charms enemies for second(s) the first time he touches them. The first champion touched grants Rakan % decaying Move Speed.
+All damage parts come from the patch data.

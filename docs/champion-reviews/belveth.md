@@ -46,27 +46,27 @@ Description signature: 0552469c361dbaa08e2baf6c64fa93142a5fec720460a60855e3a2c3e
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the timed-stat-modifier family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: The separate cooldown of each direction and the on-hit effects at reduced strength are not included. It is not certain whether it can critically strike.
 
-### Void Surge Primary Damage
+### Void Surge Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Void Surge Remaining Combat Behavior
+### Void Surge Other Effects
 
 - Relevance: attacker
-- Disposition: template
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: timed-stat-modifier
-- Reason: The full patch description is retained and assigned to the timed-stat-modifier family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:200:Q:review-required
+- Reason: Not included yet: The separate cooldown of each direction and the on-hit effects at reduced strength are not included. It is not certain whether it can critically strike.
 
-Bel'Veth dashes, dealing physical damage to enemies she passes through. Each direction has an unique Cooldown of seconds that scales down based on her Attack Speed.
+The separate cooldown of each direction and the on-hit effects at reduced strength are not included. It is not certain whether it can critically strike.
 
 ## W - Above and Below
 
@@ -79,31 +79,31 @@ Description signature: 5345d8fd1df311425907bbccec11e1ca5f250dfbd49e14a2f4b6a9235
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the cooldown-modifier family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: It makes one direction of Void Surge ready again. The separate cooldowns of those directions are not included.
 
-### Above and Below Primary Damage
+### Above and Below Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Above and Below Remaining Combat Behavior
+### Above and Below Other Effects
 
 - Relevance: attacker
-- Disposition: template
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: cooldown-modifier
-- Reason: The full patch description is retained and assigned to the cooldown-modifier family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:200:W:review-required
+- Reason: Not included yet: It makes one direction of Void Surge ready again. The separate cooldowns of those directions are not included.
 
-Bel'Veth slams her tail, dealing magic damage, Knocking Up foes for seconds, and Slowing them by % for seconds. If a champion is hit, this refreshes the Cooldown of Void Surge in that direction.
+It makes one direction of Void Surge ready again. The separate cooldowns of those directions are not included.
 
 ## E - Royal Maelstrom
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: b8d6429a16e252fbfa3ed51f96e6776297d7a2862fb11cbefc494c8876d66431
 
@@ -112,7 +112,7 @@ Description signature: b8d6429a16e252fbfa3ed51f96e6776297d7a2862fb11cbefc494c887
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Every hit of this ability can be chosen. Not included yet: Also open: attack speed or attack damage gained, on-hit effects at reduced strength.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. Set "Royal Maelstrom" on the champion. All values come from the patch data.
 
 ### Royal Maelstrom Damage
 
@@ -120,23 +120,23 @@ Every hit of this ability can be chosen. Not included yet: Also open: attack spe
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: Every hit of this ability can be chosen.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
 All damage parts come from the patch data.
 
-### Royal Maelstrom Other Effects
+### Royal Maelstrom
 
-- Relevance: attacker
-- Disposition: custom
-- Coverage: unsupported
-- Template or handler: champion:200:E:review-required
-- Reason: Not included yet: Also open: attack speed or attack damage gained, on-hit effects at reduced strength.
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: conditional-amplifier
+- Reason: Set "Royal Maelstrom" on the champion. All values come from the patch data.
 
-Also open: attack speed or attack damage gained, on-hit effects at reduced strength.
+20 / 30 / 40 / 50 / 60% less damage
 
 ## R - Endless Banquet
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 641c51b04eb5a908d6cbd9bc83681f9484a13c16b98a92e1302766d2f4188ffe
 
@@ -145,7 +145,7 @@ Description signature: 641c51b04eb5a908d6cbd9bc83681f9484a13c16b98a92e1302766d2f
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Every hit of this ability can be chosen. Not included yet: The true damage on every attack is not included. Also open: its passive part, attack speed or attack damage gained.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. All values come from the patch data. Set "True Form" on the champion. All values come from the patch data.
 
 ### Endless Banquet Damage
 
@@ -153,16 +153,56 @@ Every hit of this ability can be chosen. Not included yet: The true damage on ev
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: Every hit of this ability can be chosen.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
 All damage parts come from the patch data.
 
-### Endless Banquet Other Effects
+### Endless Banquet
 
-- Relevance: attacker
-- Disposition: custom
-- Coverage: unsupported
-- Template or handler: champion:200:R:review-required
-- Reason: Not included yet: The true damage on every attack is not included. Also open: its passive part, attack speed or attack damage gained.
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: stacking-proc
+- Reason: All values come from the patch data.
 
-The true damage on every attack is not included. Also open: its passive part, attack speed or attack damage gained.
+2 / 4 / 6 / 8 / 10 + 3% bonus AD true damage for every earlier hit on the target
+
+### Endless Banquet - True Form Max health
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: Set "True Form" on the champion. All values come from the patch data.
+
+100 / 250 / 400 / 550 / 700 + 150% bonus AD + 150% AP
+
+### Endless Banquet - True Form Attack speed
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: Set "True Form" on the champion. All values come from the patch data.
+
+6 / 13 / 20 / 27 / 34%
+
+### Endless Banquet - True Form Cast Max health
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: All values come from the patch data.
+
+100 / 250 / 400 / 550 / 700 + 150% bonus AD + 150% AP
+
+### Endless Banquet - True Form Cast Attack speed
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: All values come from the patch data.
+
+6 / 13 / 20 / 27 / 34%

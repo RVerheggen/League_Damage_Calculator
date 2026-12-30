@@ -60,7 +60,7 @@ All damage parts come from the patch data.
 
 ## W - Sanguine Pool
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: a99507feba12f6fec69c091271059ec50b014e517e41933a1e715868a103b1e7
 
@@ -69,27 +69,17 @@ Description signature: a99507feba12f6fec69c091271059ec50b014e517e41933a1e715868a
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Sanguine Pool Primary Damage
+### Sanguine Pool Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Sanguine Pool Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Vladimir sinks into a pool of blood for 2 seconds, gaining % decaying Move Speed for second and becoming Untargetable and Ghosted while Slowing enemies in the pool by %. Vladimir deals magic damage and restores Health per enemy over the duration.
+All damage parts come from the patch data.
 
 ## E - Tides of Blood
 
@@ -125,24 +115,34 @@ Description signature: 025ec63332193ac9fa33d240ee4a80480b2ce64dfdc73f32e9ddfe0f4
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
+All values come from the patch data. Not included yet: It is not certain whether its own damage at the end is raised as well. It is counted without.
 
-### Hemoplague Primary Damage
+### Hemoplague
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
 - Coverage: modeled
-- Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
-
-The structured primary CommunityDragon calculation is executable.
-
-### Hemoplague Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
 - Template or handler: conditional-amplifier
-- Reason: The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
+- Reason: All values come from the patch data.
 
-Vladimir creates a virulent plague, causing its victims to take % increased damage from all sources for seconds. After it expires, Vladimir deals magic damage to all infected targets. Vladimir restores Health if he hits a champion, and restores an additional Health for each champion beyond the first.
+10% extra damage
+
+### Hemoplague
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: scheduled-damage
+- Reason: All values come from the patch data.
+
+150 / 250 / 350 / 0 / 0 + 70% AP after 4 / 4 / 4 / 0 / 0 seconds
+
+### Hemoplague Other Effects
+
+- Relevance: both
+- Disposition: custom
+- Coverage: unsupported
+- Template or handler: champion:8:R:review-required
+- Reason: Not included yet: It is not certain whether its own damage at the end is raised as well. It is counted without.
+
+It is not certain whether its own damage at the end is raised as well. It is counted without.

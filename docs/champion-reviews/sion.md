@@ -50,7 +50,7 @@ All damage parts come from the patch data.
 
 ## W - Soul Furnace
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: c326f4e557c4ba342d4b6e61526233e0035e12e86f436eb422c6c3b943d9c186
 
@@ -59,7 +59,7 @@ Description signature: c326f4e557c4ba342d4b6e61526233e0035e12e86f436eb422c6c3b94
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Every hit of this ability can be chosen. Not included yet: Also open: its passive part, the shield.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. All values come from the patch data. Set "Soul Furnace" on the champion. All values come from the patch data.
 
 ### Soul Furnace Damage
 
@@ -67,19 +67,29 @@ Every hit of this ability can be chosen. Not included yet: Also open: its passiv
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: Every hit of this ability can be chosen.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
 All damage parts come from the patch data.
 
-### Soul Furnace Other Effects
+### Soul Furnace Max health
 
-- Relevance: attacker
-- Disposition: custom
-- Coverage: unsupported
-- Template or handler: champion:14:W:review-required
-- Reason: Not included yet: Also open: its passive part, the shield.
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: All values come from the patch data.
 
-Also open: its passive part, the shield.
+number of stacks
+
+### Soul Furnace Shield
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: shield-with-lockout
+- Reason: Set "Soul Furnace" on the champion. All values come from the patch data.
+
+60 / 75 / 90 / 105 / 120 + 40% AP + 8 / 10 / 12 / 14 / 16% total health
 
 ## E - Roar of the Slayer
 
@@ -92,27 +102,37 @@ Description signature: 18b4e95f889633341add78089312db5bca0c31e5d13f40bcc532da296
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the resistance-modifier family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: It is not certain whether the lower resistance already counts for this hit. It counts after it. All values come from the patch data.
 
-### Roar of the Slayer Primary Damage
+### Roar of the Slayer Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Roar of the Slayer Remaining Combat Behavior
+### Roar of the Slayer Other Effects
 
 - Relevance: attacker
-- Disposition: template
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: resistance-modifier
-- Reason: The full patch description is retained and assigned to the resistance-modifier family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:14:E:review-required
+- Reason: Not included yet: It is not certain whether the lower resistance already counts for this hit. It counts after it.
 
-Sion fires a shockwave, dealing magic damage, Slowing them by % for seconds and removing % Armor for seconds. Non-champions hit are Knocked Back. Enemies hit by a Knocked Back unit take the same damage and effects.
+It is not certain whether the lower resistance already counts for this hit. It counts after it.
+
+### Roar of the Slayer Armor Reduction
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: resistance-modifier
+- Reason: All values come from the patch data.
+
+25%
 
 ## R - Unstoppable Onslaught
 

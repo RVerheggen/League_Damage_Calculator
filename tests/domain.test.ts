@@ -217,6 +217,8 @@ test("simulation separates mitigation, shields, health loss, and lethal stopping
   assert.equal(result.steps[0].healthDamage, 150);
   assert.equal(result.lethalStepId, "two");
   assert.equal(result.steps.length, 2);
+  scenario.settings.continueAfterLethal = true;
+  assert.equal(simulate(scenario, new Map([[1, attacker], [2, target]]), new Map<number, ItemDefinition>(), new Map<number, RuneDefinition>()).steps.length, 3);
 });
 
 test("deterministic misses do not advance attack triggers or deal damage", () => {
@@ -387,12 +389,12 @@ test("Power Fist cooldown begins when its armed state resolves", () => {
     action("e-ready", "ability", "E"),
   ];
   const consumedResult = simulate(consumed, champions, new Map(), new Map());
-  assert.equal(consumedResult.steps[4].warnings.some((warning) => warning.includes("before its modeled cooldown")), false);
+  assert.equal(consumedResult.steps.find((step) => step.id === "e-ready")!.warnings.some((warning) => warning.includes("before its modeled cooldown")), false);
 
   const early = structuredClone(consumed);
   early.combo[3].delay = 6.9;
   const earlyResult = simulate(early, champions, new Map(), new Map());
-  assert.ok(earlyResult.steps[4].warnings.some((warning) => warning.includes("0.10 seconds before its modeled cooldown ended")));
+  assert.ok(earlyResult.steps.find((step) => step.id === "e-ready")!.warnings.some((warning) => warning.includes("0.10 seconds before its modeled cooldown ended")));
 
   const expired = duel(53, 900);
   expired.attacker.abilityRanks.E = 1;
@@ -920,8 +922,9 @@ test("Malphite Thunderclap separates the armed attack from timed follow-up after
     action("expired", "attack", "AA"),
   ];
   const result = simulate(scenario, new Map([[54, malphite], [900, target]]), new Map(), new Map());
-  closeTo(result.steps.find((step) => step.id === "first")?.preMitigation.physical ?? 0, 178);
-  closeTo(result.steps.find((step) => step.id === "follow-up")?.preMitigation.physical ?? 0, 131.5);
+  // Granite Shield still holds, so the armor passive is tripled: 130 armor instead of 110.
+  closeTo(result.steps.find((step) => step.id === "first")?.preMitigation.physical ?? 0, 184);
+  closeTo(result.steps.find((step) => step.id === "follow-up")?.preMitigation.physical ?? 0, 134.5);
   closeTo(result.steps.find((step) => step.id === "expired")?.preMitigation.physical ?? 0, 100);
   const firstChildren = nestedTriggers(result.steps.find((step) => step.id === "first")?.triggers ?? []);
   assert.ok(firstChildren.some((trigger) => trigger.label === "Thunderclap First Attack"));

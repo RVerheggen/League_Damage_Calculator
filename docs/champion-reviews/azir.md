@@ -27,7 +27,7 @@ It only replaces a turret.
 
 ## Q - Conquering Sands
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: e5d7a7dd1187c25eac98a3596e2d776007d49e59ff77c8eaa80466730b69e757
 
@@ -36,27 +36,17 @@ Description signature: e5d7a7dd1187c25eac98a3596e2d776007d49e59ff77c8eaa80466730
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Conquering Sands Primary Damage
+### Conquering Sands Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Conquering Sands Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Azir orders all Sand Soldiers to an area, dealing magic damage to enemies they pass through and Slowing them by % for 1 second.
+All damage parts come from the patch data.
 
 ## W - Arise!
 
@@ -69,31 +59,31 @@ Description signature: 4165041f85d6d6b8ef07603c1ac55c91a476776fb487cd27f5b0a0819
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Set "Sand Soldier attacks" on a combo step. All values come from the patch data. Not included yet: On-hit effects count at full strength here, and more soldiers that hit the same target are not included.
 
-### Arise! Primary Damage
+### Arise! replaces the attack
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
 - Coverage: modeled
-- Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Template or handler: attack-cycle
+- Reason: Set "Sand Soldier attacks" on a combo step. All values come from the patch data.
 
-The structured primary CommunityDragon calculation is executable.
+50 / 65 / 80 / 95 / 110 + 0 to 72 by level + 35 / 42.5 / 50 / 57.5 / 65% AP magic
 
-### Arise! Remaining Combat Behavior
+### Arise! Other Effects
 
-- Relevance: attacker
-- Disposition: template
+- Relevance: both
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:268:W:review-required
+- Reason: Not included yet: On-hit effects count at full strength here, and more soldiers that hit the same target are not included.
 
-Azir summons a Sand Soldier for seconds. When Azir Attacks an enemy near a Sand Soldier, he instead orders the soldiers to stab, dealing magic damage in their direction. This Ability has charges.
+On-hit effects count at full strength here, and more soldiers that hit the same target are not included.
 
 ## E - Shifting Sands
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 780ee74fb390ba0b0dcdf3fd9e21358afce946605340284878530a47336645bc
 
@@ -102,31 +92,31 @@ Description signature: 780ee74fb390ba0b0dcdf3fd9e21358afce946605340284878530a473
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. Set "Shifting Sands" on the champion. All values come from the patch data.
 
-### Shifting Sands Primary Damage
+### Shifting Sands Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Shifting Sands Remaining Combat Behavior
+### Shifting Sands Shield
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
+- Coverage: modeled
 - Template or handler: shield-with-lockout
-- Reason: The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet.
+- Reason: Set "Shifting Sands" on the champion. All values come from the patch data.
 
-Azir grants himself Shield for seconds and dashes to one of his Sand Soldiers, dealing magic damage to enemies he passes through. If Azir hits an enemy champion, he stops and gains a Sand Soldier charge.
+70 / 110 / 150 / 190 / 230 + 60% AP
 
 ## R - Emperor's Divide
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 9cdab209d1c9e7f75f504311213d4a8704e6ae6b25eb1bd921dcaae2c38969f8
 
@@ -135,24 +125,14 @@ Description signature: 9cdab209d1c9e7f75f504311213d4a8704e6ae6b25eb1bd921dcaae2c
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the resistance-modifier family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Emperor's Divide Primary Damage
+### Emperor's Divide Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Emperor's Divide Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: resistance-modifier
-- Reason: The full patch description is retained and assigned to the resistance-modifier family, but a complete reviewed binding has not been compiled yet.
-
-Azir summons a wall of armored soldiers that charges forward, Knocking Back enemies and dealing magic damage. The soldiers remain, blocking enemy paths for seconds.
+All damage parts come from the patch data.

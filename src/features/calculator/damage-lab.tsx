@@ -17,6 +17,7 @@ import { resolveStats } from "@/src/domain/stats";
 import { stolenFrom, stolenUltimateInput, withStolenUltimate } from "@/src/domain/stolen-ultimate";
 import { CombatantPanel } from "./combatant-panel";
 import { ComboBuilder } from "./combo-builder";
+import { withGearOptions } from "@/src/domain/gear-options";
 import { sanitizeComboForChampion } from "./action-controls";
 import { defaultScenario } from "./defaults";
 import { BrandMark } from "./brand-mark";
@@ -93,8 +94,16 @@ export function DamageLab() {
     return () => { cancelled = true; };
   }, [dataPatch, loadChampion, ultimateOwnerId]);
   const loadedOwner = ultimateOwner?.id === ultimateOwnerId ? ultimateOwner : null;
+  const itemIndex = useMemo(() => new Map(data.items.map((item) => [item.id, item])), [data.items]);
+  const runeIndex = useMemo(() => new Map(data.runes.map((rune) => [rune.id, rune])), [data.runes]);
+  const { itemIds, runeIds, shardIds } = scenario.attacker;
   // Until that ultimate is loaded nothing is calculated, so a step keeps the options that were chosen for it.
-  const comboChampion = useMemo(() => !attackerChampion || ultimateOwnerId === null ? attackerChampion : loadedOwner && withStolenUltimate(attackerChampion, loadedOwner), [attackerChampion, ultimateOwnerId, loadedOwner]);
+  const comboChampion = useMemo(() => {
+    const champion = !attackerChampion || ultimateOwnerId === null ? attackerChampion : loadedOwner && withStolenUltimate(attackerChampion, loadedOwner);
+    return champion && withGearOptions(champion, [
+      ...itemIds.flatMap((id) => itemIndex.get(id) ?? []), ...[...runeIds, ...(shardIds ?? [])].flatMap((id) => (id === null ? undefined : runeIndex.get(id)) ?? []),
+    ]);
+  }, [attackerChampion, ultimateOwnerId, loadedOwner, itemIds, runeIds, shardIds, itemIndex, runeIndex]);
 
   const activeScenario = useMemo(() => {
     const patched = !dataPatch || scenario.patch === dataPatch ? scenario : { ...scenario, patch: dataPatch };
@@ -108,8 +117,6 @@ export function DamageLab() {
     return () => window.clearTimeout(timer);
   }, [activeScenario, restorationComplete]);
 
-  const itemIndex = useMemo(() => new Map(data.items.map((item) => [item.id, item])), [data.items]);
-  const runeIndex = useMemo(() => new Map(data.runes.map((rune) => [rune.id, rune])), [data.runes]);
   const championIndex = useMemo(() => {
     const map = new Map<number, ChampionDefinition>();
     if (defenderChampion) map.set(defenderChampion.id, defenderChampion);

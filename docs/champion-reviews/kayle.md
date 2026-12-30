@@ -56,27 +56,47 @@ Description signature: 3f0ff1bb5da05c8d0a6cc8fd36c63f7c73179e1e14c8cd61ba0b2422d
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the resistance-modifier family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: It is not certain whether the lower resistance already counts for this hit. It counts after it. All values come from the patch data.
 
-### Radiant Blast Primary Damage
+### Radiant Blast Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Radiant Blast Remaining Combat Behavior
+### Radiant Blast Other Effects
 
 - Relevance: attacker
-- Disposition: template
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: resistance-modifier
-- Reason: The full patch description is retained and assigned to the resistance-modifier family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:10:Q:review-required
+- Reason: Not included yet: It is not certain whether the lower resistance already counts for this hit. It counts after it.
 
-Kayle fires a celestial sword that stops on the first enemy hit, dealing magic damage, Slowing by % for seconds, and removing % Armor and Magic Resist for seconds from the target and enemies behind them.
+It is not certain whether the lower resistance already counts for this hit. It counts after it.
+
+### Radiant Blast Armor Reduction
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: resistance-modifier
+- Reason: All values come from the patch data.
+
+15%
+
+### Radiant Blast Magic Resist Reduction
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: resistance-modifier
+- Reason: All values come from the patch data.
+
+15%
 
 ## W - Celestial Blessing
 
@@ -103,7 +123,7 @@ Kayle infuses herself and an allied champion with light, restoring Health and gr
 
 ## E - Starfire Spellblade
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: ff7163baf9e5aec7467ba5600675cc510a0f19f57d7b56e092a7d4fde87a42eb
 
@@ -112,31 +132,31 @@ Description signature: ff7163baf9e5aec7467ba5600675cc510a0f19f57d7b56e092a7d4fde
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Every hit of this ability can be chosen. Not included yet: The bonus damage on every attack is not included, and the empowered attack is counted when the ability is used. Also open: its passive part, the exact moment of the empowered attack.
+All values come from the patch data.
 
-### Starfire Spellblade Damage
+### Starfire Spellblade - Passive
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
 - Coverage: modeled
-- Template or handler: direct-damage
-- Reason: Every hit of this ability can be chosen.
+- Template or handler: on-hit
+- Reason: All values come from the patch data.
 
-All damage parts come from the patch data.
+15 / 20 / 25 / 30 / 35 + 20% AP + 10% bonus AD
 
-### Starfire Spellblade Other Effects
+### Starfire Spellblade
 
-- Relevance: attacker
-- Disposition: custom
-- Coverage: unsupported
-- Template or handler: champion:10:E:review-required
-- Reason: Not included yet: The bonus damage on every attack is not included, and the empowered attack is counted when the ability is used. Also open: its passive part, the exact moment of the empowered attack.
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: limited-attack-state
+- Reason: All values come from the patch data.
 
-The bonus damage on every attack is not included, and the empowered attack is counted when the ability is used. Also open: its passive part, the exact moment of the empowered attack.
+(8 / 8.5 / 9 / 9.5 / 10% + 1.5% per 100 AP) target missing health
 
 ## R - Divine Judgment
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 6c83652342cdd13e97ae257395c2065fa8b6fec4af3b087e4cfd710004a19cb5
 
@@ -145,24 +165,24 @@ Description signature: 6c83652342cdd13e97ae257395c2065fa8b6fec4af3b087e4cfd71000
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. Set "Divine Judgment" on the champion. All values come from the patch data.
 
-### Divine Judgment Primary Damage
+### Divine Judgment Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Divine Judgment Remaining Combat Behavior
+### Divine Judgment Protection
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: conditional-amplifier
+- Reason: Set "Divine Judgment" on the champion. All values come from the patch data.
 
-Kayle makes an allied champion Invulnerable for seconds and then purifies the area around them, dealing magic damage to nearby enemies.
+takes no damage for 2.5 seconds

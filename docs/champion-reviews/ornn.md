@@ -47,7 +47,7 @@ All values come from the patch data. All values come from the patch data. All va
 
 ## Q - Volcanic Rupture
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 4f04bf7393db4f3a97291c879419a6aacd67135d40010f6fb8c2c90f516b1d5e
 
@@ -56,27 +56,17 @@ Description signature: 4f04bf7393db4f3a97291c879419a6aacd67135d40010f6fb8c2c90f5
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Volcanic Rupture Primary Damage
+### Volcanic Rupture Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Volcanic Rupture Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Ornn slams the ground, creating a fissure dealing physical damage and Slowing by % for seconds. A pillar of rock forms at the fissure's end for seconds.
+All damage parts come from the patch data.
 
 ## W - Bellows Breath
 
@@ -89,21 +79,21 @@ Description signature: e360cdf9583274ce8a9f24059de4ffa14ad8be9c205b28fbc780e0519
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Bellows Breath is a direct damage formula built from the patch data. The full breath deals a share of the target's maximum health.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Bellows Breath
+### Bellows Breath Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: Compiled as one structured formula for the generic direct-damage evaluator.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The full breath deals a share of the target's maximum health.
+All damage parts come from the patch data.
 
 ## E - Searing Charge
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: fb49f2c1c260ed0639feff52ffb50533bdefcf82b098d1b3f99b07fb112f7609
 
@@ -112,27 +102,17 @@ Description signature: fb49f2c1c260ed0639feff52ffb50533bdefcf82b098d1b3f99b07fb1
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Searing Charge Primary Damage
+### Searing Charge Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Searing Charge Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Ornn charges, dealing physical damage. If Ornn rams into terrain, he creates a shockwave that Knocks Up enemies for seconds and applies the same damage to those not hit by the charge. Ornn's charge destroys magma pillars and terrain created by enemies.
+All damage parts come from the patch data.
 
 ## R - Call of the Forge God
 

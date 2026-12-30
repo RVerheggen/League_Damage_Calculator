@@ -27,7 +27,7 @@ It only changes move speed or range.
 
 ## Q - Aqua Prison
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 0b9c07ea8615b9454af0f0b6561d9604a96c37c75af3601d57528d144445c35d
 
@@ -36,31 +36,21 @@ Description signature: 0b9c07ea8615b9454af0f0b6561d9604a96c37c75af3601d57528d144
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Aqua Prison Primary Damage
+### Aqua Prison Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Aqua Prison Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Nami hurls a bubble, Stunning for seconds and dealing magic damage.
+All damage parts come from the patch data.
 
 ## W - Ebb and Flow
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 9b87f7a1357f8b8491a11a97b013b9fe670ef58c577e87b6bde31ccf9bace887
 
@@ -69,27 +59,17 @@ Description signature: 9b87f7a1357f8b8491a11a97b013b9fe670ef58c577e87b6bde31ccf9
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Ebb and Flow Primary Damage
+### Ebb and Flow Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Ebb and Flow Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Nami unleashes a stream of water that bounces between allied and enemy champions. Each champion can only be hit once, and it hits up to targets.Restores Health to allies and will bounce to a nearby enemy champion. Deals magic damage to enemies and will bounce to a nearby allied champion. The damage and healing value is modified by each bounce.
+All damage parts come from the patch data.
 
 ## E - Tidecaller's Blessing
 
@@ -116,7 +96,7 @@ All values come from the patch data.
 
 ## R - Tidal Wave
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 4f50d55b416a7676bb7266c7a9f9dd4ec66bcbb894440c4311318638900e4e81
 
@@ -125,24 +105,14 @@ Description signature: 4f50d55b416a7676bb7266c7a9f9dd4ec66bcbb894440c43113186389
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Tidal Wave Primary Damage
+### Tidal Wave Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Tidal Wave Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Nami summons a tidal wave, Knocking Up for 0.5 seconds, Slowing by %, and dealing magic damage. The duration of the Slow increases based on distance the wave traveled, up to seconds. Allies hit by the wave gain double the effect of Surging Tides.
+All damage parts come from the patch data.

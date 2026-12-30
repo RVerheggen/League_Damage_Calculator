@@ -37,7 +37,7 @@ All values come from the patch data. Set "Overcharged" on a combo step. All valu
 
 ## Q - Piercing Light
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: ce4a23d4db4d5ef8609cfb2a4d2e15f4535d5373f701c9c4a6f8110f0ef3f73c
 
@@ -46,31 +46,21 @@ Description signature: ce4a23d4db4d5ef8609cfb2a4d2e15f4535d5373f701c9c4a6f8110f0
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Piercing Light Primary Damage
+### Piercing Light Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Piercing Light Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Lucian shoots a bolt of piercing light, dealing physical damage.
+All damage parts come from the patch data.
 
 ## W - Ardent Blaze
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 6d6827a33dd996a5c76dbc61d640cc858da8e6c7901b146b71187e01582e9718
 
@@ -79,27 +69,17 @@ Description signature: 6d6827a33dd996a5c76dbc61d640cc858da8e6c7901b146b71187e015
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Ardent Blaze Primary Damage
+### Ardent Blaze Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Ardent Blaze Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: stacking-proc
-- Reason: The full patch description is retained and assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
-
-Lucian fires a shot that explodes at the end of its range or on the first enemy hit, dealing magic damage, briefly revealing enemies and marking them for 6 seconds. When Lucian or an ally damages a marked enemy, Lucian gains Move Speed for 1 second. Allies triggering this effect will also grant Lucian Vigilance.
+All damage parts come from the patch data.
 
 ## E - Relentless Pursuit
 

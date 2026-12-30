@@ -67,7 +67,7 @@ whole steps of 0.5% per stack
 
 ## Q - Piercing Darkness
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: beec3f5983cd294f5af20ed84c50cd63b99fe172293f219193b13f3989ff4d53
 
@@ -76,31 +76,31 @@ Description signature: beec3f5983cd294f5af20ed84c50cd63b99fe172293f219193b13f398
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the cooldown-modifier family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. All values come from the patch data.
 
-### Piercing Darkness Primary Damage
+### Piercing Darkness Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Piercing Darkness Remaining Combat Behavior
+### Piercing Darkness Cooldown
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
+- Coverage: modeled
 - Template or handler: cooldown-modifier
-- Reason: The full patch description is retained and assigned to the cooldown-modifier family, but a complete reviewed binding has not been compiled yet.
+- Reason: All values come from the patch data.
 
-Senna shoots a bolt of piercing shadow through an ally or enemy, dealing physical damage to enemies and Slowing them by for second(s). Restores Health to allied champions. Attacks reduce this Ability's Cooldown by second.
+Q is ready 1 seconds sooner
 
 ## W - Last Embrace
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 3c320b8dd0724cfe1d1e35d0795e4a1271bf4387a7addd7a22fe7de2bcb13980
 
@@ -109,27 +109,17 @@ Description signature: 3c320b8dd0724cfe1d1e35d0795e4a1271bf4387a7addd7a22fe7de2b
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the scheduled-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Last Embrace Primary Damage
+### Last Embrace Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Last Embrace Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: scheduled-damage
-- Reason: The full patch description is retained and assigned to the scheduled-damage family, but a complete reviewed binding has not been compiled yet.
-
-Senna sends forth the Black Mist, dealing physical damage to the first enemy hit. After a second delay the target and other nearby enemies are Rooted for second(s).
+All damage parts come from the patch data.
 
 ## E - Curse of the Black Mist
 
@@ -156,7 +146,7 @@ Senna dissolves into a cloud of Black Mist for seconds, becoming a Wraith. Allie
 
 ## R - Dawning Shadow
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 36d67b4bcfce9139aa79a48519f0bdc9575385d76efae90c70e910911f534995
 
@@ -165,24 +155,24 @@ Description signature: 36d67b4bcfce9139aa79a48519f0bdc9575385d76efae90c70e910911
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. Set "Dawning Shadow" on the champion. All values come from the patch data.
 
-### Dawning Shadow Primary Damage
+### Dawning Shadow Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Dawning Shadow Remaining Combat Behavior
+### Dawning Shadow Shield
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
+- Coverage: modeled
 - Template or handler: shield-with-lockout
-- Reason: The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet.
+- Reason: Set "Dawning Shadow" on the champion. All values come from the patch data.
 
-Senna fires a beam of light that deals physical damage to all enemy champions hit. Allied champions hit in a wider area receive Shield for seconds.
+120 / 160 / 200 / 240 / 280 + 50% AP + 1.5 per stack

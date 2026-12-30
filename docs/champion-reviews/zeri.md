@@ -56,27 +56,27 @@ Description signature: 673875e606a5f6f8e049abc6119f6e8fe879aaafe1f5c4f3b2b3f10e1
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: It counts as an attack in the game, but here it only starts on-hit effects. The attack damage from attack speed above the cap is not included.
 
-### Burst Fire Primary Damage
+### Burst Fire Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Burst Fire Remaining Combat Behavior
+### Burst Fire Other Effects
 
 - Relevance: attacker
-- Disposition: template
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:221:Q:review-required
+- Reason: Not included yet: It counts as an attack in the game, but here it only starts on-hit effects. The attack damage from attack speed above the cap is not included.
 
-Zeri fires a burst of rounds that deals physical damage to the first enemy hit. This Ability is treated as an Attack.
+It counts as an attack in the game, but here it only starts on-hit effects. The attack damage from attack speed above the cap is not included.
 
 ## W - Ultrashock Laser
 
@@ -145,24 +145,34 @@ Description signature: 90e0ac984c609315625cb4557558b2f5bfdb69c3a98db943c2be8380d
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the timed-stat-modifier family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: Hits that make the attack speed last longer are not included. All values come from the patch data.
 
-### Lightning Crash Primary Damage
+### Lightning Crash Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Lightning Crash Remaining Combat Behavior
+### Lightning Crash Other Effects
 
 - Relevance: attacker
-- Disposition: template
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: timed-stat-modifier
-- Reason: The full patch description is retained and assigned to the timed-stat-modifier family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:221:R:review-required
+- Reason: Not included yet: Hits that make the attack speed last longer are not included.
 
-Zeri discharges a nova of electricity, dealing magic damage to nearby enemies. If she hits an enemy champion, Zeri gains % Attack Speed and % Move Speed for seconds. Hitting an enemy champion with an Attack or Ability extends this ability's duration and adds a stack of Overcharge for seconds. Critical strikes add 2 additional stacks. Each stack grants % Move Speed. During this time, Burst Fire becomes a faster triple shot that chains physical damage to nearby enemies.
+Hits that make the attack speed last longer are not included.
+
+### Lightning Crash Attack speed
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: All values come from the patch data.
+
+30%

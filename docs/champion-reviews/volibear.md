@@ -37,7 +37,7 @@ All values come from the patch data. All values come from the patch data.
 
 ## Q - Thundering Smash
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: b73611e6df893a95aa2690f8257c6608a253d8acaae04989ac476620f041a747
 
@@ -46,27 +46,17 @@ Description signature: b73611e6df893a95aa2690f8257c6608a253d8acaae04989ac476620f
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet.
+All values come from the patch data.
 
-### Thundering Smash Primary Damage
+### Thundering Smash
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
 - Coverage: modeled
-- Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Template or handler: limited-attack-state
+- Reason: All values come from the patch data.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Thundering Smash Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: timed-on-hit
-- Reason: The full patch description is retained and assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet.
-
-Volibear gains Move Speed, doubled to towards enemy champions for the next seconds. While active, Volibear's next Attack deals physical damage and Stuns the target for second. Volibear becomes enraged if an enemy Immobilizes him before he Stuns a target, ending the Ability early but refreshing its Cooldown.
+10 / 20 / 30 / 40 / 50 + 160% bonus AD
 
 ## W - Frenzied Maul
 
@@ -93,7 +83,7 @@ All damage parts come from the patch data.
 
 ## E - Sky Splitter
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: fd6ab836c2c02672f6f47a442d85184cc5ee4d5cdf89ed356ad486b44972c99a
 
@@ -102,7 +92,7 @@ Description signature: fd6ab836c2c02672f6f47a442d85184cc5ee4d5cdf89ed356ad486b44
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Every hit of this ability can be chosen. Not included yet: Also open: the shield.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. Set "Sky Splitter" on the champion. All values come from the patch data.
 
 ### Sky Splitter Damage
 
@@ -110,19 +100,19 @@ Every hit of this ability can be chosen. Not included yet: Also open: the shield
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: Every hit of this ability can be chosen.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
 All damage parts come from the patch data.
 
-### Sky Splitter Other Effects
+### Sky Splitter Shield
 
-- Relevance: attacker
-- Disposition: custom
-- Coverage: unsupported
-- Template or handler: champion:106:E:review-required
-- Reason: Not included yet: Also open: the shield.
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: shield-with-lockout
+- Reason: Set "Sky Splitter" on the champion. All values come from the patch data.
 
-Also open: the shield.
+14% total health + 75% AP
 
 ## R - Stormbringer
 

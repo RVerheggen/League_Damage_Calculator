@@ -102,17 +102,17 @@ Description signature: 61246229c26e303f16d4daceae6b53645a7032f61093bf5c9399ea8fa
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Dazzle is a direct damage formula built from the patch data. The structured formula combines AP and bonus armor.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Dazzle
+### Dazzle Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: Compiled as one structured formula for the generic direct-damage evaluator.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured formula combines AP and bonus armor.
+All damage parts come from the patch data.
 
 ## R - Cosmic Radiance
 

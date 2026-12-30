@@ -73,7 +73,7 @@ When used on an ally, Lulu grants Move Speed and % Attack Speed for seconds. Whe
 
 ## E - Help, Pix!
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 352cd8a880fb354d800d3a9710961aa0ed4ede62120b3747b9c0e18553054ab4
 
@@ -82,27 +82,27 @@ Description signature: 352cd8a880fb354d800d3a9710961aa0ed4ede62120b3747b9c0e1855
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. Set "Help, Pix!" on the champion. All values come from the patch data.
 
-### Help, Pix! Primary Damage
+### Help, Pix! Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Help, Pix! Remaining Combat Behavior
+### Help, Pix! Shield
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
+- Coverage: modeled
 - Template or handler: shield-with-lockout
-- Reason: The full patch description is retained and assigned to the shield-with-lockout family, but a complete reviewed binding has not been compiled yet.
+- Reason: Set "Help, Pix!" on the champion. All values come from the patch data.
 
-When used on an ally, Pix jumps to them and grants Pix, Faerie Companion for seconds. If the ally is a champion, Pix also grants Shield for seconds. When used on an enemy champion, Pix hampers them, dealing magic damage and granting True Sight of them for seconds.
+70 / 110 / 150 / 190 / 230 + 50% AP
 
 ## R - Wild Growth
 

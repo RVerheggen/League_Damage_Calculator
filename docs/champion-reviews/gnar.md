@@ -67,7 +67,7 @@ bonus attack speed in small form
 
 ## Q - Boomerang Throw / Boulder Toss
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 002e3d95ac0f2c59ec786a705786406f2bdbc2df422ea99155a7ecefeae0f61f
 
@@ -76,7 +76,7 @@ Description signature: 002e3d95ac0f2c59ec786a705786406f2bdbc2df422ea99155a7ecefe
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Every hit of this ability can be chosen. Not included yet: Also open: cooldown changes.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. Set "Catches it" on a combo step. All values come from the patch data.
 
 ### Boomerang Throw / Boulder Toss Damage
 
@@ -84,19 +84,29 @@ Every hit of this ability can be chosen. Not included yet: Also open: cooldown c
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: Every hit of this ability can be chosen.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
 All damage parts come from the patch data.
 
-### Boomerang Throw / Boulder Toss Other Effects
+### Boomerang Throw / Boulder Toss Cooldown
 
-- Relevance: attacker
-- Disposition: custom
-- Coverage: unsupported
-- Template or handler: champion:150:Q:review-required
-- Reason: Not included yet: Also open: cooldown changes.
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: cooldown-modifier
+- Reason: Set "Catches it" on a combo step. All values come from the patch data.
 
-Also open: cooldown changes.
+Q is ready 40% of the cooldown sooner
+
+### Boomerang Throw / Boulder Toss Cooldown
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: cooldown-modifier
+- Reason: Set "Catches it" on a combo step. All values come from the patch data.
+
+Q is ready 70% of the cooldown sooner
 
 ## W - Hyper / Wallop
 
@@ -133,7 +143,7 @@ All damage parts come from the patch data.
 
 ## E - Hop / Crunch
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 2596513a5bfc011a02e4459090e08087fb2e68ed1c83d5792c48d163257ad12a
 
@@ -142,7 +152,7 @@ Description signature: 2596513a5bfc011a02e4459090e08087fb2e68ed1c83d5792c48d1632
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Every hit of this ability can be chosen. Not included yet: Also open: attack speed or attack damage gained.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. All values come from the patch data.
 
 ### Hop / Crunch Damage
 
@@ -150,23 +160,23 @@ Every hit of this ability can be chosen. Not included yet: Also open: attack spe
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: Every hit of this ability can be chosen.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
 All damage parts come from the patch data.
 
-### Hop / Crunch Other Effects
+### Hop / Crunch Attack speed
 
-- Relevance: attacker
-- Disposition: custom
-- Coverage: unsupported
-- Template or handler: champion:150:E:review-required
-- Reason: Not included yet: Also open: attack speed or attack damage gained.
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: All values come from the patch data.
 
-Also open: attack speed or attack damage gained.
+40 / 45 / 50 / 55 / 60%
 
 ## R - GNAR!
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 96b492232f801c3ba0c98f60326c116f518eec9684fa70e50506956e4516bbf6
 
@@ -175,7 +185,7 @@ Description signature: 96b492232f801c3ba0c98f60326c116f518eec9684fa70e50506956e4
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Every hit of this ability can be chosen. Not included yet: Also open: its passive part.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. The passive part only changes move speed.
 
 ### GNAR! Damage
 
@@ -183,16 +193,16 @@ Every hit of this ability can be chosen. Not included yet: Also open: its passiv
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: Every hit of this ability can be chosen.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
 All damage parts come from the patch data.
 
-### GNAR! Other Effects
+### GNAR!
 
-- Relevance: attacker
-- Disposition: custom
-- Coverage: unsupported
-- Template or handler: champion:150:R:review-required
-- Reason: Not included yet: Also open: its passive part.
+- Relevance: neither
+- Disposition: out-of-scope
+- Coverage: out-of-scope
+- Template or handler: none
+- Reason: This does not change the damage of a combo.
 
-Also open: its passive part.
+The passive part only changes move speed.

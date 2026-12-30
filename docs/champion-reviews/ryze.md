@@ -27,7 +27,7 @@ All values come from the patch data.
 
 ## Q - Overload
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: e461135739e8d230ddde5e035585bcca706385dc3387a0e966da40e0693c4556
 
@@ -36,31 +36,51 @@ Description signature: e461135739e8d230ddde5e035585bcca706385dc3387a0e966da40e06
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. Set "Target has Flux" on a combo step. All values come from the patch data. All values come from the patch data.
 
-### Overload Primary Damage
+### Overload Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Overload Remaining Combat Behavior
+### Flux
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
+- Coverage: modeled
 - Template or handler: conditional-amplifier
-- Reason: The full patch description is retained and assigned to the conditional-amplifier family, but a complete reviewed binding has not been compiled yet.
+- Reason: Set "Target has Flux" on a combo step. All values come from the patch data.
 
-Passive: Rune Prison and Spell Flux refresh this Ability's Cooldown and charge a rune for seconds (max runes). Active: Ryze unleashes a blast, dealing magic damage to the first enemy hit. If the target has Flux on it, it is consumed, causing this Ability to deal % increased damage and bounces to nearby enemies with Flux. Ryze also discharges all runes, granting Ryze % Move Speed for seconds if runes were charged.
+more damage to a target marked by Spell Flux, by the rank of Realm Warp
+
+### Flux Damage
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: conditional-amplifier
+- Reason: All values come from the patch data.
+
+the extra share of the damage of this ability
+
+### Overload Cooldown
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: cooldown-modifier
+- Reason: All values come from the patch data.
+
+Q is ready again after W or E
 
 ## W - Rune Prison
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: e12baf734cbe5c00ceb4daa74ce3bd0f8e5ce7eb905849d30753151cb12a68fa
 
@@ -69,31 +89,21 @@ Description signature: e12baf734cbe5c00ceb4daa74ce3bd0f8e5ce7eb905849d30753151cb
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Rune Prison Primary Damage
+### Rune Prison Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Rune Prison Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Ryze deals magic damage and Slows by % for seconds. If the target has Flux, it is consumed and this Ability Roots instead of Slowing.
+All damage parts come from the patch data.
 
 ## E - Spell Flux
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 6d24921c2ff2d55b8d19fe72d94691fea3ab4edaebee186548b320574be9a620
 
@@ -102,27 +112,17 @@ Description signature: 6d24921c2ff2d55b8d19fe72d94691fea3ab4edaebee186548b320574
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Spell Flux Primary Damage
+### Spell Flux Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Spell Flux Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Ryze fires an orb, dealing magic damage and applies Flux for seconds to the target and nearby enemies. Enemies already afflicted with Flux will cause it to spread further.
+All damage parts come from the patch data.
 
 ## R - Realm Warp
 

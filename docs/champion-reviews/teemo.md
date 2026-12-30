@@ -27,7 +27,7 @@ Set "Leaves stealth" on the champion. All values come from the patch data.
 
 ## Q - Blinding Dart
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 659c91e9bf6c47c1e88197cc42e9d32705e082c2f12f5b8d1b1692e62fabf628
 
@@ -36,27 +36,17 @@ Description signature: 659c91e9bf6c47c1e88197cc42e9d32705e082c2f12f5b8d1b1692e62
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Blinding Dart Primary Damage
+### Blinding Dart Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Blinding Dart Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Teemo fires a dart, Blinding the target for seconds and dealing magic damage.
+All damage parts come from the patch data.
 
 ## W - Move Quick
 
@@ -83,7 +73,7 @@ Passive: Teemo gains % Move Speed while he hasn't been damaged by a champion or 
 
 ## E - Toxic Shot
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: e5843f4b1346cacc52f50bf9dbdd9ca041d6307cf499b646790145f481df113d
 
@@ -92,31 +82,31 @@ Description signature: e5843f4b1346cacc52f50bf9dbdd9ca041d6307cf499b646790145f48
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet.
+All values come from the patch data.
 
-### Toxic Shot Primary Damage
+### Toxic Shot - Impact
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
 - Coverage: modeled
-- Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Template or handler: on-hit
+- Reason: All values come from the patch data.
 
-The structured primary CommunityDragon calculation is executable.
+9 / 23 / 37 / 51 / 65 + 30% AP + 5% bonus AD
 
-### Toxic Shot Remaining Combat Behavior
+### Toxic Shot
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: timed-on-hit
-- Reason: The full patch description is retained and assigned to the timed-on-hit family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: scheduled-damage
+- Reason: All values come from the patch data.
 
-Passive: Teemo's Attacks apply poison %i:OnHit% On-Hit, dealing an additional magic damage plus magic damage over seconds.
+24 / 48 / 72 / 96 / 120 + 40% AP + 10% bonus AD over 4 seconds
 
 ## R - Noxious Trap
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 1b10fa19a72764e9808ef31456f3068b87d34eb0252f0e36707bbee5567a072c
 
@@ -125,24 +115,14 @@ Description signature: 1b10fa19a72764e9808ef31456f3068b87d34eb0252f0e36707bbee55
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Noxious Trap Primary Damage
+### Noxious Trap Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Noxious Trap Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: stacking-proc
-- Reason: The full patch description is retained and assigned to the stacking-proc family, but a complete reviewed binding has not been compiled yet.
-
-Teemo tosses a mushroom trap that detonates when stepped on. The traps Slow by % and deal magic damage over seconds. Enemies are revealed for the same duration. Traps last minutes and are stealthed. A mushroom tossed onto another mushroom bounces before landing at its position. This Ability has charges ( second refresh).
+All damage parts come from the patch data.

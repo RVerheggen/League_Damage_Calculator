@@ -15,15 +15,15 @@ Validation: Reviewed against pinned CommunityDragon champion detail and BIN sour
 
 All values come from the patch data. Set "Reaches the center" on a combo step. All values come from the patch data.
 
-### Cosmic Creator - Stardust
+### Cosmic Creator Stardust
 
 - Relevance: both
 - Disposition: template
 - Coverage: modeled
-- Template or handler: on-hit
+- Template or handler: scheduled-damage
 - Reason: All values come from the patch data.
 
-(number of stacks) x (number of hits) x 100% target max health x 0.00031
+extra magic damage with every burst
 
 ### Cosmic Creator - Singularity
 
@@ -37,7 +37,7 @@ kills below (5% + 0.026% per stack) target max health
 
 ## Q - Breath of Light
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: e21e4165a86cd58a0d5be46504954de24b74c1a578feee42310645bf1f171b02
 
@@ -46,7 +46,7 @@ Description signature: e21e4165a86cd58a0d5be46504954de24b74c1a578feee42310645bf1
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Every hit of this ability can be chosen. Not included yet: Also open: scaling with stacks collected during the game.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. Enter the Stardust on the champion. The breath adds its share of max health for it.
 
 ### Breath of Light Damage
 
@@ -54,19 +54,19 @@ Every hit of this ability can be chosen. Not included yet: Also open: scaling wi
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: Every hit of this ability can be chosen.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
 All damage parts come from the patch data.
 
-### Breath of Light Other Effects
+### Breath of Light
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: custom
-- Coverage: unsupported
-- Template or handler: champion:136:Q:review-required
-- Reason: Not included yet: Also open: scaling with stacks collected during the game.
+- Coverage: modeled
+- Template or handler: none
+- Reason: Enter the Stardust on the champion. The breath adds its share of max health for it.
 
-Also open: scaling with stacks collected during the game.
+Enter the Stardust on the champion. The breath adds its share of max health for it.
 
 ## W - Astral Flight
 
@@ -126,7 +126,7 @@ All damage parts come from the patch data.
 
 ## R - Falling Star / The Skies Descend
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 960075eb623c26ce219d14284b40830ce63424cee5e64281b0ee4b52621af5b9
 
@@ -135,24 +135,14 @@ Description signature: 960075eb623c26ce219d14284b40830ce63424cee5e64281b0ee4b526
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Falling Star / The Skies Descend Primary Damage
+### Falling Star / The Skies Descend Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Falling Star / The Skies Descend Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Aurelion Sol plucks a star from the heavens and crashes it into the earth, dealing magic damage, Stunning enemies second, and absorbing Stardust for each champion hit. Gathering Stardust transforms the next Falling Star into The Skies Descend. The Skies Descend: Aurelion Sol drags a constellation's worth of fury down from the cosmos, dealing magic damage in a larger area, Knocking Up enemies hit for second, and unleashing a massive shockwave that deals magic damage to champions and Epic Monsters and Slows all enemies hit by % for 1 second.
+All damage parts come from the patch data.

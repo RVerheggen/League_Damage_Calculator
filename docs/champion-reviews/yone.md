@@ -33,7 +33,7 @@ All values come from the patch data. All values come from the patch data. All va
 - Template or handler: timed-stat-modifier
 - Reason: All values come from the patch data.
 
-max(0, 10000% total critical chance - 50)
+max(0, 100 per 100% total critical chance - 50)
 
 ### Way of the Hunter Critical strike chance
 
@@ -66,42 +66,9 @@ Description signature: 4c02d1172227c6e2cc319ca930d02af3ab27b7923cae4c5f50c9861e5
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: The cooldown gets shorter with attack speed. That is not included.
 
-### Mortal Steel Primary Damage
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: modeled
-- Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
-
-The structured primary CommunityDragon calculation is executable.
-
-### Mortal Steel Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Yone thrusts forward, dealing physical damage. On hit, grants a stack for seconds. At 2 stacks, this ability causes Yone to dash forward with a wave of wind that Knocks Up for seconds and deals physical damage.
-
-## W - Spirit Cleave
-
-Coverage: partial
-
-Description signature: 7cbfb88163cea01263f4a0cae5b9de12a61bb37b4d5b6c2d7e5fe719ddead8ae
-
-- championDetail: 3647c68eacab9132273d6b85ea72fcf8e4b7ee17b3fe70af97fd34bcbad58a50
-- championBin: b6395a744826c82be157693b96cab038f5884c1d481719ea9e7b1409ad87c11e
-
-Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
-
-Every hit of this ability can be chosen. Not included yet: Also open: the shield.
-
-### Spirit Cleave Damage
+### Mortal Steel Damage
 
 - Relevance: attacker
 - Disposition: template
@@ -111,15 +78,48 @@ Every hit of this ability can be chosen. Not included yet: Also open: the shield
 
 All damage parts come from the patch data.
 
-### Spirit Cleave Other Effects
+### Mortal Steel Other Effects
 
 - Relevance: attacker
 - Disposition: custom
 - Coverage: unsupported
-- Template or handler: champion:777:W:review-required
-- Reason: Not included yet: Also open: the shield.
+- Template or handler: champion:777:Q:review-required
+- Reason: Not included yet: The cooldown gets shorter with attack speed. That is not included.
 
-Also open: the shield.
+The cooldown gets shorter with attack speed. That is not included.
+
+## W - Spirit Cleave
+
+Coverage: modeled
+
+Description signature: 7cbfb88163cea01263f4a0cae5b9de12a61bb37b4d5b6c2d7e5fe719ddead8ae
+
+- championDetail: 3647c68eacab9132273d6b85ea72fcf8e4b7ee17b3fe70af97fd34bcbad58a50
+- championBin: b6395a744826c82be157693b96cab038f5884c1d481719ea9e7b1409ad87c11e
+
+Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
+
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. Set "Spirit Cleave" on the champion. All values come from the patch data.
+
+### Spirit Cleave Damage
+
+- Relevance: attacker
+- Disposition: template
+- Coverage: modeled
+- Template or handler: direct-damage
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
+
+All damage parts come from the patch data.
+
+### Spirit Cleave Shield
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: shield-with-lockout
+- Reason: Set "Spirit Cleave" on the champion. All values come from the patch data.
+
+40 to 90 by level + 65% bonus AD
 
 ## E - Soul Unbound
 

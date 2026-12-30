@@ -27,7 +27,7 @@ All values come from the patch data.
 
 ## Q - Duskbringer
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: d7fa1200d322f279acac27644738f88343e3d33aa1f57c1f3b0598558f8996ce
 
@@ -36,27 +36,27 @@ Description signature: d7fa1200d322f279acac27644738f88343e3d33aa1f57c1f3b0598558
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the timed-stat-modifier family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. All values come from the patch data.
 
-### Duskbringer Primary Damage
+### Duskbringer Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Duskbringer Remaining Combat Behavior
+### Duskbringer Attack damage
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
+- Coverage: modeled
 - Template or handler: timed-stat-modifier
-- Reason: The full patch description is retained and assigned to the timed-stat-modifier family, but a complete reviewed binding has not been compiled yet.
+- Reason: All values come from the patch data.
 
-Nocturne throws a shadow blade, dealing physical damage and leaving a dusk trail for seconds. Enemy champions hit also leave a trail. While on the trail, Nocturne is Ghosted and gains % Move Speed and Attack Damage.
+15 / 25 / 35 / 45 / 55
 
 ## W - Shroud of Darkness
 
@@ -83,7 +83,7 @@ Passive: Nocturne gains % Attack Speed. Active: Nocturne creates a shadow barrie
 
 ## E - Unspeakable Horror
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: c73fffd1cb5fa5b6730734ef0b9b6c73ba47b9f391e8e20723585cddf63666e5
 
@@ -92,31 +92,21 @@ Description signature: c73fffd1cb5fa5b6730734ef0b9b6c73ba47b9f391e8e20723585cddf
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the scheduled-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Unspeakable Horror Primary Damage
+### Unspeakable Horror Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Unspeakable Horror Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: scheduled-damage
-- Reason: The full patch description is retained and assigned to the scheduled-damage family, but a complete reviewed binding has not been compiled yet.
-
-Passive: Nocturne gains % Move Speed toward Feared enemies. Active: Nocturne plants a nightmare tether into his target, dealing magic damage over seconds. If the tether remains unbroken, the target is Feared for second(s).
+All damage parts come from the patch data.
 
 ## R - Paranoia
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: dd5508717c14dc7ca31bbe5cbb797ecad90a1d70fc729053825476c0399da7ff
 
@@ -125,24 +115,14 @@ Description signature: dd5508717c14dc7ca31bbe5cbb797ecad90a1d70fc729053825476c03
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Paranoia Primary Damage
+### Paranoia Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Paranoia Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Nocturne darkens the map, reducing the sight radius of all enemy champions and removing their vision of allies for seconds. Nocturne can Recast this Ability during the duration to launch himself at an enemy champion dealing physical damage.
+All damage parts come from the patch data.

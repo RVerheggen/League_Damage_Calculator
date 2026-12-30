@@ -36,27 +36,57 @@ Description signature: 9999e7dd7535b1e50151d422526cf3b7b97fcfaadf8a9c369d6d692eb
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the resistance-modifier family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen. Not included yet: It is not certain whether the lower resistance already counts for this hit. It counts after it. All values come from the patch data.
 
-### Caustic Spittle Primary Damage
+### Caustic Spittle Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Caustic Spittle Remaining Combat Behavior
+### Caustic Spittle Other Effects
 
 - Relevance: attacker
-- Disposition: template
+- Disposition: custom
 - Coverage: unsupported
-- Template or handler: resistance-modifier
-- Reason: The full patch description is retained and assigned to the resistance-modifier family, but a complete reviewed binding has not been compiled yet.
+- Template or handler: champion:96:Q:review-required
+- Reason: Not included yet: It is not certain whether the lower resistance already counts for this hit. It counts after it.
 
-Passive: Kog'Maw gains % Attack Speed. Active: Kog'Maw vomits a corrosive projectile that deals magic damage to the first enemy hit and shreds % Armor and Magic Resist for seconds.
+It is not certain whether the lower resistance already counts for this hit. It counts after it.
+
+### Caustic Spittle Attack speed
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: All values come from the patch data.
+
+5 / 10 / 15 / 20 / 25%
+
+### Caustic Spittle Armor Reduction
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: resistance-modifier
+- Reason: All values come from the patch data.
+
+16 / 20 / 24 / 28 / 32%
+
+### Caustic Spittle Magic Resist Reduction
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: resistance-modifier
+- Reason: All values come from the patch data.
+
+16 / 20 / 24 / 28 / 32%
 
 ## W - Bio-Arcane Barrage
 
@@ -107,7 +137,7 @@ The on-hit damage is capped against monsters.
 
 ## E - Void Ooze
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 7b37c8c36a0cbc3b9813b3cc5ee15fb098f184ca3cf25b54288d167f1533a981
 
@@ -116,27 +146,17 @@ Description signature: 7b37c8c36a0cbc3b9813b3cc5ee15fb098f184ca3cf25b54288d167f1
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-### Void Ooze Primary Damage
+### Void Ooze Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
-
-### Void Ooze Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
-- Template or handler: direct-damage
-- Reason: The full patch description is retained and assigned to the direct-damage family, but a complete reviewed binding has not been compiled yet.
-
-Kog'Maw spits bile, dealing magic damage and leaving a trail of ooze for seconds. Enemies in the ooze are Slowed by %.
+All damage parts come from the patch data.
 
 ## R - Living Artillery
 

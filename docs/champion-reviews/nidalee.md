@@ -27,7 +27,7 @@ It only changes move speed or range.
 
 ## Q - Javelin Toss / Takedown
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 217d5c787205221fbdcc4af80d184656052b93668464706dd70240368210c73c
 
@@ -36,7 +36,7 @@ Description signature: 217d5c787205221fbdcc4af80d184656052b93668464706dd70240368
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Every hit of this ability can be chosen. Not included yet: The cougar form attack is not included.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. All values come from the patch data.
 
 ### Javelin Toss / Takedown Damage
 
@@ -44,23 +44,43 @@ Every hit of this ability can be chosen. Not included yet: The cougar form attac
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: Every hit of this ability can be chosen.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
 All damage parts come from the patch data.
 
-### Javelin Toss / Takedown Other Effects
+### Target Hunted
 
-- Relevance: attacker
-- Disposition: custom
-- Coverage: unsupported
-- Template or handler: champion:76:Q:review-required
-- Reason: Not included yet: The cougar form attack is not included.
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: limited-attack-state
+- Reason: All values come from the patch data.
 
-The cougar form attack is not included.
+Takedown deals more damage
+
+### Javelin Toss / Takedown - Takedown
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: limited-attack-state
+- Reason: All values come from the patch data.
+
+(5 / 30 / 55 / 80 + 75% total AD + 40% AP to (5 / 30 / 55 / 80 + 75% total AD + 40% AP) x 2 / 2.25 / 2.5 / 2.75 / 3 by target missing health) x (max(1, number of stacks)) + (critical strike multiplier - 1) x 100% total AD
+
+### Target Hunted Over
+
+- Relevance: both
+- Disposition: template
+- Coverage: modeled
+- Template or handler: limited-attack-state
+- Reason: All values come from the patch data.
+
+the bonus ends with the attack
 
 ## W - Bushwhack / Pounce
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 6fec5f87fda00a1d7b48b52aff091614864cbf06f3881ccd08ba876084300a71
 
@@ -69,7 +89,7 @@ Description signature: 6fec5f87fda00a1d7b48b52aff091614864cbf06f3881ccd08ba87608
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Every hit of this ability can be chosen. Not included yet: The cougar form pounce is not included.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
 ### Bushwhack / Pounce Damage
 
@@ -77,19 +97,9 @@ Every hit of this ability can be chosen. Not included yet: The cougar form pounc
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: Every hit of this ability can be chosen.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
 All damage parts come from the patch data.
-
-### Bushwhack / Pounce Other Effects
-
-- Relevance: attacker
-- Disposition: custom
-- Coverage: unsupported
-- Template or handler: champion:76:W:review-required
-- Reason: Not included yet: The cougar form pounce is not included.
-
-The cougar form pounce is not included.
 
 ## E - Primal Surge / Swipe
 
@@ -116,7 +126,7 @@ Human Form: Nidalee restores Health increased up to based on missing Health and 
 
 ## R - Aspect Of The Cougar
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: d66ca58be08cdf44ad5a6ecfb281fcbef6652964e5d99a8ba1cdcb0a983136b8
 
@@ -125,24 +135,24 @@ Description signature: d66ca58be08cdf44ad5a6ecfb281fcbef6652964e5d99a8ba1cdcb0a9
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the cooldown-modifier family, but a complete reviewed binding has not been compiled yet.
+All values come from the patch data. It only changes form.
 
-### Aspect Of The Cougar Primary Damage
+### Aspect Of The Cougar Cooldown
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
 - Coverage: modeled
-- Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
-
-The structured primary CommunityDragon calculation is executable.
-
-### Aspect Of The Cougar Remaining Combat Behavior
-
-- Relevance: attacker
-- Disposition: template
-- Coverage: unsupported
 - Template or handler: cooldown-modifier
-- Reason: The full patch description is retained and assigned to the cooldown-modifier family, but a complete reviewed binding has not been compiled yet.
+- Reason: All values come from the patch data.
 
-Passive: While in Human Form, applying Hunted refreshes this Ability's Cooldown. Human Form: Nidalee transforms into Cougar Form, gaining melee Attacks and replacing her Active Abilities. Cougar Form: Nidalee transforms into Human Form, gaining ranged Attacks and replacing her Active Abilities.
+R is ready again after a hit with Q or W
+
+### Aspect Of The Cougar
+
+- Relevance: neither
+- Disposition: out-of-scope
+- Coverage: out-of-scope
+- Template or handler: none
+- Reason: This does not change the damage of a combo.
+
+It only changes form.

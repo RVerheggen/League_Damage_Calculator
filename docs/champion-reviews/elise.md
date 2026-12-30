@@ -27,7 +27,7 @@ Set "Spider form" on a combo step. All values come from the patch data.
 
 ## Q - Neurotoxin / Venomous Bite
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: 48312da58e6526b8c42b415b8b9efc0a0fdb0261b90fcea1f8d8ad5ddf8ebfc8
 
@@ -36,7 +36,7 @@ Description signature: 48312da58e6526b8c42b415b8b9efc0a0fdb0261b90fcea1f8d8ad5dd
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Every hit of this ability can be chosen. Not included yet: The spider form bite is not included.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
 ### Neurotoxin / Venomous Bite Damage
 
@@ -44,23 +44,13 @@ Every hit of this ability can be chosen. Not included yet: The spider form bite 
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: Every hit of this ability can be chosen.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
 All damage parts come from the patch data.
 
-### Neurotoxin / Venomous Bite Other Effects
-
-- Relevance: attacker
-- Disposition: custom
-- Coverage: unsupported
-- Template or handler: champion:60:Q:review-required
-- Reason: Not included yet: The spider form bite is not included.
-
-The spider form bite is not included.
-
 ## W - Volatile Spiderling / Skittering Frenzy
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: d2136e9b2fbda4acd4c5c5b5a0cf76fd3e01a689a9b7a3c7a543508726f9255e
 
@@ -69,27 +59,27 @@ Description signature: d2136e9b2fbda4acd4c5c5b5a0cf76fd3e01a689a9b7a3c7a54350872
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-The generic direct-damage evaluator preserves the structured formula and complete rank arrays. The full patch description is retained and assigned to the scheduled-damage family, but a complete reviewed binding has not been compiled yet.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. All values come from the patch data.
 
-### Volatile Spiderling / Skittering Frenzy Primary Damage
+### Volatile Spiderling / Skittering Frenzy Damage
 
 - Relevance: attacker
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: The generic direct-damage evaluator preserves the structured formula and complete rank arrays.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
-The structured primary CommunityDragon calculation is executable.
+All damage parts come from the patch data.
 
-### Volatile Spiderling / Skittering Frenzy Remaining Combat Behavior
+### Volatile Spiderling / Skittering Frenzy Attack speed
 
-- Relevance: attacker
+- Relevance: both
 - Disposition: template
-- Coverage: unsupported
-- Template or handler: scheduled-damage
-- Reason: The full patch description is retained and assigned to the scheduled-damage family, but a complete reviewed binding has not been compiled yet.
+- Coverage: modeled
+- Template or handler: timed-stat-modifier
+- Reason: All values come from the patch data.
 
-Human Form: Elise summons an explosive spider that moves to a location and explodes when it nears an enemy or after 3 seconds. The spider deals magic damage.
+70 / 85 / 100 / 115 / 130%
 
 ## E - Cocoon / Rappel
 

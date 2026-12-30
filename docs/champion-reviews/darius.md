@@ -116,7 +116,7 @@ The pull itself deals no damage.
 
 ## R - Noxian Guillotine
 
-Coverage: partial
+Coverage: modeled
 
 Description signature: d2f0a162dc9384a97619ff00256a4ba8b30c6f8e706cafeb00bbf5d5f964d97f
 
@@ -125,7 +125,7 @@ Description signature: d2f0a162dc9384a97619ff00256a4ba8b30c6f8e706cafeb00bbf5d5f
 
 Validation: Reviewed against pinned CommunityDragon champion detail and BIN sources for patch 16.24.
 
-Every hit of this ability can be chosen. Not included yet: Also open: the kill threshold or kill bonus, cooldown changes.
+Every hit of this ability can be chosen, and nothing else in its text changes the damage. The bonus for a kill only counts once the target is dead.
 
 ### Noxian Guillotine Damage
 
@@ -133,16 +133,16 @@ Every hit of this ability can be chosen. Not included yet: Also open: the kill t
 - Disposition: template
 - Coverage: modeled
 - Template or handler: direct-damage
-- Reason: Every hit of this ability can be chosen.
+- Reason: Every hit of this ability can be chosen, and nothing else in its text changes the damage.
 
 All damage parts come from the patch data.
 
-### Noxian Guillotine Other Effects
+### Noxian Guillotine
 
-- Relevance: attacker
-- Disposition: custom
-- Coverage: unsupported
-- Template or handler: champion:122:R:review-required
-- Reason: Not included yet: Also open: the kill threshold or kill bonus, cooldown changes.
+- Relevance: neither
+- Disposition: out-of-scope
+- Coverage: out-of-scope
+- Template or handler: none
+- Reason: This does not change the damage of a combo.
 
-Also open: the kill threshold or kill bonus, cooldown changes.
+The bonus for a kill only counts once the target is dead.

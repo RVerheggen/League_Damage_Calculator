@@ -526,6 +526,8 @@ export type ItemDefinition = {
   stats: ItemStats;
   classification: Coverage | "stat-only" | "irrelevant";
   coverageNote?: string;
+  /** Where it belongs in the item list. */
+  shelf?: "full" | "boots" | "part" | "starter" | "consumable";
   /** Groups of which the game lets a champion own a single item, such as boots. */
   onlyOneOf?: string[];
   inputs?: ScenarioInputDefinition[];
@@ -702,6 +704,10 @@ export type StepTrigger = {
   postMitigation: DamageVector;
   note?: string;
   kind?: "damage" | "state";
+  /** Only keeps count for the calculator, so it is not worth showing. */
+  internal?: true;
+  /** The rank of the ability this comes from, for the values in its note. */
+  rank?: number;
   /** Set on damage, for effects that change damage from some sources only. */
   from?: DamageOrigin;
   children?: StepTrigger[];
@@ -729,6 +735,8 @@ export type SimulationStep = {
   waitedFor?: "cooldown" | "attack" | "reload";
   /** The ability has no skill points, so the step does nothing. */
   unlearned?: true;
+  /** The rank of the ability, for the values in the formula. */
+  rank?: number;
   formula: string;
 };
 

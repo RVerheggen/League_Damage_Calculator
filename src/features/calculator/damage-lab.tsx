@@ -155,7 +155,7 @@ export function DamageLab() {
   };
 
   const share = async () => {
-    const fragment = encodeScenario(activeScenario);
+    const fragment = encodeScenario(activeScenario, comboChampion);
     window.history.replaceState(null, "", `${window.location.pathname}${window.location.search}#${fragment}`);
     try { await navigator.clipboard.writeText(window.location.href); } catch { /* The URL remains in the address bar. */ }
     setShared(true);
@@ -178,6 +178,10 @@ export function DamageLab() {
     edit((current) => ({ ...current, attacker }));
     if (attacker.championId !== scenario.attacker.championId && scenario.comboFor !== undefined) void suggest(attacker, false);
   };
+
+  /** How many abilities, items and runes of this patch carry a label. */
+  const counts = (label: "partial" | "unsupported") => [data.manifest?.spellCoverage, data.manifest?.itemCoverage, data.manifest?.runeCoverage, data.manifest?.championSourceCoverage]
+    .reduce((total, coverage) => total + ((coverage as Record<string, number> | undefined)?.[label] ?? 0), 0);
 
   const settings = (
     <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-muted-foreground">
@@ -256,14 +260,14 @@ export function DamageLab() {
                   ) : null}
                   <div className="space-y-3 text-sm text-muted-foreground">
                     <p><Badge className="mr-2 bg-primary/10 text-primary">Included</Badge> Everything that changes the damage counts.</p>
-                    <p><Badge variant="secondary" className="mr-2">Partly included</Badge> The main damage counts, but a part is still missing.</p>
+                    {counts("partial") > 0 && <p><Badge variant="secondary" className="mr-2">Partly included</Badge> The main damage counts, but a part is still missing.</p>}
                     <p><Badge variant="outline" className="mr-2">Stats only</Badge> Only the listed stats change the damage, and they count.</p>
                     <p><Badge variant="outline" className="mr-2">No effect on damage</Badge> It does something else, such as healing or movement.</p>
-                    <p><Badge variant="outline" className="mr-2 border-warning/40 text-warning">Not included yet</Badge> It would change the damage, but does not count yet. The result shows a warning.</p>
+                    {counts("unsupported") > 0 && <p><Badge variant="outline" className="mr-2 border-warning/40 text-warning">Not included yet</Badge> It would change the damage, but does not count yet. The result shows a warning.</p>}
                   </div>
-                  <div className="grid grid-cols-2 gap-2 text-center text-xs">
-                    <div className="rounded-lg border border-border bg-background/25 p-3"><strong className="block text-lg text-warning">{(data.manifest?.itemCoverage.unsupported ?? 0) + (data.manifest?.itemCoverage.partial ?? 0)}</strong>items not fully included</div>
-                    <div className="rounded-lg border border-border bg-background/25 p-3"><strong className="block text-lg text-warning">{(data.manifest?.runeCoverage.unsupported ?? 0) + (data.manifest?.runeCoverage.partial ?? 0)}</strong>runes not fully included</div>
+                  <div className="space-y-1 border-t border-border pt-4 text-sm text-muted-foreground">
+                    <h3 className="font-medium text-foreground">What does not count</h3>
+                    <p>The time it takes to cast an ability or swing an attack. Cooldowns and attack speed do count, so a real fight takes a little longer than shown.</p>
                   </div>
                 </div>
               </SheetContent>

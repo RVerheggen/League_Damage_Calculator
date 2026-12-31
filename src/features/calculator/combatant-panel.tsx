@@ -20,7 +20,7 @@ import type {
   StatOverrides,
 } from "@/src/domain/model";
 import type { ChampionSummary } from "./use-game-data";
-import { whole } from "@/src/domain/format";
+import { decimal, whole } from "@/src/domain/format";
 import { buildProblems, canOwnBoth } from "@/src/domain/item-limits";
 import { ranksForLevel, skillOrder, spentPoints } from "@/src/domain/scenario";
 import { clientIcon } from "./client-icons";
@@ -43,6 +43,23 @@ const overrideFields: Array<{ key: keyof StatOverrides; label: string; min?: num
   { key: "flatMagicPen", label: "Flat Magic Pen", min: 0 },
   { key: "percentMagicPen", label: "Magic Pen %", min: 0, max: 100 },
   { key: "critChance", label: "Crit Chance %", min: 0, max: 100 },
+];
+
+const statNames: Record<string, string> = { Health: "Health", AD: "Attack damage", AP: "Ability power", AS: "Attacks per second", Armor: "Armor", MR: "Magic resist" };
+
+/** Attack speed within the limits of the game, the way attacks in a combo use it. */
+const attacksPerSecond = (stats: ResolvedStats) => stats.attackSpeed === undefined ? undefined : Math.min(stats.attackSpeedCap ?? Number.POSITIVE_INFINITY, stats.attackSpeed);
+
+const itemFilters: Array<[string, (stats: ItemDefinition["stats"]) => boolean]> = [
+  ["AD", (stats) => stats.attackDamage > 0],
+  ["AP", (stats) => stats.abilityPower > 0],
+  ["Attack speed", (stats) => stats.attackSpeedPercent > 0],
+  ["Crit", (stats) => stats.critChancePercent > 0],
+  ["Penetration", (stats) => stats.lethality + stats.percentArmorPen + stats.flatMagicPen + stats.percentMagicPen > 0],
+  ["Haste", (stats) => (stats.abilityHaste ?? 0) > 0],
+  ["Health", (stats) => stats.health > 0],
+  ["Armor", (stats) => stats.armor > 0],
+  ["MR", (stats) => stats.magicResist > 0],
 ];
 
 export function CombatantPanel({
@@ -106,7 +123,7 @@ export function CombatantPanel({
     ? [...champions]
       .sort((left, right) => left.name.localeCompare(right.name, "en", { sensitivity: "base" }))
       .map((entry) => ({ id: entry.id, name: entry.name, icon: entry.icon, subtitle: entry.title, badge: entry.roles[0], categories: entry.roles }))
-    : items.map((item) => ({ id: item.id, name: item.name, icon: item.icon, subtitle: `${whole(item.price)} Gold`, conflict: clashWith(item), badge: coverageLabel[item.classification], item }));
+    : items.map((item) => ({ id: item.id, name: item.name, icon: item.icon, subtitle: `${whole(item.price)} Gold`, conflict: clashWith(item), shelf: item.shelf, filters: itemFilters.filter(([, has]) => has(item.stats)).map(([label]) => label), badge: coverageLabel[item.classification], item }));
 
   const points = spentPoints(config.abilityRanks);
   const setLevel = (level: number) => {
@@ -157,17 +174,18 @@ export function CombatantPanel({
         </div>
       </div>
       <div className="space-y-5 p-4">
-        <div className="flex flex-wrap justify-between gap-2">
+        <div className="grid grid-cols-3 gap-x-2 gap-y-3">
           {([
             ["Health", stats?.maxHealth, "health"],
             ["AD", stats?.attackDamage, "attackDamage"],
             ["AP", stats?.abilityPower, "abilityPower"],
+            ["AS", stats && attacksPerSecond(stats), "attackSpeed"],
             ["Armor", stats?.armor, "armor"],
             ["MR", stats?.magicResist, "magicResist"],
           ] as const).map(([label, value, icon]) => (
-            <div className="stat-cell" key={label}>
-              <span><img src={clientIcon(patch, icon)} alt="" />{label}</span>
-              <strong>{typeof value === "number" ? whole(value) : "..."}</strong>
+            <div className="stat-cell" key={label} title={statNames[label]}>
+              <span><img src={clientIcon(patch, icon)} alt="" /><abbr className="no-underline" title={statNames[label]}>{label}</abbr></span>
+              <strong>{typeof value === "number" ? (icon === "attackSpeed" ? decimal(value) : whole(value)) : "..."}</strong>
             </div>
           ))}
         </div>
@@ -350,6 +368,7 @@ export function CombatantPanel({
         title={pickerList === "champion" ? "Choose Champion" : "Choose Item"}
         description="Type a name to search."
         entities={pickerEntities}
+        filters={pickerList === "item" ? itemFilters.map(([label]) => label) : undefined}
         onSelect={handlePick}
       />
       <RunePageDialog

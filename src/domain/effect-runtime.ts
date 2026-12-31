@@ -112,6 +112,7 @@ export type ScheduledRuntimePacket = {
     lands?: EffectEvent[];
   };
   note: string;
+  rank?: number;
   /** One attack of a pet or clone. */
   strike?: { action?: ComboAction; onHit: number };
 };
@@ -300,6 +301,9 @@ function rankFor(program: EffectProgramDefinition, context: EffectEventContext) 
   return Math.max(1, (context.ranks[program.rankSource] ?? (program.freeRanks ? 0 : 1)) + (program.freeRanks ?? 0));
 }
 
+/** The rank behind the values of an ability. Passives, items and runes do not have one. */
+const shownRank = (program: EffectProgramDefinition, context: EffectEventContext) => program.rankSource && program.rankSource !== "P" ? { rank: rankFor(program, context) } : {};
+
 /** The target's resistance before this side's flat reductions, so a growing reduction is not taken from its own result. */
 function unreducedResistance(target: ResolvedStats, state: EffectRuntimeState, side: RuntimeSide, stat: "armor" | "magicResist", timestamp: number) {
   return [...state.resistanceModifiers.values()]
@@ -442,9 +446,9 @@ const eventNotes: Record<EffectEvent, string> = {
 
 const statName = (stat: RuntimeStat) => stat.replace(/[A-Z]/g, (letter) => ` ${letter.toLowerCase()}`);
 
-function stateNode(source: StepTrigger["source"], label: string, note: string): StepTrigger {
+function stateNode(source: StepTrigger["source"], label: string, note: string, internal = false): StepTrigger {
   const plain = label.replace(/(?: Armed State)? Consumed$/, " used up").replace(/ Armed(?: State)?$/, " ready");
-  return { source, label: plain, note, kind: "state", preMitigation: emptyDamage(), postMitigation: emptyDamage() };
+  return { source, label: plain, note, kind: "state", ...(internal ? { internal: true as const } : {}), preMitigation: emptyDamage(), postMitigation: emptyDamage() };
 }
 
 function resolveDamageType(operation: Extract<EffectOperation, { type: "damage" | "schedule-damage" }>, stats: ResolvedStats): DamageType {
@@ -493,14 +497,14 @@ function executeOperation(
         : durationExpiry(operation.duration, state, program, context),
       label: operation.label,
     });
-    nodes.push(stateNode(source, operation.label, `Now at ${Number(value.toFixed(4))}.`));
+    nodes.push(stateNode(source, operation.label, `Now at ${Number(value.toFixed(4))}.`, !(operation.type === "increment-state" && maximum > 1)));
     return emptyDamage();
   }
   if (operation.type === "consume-state") {
     const key = scopedKey(program, context.side, scope, operation.key, context.targetId);
     const consumed = state.values.get(key)?.value ?? 0;
     state.values.delete(key);
-    nodes.push(stateNode(source, operation.label, `Used up ${Number(consumed.toFixed(4))}.`));
+    nodes.push(stateNode(source, operation.label, `Used up ${Number(consumed.toFixed(4))}.`, true));
     return emptyDamage();
   }
   if (operation.type === "decrement-state") {
@@ -516,7 +520,7 @@ function executeOperation(
     }
     nodes.push(stateNode(source, operation.label, value <= 0
       ? "Fully used up."
-      : `${Number(value.toFixed(4))} left.`));
+      : `${Number(value.toFixed(4))} left.`, value <= 0));
     return emptyDamage();
   }
   if (operation.type === "extend-state") {
@@ -533,7 +537,7 @@ function executeOperation(
     if (operation.critical === "attack") amount *= Number(context.eventValues?.criticalMultiplier ?? 1);
     amount *= onHitStrength(context);
     const raw = packet(resolveDamageType(operation, context.attacker), Math.max(0, amount));
-    nodes.push({ source, label: operation.label, kind: "damage", ...(context.side === "attacker" ? { from: operation.basic ? `basic ${damageSource(program)}` as const : damageSource(program) } : {}), preMitigation: raw, postMitigation: emptyDamage(), note: operation.formulaLabel });
+    nodes.push({ source, label: operation.label, kind: "damage", ...(context.side === "attacker" ? { from: operation.basic ? `basic ${damageSource(program)}` as const : damageSource(program) } : {}), preMitigation: raw, postMitigation: emptyDamage(), ...shownRank(program, context), note: operation.formulaLabel });
     return raw;
   }
   if (operation.type === "replace-attack") {
@@ -546,7 +550,7 @@ function executeOperation(
     execution.replacedAttack = raw;
     execution.withoutOnHit = operation.withoutOnHit;
     execution.onHitShare = operation.onHitShare;
-    execution.replacement = { source, label: operation.label, kind: "damage", ...(context.side === "attacker" ? { from: "attack" as const } : {}), preMitigation: raw, postMitigation: emptyDamage(), note: `Replaces the plain attack: ${operation.formulaLabel}` };
+    execution.replacement = { source, label: operation.label, kind: "damage", ...(context.side === "attacker" ? { from: "attack" as const } : {}), preMitigation: raw, postMitigation: emptyDamage(), ...shownRank(program, context), note: `Replaces the plain attack: ${operation.formulaLabel}` };
     nodes.push(execution.replacement);
     return emptyDamage();
   }
@@ -589,7 +593,7 @@ function executeOperation(
       side: context.side, label: operation.label, amount, damageType: operation.damageType, countShields: operation.countShields ?? false, source,
       expiresAt: operation.stays ? Number.POSITIVE_INFINITY : durationExpiry(operation.duration, state, program, context) ?? context.timestamp,
     });
-    nodes.push(stateNode(source, operation.label, `Kills the target below ${Number(amount.toFixed(1))} health${operation.damageType ? `, less its reduction of ${operation.damageType} damage` : ""}.`));
+    nodes.push(stateNode(source, operation.label, `Kills the target below ${Number(amount.toFixed(1))} health${operation.damageType ? `, less its reduction of ${operation.damageType} damage` : ""}.`, context.event === "action-start"));
     return emptyDamage();
   }
   if (operation.type === "gain-health") {
@@ -828,6 +832,7 @@ function executeOperation(
         ...(context.side === "attacker" ? { from: damageSource(program) } : {}),
         ...(operation.settled ? { settled: true } : {}),
         ...(ticks > 1 ? { overTime: true } : {}),
+        ...shownRank(program, context),
         note: operation.formulaLabel,
       });
     }
@@ -951,7 +956,7 @@ export function expireRuntimeState(state: EffectRuntimeState, timestamp: number)
     state.values.delete(key);
     const label = entry.label.replace(/ (?:Armed|Attacks?|Stacks?|Cooldown|Active)$/, "");
     const source = entry.sourceId.startsWith("item:") ? "item" : entry.sourceId.startsWith("rune:") ? "rune" : entry.sourceId.startsWith("summoner:") ? "summoner" : entry.sourceId.endsWith(":P") ? "passive" : "champion";
-    nodes.push(stateNode(source, `${label} ended`, "It ran out."));
+    nodes.push(stateNode(source, `${label} ended`, "It ran out.", !/ Stacks?$/.test(entry.label)));
   }
   for (const [key, entry] of state.statModifiers) {
     if (entry.expiresAt !== null && timestamp >= entry.expiresAt) {

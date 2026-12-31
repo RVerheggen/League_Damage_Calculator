@@ -208,7 +208,7 @@ test("champion picker entries are sorted alphabetically by display name", async 
   assert.match(combatantPanel, /left\.name\.localeCompare\(right\.name, "en", \{ sensitivity: "base" \}\)/);
   assert.match(combatantPanel, /categories: entry\.roles/);
   assert.match(pickerDialog, /Filter champions by class/);
-  assert.match(pickerDialog, /entity\.categories\?\.includes\(activeCategory\)/);
+  assert.match(pickerDialog, /\(entity\.filters \?\? entity\.categories\)\?\.includes\(activeCategory\)/);
   assert.match(pickerDialog, /\["all", \.\.\.categories\]/);
   assert.match(pickerDialog, /displayedBadges\.map\(\(badge\)/);
 });

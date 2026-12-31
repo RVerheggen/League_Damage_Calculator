@@ -147,6 +147,7 @@ export function ComboBuilder({
             <Button size="sm" variant="outline" onClick={() => add("wait", "WAIT")}><ClockIcon /> Wait</Button>
             <SummonerSpellMenu spells={summonerSpells} champion={champion} onAdd={addSummonerSpell} />
             {onSuggest && <Button size="sm" variant="ghost" onClick={onSuggest}><SparklesIcon /> Suggest a combo</Button>}
+            {combo.length > 0 && <Button size="sm" variant="ghost" aria-label="Clear combo" onClick={() => onChange([])}><TrashIcon /> Clear</Button>}
           </div>
       </div>
         <div className="divide-y divide-border">

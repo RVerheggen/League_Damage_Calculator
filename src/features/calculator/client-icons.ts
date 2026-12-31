@@ -5,6 +5,7 @@ const files = {
   health: "game/assets/perks/statmods/statmodshealthscalingicon.png",
   attackDamage: "game/assets/perks/statmods/statmodsattackdamageicon.png",
   abilityPower: "game/assets/perks/statmods/statmodsabilitypowericon.png",
+  attackSpeed: "game/assets/perks/statmods/statmodsattackspeedicon.png",
   armor: "game/assets/perks/statmods/statmodsarmoricon.png",
   magicResist: "game/assets/perks/statmods/statmodsmagicresicon.png",
 } as const;

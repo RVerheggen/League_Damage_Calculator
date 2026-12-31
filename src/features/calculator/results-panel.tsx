@@ -7,7 +7,8 @@ import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { decimal, whole as rounded } from "@/src/domain/format";
-import type { DamageVector, SimulationResult, StepTrigger } from "@/src/domain/model";
+import type { DamageVector, SimulationResult } from "@/src/domain/model";
+import { rankedParts, readableTriggers, type ReadableTrigger } from "@/src/domain/readable-triggers";
 
 function DamageCells({ damage }: { damage: DamageVector }) {
   return (
@@ -32,19 +33,20 @@ function BreakdownTable({ before, after }: { before: DamageVector; after: Damage
   );
 }
 
-function TriggerNode({ trigger, depth = 0 }: { trigger: StepTrigger; depth?: number }) {
+function Formula({ text, rank }: { text: string; rank?: number }) {
+  return rankedParts(text, rank).map((part, index) => part.tone === "chosen"
+    ? <strong key={index} className="font-semibold text-foreground">{part.text}</strong>
+    : <span key={index} className={part.tone === "other" ? "text-muted-foreground" : undefined}>{part.text}</span>);
+}
+
+function TriggerNode({ trigger }: { trigger: ReadableTrigger }) {
   return (
-    <div className="text-sm" style={{ marginLeft: `${Math.min(depth, 4) * 0.75}rem` }}>
+    <div className="text-sm">
       <div className="flex justify-between gap-3">
-        <span><Badge variant="secondary" className="mr-2 capitalize">{trigger.source}</Badge>{trigger.label}</span>
-        <strong className="">{trigger.kind === "state" ? "" : rounded(trigger.postMitigation.total)}</strong>
+        <span><Badge variant="secondary" className="mr-2 capitalize">{trigger.source}</Badge>{trigger.label}{trigger.times > 1 && ` x ${trigger.times}`}</span>
+        <strong>{trigger.kind === "state" ? "" : rounded(trigger.postMitigation.total)}</strong>
       </div>
-      {trigger.note && <p className="mt-1 text-muted-foreground">{trigger.note}</p>}
-      {trigger.children?.length ? (
-        <div className="mt-2 space-y-2">
-          {trigger.children.map((child, index) => <TriggerNode key={`${child.label}-${index}`} trigger={child} depth={depth + 1} />)}
-        </div>
-      ) : null}
+      {trigger.note && <p className="mt-1 text-muted-foreground"><Formula text={trigger.note} rank={trigger.rank} /></p>}
     </div>
   );
 }
@@ -56,7 +58,7 @@ export function ResultsPanel({ result, error }: { result: SimulationResult | nul
   return (
     <section className="panel p-4 sm:p-5">
       <h2 className="panel-title">Full breakdown</h2>
-      <p className="mt-1 text-sm text-muted-foreground">Open a step to see its formula and everything it set off.</p>
+      <p className="mt-1 text-sm text-muted-foreground">Open a step to see how its damage is made up. The value of your rank is highlighted.</p>
       {result.warnings.length > 0 && (
         <Alert className="mt-4"><ExclamationTriangleIcon /><AlertTitle>Check this result</AlertTitle><AlertDescription>{result.warnings.join(" ")}</AlertDescription></Alert>
       )}
@@ -80,8 +82,8 @@ export function ResultsPanel({ result, error }: { result: SimulationResult | nul
                     <span>Shield absorbed <strong className="block text-base font-semibold text-foreground">{rounded(step.shieldAbsorbed)}</strong></span>
                     <span>Overkill <strong className="block text-base font-semibold text-foreground">{rounded(step.overkill)}</strong></span>
                   </div>
-                  <div><p className="text-sm text-muted-foreground">Formula</p><p className="mt-0.5 text-sm leading-6">{step.formula}</p></div>
-                  {step.triggers.map((trigger, triggerIndex) => <TriggerNode key={`${trigger.label}-${triggerIndex}`} trigger={trigger} />)}
+                  <div><p className="text-sm text-muted-foreground">Formula</p><p className="mt-0.5 text-sm leading-6"><Formula text={step.formula} rank={step.rank} /></p></div>
+                  {readableTriggers(step.triggers).filter((trigger) => trigger.kind === "state" || trigger.note !== step.formula).map((trigger, triggerIndex) => <TriggerNode key={`${trigger.label}-${triggerIndex}`} trigger={trigger} />)}
                   {step.warnings.map((warning) => <p key={warning} className="text-sm text-warning">{warning}</p>)}
                 </AccordionContent>
               </AccordionItem>

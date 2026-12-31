@@ -167,13 +167,13 @@ Typed values are cream. Placeholders are dimmer and italic, and say what happens
 Game things use the League client's own icons from the current patch: champions, abilities, items, runes, shards, the rune symbol and the stat symbols (`src/features/calculator/client-icons.ts`). Plain actions such as copy, delete and share use Heroicons Micro, always at 16px, the size it is drawn for. The drag handle is our own, on the same grid.
 
 ### Champion stats
-Health, AD, AP, armor and magic resist in one row, each with its game icon.
+Health, AD, AP, attack speed (AS), armor and magic resist in two rows of three, each with its game icon.
 
 ### Item slots and runes
 Empty slots show a plus. Unselected runes are greyed out; selected ones get full color and their path's accent. Every rune, shard and path shows its name below the icon.
 
 ### Details
-Abilities, items and runes show their details on hover and keyboard focus, and on a tap by touch (`details-tooltip.tsx`). Details are at most 70% of the screen high, so there is always room beside them to tap them away. A tap on a chosen item shows its details with a button to choose another one, and rows in the item list get an info button on touch screens.
+Abilities, items and runes show their details on hover and keyboard focus, and on a tap by touch (`details-tooltip.tsx`). Details are at most 70% of the screen high, so there is always room beside them to tap them away. A tap on a chosen item shows its details with a button to choose another one, and rows in the item list get an info button on touch screens. The item list is split into full items, boots, parts, starter items and consumables, with one row of stat filters above it. In a formula the value of the chosen rank is bold and the other ranks are muted.
 
 ## Do's and Don'ts
 

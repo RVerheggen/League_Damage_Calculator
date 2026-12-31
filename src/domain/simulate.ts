@@ -47,6 +47,7 @@ import {
   type EffectRuntimeState,
 } from "./effect-runtime";
 import { describeFormula } from "./describe-formula";
+import { decimal } from "./format";
 import { formulaStats } from "./formula-stats";
 import { mitigateDamage } from "./mitigation";
 import { validateScenario } from "./scenario";
@@ -697,8 +698,9 @@ export function simulate(
         healthDamage,
         targetHealth: health,
         overkill,
-        triggers: [{ source: scheduled.source, label: scheduled.label, kind: "damage", preMitigation: tick || strike ? applyMultipliers(raw, runtime, at, scheduled.from) : pre, postMitigation: tick || strike ? parts[0].damage : post, note: scheduled.note }, ...nodes],
+        triggers: [{ source: scheduled.source, label: scheduled.label, kind: "damage", preMitigation: tick || strike ? applyMultipliers(raw, runtime, at, scheduled.from) : pre, postMitigation: tick || strike ? parts[0].damage : post, note: scheduled.note, ...(scheduled.rank ? { rank: scheduled.rank } : {}) }, ...nodes],
         warnings: [],
+        ...(scheduled.rank ? { rank: scheduled.rank } : {}),
         formula: scheduled.note,
       });
     }
@@ -800,6 +802,7 @@ export function simulate(
     let defender = applyRuntimeResistanceModifiers(applyRuntimeStatModifiers(baseDefender, runtime, "defender", timestamp), runtime, "defender", timestamp);
     let pre = emptyDamage();
     let formula = "No damage";
+    let shownRank: number | undefined;
     let connectedAttack = false;
     let connectedAbility = false;
     let source: string | undefined;
@@ -842,7 +845,7 @@ export function simulate(
     defender = applyRuntimeResistanceModifiers(applyRuntimeStatModifiers(baseDefender, runtime, "defender", timestamp), runtime, "defender", timestamp);
 
     if (action.kind === "wait") {
-      formula = `Waited ${action.delay.toFixed(2)} seconds.`;
+      formula = `Waited ${decimal(action.delay)} seconds.`;
     } else if (action.kind === "summoner") {
       const spell = summonerIndex.get(Number(action.actionId.split(":").at(-1)));
       const side = action.caster ?? "attacker";
@@ -877,20 +880,20 @@ export function simulate(
       definition = actionDefinition(attackerChampion, action.actionId, action.key, "attack");
       source = definition?.sourceId;
       if (action.outcome === "miss") {
-        formula = "The basic attack was explicitly selected to miss.";
+        formula = "This attack was set to miss.";
       } else {
         connectedAttack = true;
         let attackDamage = attacker.attackDamage;
         if (scenario.randomnessMode === "expected") {
           criticalMultiplier = 1 + Math.max(0, Math.min(100, attacker.critChance)) / 100 * (attacker.critDamage / 100 - 1);
           attackDamage *= criticalMultiplier;
-          formula = `Total AD weighted by ${attacker.critChance.toFixed(1)}% critical chance.`;
+          formula = `${decimal(attacker.attackDamage)} AD x ${decimal(criticalMultiplier)}, the average with ${decimal(attacker.critChance)}% critical chance`;
         } else if (action.outcome === "crit") {
           criticalMultiplier = attacker.critDamage / 100;
           attackDamage *= criticalMultiplier;
-          formula = `Total AD x ${attacker.critDamage.toFixed(0)}% selected critical strike.`;
+          formula = `${decimal(attacker.attackDamage)} AD x ${decimal(attacker.critDamage)}% critical strike damage`;
         } else {
-          formula = "One basic attack using current total AD.";
+          formula = `${decimal(attacker.attackDamage)} AD`;
         }
         const chance = scenario.randomnessMode === "expected" ? Math.max(0, Math.min(100, attacker.critChance)) / 100 : action.outcome === "crit" ? 1 : 0;
         const sure = actionStart.criticalStrike;
@@ -898,7 +901,7 @@ export function simulate(
           // A critical strike by chance deals its usual damage. Every other attack gets the sure one.
           criticalMultiplier = chance * Math.max(sure, attacker.critDamage / 100) + (1 - chance) * sure;
           attackDamage = attacker.attackDamage * criticalMultiplier;
-          formula = "Total AD of a certain critical strike.";
+          formula = `${decimal(attacker.attackDamage)} AD x ${decimal(criticalMultiplier * 100)}%, a sure critical strike`;
         }
         const earlier = pre;
         pre = addDamage(earlier, packet("physical", attackDamage));
@@ -946,6 +949,7 @@ export function simulate(
         unlearned = true;
         formula = `${spell.name} has no skill points, so it does nothing.`;
       } else {
+        shownRank = rank;
         source = definition.sourceId;
         const cooldown = hastened(rankValue(spell.cooldown, rank), spell, attacker, scenario.attacker.inputs);
         const direction = spell.directions ? directionOf(source, action.parameters.direction, runtime.cooldownReadyAt, "first") : undefined;
@@ -1087,7 +1091,7 @@ export function simulate(
       const name = definition?.label ?? action.key;
       const cast = { action, sourceId: source, values: sharedEventValues };
       runtime.scheduledPackets.push(...ticks.map((tick, index) => ({
-        id: `${action.id}:tick:${index + 1}`, executeAt: timestamp + tick.at, raw: emptyDamage(), source: "champion" as const, from: ownSource, note: formula, ...(ticks.length > 1 ? { overTime: true } : {}),
+        id: `${action.id}:tick:${index + 1}`, executeAt: timestamp + tick.at, raw: emptyDamage(), source: "champion" as const, from: ownSource, note: formula, ...(shownRank ? { rank: shownRank } : {}), ...(ticks.length > 1 ? { overTime: true } : {}),
         label: ticks.length > 1 ? `${name} ${index + 1}/${ticks.length}` : tick.label ? `${name}: ${tick.label}` : name,
         tick: { ...cast, number: index + 1, first: index === 0 && own.total <= 0.0001, amount: tick.amount, onHits: tick.onHits, ...(index === 0 && lands ? { lands } : {}) },
       })));
@@ -1128,6 +1132,7 @@ export function simulate(
       warnings: stepWarnings,
       ...(waited > 0 ? { waited, waitedFor } : {}),
       ...(unlearned ? { unlearned } : {}),
+      ...(shownRank ? { rank: shownRank } : {}),
       formula,
     });
     // Damage that this step sets off at once.

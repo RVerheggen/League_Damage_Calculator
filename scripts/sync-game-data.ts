@@ -1107,6 +1107,16 @@ async function main() {
   const limitedGroups = (id: number) => (itemRecords.find((entry) => entry?.itemID === id)?.mItemGroups ?? [])
     .filter((group: string) => itemBinResult.data[group]?.mMaxGroupOwnable === 1)
     .map((group: string) => group.split("/").at(-1)!);
+  /** Where an item belongs in the item list, so full items are not mixed with their parts. */
+  const shelf = (id: number): ItemDefinition["shelf"] => {
+    const record = itemRecords.find((entry) => entry?.itemID === id);
+    const groups: string[] = (record?.mItemGroups ?? []).map((group: string) => group.split("/").at(-1)!);
+    if (groups.includes("Boots")) return "boots";
+    if (groups.includes("Consumable")) return "consumable";
+    if (record?.epicness === 1) return "starter";
+    // Riot marks finished items with 5, and the special ones of other modes with 9.
+    return record?.epicness === 5 || record?.epicness === 9 ? "full" : "part";
+  };
   /** Items such as Muramana cannot be bought, but another item in the shop turns into them. */
   const grown = (id: string, item: any) => {
     const before = ddragonItems.data.data?.[String(item.specialRecipe)];
@@ -1130,6 +1140,7 @@ async function main() {
         ...sections,
         icon: cdragon ? assetUrl(cdragon.iconPath) : `${CDRAGON}/${resolvedAssetPatch}/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/${id}.png`,
         price: Number(item.gold.total),
+        shelf: shelf(Number(id)),
         onlyOneOf: limitedGroups(Number(id)),
         stats,
         classification,
